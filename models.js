@@ -1225,31 +1225,62 @@
       });
     });
     // below: add each place, biggest first, then put it together
-    let y = yParts + 62;
-    const sums = used.map(([p, name, col]) => {
-      // leave out zeros: "tens: 30 + 40 = 70", "hundreds: 300"; skip a place that is all zeros
+    // leave out zeros: "tens: 30 + 40 = 70", "hundreds: 300"; skip a place that is all zeros
+    const items = used.map(([p, name, col]) => {
       const ps = vals.map(v => Math.floor((v % (p * 10)) / p) * p).filter(x => x > 0);
-      const sum = ps.reduce((a, b) => a + b, 0);
       if (!ps.length) return null;
-      const key = 'p' + p, l = editable(key, labels, ps.length === 1 ? `${name}: ${show(sum)}` : `${name}: ${ps.map(show).join(' + ')} = ${show(sum)}`);
-      rowAt[p] = [y, l.text.length * (l.text.length > 48 ? 11 : 14)];
-      body += text(W / 2, y, l.text, { size: l.text.length > 48 ? 22 : 28, weight: 700, fill: col, edit: key, custom: l.custom });
+      const sum = ps.reduce((a, b) => a + b, 0), key = 'p' + p;
+      const l = editable(key, labels, ps.length === 1 ? `${name}: ${show(sum)}` : `${name}: ${ps.map(show).join(' + ')} = ${show(sum)}`);
+      return { p, col, sum, key, l };
+    }).filter(Boolean);
+    const total = items.reduce((a, it) => a + it.sum, 0);
+    const totalText = items.map(it => show(it.sum)).join(' + ') + ' = ' + (hidden.has('ans') ? '?' : show(total));
+    // the sums sit side by side when they fit, like the branches above them; otherwise they stack
+    const cellW = (W - 40) / Math.max(items.length, 1), fsz = 26;
+    const parts2 = t => { const k = t.indexOf(': '); return k < 0 ? ['', t] : [t.slice(0, k), t.slice(k + 2)]; };
+    const oneLine = items.every(it => it.l.text.length * fsz * 0.52 <= cellW - 12);
+    // too wide for one line: the place name goes on top of its sum
+    const across = items.length > 1 && (oneLine || items.every(it => parts2(it.l.text)[1].length * fsz * 0.52 <= cellW - 12));
+    let lines = '', y;
+    if (across) {
+      y = yParts + 84;
+      items.forEach((it, k) => {
+        const cx = 20 + cellW * (k + 0.5);
+        it.cx = cx;
+        if (oneLine) body += text(cx, y, it.l.text, { size: fsz, weight: 700, fill: it.col, edit: it.key, custom: it.l.custom });
+        else {
+          const [nm, eq] = parts2(it.l.text);
+          if (nm) body += text(cx, y - 14, nm, { size: 20, weight: 700, fill: it.col, edit: it.key, custom: it.l.custom });
+          body += text(cx, y + (nm ? 16 : 0), eq, { size: fsz, weight: 700, fill: it.col, edit: it.key, custom: it.l.custom });
+        }
+        lines += `<line x1="${cx}" y1="${y + (oneLine ? 14 : 28)}" x2="${W / 2 + (k - (items.length - 1) / 2) * 44}" y2="${y + 56}" stroke="${it.col}" stroke-width="2.5" stroke-opacity=".6" stroke-linecap="round"/>`;
+      });
+      joins.forEach(([px, py, p, col]) => {
+        const it = items.find(i => i.p === p); if (!it) return;
+        lines += `<line x1="${px}" y1="${py}" x2="${it.cx}" y2="${y - (oneLine ? 28 : 40)}" stroke="${col}" stroke-width="2.5" stroke-opacity=".6" stroke-linecap="round"/>`;
+      });
+      y += 92;
+      body = lines + body;
+      body += `<rect class="cell-toggle" data-cell="ans" x="${W / 2 - 260}" y="${y - 36}" width="520" height="50" fill="transparent"/>`;
+      body += text(W / 2, y, totalText, { size: 32, weight: 700 });
+      return { svg: svg(y + 24, body) };
+    }
+    y = yParts + 62;
+    items.forEach(it => {
+      rowAt[it.p] = [y, it.l.text.length * (it.l.text.length > 48 ? 11 : 14)];
+      body += text(W / 2, y, it.l.text, { size: it.l.text.length > 48 ? 22 : 28, weight: 700, fill: it.col, edit: it.key, custom: it.l.custom });
       y += 44;
-      return sum;
     });
-    // lines from each part down to the place it is added in, then from each sum down to the total
-    let lines = '';
-    joins.forEach(([px, py, p, col]) => {
+    // lines from each part down to the place it is added in (only when two sums stack: with more, a line would cross the words)
+    if (items.length <= 2) joins.forEach(([px, py, p, col]) => {
       const r = rowAt[p]; if (!r) return;
       const hw = r[1] / 2 + 12, tx = W / 2 + (px < W / 2 ? -hw : hw); // end beside the sum's words, so no line runs through other rows
       lines += `<line x1="${px}" y1="${py}" x2="${tx}" y2="${r[0] - 9}" stroke="${col}" stroke-width="2.5" stroke-opacity=".6" stroke-linecap="round"/>`;
     });
     body = lines + body;
-    const kept = sums.filter(x => x != null);
-    const total = kept.reduce((a, b) => a + b, 0);
     body += `<line x1="${W / 2 - 220}" y1="${y - 26}" x2="${W / 2 + 220}" y2="${y - 26}" stroke="${C.line}" stroke-width="2"/>`;
     body += `<rect class="cell-toggle" data-cell="ans" x="${W / 2 - 260}" y="${y - 20}" width="520" height="50" fill="transparent"/>`;
-    body += text(W / 2, y + 16, kept.map(show).join(' + ') + ' = ' + (hidden.has('ans') ? '?' : show(total)), { size: 32, weight: 700 });
+    body += text(W / 2, y + 16, totalText, { size: 32, weight: 700 });
     return { svg: svg(y + 38, body) };
   }
 
