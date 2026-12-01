@@ -1205,6 +1205,7 @@
     let body = '';
     // top: each number with branches down to its parts
     const colW = (W - 40) / nums.length, yTop = 44, yParts = 128;
+    const joins = [], rowAt = {}; // each part box gets a line down to the place it is added in
     const numSize = nums.length > 6 ? 26 : nums.length > 4 ? 32 : 40;
     vals.forEach((v, i) => {
       const cx = 20 + colW * (i + 0.5);
@@ -1218,6 +1219,7 @@
       parts.forEach(([pv, [, , col]], k) => {
         const px = cx - spread / 2 + spread * (n === 1 ? 0.5 : k / (n - 1));
         body += `<line x1="${cx}" y1="${yTop + 10}" x2="${px}" y2="${yParts - 30}" stroke="${C.soft}" stroke-width="2.5"/>`;
+        joins.push([px, yParts + 12, [...PLACES].find(pl => pl[2] === col)[0], col]);
         body += `<rect x="${px - bw / 2}" y="${yParts - 30}" width="${bw}" height="42" rx="9" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2.5"/>`;
         body += text(px, yParts, show(pv), { size: fsz, weight: 700, fill: col });
       });
@@ -1230,10 +1232,19 @@
       const sum = ps.reduce((a, b) => a + b, 0);
       if (!ps.length) return null;
       const key = 'p' + p, l = editable(key, labels, ps.length === 1 ? `${name}: ${show(sum)}` : `${name}: ${ps.map(show).join(' + ')} = ${show(sum)}`);
+      rowAt[p] = [y, l.text.length * (l.text.length > 48 ? 11 : 14)];
       body += text(W / 2, y, l.text, { size: l.text.length > 48 ? 22 : 28, weight: 700, fill: col, edit: key, custom: l.custom });
       y += 44;
       return sum;
     });
+    // lines from each part down to the place it is added in, then from each sum down to the total
+    let lines = '';
+    joins.forEach(([px, py, p, col]) => {
+      const r = rowAt[p]; if (!r) return;
+      const hw = r[1] / 2 + 12, tx = W / 2 + (px < W / 2 ? -hw : hw); // end beside the sum's words, so no line runs through other rows
+      lines += `<line x1="${px}" y1="${py}" x2="${tx}" y2="${r[0] - 9}" stroke="${col}" stroke-width="2.5" stroke-opacity=".6" stroke-linecap="round"/>`;
+    });
+    body = lines + body;
     const kept = sums.filter(x => x != null);
     const total = kept.reduce((a, b) => a + b, 0);
     body += `<line x1="${W / 2 - 220}" y1="${y - 26}" x2="${W / 2 + 220}" y2="${y - 26}" stroke="${C.line}" stroke-width="2"/>`;
