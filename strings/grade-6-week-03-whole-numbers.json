@@ -1,0 +1,1905 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g6-w03-d01-make-the-next-thousand",
+      "title": "Make the Next Hundred or Thousand",
+      "label": "Day 1",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Jump to the next friendly number, then add what is left: 4700 + 850 is 4700 + 300 to reach 5000, then 550 more.",
+      "topic": "add",
+      "keywords": "next hundred, next thousand, friendly number, jump",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "watchFor": [
+        "Adding all of the second number after reaching the friendly number (4700 + 300 + 850): ask \"How much of the 850 did you already use?\"",
+        "Losing a thousand when the hundreds roll over: ask \"About how big should the answer be?\"",
+        "Reaching for the algorithm first: ask \"Is there a friendly number close by?\""
+      ],
+      "wrapUp": "Ask \"What did you do every time?\" Land: jump to the next hundred or thousand, then add what is left over.",
+      "problems": [
+        {
+          "q": "700 + 300",
+          "a": "1000",
+          "notes": "Look for: 7 hundreds and 3 hundreds: 1000. Ask: \"Hold on to this.\" Model: numberline 700 +300",
+          "responses": [
+            {
+              "say": "7 hundreds and 3 hundreds is 10 hundreds, 1000.",
+              "tool": "numberline",
+              "type": "700 +300"
+            }
+          ]
+        },
+        {
+          "q": "4700 + 300",
+          "a": "5000",
+          "notes": "Look for: 5000. Ask: \"How does the last one help?\" Model: numberline 4700 +300",
+          "responses": [
+            {
+              "say": "4700 and 300 more is 5000.",
+              "tool": "numberline",
+              "type": "4700 +300"
+            }
+          ]
+        },
+        {
+          "q": "4700 + 850",
+          "a": "5550",
+          "notes": "Look for: 300 to reach 5000, then 550 more. Ask: \"Where did you jump first?\" Model: numberline 4700 +300 +550",
+          "responses": [
+            {
+              "say": "300 to 5000, then 550 more: 5550.",
+              "tool": "numberline",
+              "type": "4700 +300 +550",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "4700 + 800 is 5500, then 50: 5550.",
+              "tool": "numberline",
+              "type": "4700 +800 +50",
+              "tip": "Jumping by place value. Also great."
+            },
+            {
+              "say": "5850",
+              "tool": "numberline",
+              "type": "4700 +300 +850",
+              "tip": "Added all 850 after reaching 5000. Ask: how much of the 850 did you already use?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3860 + 270",
+          "a": "4130",
+          "notes": "Look for: 140 to reach 4000, then 130 more. Ask: \"What's the next thousand?\" Model: numberline 3860 +140 +130",
+          "responses": [
+            {
+              "say": "140 to 4000, 130 more: 4130.",
+              "tool": "numberline",
+              "type": "3860 +140 +130",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "3860 + 200 is 4060, then 70: 4130.",
+              "tool": "numberline",
+              "type": "3860 +200 +70",
+              "tip": "Adding the hundreds, then the tens."
+            },
+            {
+              "say": "4270",
+              "tool": "numberline",
+              "type": "3860 +140 +270",
+              "tip": "Added all 270 after reaching 4000. Ask: how much of the 270 did you already use?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "28750 + 3400",
+          "a": "32150",
+          "notes": "Look for: 1250 to reach 30 000, then 2150 more. Ask: \"Does it work with ten thousands?\" Model: numberline 28750 +1250 +2150",
+          "responses": [
+            {
+              "say": "1250 to 30 000, 2150 more: 32 150.",
+              "tool": "numberline",
+              "type": "28750 +1250 +2150"
+            },
+            {
+              "say": "28 750 + 3000 is 31 750, then 400: 32 150.",
+              "tool": "numberline",
+              "type": "28750 +3000 +400"
+            }
+          ]
+        },
+        {
+          "q": "59600 + 1700",
+          "a": "61300",
+          "notes": "Look for: 400 to reach 60 000, then 1300 more. Ask: \"What do you reach first?\" Model: numberline 59600 +400 +1300",
+          "responses": [
+            {
+              "say": "400 to 60 000, 1300 more: 61 300.",
+              "tool": "numberline",
+              "type": "59600 +400 +1300"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d02-split-by-place-value",
+      "title": "Split by Place Value",
+      "label": "Day 2",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "split",
+      "strategy": "Break each number into its places, add each place, then put the sums together. It works with big numbers too.",
+      "topic": "add",
+      "keywords": "place value, split, thousands, regroup",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Day 1 jumped to a friendly number. Today we split both numbers instead.",
+      "watchFor": [
+        "Forgetting the extra ten that came from the ones (3645 + 2788 = 6423): ask \"How many tens are in 13?\"",
+        "Writing a place sum next to another instead of adding (140 beside 700): ask \"How many hundreds are in 140?\"",
+        "Losing a place when a number has a zero (24 680): ask \"What are the places in this number?\""
+      ],
+      "wrapUp": "Ask \"When is splitting a good idea?\" Land: when there is no friendly neighbour, split by place and add each place.",
+      "problems": [
+        {
+          "q": "400 + 300",
+          "a": "700",
+          "notes": "Look for: 7 hundreds. Ask: \"Hold on to this.\" Model: split 400 + 300",
+          "responses": [
+            {
+              "say": "4 hundreds and 3 hundreds is 7 hundreds: 700.",
+              "tool": "split",
+              "type": "400 + 300"
+            }
+          ]
+        },
+        {
+          "q": "60 + 80",
+          "a": "140",
+          "notes": "Look for: 14 tens: 140. Ask: \"Hold on to this too.\" Model: split 60 + 80",
+          "responses": [
+            {
+              "say": "6 tens and 8 tens is 14 tens: 140.",
+              "tool": "split",
+              "type": "60 + 80"
+            }
+          ]
+        },
+        {
+          "q": "460 + 380",
+          "a": "840",
+          "notes": "Look for: 700 + 140: 840. Ask: \"How do the last two help?\" Model: split 460 + 380",
+          "responses": [
+            {
+              "say": "400 + 300 = 700. 60 + 80 = 140. 700 + 140 = 840.",
+              "tool": "split",
+              "type": "460 + 380",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "460 + 300 is 760, then 80: 840.",
+              "tool": "numberline",
+              "type": "460 +300 +80",
+              "tip": "Adding the hundreds, then the tens."
+            }
+          ]
+        },
+        {
+          "q": "3645 + 2788",
+          "a": "6433",
+          "notes": "Look for: 5000, 1300, 120, 13. Ask: \"What is the same as the last one?\" Model: split 3645 + 2788",
+          "responses": [
+            {
+              "say": "5000 + 1300 + 120 + 13 = 6433.",
+              "tool": "split",
+              "type": "3645 + 2788",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "3645 + 2000 is 5645, +700 is 6345, +80 is 6425, +8 is 6433.",
+              "tool": "numberline",
+              "type": "3645 +2000 +700 +80 +8",
+              "tip": "One place at a time."
+            },
+            {
+              "say": "6423",
+              "tool": "text",
+              "type": "3645 + 2788 = 6423 ?",
+              "tip": "Forgot the extra ten from 5 + 8. Ask: how many tens are in 13?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "24680 + 15750",
+          "a": "40430",
+          "notes": "Look for: 30 000, 9000, 1300, 130. Ask: \"Does it work with ten thousands?\" Model: split 24680 + 15750",
+          "responses": [
+            {
+              "say": "30 000 + 9000 + 1300 + 130 = 40 430.",
+              "tool": "split",
+              "type": "24680 + 15750"
+            },
+            {
+              "say": "24 680 + 15 000 is 39 680, then 750: 40 430.",
+              "tool": "numberline",
+              "type": "24680 +15000 +750"
+            }
+          ]
+        },
+        {
+          "q": "56834 + 27598",
+          "a": "84432",
+          "notes": "Look for: 70 000, 13 000, 1300, 120, 12. Ask: \"Is splitting still friendly?\" Model: split 56834 + 27598",
+          "responses": [
+            {
+              "say": "70 000 + 13 000 + 1300 + 120 + 12 = 84 432.",
+              "tool": "split",
+              "type": "56834 + 27598"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d03-add-a-friendly-number",
+      "title": "Add a Friendly Number, Then Take Back",
+      "label": "Day 3",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "When a number is just under a friendly number, add the friendly number and take back the extra: 4637 + 1998 is 4637 + 2000 − 2.",
+      "topic": "add",
+      "keywords": "friendly number, take back, compensate, near a thousand",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Day 1 jumped up to a friendly number. Today we jump past it and come back.",
+      "watchFor": [
+        "Adding the extra back on instead of taking it off (2500 + 1000 + 1): ask \"Did you add too much or too little?\"",
+        "Taking back the wrong amount (4637 + 2000 − 3): ask \"How far is 1998 from 2000?\"",
+        "Using the algorithm every time: ask \"Is there a friendlier number nearby?\""
+      ],
+      "wrapUp": "Ask \"Why do we take some back?\" Land: we added more than the problem asked for, so we take the extra off.",
+      "problems": [
+        {
+          "q": "2500 + 1000",
+          "a": "3500",
+          "notes": "Look for: 3500. Ask: \"Hold on to this.\" Model: numberline 2500 +1000",
+          "responses": [
+            {
+              "say": "2500 and 1000 more is 3500.",
+              "tool": "numberline",
+              "type": "2500 +1000"
+            }
+          ]
+        },
+        {
+          "q": "2500 + 999",
+          "a": "3499",
+          "notes": "Look for: 3500, then take back 1. Ask: \"How does the last one help?\" Model: numberline 2500 +1000 -1",
+          "responses": [
+            {
+              "say": "2500 + 1000 is 3500, minus 1: 3499.",
+              "tool": "numberline",
+              "type": "2500 +1000 -1",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "3501",
+              "tool": "numberline",
+              "type": "2500 +1000 +1",
+              "tip": "Added the extra instead of taking it off. Ask: did you add too much or too little?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2500 + 998",
+          "a": "3498",
+          "notes": "Look for: 3500, then take back 2. Ask: \"How much do you take back this time?\" Model: numberline 2500 +1000 -2",
+          "responses": [
+            {
+              "say": "2500 + 1000 is 3500, minus 2: 3498.",
+              "tool": "numberline",
+              "type": "2500 +1000 -2"
+            }
+          ]
+        },
+        {
+          "q": "4637 + 1998",
+          "a": "6635",
+          "notes": "Look for: 4637 + 2000, then back 2. Ask: \"What's the friendly number for 1998?\" Model: numberline 4637 +2000 -2",
+          "responses": [
+            {
+              "say": "4637 + 2000 is 6637, minus 2: 6635.",
+              "tool": "numberline",
+              "type": "4637 +2000 -2",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "4637 + 1000 + 1000 − 2.",
+              "tool": "numberline",
+              "type": "4637 +1000 +1000 -2",
+              "tip": "Two jumps of 1000."
+            },
+            {
+              "say": "6634",
+              "tool": "numberline",
+              "type": "4637 +2000 -3",
+              "tip": "Took back the wrong amount. Ask: how far is 1998 from 2000?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "25400 + 9995",
+          "a": "35395",
+          "notes": "Look for: 25 400 + 10 000, then back 5. Ask: \"Does it work with ten thousands?\" Model: numberline 25400 +10000 -5",
+          "responses": [
+            {
+              "say": "25 400 + 10 000 is 35 400, minus 5: 35 395.",
+              "tool": "numberline",
+              "type": "25400 +10000 -5"
+            }
+          ]
+        },
+        {
+          "q": "18246 + 19999",
+          "a": "38245",
+          "notes": "Look for: 18 246 + 20 000, then back 1. Ask: \"What do you take back?\" Model: numberline 18246 +20000 -1",
+          "responses": [
+            {
+              "say": "18 246 + 20 000 is 38 246, minus 1: 38 245.",
+              "tool": "numberline",
+              "type": "18246 +20000 -1"
+            }
+          ],
+          "optional": true
+        },
+        {
+          "q": "7358 + 4996",
+          "a": "12354",
+          "notes": "Look for: 7358 + 5000, then back 4. Ask: \"Which number is the friendly one?\" Model: numberline 7358 +5000 -4",
+          "responses": [
+            {
+              "say": "7358 + 5000 is 12 358, minus 4: 12 354.",
+              "tool": "numberline",
+              "type": "7358 +5000 -4"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d04-give-and-take",
+      "title": "Give and Take",
+      "label": "Day 4",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "givetake",
+      "strategy": "Move some from one number to the other so one of them becomes friendly: 3998 + 2350 is 4000 + 2348. The total stays the same.",
+      "topic": "add",
+      "keywords": "give and take, compensate, friendly number, same total",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Last week we added a friendly number and took the extra back. Now we give to one number and take from the other.",
+      "watchFor": [
+        "Adjusting only one number (3998 + 2350 = 4000 + 2350): ask \"Did the total stay the same?\"",
+        "Giving and taking the wrong amounts: ask \"How much did 3998 need to reach 4000? Where did that come from?\"",
+        "Taking from the wrong number when both are close to friendly numbers: ask \"Which number is easier to change?\""
+      ],
+      "wrapUp": "Ask \"What stays the same?\" Land: the total. If one number goes up, the other goes down by the same amount.",
+      "problems": [
+        {
+          "q": "4000 + 2350",
+          "a": "6350",
+          "notes": "Look for: 6350 straight away. Ask: \"Hold on to this.\" Model: numberline 4000 +2350",
+          "responses": [
+            {
+              "say": "4 thousands and 2350: 6350.",
+              "tool": "numberline",
+              "type": "4000 +2350"
+            }
+          ]
+        },
+        {
+          "q": "3998 + 2350",
+          "a": "6348",
+          "notes": "Look for: Give 2 to the 3998, take 2 from the 2350: 4000 + 2348. Ask: \"How does the last one help?\" Model: givetake 3998 + 2350 = 4000 + 2348",
+          "responses": [
+            {
+              "say": "Give 2 to 3998 to make 4000. Take 2 off 2350: 4000 + 2348 = 6348.",
+              "tool": "givetake",
+              "type": "3998 + 2350 = 4000 + 2348",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "3998 + 2 is 4000, then 2348 more: 6348.",
+              "tool": "numberline",
+              "type": "3998 +2 +2348",
+              "tip": "Jump to the friendly number."
+            },
+            {
+              "say": "6352",
+              "tool": "text",
+              "type": "3998 + 2350 = 4000 + 2350 = 6350, then +2 = 6352 ?",
+              "tip": "Added the 2 on again. Ask: did the total stay the same?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5997 + 2486",
+          "a": "8483",
+          "notes": "Look for: Give 3: 6000 + 2483. Ask: \"What do you give? What do you take?\" Model: givetake 5997 + 2486 = 6000 + 2483",
+          "responses": [
+            {
+              "say": "Give 3 to make 6000. Take 3 off: 6000 + 2483 = 8483.",
+              "tool": "givetake",
+              "type": "5997 + 2486 = 6000 + 2483"
+            },
+            {
+              "say": "5997 + 3 is 6000, then 2483: 8483.",
+              "tool": "numberline",
+              "type": "5997 +3 +2483"
+            }
+          ]
+        },
+        {
+          "q": "19995 + 4380",
+          "a": "24375",
+          "notes": "Look for: Give 5: 20 000 + 4375. Ask: \"How much does 19 995 need?\" Model: givetake 19995 + 4380 = 20000 + 4375",
+          "responses": [
+            {
+              "say": "20 000 + 4375 is 24 375.",
+              "tool": "givetake",
+              "type": "19995 + 4380 = 20000 + 4375"
+            },
+            {
+              "say": "19 995 + 5 is 20 000, then 4375: 24 375.",
+              "tool": "numberline",
+              "type": "19995 +5 +4375"
+            }
+          ]
+        },
+        {
+          "q": "29996 + 15409",
+          "a": "45405",
+          "notes": "Look for: Give 4: 30 000 + 15 405. Ask: \"Does it work with ten thousands?\" Model: givetake 29996 + 15409 = 30000 + 15405",
+          "responses": [
+            {
+              "say": "30 000 + 15 405 is 45 405.",
+              "tool": "givetake",
+              "type": "29996 + 15409 = 30000 + 15405"
+            }
+          ]
+        },
+        {
+          "q": "48998 + 36275",
+          "a": "85273",
+          "notes": "Look for: Give 2: 49 000 + 36 273. Ask: \"Which number is closer to a friendly number?\" Model: givetake 48998 + 36275 = 49000 + 36273",
+          "responses": [
+            {
+              "say": "49 000 + 36 273 is 85 273.",
+              "tool": "givetake",
+              "type": "48998 + 36275 = 49000 + 36273"
+            },
+            {
+              "say": "48 998 + 2 is 49 000, then 36 273: 85 273.",
+              "tool": "numberline",
+              "type": "48998 +2 +36273"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d05-over-the-ten-thousand",
+      "title": "Over the Thousand and Ten Thousand",
+      "label": "Day 5",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Jump to the next thousand or ten thousand, then add what is left. Crossing a big friendly number works the same as crossing a ten.",
+      "topic": "add",
+      "keywords": "ten thousand, friendly number, jump, regroup",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Day 1 jumped to the next hundred or thousand. Today we jump across a ten thousand.",
+      "watchFor": [
+        "Dropping the ten thousand (19 900 + 350 = 10 250): ask \"About how big should the answer be?\"",
+        "Adding all of the second number after reaching the friendly number: ask \"How much of it did you already use?\"",
+        "Miscounting the jump to 20 000: ask \"How far is 19 875 from 20 000?\""
+      ],
+      "wrapUp": "Ask \"How is this like adding across a hundred?\" Land: the same move at a bigger size. Jump to the friendly number, then add the rest.",
+      "problems": [
+        {
+          "q": "9900 + 100",
+          "a": "10000",
+          "notes": "Look for: 10 000. Ask: \"Hold on to this.\" Model: numberline 9900 +100",
+          "responses": [
+            {
+              "say": "9900 + 100 is 10 000.",
+              "tool": "numberline",
+              "type": "9900 +100"
+            }
+          ]
+        },
+        {
+          "q": "9900 + 350",
+          "a": "10250",
+          "notes": "Look for: 100 to reach 10 000, then 250 more. Ask: \"How does the last one help?\" Model: numberline 9900 +100 +250",
+          "responses": [
+            {
+              "say": "100 to 10 000, 250 more: 10 250.",
+              "tool": "numberline",
+              "type": "9900 +100 +250",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "9900 + 300 is 10 200, then 50: 10 250.",
+              "tool": "numberline",
+              "type": "9900 +300 +50",
+              "tip": "Jumping by place value."
+            }
+          ]
+        },
+        {
+          "q": "19900 + 350",
+          "a": "20250",
+          "notes": "Look for: 100 to 20 000, then 250. Ask: \"What changes? What stays the same?\" Model: numberline 19900 +100 +250",
+          "responses": [
+            {
+              "say": "100 to 20 000, 250 more: 20 250.",
+              "tool": "numberline",
+              "type": "19900 +100 +250"
+            },
+            {
+              "say": "10250",
+              "tool": "text",
+              "type": "19900 + 350 = 10250 ?",
+              "tip": "Dropped a ten thousand. Ask: about how big should the answer be?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "19875 + 480",
+          "a": "20355",
+          "notes": "Look for: 125 to 20 000, then 355 more. Ask: \"How far is 19 875 from 20 000?\" Model: numberline 19875 +125 +355",
+          "responses": [
+            {
+              "say": "125 to 20 000, 355 more: 20 355.",
+              "tool": "numberline",
+              "type": "19875 +125 +355"
+            },
+            {
+              "say": "19 875 + 500 is 20 375, minus 20: 20 355.",
+              "tool": "numberline",
+              "type": "19875 +500 -20",
+              "tip": "Friendly number, then take back."
+            }
+          ]
+        },
+        {
+          "q": "38950 + 1170",
+          "a": "40120",
+          "notes": "Look for: 1050 to 40 000, then 120 more. Ask: \"What's the next ten thousand?\" Model: numberline 38950 +1050 +120",
+          "responses": [
+            {
+              "say": "1050 to 40 000, 120 more: 40 120.",
+              "tool": "numberline",
+              "type": "38950 +1050 +120"
+            },
+            {
+              "say": "Split by place: 38 950 + 1170 is 40 120.",
+              "tool": "split",
+              "type": "38950 + 1170"
+            }
+          ]
+        },
+        {
+          "q": "99800 + 450",
+          "a": "100250",
+          "notes": "Look for: 200 to 100 000, then 250 more. Ask: \"What is the next friendly number?\" Model: numberline 99800 +200 +250",
+          "responses": [
+            {
+              "say": "200 to 100 000, 250 more: 100 250.",
+              "tool": "numberline",
+              "type": "99800 +200 +250"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d06-friendly-pairs",
+      "title": "Look for Friendly Pairs",
+      "label": "Day 6",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "When you add more than two numbers, look for pairs that make a friendly number first: 1250 + 3870 + 750 is 1250 + 750 + 3870.",
+      "topic": "add",
+      "keywords": "friendly pair, make a thousand, order, three numbers",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Splitting, jumping and giving and taking all ask us to find a friendly number. Today we look for friendly pairs.",
+      "watchFor": [
+        "Adding left to right without noticing a pair: that's fine, ask \"Is there a quicker way?\"",
+        "Forgetting one of the numbers (250 + 750 = 1000 and stopping): ask \"Did you use all the numbers?\"",
+        "Thinking the order has to stay as written: ask \"Can we add them in a different order?\""
+      ],
+      "wrapUp": "Ask \"How did you know which numbers to add first?\" Land: look for pairs that make a hundred or a thousand. We can add in any order.",
+      "problems": [
+        {
+          "q": "250 + 750",
+          "a": "1000",
+          "notes": "Look for: 1000. Ask: \"Hold on to this.\" Model: numberline 250 +750",
+          "responses": [
+            {
+              "say": "250 + 750 is 1000.",
+              "tool": "numberline",
+              "type": "250 +750"
+            }
+          ]
+        },
+        {
+          "q": "250 + 389 + 750",
+          "a": "1389",
+          "notes": "Look for: 250 + 750 first, then 389. Ask: \"Which two numbers go together?\" Model: numberline 250 +750 +389",
+          "responses": [
+            {
+              "say": "250 + 750 is 1000, plus 389: 1389.",
+              "tool": "numberline",
+              "type": "250 +750 +389",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "250 + 389 is 639, plus 750: 1389.",
+              "tool": "numberline",
+              "type": "250 +389 +750",
+              "tip": "Left to right. Also correct."
+            },
+            {
+              "say": "1000",
+              "tool": "text",
+              "type": "250 + 750 = 1000",
+              "tip": "Stopped after the pair. Ask: did you use all the numbers?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "480 + 365 + 520",
+          "a": "1365",
+          "notes": "Look for: 480 + 520 is 1000, then 365. Ask: \"Which pair is friendly this time?\" Model: numberline 480 +520 +365",
+          "responses": [
+            {
+              "say": "480 + 520 is 1000, plus 365: 1365.",
+              "tool": "numberline",
+              "type": "480 +520 +365"
+            }
+          ]
+        },
+        {
+          "q": "1250 + 3870 + 750",
+          "a": "5870",
+          "notes": "Look for: 1250 + 750 is 2000, then 3870. Ask: \"Does it work with thousands?\" Model: numberline 1250 +750 +3870",
+          "responses": [
+            {
+              "say": "1250 + 750 is 2000, plus 3870: 5870.",
+              "tool": "numberline",
+              "type": "1250 +750 +3870"
+            },
+            {
+              "say": "1250 + 3870 is 5120, plus 750: 5870.",
+              "tool": "numberline",
+              "type": "1250 +3870 +750"
+            }
+          ]
+        },
+        {
+          "q": "3400 + 2650 + 600",
+          "a": "6650",
+          "notes": "Look for: 3400 + 600 is 4000, then 2650. Ask: \"Which two did you add first?\" Model: numberline 3400 +600 +2650",
+          "responses": [
+            {
+              "say": "3400 + 600 is 4000, plus 2650: 6650.",
+              "tool": "numberline",
+              "type": "3400 +600 +2650"
+            }
+          ]
+        },
+        {
+          "q": "4950 + 1480 + 50 + 520",
+          "a": "7000",
+          "notes": "Look for: 4950 + 50 is 5000. 1480 + 520 is 2000. Ask: \"Are there two pairs?\" Model: numberline 4950 +50 +1480 +520",
+          "responses": [
+            {
+              "say": "4950 + 50 is 5000. 1480 + 520 is 2000. Together 7000.",
+              "tool": "text",
+              "type": "4950 + 50 = 5000 ; 1480 + 520 = 2000 ; 5000 + 2000 = 7000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d07-up-to-a-thousand-or-ten-thousand",
+      "title": "Up to a Thousand or Ten Thousand",
+      "label": "Day 7",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Subtraction is the distance between two numbers. Start at the smaller one and jump up to the larger through friendly numbers: 10 000 − 7355 is 7355 up to 10 000.",
+      "topic": "add",
+      "keywords": "difference, distance, count up, friendly number, zeros",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Count Up Through Hundreds and Thousands showed that subtraction can be a distance. Today the larger number is a friendly one.",
+      "watchFor": [
+        "Subtracting digit by digit with zeros in the way (10 000 − 6480 = 4520): ask \"Is 6480 + 4520 equal to 10 000?\"",
+        "Counting up but forgetting a jump: ask \"Which jumps make the answer?\"",
+        "Taking away and getting lost in the zeros: ask \"Are the numbers close or far?\""
+      ],
+      "wrapUp": "Ask \"Why is it easier to count up?\" Land: the distance from 6480 to 10 000 is a few friendly jumps.",
+      "problems": [
+        {
+          "q": "10000 - 6500",
+          "a": "3500",
+          "notes": "Look for: 3500. Ask: \"How far from 6500 to 10 000?\" Model: numberline 6500 >7000 >10000",
+          "responses": [
+            {
+              "say": "500 to 7000, 3000 to 10 000: 3500.",
+              "tool": "numberline",
+              "type": "6500 >7000 >10000",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "6500 + 3500 is 10 000.",
+              "tool": "numberline",
+              "type": "6500 +3500"
+            }
+          ]
+        },
+        {
+          "q": "10000 - 6480",
+          "a": "3520",
+          "notes": "Look for: 20 less to 6500, so 3520. Ask: \"How does the last one help?\" Model: numberline 6480 >6500 >10000",
+          "responses": [
+            {
+              "say": "20 to 6500, 3500 to 10 000: 3520.",
+              "tool": "numberline",
+              "type": "6480 >6500 >10000",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "4520",
+              "tool": "text",
+              "type": "10000 - 6480 = 4520 ?",
+              "tip": "Subtracted digit by digit. Ask: is 6480 + 4520 equal to 10 000?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10000 - 7355",
+          "a": "2645",
+          "notes": "Look for: 45 to 7400, then 2600. Ask: \"What's the first friendly number?\" Model: numberline 7355 >7400 >10000",
+          "responses": [
+            {
+              "say": "45 to 7400, 2600 to 10 000: 2645.",
+              "tool": "numberline",
+              "type": "7355 >7400 >10000"
+            },
+            {
+              "say": "7355 + 2645 is 10 000.",
+              "tool": "numberline",
+              "type": "7355 +2645"
+            }
+          ]
+        },
+        {
+          "q": "5000 - 3625",
+          "a": "1375",
+          "notes": "Look for: 375 to 4000, then 1000. Ask: \"What's the next thousand after 3625?\" Model: numberline 3625 >4000 >5000",
+          "responses": [
+            {
+              "say": "375 to 4000, 1000 to 5000: 1375.",
+              "tool": "numberline",
+              "type": "3625 >4000 >5000"
+            },
+            {
+              "say": "5000 − 3000 is 2000, minus 625: 1375.",
+              "tool": "numberline",
+              "type": "5000 -3000 -625",
+              "tip": "Taking away in chunks."
+            }
+          ]
+        },
+        {
+          "q": "100000 - 64500",
+          "a": "35500",
+          "notes": "Look for: 500 to 65 000, then 35 000. Ask: \"What's the next friendly number?\" Model: numberline 64500 >65000 >100000",
+          "responses": [
+            {
+              "say": "500 to 65 000, 35 000 to 100 000: 35 500.",
+              "tool": "numberline",
+              "type": "64500 >65000 >100000"
+            }
+          ]
+        },
+        {
+          "q": "100000 - 87250",
+          "a": "12750",
+          "notes": "Look for: 2750 to 90 000, then 10 000. Ask: \"What's the next ten thousand?\" Model: numberline 87250 >90000 >100000",
+          "responses": [
+            {
+              "say": "2750 to 90 000, 10 000 to 100 000: 12 750.",
+              "tool": "numberline",
+              "type": "87250 >90000 >100000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d08-take-away-or-add-up",
+      "title": "Take Away or Add Up?",
+      "label": "Day 8",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Look at the two numbers first. If they are close together, count up. If the number you subtract is small, take it away.",
+      "topic": "add",
+      "keywords": "close together, count up, take away, distance, difference",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Count Up Through Hundreds and Thousands and Up to a Thousand or Ten Thousand used counting up. Now we decide when it's the best choice.",
+      "watchFor": [
+        "Always taking away even when the numbers are very close (4003 − 3996): ask \"How far apart are they?\"",
+        "Always counting up even when the number is small (4003 − 8): ask \"Is that faster than taking 8 away?\"",
+        "Subtracting digit by digit through zeros: ask \"Does your answer plus the number you subtracted make the big number?\""
+      ],
+      "wrapUp": "Ask \"How do you decide between taking away and counting up?\" Land: look at the numbers. Close together means count up. A small amount means take it away.",
+      "problems": [
+        {
+          "q": "4003 - 8",
+          "a": "3995",
+          "notes": "Look for: Take 8 away: 3995. Ask: \"What did you do first?\" Model: numberline 4003 -3 -5",
+          "responses": [
+            {
+              "say": "4003 − 3 is 4000, minus 5 more: 3995.",
+              "tool": "numberline",
+              "type": "4003 -3 -5",
+              "tip": "Take away."
+            },
+            {
+              "say": "3995",
+              "tool": "numberline",
+              "type": "4003 -8"
+            }
+          ]
+        },
+        {
+          "q": "4003 - 3996",
+          "a": "7",
+          "notes": "Look for: The numbers are close, so 7. Ask: \"How is this different from the last one?\" Model: numberline 3996 >4000 >4003",
+          "responses": [
+            {
+              "say": "4 to 4000, 3 to 4003: 7.",
+              "tool": "numberline",
+              "type": "3996 >4000 >4003",
+              "tip": "Count up."
+            },
+            {
+              "say": "1993",
+              "tool": "text",
+              "type": "4003 - 3996 = 1993 ?",
+              "tip": "Subtracted the smaller digit from the larger in each place. Ask: does 3996 + 1993 make 4003?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "12000 - 25",
+          "a": "11975",
+          "notes": "Look for: Take 25 away: 11 975. Ask: \"Is this a count-up one?\" Model: numberline 12000 -25",
+          "responses": [
+            {
+              "say": "12 000 minus 25 is 11 975.",
+              "tool": "numberline",
+              "type": "12000 -25"
+            }
+          ]
+        },
+        {
+          "q": "12000 - 11975",
+          "a": "25",
+          "notes": "Look for: Close together: 25. Ask: \"What do you notice about the last two?\" Model: numberline 11975 >12000",
+          "responses": [
+            {
+              "say": "11 975 up 25 is 12 000.",
+              "tool": "numberline",
+              "type": "11975 >12000"
+            }
+          ]
+        },
+        {
+          "q": "6850 - 120",
+          "a": "6730",
+          "notes": "Look for: Take away: 6730. Ask: \"Close together or small amount?\" Model: numberline 6850 -100 -20",
+          "responses": [
+            {
+              "say": "6850 − 100 is 6750, minus 20: 6730.",
+              "tool": "numberline",
+              "type": "6850 -100 -20"
+            }
+          ]
+        },
+        {
+          "q": "6850 - 6790",
+          "a": "60",
+          "notes": "Look for: Close together: 60. Ask: \"What do you notice about the last two?\" Model: numberline 6790 >6800 >6850",
+          "responses": [
+            {
+              "say": "10 to 6800, 50 to 6850: 60.",
+              "tool": "numberline",
+              "type": "6790 >6800 >6850"
+            }
+          ]
+        },
+        {
+          "q": "50004 - 49997",
+          "a": "7",
+          "notes": "Look for: Close together: 7. Ask: \"Which way is easier?\" Model: numberline 49997 >50000 >50004",
+          "responses": [
+            {
+              "say": "3 to 50 000, 4 to 50 004: 7.",
+              "tool": "numberline",
+              "type": "49997 >50000 >50004"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d09-take-too-much",
+      "title": "Take Too Much, Then Add Back",
+      "label": "Day 9",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Subtract a friendly number, then add back what you took too much: 6400 − 1998 is 6400 − 2000 + 2.",
+      "topic": "add",
+      "keywords": "friendly number, take too much, add back, compensate",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Last week we counted up. Today the number you subtract is just under a friendly number.",
+      "watchFor": [
+        "Taking away the extra twice (5000 − 1000 − 1 = 3999): ask \"Did you take away too much or too little?\"",
+        "Adding back the wrong amount: ask \"How far is 1998 from 2000?\"",
+        "Using the algorithm with zeros: ask \"Is there a friendlier way to take away 1998?\""
+      ],
+      "wrapUp": "Ask \"Why do we add some back?\" Land: we took away more than the problem asked for, so we give the extra back.",
+      "problems": [
+        {
+          "q": "5000 - 1000",
+          "a": "4000",
+          "notes": "Look for: 4000. Ask: \"Hold on to this.\" Model: numberline 5000 -1000",
+          "responses": [
+            {
+              "say": "5000 minus 1000 is 4000.",
+              "tool": "numberline",
+              "type": "5000 -1000"
+            }
+          ]
+        },
+        {
+          "q": "5000 - 999",
+          "a": "4001",
+          "notes": "Look for: 4000, then add back 1. Ask: \"How does the last one help?\" Model: numberline 5000 -1000 +1",
+          "responses": [
+            {
+              "say": "5000 − 1000 is 4000, plus 1: 4001.",
+              "tool": "numberline",
+              "type": "5000 -1000 +1",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "3999",
+              "tool": "numberline",
+              "type": "5000 -1000 -1",
+              "tip": "Took off the extra again instead of adding it back. Ask: did you take away too much or too little?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "6400 - 1998",
+          "a": "4402",
+          "notes": "Look for: 6400 − 2000, then add back 2. Ask: \"What's the friendly number?\" Model: numberline 6400 -2000 +2",
+          "responses": [
+            {
+              "say": "6400 − 2000 is 4400, plus 2: 4402.",
+              "tool": "numberline",
+              "type": "6400 -2000 +2",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "1998 up to 2000 is 2, up to 6400 is 4400: 4402.",
+              "tool": "numberline",
+              "type": "1998 >2000 >6400",
+              "tip": "Counting up. Also great."
+            }
+          ]
+        },
+        {
+          "q": "12500 - 4995",
+          "a": "7505",
+          "notes": "Look for: 12 500 − 5000, then add back 5. Ask: \"Same move, bigger numbers?\" Model: numberline 12500 -5000 +5",
+          "responses": [
+            {
+              "say": "12 500 − 5000 is 7500, plus 5: 7505.",
+              "tool": "numberline",
+              "type": "12500 -5000 +5"
+            },
+            {
+              "say": "7505",
+              "tool": "slide",
+              "type": "12500 - 4995 = 12505 - 5000",
+              "tip": "Sliding both up 5. Great connection."
+            }
+          ]
+        },
+        {
+          "q": "30002 - 19998",
+          "a": "10004",
+          "notes": "Look for: 30 002 − 20 000, then add back 2. Ask: \"How does it work with ten thousands?\" Model: numberline 30002 -20000 +2",
+          "responses": [
+            {
+              "say": "30 002 − 20 000 is 10 002, plus 2: 10 004.",
+              "tool": "numberline",
+              "type": "30002 -20000 +2"
+            }
+          ]
+        },
+        {
+          "q": "45000 - 17996",
+          "a": "27004",
+          "notes": "Look for: 45 000 − 18 000, then add back 4. Ask: \"What's the friendly number?\" Model: numberline 45000 -18000 +4",
+          "responses": [
+            {
+              "say": "45 000 − 18 000 is 27 000, plus 4: 27 004.",
+              "tool": "numberline",
+              "type": "45000 -18000 +4"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d10-subtract-in-chunks",
+      "title": "Subtract in Chunks",
+      "label": "Day 10",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Take away a number in friendly chunks, thousands first, then hundreds, then tens: 6482 − 2735 is 6482 − 2000 − 700 − 35.",
+      "topic": "add",
+      "keywords": "chunks, place value, hop back, subtract",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Counting up and taking too much both avoid regrouping. Today we hop back in chunks.",
+      "watchFor": [
+        "Subtracting the smaller digit from the larger in each place (6482 − 2735 = 4353): ask \"Does 2735 + 4353 make 6482?\"",
+        "Forgetting one of the chunks: ask \"Did you take away all of 2735?\"",
+        "Subtracting the ones first and losing track: ask \"What chunk could you take first that's easy?\""
+      ],
+      "wrapUp": "Ask \"Which chunk did you take first?\" Land: take away a friendly chunk at a time and keep track of what's left.",
+      "problems": [
+        {
+          "q": "900 - 400",
+          "a": "500",
+          "notes": "Look for: 500. Ask: \"Hold on to this.\" Model: numberline 900 -400",
+          "responses": [
+            {
+              "say": "9 hundreds take 4 hundreds is 5 hundreds: 500.",
+              "tool": "numberline",
+              "type": "900 -400"
+            }
+          ]
+        },
+        {
+          "q": "900 - 430",
+          "a": "470",
+          "notes": "Look for: 500, then 30 less: 470. Ask: \"How does the last one help?\" Model: numberline 900 -400 -30",
+          "responses": [
+            {
+              "say": "900 − 400 is 500, minus 30: 470.",
+              "tool": "numberline",
+              "type": "900 -400 -30",
+              "tip": "The target strategy."
+            }
+          ]
+        },
+        {
+          "q": "8750 - 3000",
+          "a": "5750",
+          "notes": "Look for: 5750. Ask: \"What chunk is easy to take?\" Model: numberline 8750 -3000",
+          "responses": [
+            {
+              "say": "8750 minus 3000 is 5750.",
+              "tool": "numberline",
+              "type": "8750 -3000"
+            }
+          ]
+        },
+        {
+          "q": "8750 - 3420",
+          "a": "5330",
+          "notes": "Look for: 8750 − 3000 − 400 − 20. Ask: \"What chunks did you take?\" Model: numberline 8750 -3000 -400 -20",
+          "responses": [
+            {
+              "say": "8750 − 3000 is 5750, − 400 is 5350, − 20 is 5330.",
+              "tool": "numberline",
+              "type": "8750 -3000 -400 -20",
+              "tip": "The target strategy."
+            }
+          ]
+        },
+        {
+          "q": "6482 - 2735",
+          "a": "3747",
+          "notes": "Look for: 6482 − 2000 − 700 − 35. Ask: \"Does the same move work?\" Model: numberline 6482 -2000 -700 -35",
+          "responses": [
+            {
+              "say": "6482 − 2000 is 4482, − 700 is 3782, − 35 is 3747.",
+              "tool": "numberline",
+              "type": "6482 -2000 -700 -35",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "6482 − 2735 is 6482 − 2700 − 35.",
+              "tool": "numberline",
+              "type": "6482 -2700 -35",
+              "tip": "Fewer chunks."
+            },
+            {
+              "say": "4353",
+              "tool": "text",
+              "type": "6482 - 2735 = 4353 ?",
+              "tip": "Subtracted the smaller digit from the larger in each place. Ask: does 2735 + 4353 make 6482?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "52340 - 18650",
+          "a": "33690",
+          "notes": "Look for: 52 340 − 10 000 − 8000 − 650. Ask: \"Does it work with ten thousands?\" Model: numberline 52340 -10000 -8000 -650",
+          "responses": [
+            {
+              "say": "52 340 − 10 000 is 42 340, − 8000 is 34 340, − 650 is 33 690.",
+              "tool": "numberline",
+              "type": "52340 -10000 -8000 -650"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d11-hop-back-through-a-friendly-number",
+      "title": "Hop Back Through a Friendly Number",
+      "label": "Day 11",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "When you take away, stop at a friendly number first: 8005 − 38 is 8005 − 5 to reach 8000, then 33 more.",
+      "topic": "add",
+      "keywords": "hop back, friendly number, regroup, zeros",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Chunks took away place by place. Today we stop on a friendly number first.",
+      "watchFor": [
+        "Regrouping slips through the zeros (8005 − 38 = 7977): ask \"Does 38 + 7977 make 8005?\"",
+        "Taking all of the number after landing on the friendly number: ask \"How much have you already taken?\"",
+        "Getting lost with the zeros: ask \"What's the friendly number just below?\""
+      ],
+      "wrapUp": "Ask \"Where did you stop first?\" Land: take away just enough to land on a friendly number, then take away the rest.",
+      "problems": [
+        {
+          "q": "8005 - 5",
+          "a": "8000",
+          "notes": "Look for: 8000. Ask: \"Hold on to this.\" Model: numberline 8005 -5",
+          "responses": [
+            {
+              "say": "8005 minus 5 is 8000.",
+              "tool": "numberline",
+              "type": "8005 -5"
+            }
+          ]
+        },
+        {
+          "q": "8005 - 38",
+          "a": "7967",
+          "notes": "Look for: Take 5 to reach 8000, then 33 more: 7967. Ask: \"How does the last one help?\" Model: numberline 8005 -5 -33",
+          "responses": [
+            {
+              "say": "8005 − 5 is 8000, minus 33 more: 7967.",
+              "tool": "numberline",
+              "type": "8005 -5 -33",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "8005 − 40 is 7965, plus 2: 7967.",
+              "tool": "numberline",
+              "type": "8005 -40 +2",
+              "tip": "Take too much, add back."
+            },
+            {
+              "say": "7977",
+              "tool": "text",
+              "type": "8005 - 38 = 7977 ?",
+              "tip": "Regrouping slip with the zeros. Ask: does 38 + 7977 make 8005?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3002 - 2",
+          "a": "3000",
+          "notes": "Look for: 3000. Ask: \"What are we landing on?\" Model: numberline 3002 -2",
+          "responses": [
+            {
+              "say": "3002 minus 2 is 3000.",
+              "tool": "numberline",
+              "type": "3002 -2"
+            }
+          ]
+        },
+        {
+          "q": "3002 - 475",
+          "a": "2527",
+          "notes": "Look for: 3002 − 2 to reach 3000, then 473 more: 2527. Ask: \"What's the friendly number?\" Model: numberline 3002 -2 -473",
+          "responses": [
+            {
+              "say": "3002 − 2 is 3000, minus 473 is 2527.",
+              "tool": "numberline",
+              "type": "3002 -2 -473",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "475 up to 500, up to 3002: 2527.",
+              "tool": "numberline",
+              "type": "475 >500 >3002",
+              "tip": "Counting up. Also great."
+            }
+          ]
+        },
+        {
+          "q": "20004 - 1250",
+          "a": "18754",
+          "notes": "Look for: 20 004 − 4 to reach 20 000, then 1246 more: 18 754. Ask: \"Does it work with ten thousands?\" Model: numberline 20004 -4 -1246",
+          "responses": [
+            {
+              "say": "20 004 − 4 is 20 000, minus 1246 is 18 754.",
+              "tool": "numberline",
+              "type": "20004 -4 -1246"
+            }
+          ]
+        },
+        {
+          "q": "70006 - 3875",
+          "a": "66131",
+          "notes": "Look for: 70 006 − 6 to reach 70 000, then 3869 more: 66 131. Ask: \"What's the friendly number?\" Model: numberline 70006 -6 -3869",
+          "responses": [
+            {
+              "say": "70 006 − 6 is 70 000, minus 3869 is 66 131.",
+              "tool": "numberline",
+              "type": "70006 -6 -3869"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d12-same-difference",
+      "title": "Same Difference",
+      "label": "Day 12",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "slide",
+      "strategy": "Add the same amount to both numbers and the difference stays the same. Slide until you subtract a friendly number: 6004 − 2998 is 6006 − 3000.",
+      "topic": "add",
+      "keywords": "same difference, constant difference, slide, distance",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Counting up showed that subtraction is a distance. Sliding both numbers keeps the distance the same.",
+      "watchFor": [
+        "Moving the numbers in opposite directions (6004 − 2998 = 6002 − 3000): ask \"Are they still the same distance apart?\"",
+        "Sliding the first number to a friendly number instead of the second: ask \"Which number would be easier to subtract?\"",
+        "Changing one number only (6004 − 3000 = 3004 for 6004 − 2998): ask \"Did the distance stay the same?\""
+      ],
+      "wrapUp": "Ask \"Why does the answer stay the same when we slide both numbers?\" Land: subtraction is the distance between the numbers, and sliding both the same amount doesn't change the distance.",
+      "problems": [
+        {
+          "q": "700 - 400",
+          "a": "300",
+          "notes": "Look for: 300. Ask: \"How far apart are they?\" Model: numberline 400 >700",
+          "responses": [
+            {
+              "say": "400 to 700 is 300.",
+              "tool": "numberline",
+              "type": "400 >700"
+            }
+          ]
+        },
+        {
+          "q": "720 - 420",
+          "a": "300",
+          "notes": "Look for: 300 again. Ask: \"What changed? What didn't?\" Model: slide 700 - 400 = 720 - 420",
+          "responses": [
+            {
+              "say": "Both went up 20, so it's still 300.",
+              "tool": "slide",
+              "type": "700 - 400 = 720 - 420",
+              "tip": "Same distance."
+            },
+            {
+              "say": "300",
+              "tool": "numberline",
+              "type": "420 >720"
+            }
+          ]
+        },
+        {
+          "q": "6004 - 2998",
+          "a": "3006",
+          "notes": "Look for: 6006 − 3000. Ask: \"Can you slide this one to something friendlier?\" Model: slide 6004 - 2998 = 6006 - 3000",
+          "responses": [
+            {
+              "say": "Add 2 to both: 6006 − 3000 is 3006.",
+              "tool": "slide",
+              "type": "6004 - 2998 = 6006 - 3000",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "2998 to 3000 is 2, to 6004 is 3004: 3006.",
+              "tool": "numberline",
+              "type": "2998 >3000 >6004",
+              "tip": "Counting up. Also great."
+            },
+            {
+              "say": "3002",
+              "tool": "text",
+              "type": "6004 - 2998 = 6002 - 3000 = 3002 ?",
+              "tip": "Moved the numbers in opposite directions. Ask: are they still the same distance apart?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "8200 - 4995",
+          "a": "3205",
+          "notes": "Look for: 8205 − 5000. Ask: \"What does 4995 need?\" Model: slide 8200 - 4995 = 8205 - 5000",
+          "responses": [
+            {
+              "say": "Add 5 to both: 8205 − 5000 is 3205.",
+              "tool": "slide",
+              "type": "8200 - 4995 = 8205 - 5000"
+            },
+            {
+              "say": "4995 to 5000 is 5, to 8200 is 3200: 3205.",
+              "tool": "numberline",
+              "type": "4995 >5000 >8200"
+            }
+          ]
+        },
+        {
+          "q": "30002 - 19998",
+          "a": "10004",
+          "notes": "Look for: 30 004 − 20 000. Ask: \"Does it work with ten thousands?\" Model: slide 30002 - 19998 = 30004 - 20000",
+          "responses": [
+            {
+              "say": "Add 2 to both: 30 004 − 20 000 is 10 004.",
+              "tool": "slide",
+              "type": "30002 - 19998 = 30004 - 20000"
+            },
+            {
+              "say": "10004",
+              "tool": "numberline",
+              "type": "30002 -20000 +2",
+              "tip": "Take too much, add back. Also great."
+            }
+          ]
+        },
+        {
+          "q": "50000 - 28996",
+          "a": "21004",
+          "notes": "Look for: 50 004 − 29 000. Ask: \"What does 28 996 need?\" Model: slide 50000 - 28996 = 50004 - 29000",
+          "responses": [
+            {
+              "say": "Add 4 to both: 50 004 − 29 000 is 21 004.",
+              "tool": "slide",
+              "type": "50000 - 28996 = 50004 - 29000"
+            },
+            {
+              "say": "28 996 to 29 000 is 4, to 50 000 is 21 000: 21 004.",
+              "tool": "numberline",
+              "type": "28996 >29000 >50000"
+            }
+          ]
+        },
+        {
+          "q": "100000 - 87995",
+          "a": "12005",
+          "notes": "Look for: 100 005 − 88 000. Ask: \"What does 87 995 need?\" Model: slide 100000 - 87995 = 100005 - 88000",
+          "responses": [
+            {
+              "say": "Add 5 to both: 100 005 − 88 000 is 12 005.",
+              "tool": "slide",
+              "type": "100000 - 87995 = 100005 - 88000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d13-slide-or-count-up",
+      "title": "Slide or Count Up?",
+      "label": "Day 13",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "slide",
+      "strategy": "Sliding and counting up both use the distance between the numbers. Choose the one that is friendlier for the numbers in front of you.",
+      "topic": "add",
+      "keywords": "slide, count up, same difference, distance, choose",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Same Difference slid both numbers. Today we choose between sliding and counting up.",
+      "watchFor": [
+        "Sliding when the numbers are already close (4003 − 3998): ask \"Could you just count up?\"",
+        "Moving the numbers different amounts: ask \"Did you move both by the same amount?\"",
+        "Subtracting digit by digit when there's a friendlier route: ask \"Is there a friendly number nearby?\""
+      ],
+      "wrapUp": "Ask \"How do you choose between sliding and counting up?\" Land: they both keep the distance. Close together means count up. A number just under a friendly number means slide.",
+      "problems": [
+        {
+          "q": "4003 - 3998",
+          "a": "5",
+          "notes": "Look for: 5: count up. Ask: \"How far apart are they?\" Model: numberline 3998 >4003",
+          "responses": [
+            {
+              "say": "3998 to 4003 is 5.",
+              "tool": "numberline",
+              "type": "3998 >4003"
+            }
+          ]
+        },
+        {
+          "q": "4003 - 2998",
+          "a": "1005",
+          "notes": "Look for: Slide to 4005 − 3000: 1005. Ask: \"Are these close together?\" Model: slide 4003 - 2998 = 4005 - 3000",
+          "responses": [
+            {
+              "say": "Add 2 to both: 4005 − 3000 is 1005.",
+              "tool": "slide",
+              "type": "4003 - 2998 = 4005 - 3000",
+              "tip": "Sliding."
+            },
+            {
+              "say": "2998 to 3000 is 2, to 4003 is 1003: 1005.",
+              "tool": "numberline",
+              "type": "2998 >3000 >4003",
+              "tip": "Counting up."
+            }
+          ]
+        },
+        {
+          "q": "9000 - 8996",
+          "a": "4",
+          "notes": "Look for: Count up: 4. Ask: \"Close together or far apart?\" Model: numberline 8996 >9000",
+          "responses": [
+            {
+              "say": "8996 to 9000 is 4.",
+              "tool": "numberline",
+              "type": "8996 >9000"
+            },
+            {
+              "say": "Add 4 to both: 9004 − 9000 is 4.",
+              "tool": "slide",
+              "type": "9000 - 8996 = 9004 - 9000"
+            }
+          ]
+        },
+        {
+          "q": "9000 - 5996",
+          "a": "3004",
+          "notes": "Look for: Slide to 9004 − 6000: 3004. Ask: \"Why slide here?\" Model: slide 9000 - 5996 = 9004 - 6000",
+          "responses": [
+            {
+              "say": "Add 4 to both: 9004 − 6000 is 3004.",
+              "tool": "slide",
+              "type": "9000 - 5996 = 9004 - 6000"
+            },
+            {
+              "say": "5996 to 6000 is 4, to 9000 is 3000: 3004.",
+              "tool": "numberline",
+              "type": "5996 >6000 >9000"
+            },
+            {
+              "say": "4004",
+              "tool": "text",
+              "type": "9000 - 5996 = 4004 ?",
+              "tip": "Regrouping slip with the zeros. Ask: does 5996 + 4004 make 9000?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "25000 - 18750",
+          "a": "6250",
+          "notes": "Look for: Slide to 25 250 − 19 000, or count up: 6250. Ask: \"What does 18 750 need?\" Model: slide 25000 - 18750 = 25250 - 19000",
+          "responses": [
+            {
+              "say": "Add 250 to both: 25 250 − 19 000 is 6250.",
+              "tool": "slide",
+              "type": "25000 - 18750 = 25250 - 19000"
+            },
+            {
+              "say": "18 750 to 19 000 is 250, to 25 000 is 6000: 6250.",
+              "tool": "numberline",
+              "type": "18750 >19000 >25000"
+            }
+          ]
+        },
+        {
+          "q": "100000 - 99995",
+          "a": "5",
+          "notes": "Look for: Count up: 5. Ask: \"Slide or count up?\" Model: numberline 99995 >100000",
+          "responses": [
+            {
+              "say": "99 995 to 100 000 is 5.",
+              "tool": "numberline",
+              "type": "99995 >100000"
+            },
+            {
+              "say": "Add 5 to both: 100 005 − 100 000 is 5.",
+              "tool": "slide",
+              "type": "100000 - 99995 = 100005 - 100000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d14-choose-a-strategy-adding",
+      "title": "Choose a Strategy: Adding and Subtracting",
+      "label": "Day 14",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Look at the numbers first, then choose a strategy: jump, split, give and take, take too much, count up or slide.",
+      "topic": "add",
+      "keywords": "choose a strategy, friendly number, flexible, check",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "This week we choose from everything we have used.",
+      "watchFor": [
+        "Using the algorithm every time without looking at the numbers: ask \"Is there a friendlier way?\"",
+        "Picking a strategy that doesn't fit the numbers: ask \"Which number is close to a friendly number?\"",
+        "Making an error with a strategy they know: ask \"How can you check?\""
+      ],
+      "wrapUp": "Ask \"Which problem made you stop and think?\" Land: look at the numbers first. There is usually more than one good strategy.",
+      "problems": [
+        {
+          "q": "598 + 276",
+          "a": "874",
+          "notes": "Look for: Give 2: 600 + 274. Ask: \"What stands out about 598?\" Model: givetake 598 + 276 = 600 + 274",
+          "responses": [
+            {
+              "say": "Give 2 to 598: 600 + 274 is 874.",
+              "tool": "givetake",
+              "type": "598 + 276 = 600 + 274"
+            },
+            {
+              "say": "598 + 276 is 600 + 276 − 2.",
+              "tool": "numberline",
+              "type": "598 +2 +274"
+            }
+          ]
+        },
+        {
+          "q": "874 - 276",
+          "a": "598",
+          "notes": "Look for: Count up: 24 to 300, 574 to 874: 598. Ask: \"How is this like the last problem?\" Model: numberline 276 >300 >874",
+          "responses": [
+            {
+              "say": "276 to 300 is 24, to 874 is 574: 598.",
+              "tool": "numberline",
+              "type": "276 >300 >874"
+            },
+            {
+              "say": "874 − 300 is 574, plus 24: 598.",
+              "tool": "numberline",
+              "type": "874 -300 +24"
+            },
+            {
+              "say": "602",
+              "tool": "text",
+              "type": "874 - 276 = 602 ?",
+              "tip": "Subtracted the smaller digit from the larger in each place. Ask: does 276 + 602 make 874?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5003 - 4996",
+          "a": "7",
+          "notes": "Look for: The numbers are close: 7. Ask: \"What did you notice about these two?\" Model: numberline 4996 >5000 >5003",
+          "responses": [
+            {
+              "say": "4996 to 5000 is 4, to 5003 is 3: 7.",
+              "tool": "numberline",
+              "type": "4996 >5000 >5003"
+            },
+            {
+              "say": "Add 4 to both: 5007 − 5000 is 7.",
+              "tool": "slide",
+              "type": "5003 - 4996 = 5007 - 5000"
+            }
+          ]
+        },
+        {
+          "q": "5003 - 1998",
+          "a": "3005",
+          "notes": "Look for: Take too much: 5003 − 2000 + 2. Ask: \"What's the friendly number?\" Model: numberline 5003 -2000 +2",
+          "responses": [
+            {
+              "say": "5003 − 2000 is 3003, plus 2: 3005.",
+              "tool": "numberline",
+              "type": "5003 -2000 +2"
+            },
+            {
+              "say": "Add 2 to both: 5005 − 2000 is 3005.",
+              "tool": "slide",
+              "type": "5003 - 1998 = 5005 - 2000"
+            }
+          ]
+        },
+        {
+          "q": "19998 + 24375",
+          "a": "44373",
+          "notes": "Look for: Give 2: 20 000 + 24 373. Ask: \"What stands out?\" Model: givetake 19998 + 24375 = 20000 + 24373",
+          "responses": [
+            {
+              "say": "20 000 + 24 373 is 44 373.",
+              "tool": "givetake",
+              "type": "19998 + 24375 = 20000 + 24373"
+            },
+            {
+              "say": "24 375 + 20 000 is 44 375, minus 2: 44 373.",
+              "tool": "numberline",
+              "type": "24375 +20000 -2"
+            }
+          ]
+        },
+        {
+          "q": "60000 - 24500",
+          "a": "35500",
+          "notes": "Look for: Count up: 500 to 25 000, then 35 000: 35 500. Ask: \"Which friendly numbers did you use?\" Model: numberline 24500 >25000 >60000",
+          "responses": [
+            {
+              "say": "500 to 25 000, 35 000 to 60 000: 35 500.",
+              "tool": "numberline",
+              "type": "24500 >25000 >60000"
+            },
+            {
+              "say": "60 000 − 20 000 is 40 000, minus 4500: 35 500.",
+              "tool": "numberline",
+              "type": "60000 -20000 -4500"
+            }
+          ]
+        },
+        {
+          "q": "38465 + 27396",
+          "a": "65861",
+          "notes": "Look for: Split by place value, or give 4: 38 461 + 27 400. Ask: \"Is there a friendlier way?\" Model: split 38465 + 27396",
+          "responses": [
+            {
+              "say": "50 000 + 15 000 + 700 + 150 + 11 = 65 861.",
+              "tool": "split",
+              "type": "38465 + 27396"
+            },
+            {
+              "say": "38 465 + 27 400 is 65 865, minus 4: 65 861.",
+              "tool": "numberline",
+              "type": "38465 +27400 -4"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g6-w03-d15-choose-a-strategy-subtracting",
+      "title": "Choose a Strategy: Subtracting",
+      "label": "Day 15",
+      "group": "Grade 6 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Subtraction has many routes. Look at the numbers, then choose: count up, take too much, slide or chunk.",
+      "topic": "add",
+      "keywords": "choose a strategy, count up, take too much, slide, chunks",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Last time we chose between adding and subtracting strategies. Today every problem is subtraction.",
+      "watchFor": [
+        "Defaulting to the algorithm without looking at the numbers: ask \"Is there a friendlier way?\"",
+        "Choosing a strategy that makes the problem harder: ask \"Is there a number close to a friendly number?\"",
+        "Forgetting to check: ask \"How can you check using addition?\""
+      ],
+      "wrapUp": "Ask \"Which subtraction was easiest? Which strategy did you use?\" Land: the numbers tell you which strategy to choose. Always check by adding up.",
+      "problems": [
+        {
+          "q": "7002 - 6995",
+          "a": "7",
+          "notes": "Look for: Very close: 7. Ask: \"Close together or far apart?\" Model: numberline 6995 >7000 >7002",
+          "responses": [
+            {
+              "say": "6995 to 7000 is 5, to 7002 is 2: 7.",
+              "tool": "numberline",
+              "type": "6995 >7000 >7002"
+            },
+            {
+              "say": "7",
+              "tool": "slide",
+              "type": "7002 - 6995 = 7007 - 7000"
+            }
+          ]
+        },
+        {
+          "q": "7002 - 995",
+          "a": "6007",
+          "notes": "Look for: 7002 − 1000 + 5: 6007. Ask: \"How is this different from the last one?\" Model: numberline 7002 -1000 +5",
+          "responses": [
+            {
+              "say": "7002 − 1000 is 6002, plus 5: 6007.",
+              "tool": "numberline",
+              "type": "7002 -1000 +5"
+            },
+            {
+              "say": "Add 5 to both: 7007 − 1000 is 6007.",
+              "tool": "slide",
+              "type": "7002 - 995 = 7007 - 1000"
+            },
+            {
+              "say": "6107",
+              "tool": "text",
+              "type": "7002 - 995 = 6107 ?",
+              "tip": "Regrouping slip with the zeros. Ask: does 995 + 6107 make 7002?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "9000 - 3998",
+          "a": "5002",
+          "notes": "Look for: 9000 − 4000 + 2: 5002. Ask: \"What does 3998 need?\" Model: numberline 9000 -4000 +2",
+          "responses": [
+            {
+              "say": "9000 − 4000 is 5000, plus 2: 5002.",
+              "tool": "numberline",
+              "type": "9000 -4000 +2"
+            },
+            {
+              "say": "Add 2 to both: 9002 − 4000 is 5002.",
+              "tool": "slide",
+              "type": "9000 - 3998 = 9002 - 4000"
+            }
+          ]
+        },
+        {
+          "q": "5400 - 2985",
+          "a": "2415",
+          "notes": "Look for: Slide 15: 5415 − 3000: 2415. Ask: \"What does 2985 need?\" Model: slide 5400 - 2985 = 5415 - 3000",
+          "responses": [
+            {
+              "say": "Add 15 to both: 5415 − 3000 is 2415.",
+              "tool": "slide",
+              "type": "5400 - 2985 = 5415 - 3000"
+            },
+            {
+              "say": "2985 to 3000 is 15, to 5400 is 2400: 2415.",
+              "tool": "numberline",
+              "type": "2985 >3000 >5400"
+            }
+          ]
+        },
+        {
+          "q": "20000 - 13750",
+          "a": "6250",
+          "notes": "Look for: Count up: 250 to 14 000, then 6000: 6250. Ask: \"What's the first friendly number?\" Model: numberline 13750 >14000 >20000",
+          "responses": [
+            {
+              "say": "250 to 14 000, 6000 to 20 000: 6250.",
+              "tool": "numberline",
+              "type": "13750 >14000 >20000"
+            },
+            {
+              "say": "20 000 − 14 000 is 6000, plus 250: 6250.",
+              "tool": "numberline",
+              "type": "20000 -14000 +250"
+            }
+          ]
+        },
+        {
+          "q": "100003 - 99996",
+          "a": "7",
+          "notes": "Look for: Close together: 7. Ask: \"Does the same move work with bigger numbers?\" Model: numberline 99996 >100000 >100003",
+          "responses": [
+            {
+              "say": "99 996 to 100 000 is 4, to 100 003 is 3: 7.",
+              "tool": "numberline",
+              "type": "99996 >100000 >100003"
+            }
+          ]
+        },
+        {
+          "q": "85000 - 29995",
+          "a": "55005",
+          "notes": "Look for: 85 000 − 30 000 + 5: 55 005. Ask: \"What does 29 995 need?\" Model: numberline 85000 -30000 +5",
+          "responses": [
+            {
+              "say": "85 000 − 30 000 is 55 000, plus 5: 55 005.",
+              "tool": "numberline",
+              "type": "85000 -30000 +5"
+            },
+            {
+              "say": "Add 5 to both: 85 005 − 30 000 is 55 005.",
+              "tool": "slide",
+              "type": "85000 - 29995 = 85005 - 30000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    }
+  ]
+}
