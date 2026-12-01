@@ -964,7 +964,7 @@ Rules:
           <kbd>→</kbd><span>next problem (or Space)</span><kbd>←</kbd><span>back</span><kbd>A</kbd><span>add a student answer</span>
           <kbd>Enter</kbd><span>finish the model you're typing</span>
           <kbd>T</kbd><span>timer</span><kbd>R</kbd><span>random name</span><kbd>O</kbd><span>whole string</span><kbd>L</kbd><span>problem list</span><kbd>Y</kbd><span>try a likely response</span>
-          <kbd>P</kbd><span>pen</span><kbd>E</kbd><span>eraser</span><span class="kc"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>undo a pen stroke</span><kbd>Esc</kbd><span>stop / close</span><kbd>?</kbd><span>all keys</span>
+          <kbd>P</kbd><span>pen</span><kbd>E</kbd><span>eraser</span><span class="kc"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>undo (pen, models, answers)</span><kbd>Esc</kbd><span>stop / close</span><kbd>?</kbd><span>all keys</span>
         </div>
         <p style="margin:10px 0 6px"><b>Number keys add a model</b> (the number also shows on each tool button):</p>
         <div class="keys">${toolKeysHTML()}</div>
@@ -992,7 +992,7 @@ Rules:
         <kbd>A</kbd><span>Add a student answer</span>
         <kbd>Y</kbd><span>💡 Try: likely student responses for this problem</span>
         <span class="kc"><kbd>P</kbd> / <kbd>E</kbd></span><span>Pen / eraser</span>
-        <span class="kc"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>Undo the last pen stroke</span>
+        <span class="kc"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>Undo the last change (pen, models, answers)</span>
         <kbd>L</kbd><span>Show / hide the list of problems on the left</span>
         <kbd>O</kbd><span>Overview of the whole string (for the wrap-up). At the end, Next becomes Wrap-up, then Finish takes you back to the library.</span>
         <kbd>Enter</kbd><span>Finish the model you're typing</span>
@@ -1244,7 +1244,19 @@ Rules:
     return newSession(id, s);
   }
   let sessT;
-  const saveSession = () => { clearTimeout(sessT); sessT = setTimeout(() => { if (P) { P.sess.at = Date.now(); if (P.board) saveBoard(); else store.set(sessKey(P.sandbox), P.sess); } }, 250); };
+  // Undo: before each save, remember what this run's answers, models and drawings looked like. Typing counts as one step per burst.
+  let typing = false;
+  const dataJ = () => JSON.stringify(P.sess.data, (k, v) => k === 'snap' ? undefined : v);
+  function trackUndo() {
+    if (!P) return;
+    const j = dataJ();
+    if (P.lastJ == null) { P.lastJ = j; return; }
+    if (j === P.lastJ) return;
+    const h = P.hist = P.hist || [];
+    if (!(typing && P.lastTyping)) { h.push(P.lastJ); if (h.length > 50) h.shift(); }
+    P.lastTyping = typing; P.lastJ = j;
+  }
+  const saveSession = () => { trackUndo(); clearTimeout(sessT); sessT = setTimeout(() => { if (P) { P.sess.at = Date.now(); if (P.board) saveBoard(); else store.set(sessKey(P.sandbox), P.sess); } }, 250); };
   const pdata = idx => (P.sess.data[idx] = P.sess.data[idx] || { answers: [], models: [], strokes: [] });
   // Keep a dated copy of this run (answers and models; pen drawings aren't kept). Saving again updates the same run.
   function saveRun(quiet) {
@@ -1388,6 +1400,7 @@ Rules:
     document.title = (s.label ? s.label + ' · ' : '') + s.title;
     P = { s, quick, board, clean: quick && !sandbox && !store.get(board ? 'boardFull' : 'quickFull', false), railOpen: false, sandbox, sess: board ? boardSession(board) : loadSession(id, s, sandbox), pen: null, penColor: '#1d2433', overview: false, activeM: null, spot: null };
     if (quick && !P.sess.problems.length) { P.sess.problems.push({ q: '' }); }
+    P.lastJ = dataJ();
     const firstRun = !P.sess.shown.length;
     if (firstRun) revealNext(true);
     app.onclick = app.oninput = app.onchange = app.onkeydown = null;
@@ -1460,6 +1473,7 @@ Rules:
           <button data-c="saveboard">📋 Save these problems as a board</button>`}
           <button data-c="rail">☰ Problem list</button>
           <button data-c="pen">✏️ Pen</button>
+          <button data-c="undo">↶ Undo (Ctrl+Z)</button>
           <hr>
           <button data-c="clear">${P.board ? '↺ Clear answers and models' : '↺ Clear the board (start fresh)'}</button>
           <button data-c="full">Show all the controls</button>
@@ -1505,6 +1519,7 @@ Rules:
     if (c === 'prev') goPrev();
     else if (c === 'next') goNext();
     else if (c === 'pen') setPen('draw');
+    else if (c === 'undo') undo();
     else if (c === 'rail') { P.railOpen = !P.railOpen; renderRail(); }
     else if (c === 'add') addProblem();
     else if (c === 'full') setClean(false);
@@ -1938,7 +1953,7 @@ Rules:
     if (t.id === 'typer' && P.activeM != null) {
       const m = cur().models[P.activeM];
       m.input = t.value; m.labels = {}; m.hidden = [];
-      redrawModel(P.activeM);
+      typing = true; redrawModel(P.activeM); typing = false;
     }
     if (t.id === 'quick-q') { S.problems[S.shown[S.active]].q = t.value; saveSession(); renderRail(); sizeQuickBox(); }
     if (t.id === 'run-cls') { S.cls = t.value; saveSession(); }
@@ -2052,7 +2067,14 @@ Rules:
     $('#stage').prepend(tag);
     setTimeout(() => { window.print(); tag.remove(); }, 50);
   }
-  function undoStroke() { const d = cur(); if (d.strokes.length) { d.strokes.pop(); saveSession(); renderStage(); } }
+  function undo() {
+    trackUndo();
+    const h = P.hist || [];
+    if (!h.length) { toast('Nothing to undo'); return; }
+    finishActive(); trackUndo();
+    P.sess.data = JSON.parse(h.pop()); P.lastJ = dataJ(); P.lastTyping = false;
+    P.activeM = null; P.spot = null; saveSession(); renderAll(); snapInk(); toast('Undone');
+  }
 
   function topbarClick(e) {
     const sw = e.target.closest('[data-color]');
@@ -2073,7 +2095,7 @@ Rules:
       case 'pen-done': if (P.pen) setPen(P.pen); break;
       case 'try': P.tryOpen = !P.tryOpen; renderTry(); break;
       case 'erase': setPen('erase'); break;
-      case 'undo': undoStroke(); break;
+      case 'undo': undo(); break;
       case 'clear': { const d = cur(); if (d.strokes.length && confirm('Clear the drawing on this problem?')) { d.strokes = []; saveSession(); renderStage(); } break; }
       case 'rail': settings.rail = settings.rail === false; saveSettings(); renderAll(); break;
       case 'print': printView(); break;
@@ -2085,7 +2107,7 @@ Rules:
     if (!P || $('.picker-back') || $('.modal-back')) return;
     const tag = e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoStroke(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
     if (k === 'ArrowRight' || k === 'PageDown' || k === 'n' || k === 'N' || k === ' ') { e.preventDefault(); goNext(); }
