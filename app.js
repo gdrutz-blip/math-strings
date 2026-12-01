@@ -311,16 +311,18 @@
     // Grades 4-6: the PD plan's strings are grouped by PD week, ahead of the grade's other units
     const pdSpot = new Map();
     Object.entries(PD.paths).forEach(([g, weeks]) => weeks.forEach((w, i) => w.forEach((id, j) => pdSpot.set(id, { name: `Grade ${g} · PD Week ${i + 1} · ${PD.weekWhen[i] || ''}`, at: j }))));
-    const groupOf = s => (pdSpot.get(s.id) || {}).name || s.group || 'Other strings';
+    // a PD string also stays in its own unit, so it shows twice; its ✓ shows in both places
+    const inGroup = (s, name) => (s.group || 'Other strings') === name || (pdSpot.get(s.id) || {}).name === name;
     const groups = [];
-    list.forEach(s => { const g = groupOf(s); let G = groups.find(x => x.name === g); if (!G) groups.push(G = { name: g, items: [] }); G.items.push(s); });
-    groups.forEach(G => { if (pdSpot.has(G.items[0].id)) G.items.sort((a, b) => pdSpot.get(a.id).at - pdSpot.get(b.id).at); });
+    const addTo = (g, s) => { let G = groups.find(x => x.name === g); if (!G) groups.push(G = { name: g, items: [] }); G.items.push(s); };
+    list.forEach(s => { if (pdSpot.has(s.id)) addTo(pdSpot.get(s.id).name, s); addTo(s.group || 'Other strings', s); });
+    groups.forEach(G => { if (/·\s*PD Week/.test(G.name)) G.items.sort((a, b) => pdSpot.get(a.id).at - pdSpot.get(b.id).at); });
     const isPD = name => /·\s*PD Week\s*\d/i.test(name);
     // within a grade, the weekly units come before the string bank
     const isBank = name => /·\s*Bank\s*·/i.test(name);
     const weekOf = name => { const w = name.match(/Week\s*(\d+)/i), u = name.match(/Unit\s*(\d+)/i); return w ? +w[1] : u ? 20 + +u[1] : 50; }; // weeks, then numbered units (15-20 days), then the rest
     groups.sort((a, b) => { const ga = parseInt(gradeOf(a.items[0])) || 99, gb = parseInt(gradeOf(b.items[0])) || 99; return ga - gb || (isPD(b.name) - isPD(a.name)) || (isBank(a.name) - isBank(b.name)) || weekOf(a.name) - weekOf(b.name); });
-    const unitProgress = name => { const all = library.filter(s => groupOf(s) === name); const n = all.filter(s => isDone(s.id)).length; return { n, of: all.length }; };
+    const unitProgress = name => { const all = library.filter(s => inGroup(s, name)); const n = all.filter(s => isDone(s.id)).length; return { n, of: all.length }; };
     app.innerHTML = `
       <div class="lib">
         <div class="lib-head">
@@ -369,7 +371,7 @@
         </div>
         <div id="groups">
           ${groups.length ? groups.map(G => { const pr = unitProgress(G.name); return `
-            <div class="group-title"><span>${esc(G.name)}</span>${currBadges(gradeOf(G.items[0]), unitCodes(library.filter(x => groupOf(x) === G.name)))}${pr.of > 1 ? `<span class="unit-prog${pr.n === pr.of ? ' all' : ''}" title="Strings you've done in this unit"><span class="bar"><span style="width:${Math.round(100 * pr.n / pr.of)}%"></span></span>${pr.n} of ${pr.of} done</span>` : ''}</div>
+            <div class="group-title"><span>${esc(G.name)}</span>${currBadges(gradeOf(G.items[0]), unitCodes(library.filter(x => inGroup(x, G.name))))}${pr.of > 1 ? `<span class="unit-prog${pr.n === pr.of ? ' all' : ''}" title="Strings you've done in this unit"><span class="bar"><span style="width:${Math.round(100 * pr.n / pr.of)}%"></span></span>${pr.n} of ${pr.of} done</span>` : ''}</div>
             <div class="cards">${G.items.map(x => cardHTML(x, isPD(G.name))).join('')}</div>`; }).join('')
             : `<div class="empty">${!library.length ? 'Your library is empty. Use <b>☰ More</b> to add a new string or import some.' : q ? 'No strings match your search.' : lf ? esc(lf.empty) : 'No strings here yet.'}</div>`}
         </div>
