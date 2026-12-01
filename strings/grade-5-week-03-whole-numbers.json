@@ -1,0 +1,1964 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g5-w03-d01-make-the-next-hundred",
+      "title": "Make the Next Ten or Hundred",
+      "label": "Day 1",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Jump to the next friendly number, then add what is left: 487 + 25 is 487 + 13 to reach 500, then 12 more.",
+      "topic": "add",
+      "keywords": "next ten, next hundred, friendly number, jump",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "watchFor": [
+        "Adding all of the second number after reaching the friendly number (487 + 13 + 25): ask \"How much of the 25 did you already use?\"",
+        "Losing a hundred when the tens roll over (260 + 78 = 2138): ask \"About how big should 260 + 78 be?\"",
+        "Reaching for the algorithm first: ask \"Is there a friendly number close by?\""
+      ],
+      "wrapUp": "Ask \"What did you do every time?\" Land: jump to the next ten or hundred, then add what is left over.",
+      "problems": [
+        {
+          "q": "60 + 40",
+          "a": "100",
+          "notes": "Look for: 6 tens and 4 tens. Ask: \"Hold on to this: how many tens?\" Model: numberline 60 +40",
+          "responses": [
+            {
+              "say": "6 tens and 4 tens is 10 tens, 100.",
+              "tool": "numberline",
+              "type": "60 +40"
+            }
+          ]
+        },
+        {
+          "q": "260 + 40",
+          "a": "300",
+          "notes": "Look for: The same idea, 26 tens and 4 tens. Ask: \"How does the last one help?\" Model: numberline 260 +40",
+          "responses": [
+            {
+              "say": "260 and 40 more is 300.",
+              "tool": "numberline",
+              "type": "260 +40"
+            }
+          ]
+        },
+        {
+          "q": "260 + 78",
+          "a": "338",
+          "notes": "Look for: 40 to reach 300, then 38 more. Ask: \"Where did you jump first?\" Model: numberline 260 +40 +38",
+          "responses": [
+            {
+              "say": "40 to 300, then 38 more: 338.",
+              "tool": "numberline",
+              "type": "260 +40 +38",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "260 + 70 is 330, then 8: 338.",
+              "tool": "numberline",
+              "type": "260 +70 +8",
+              "tip": "Jumping by place value. Also great."
+            },
+            {
+              "say": "2138",
+              "tool": "text",
+              "type": "260 + 78 = 2138 ?",
+              "tip": "Put the 13 tens next to the 2 hundreds. Ask: about how big should the answer be?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "487 + 25",
+          "a": "512",
+          "notes": "Look for: 13 to reach 500, then 12 more. Ask: \"What's the next hundred after 487?\" Model: numberline 487 +13 +12",
+          "responses": [
+            {
+              "say": "13 to 500, 12 more: 512.",
+              "tool": "numberline",
+              "type": "487 +13 +12",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "487 + 20 is 507, then 5: 512.",
+              "tool": "numberline",
+              "type": "487 +20 +5",
+              "tip": "Adding the tens, then the ones."
+            },
+            {
+              "say": "525",
+              "tool": "numberline",
+              "type": "487 +13 +25",
+              "tip": "Added all 25 after reaching 500. Ask: how much of the 25 did you already use?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4960 + 50",
+          "a": "5010",
+          "notes": "Look for: 40 to reach 5000, then 10 more. Ask: \"Does it work the same way with thousands?\" Model: numberline 4960 +40 +10",
+          "responses": [
+            {
+              "say": "40 to 5000, 10 more: 5010.",
+              "tool": "numberline",
+              "type": "4960 +40 +10"
+            },
+            {
+              "say": "5010",
+              "tool": "text",
+              "type": "4960 + 50 = 5010"
+            }
+          ]
+        },
+        {
+          "q": "5380 + 920",
+          "a": "6300",
+          "notes": "Look for: 620 to 6000, then 300 more. Ask: \"What is the next thousand?\" Model: numberline 5380 +620 +300",
+          "responses": [
+            {
+              "say": "620 to 6000, 300 more: 6300.",
+              "tool": "numberline",
+              "type": "5380 +620 +300"
+            },
+            {
+              "say": "5380 + 900 is 6280, then 20: 6300.",
+              "tool": "numberline",
+              "type": "5380 +900 +20",
+              "tip": "Another good route."
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d02-split-by-place-value",
+      "title": "Split by Place Value",
+      "label": "Day 2",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "split",
+      "strategy": "Break each number into hundreds, tens and ones, add each place, then put the sums together.",
+      "topic": "add",
+      "keywords": "place value, split, tens, ones, regroup",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Day 1 jumped to a friendly number. Today we split both numbers instead.",
+      "watchFor": [
+        "Writing the tens sum and the ones sum side by side (45 + 38 = 713): ask \"How many tens are in 13?\"",
+        "Forgetting to add the tens that came from the ones: ask \"Where did the extra ten go?\"",
+        "Splitting only one of the numbers and losing track: ask \"What did you do with the other number?\""
+      ],
+      "wrapUp": "Ask \"When is splitting a good idea?\" Land: when the numbers don't have a friendly neighbour, split by place and add each place.",
+      "problems": [
+        {
+          "q": "40 + 30",
+          "a": "70",
+          "notes": "Look for: 4 tens and 3 tens. Ask: \"Hold on to this.\" Model: split 40 + 30",
+          "responses": [
+            {
+              "say": "4 tens and 3 tens is 7 tens: 70.",
+              "tool": "split",
+              "type": "40 + 30"
+            }
+          ]
+        },
+        {
+          "q": "5 + 8",
+          "a": "13",
+          "notes": "Look for: A quick fact: 13. Ask: \"Hold on to this too.\" Model: split 5 + 8",
+          "responses": [
+            {
+              "say": "5 + 8 is 13.",
+              "tool": "split",
+              "type": "5 + 8"
+            }
+          ]
+        },
+        {
+          "q": "45 + 38",
+          "a": "83",
+          "notes": "Look for: 40 + 30 is 70, 5 + 8 is 13, together 83. Ask: \"How do the last two problems help?\" Model: split 45 + 38",
+          "responses": [
+            {
+              "say": "Tens: 40 + 30 = 70. Ones: 5 + 8 = 13. 70 + 13 = 83.",
+              "tool": "split",
+              "type": "45 + 38",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "45 + 30 is 75, then 8: 83.",
+              "tool": "numberline",
+              "type": "45 +30 +8",
+              "tip": "Adding the tens, then the ones."
+            },
+            {
+              "say": "713",
+              "tool": "text",
+              "type": "45 + 38 = 713 ?",
+              "tip": "Wrote 7 tens and 13 ones side by side. Ask: how many tens are in 13?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "245 + 138",
+          "a": "383",
+          "notes": "Look for: Hundreds, tens and ones: 300, 70, 13. Ask: \"What is the same as the last one?\" Model: split 245 + 138",
+          "responses": [
+            {
+              "say": "200 + 100 = 300, 40 + 30 = 70, 5 + 8 = 13: 383.",
+              "tool": "split",
+              "type": "245 + 138"
+            },
+            {
+              "say": "245 + 100 is 345, +30 is 375, +8 is 383.",
+              "tool": "numberline",
+              "type": "245 +100 +30 +8",
+              "tip": "Adding one place at a time."
+            },
+            {
+              "say": "373",
+              "tool": "text",
+              "type": "245 + 138 = 373 ?",
+              "tip": "Forgot the extra ten from 5 + 8. Ask: how many tens are in 13?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "368 + 457",
+          "a": "825",
+          "notes": "Look for: 300 + 400, 60 + 50, 8 + 7. Ask: \"What do you do when a place adds to more than ten?\" Model: split 368 + 457",
+          "responses": [
+            {
+              "say": "700, 110, 15: 825.",
+              "tool": "split",
+              "type": "368 + 457"
+            },
+            {
+              "say": "368 + 400 is 768, +50 is 818, +7 is 825.",
+              "tool": "numberline",
+              "type": "368 +400 +50 +7"
+            }
+          ]
+        },
+        {
+          "q": "1246 + 3587",
+          "a": "4833",
+          "notes": "Look for: Thousands, hundreds, tens, ones. Ask: \"Does splitting still work with thousands?\" Model: split 1246 + 3587",
+          "responses": [
+            {
+              "say": "4000, 700, 120, 13: 4833.",
+              "tool": "split",
+              "type": "1246 + 3587"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d03-add-a-friendly-number",
+      "title": "Add a Friendly Number, Then Take Back",
+      "label": "Day 3",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "When a number is just under a friendly number, add the friendly number and take back the extra: 463 + 198 is 463 + 200 − 2.",
+      "topic": "add",
+      "keywords": "friendly number, take back, compensate, near a hundred",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Day 1 jumped up to a friendly number. Today we jump past it and come back.",
+      "watchFor": [
+        "Adding the extra back on instead of taking it off (250 + 100 + 1): ask \"Did you add too much or too little?\"",
+        "Taking back the wrong amount (463 + 200 − 3): ask \"How far is 198 from 200?\"",
+        "Using the algorithm every time: ask \"Is there a friendlier number nearby?\""
+      ],
+      "wrapUp": "Ask \"Why do we take some back?\" Land: we added more than the problem asked for, so we take the extra off.",
+      "problems": [
+        {
+          "q": "250 + 100",
+          "a": "350",
+          "notes": "Look for: 2 hundreds and 1 hundred more: 350. Ask: \"Hold on to this.\" Model: numberline 250 +100",
+          "responses": [
+            {
+              "say": "250 and 100 more is 350.",
+              "tool": "numberline",
+              "type": "250 +100"
+            }
+          ]
+        },
+        {
+          "q": "250 + 99",
+          "a": "349",
+          "notes": "Look for: 350, then take back 1. Ask: \"How does the last one help?\" Model: numberline 250 +100 -1",
+          "responses": [
+            {
+              "say": "250 + 100 is 350, minus 1: 349.",
+              "tool": "numberline",
+              "type": "250 +100 -1",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "351",
+              "tool": "numberline",
+              "type": "250 +100 +1",
+              "tip": "Added the extra instead of taking it off. Ask: did you add too much or too little?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "250 + 98",
+          "a": "348",
+          "notes": "Look for: 350, then take back 2. Ask: \"How much do you take back this time?\" Model: numberline 250 +100 -2",
+          "responses": [
+            {
+              "say": "250 + 100 is 350, minus 2: 348.",
+              "tool": "numberline",
+              "type": "250 +100 -2"
+            }
+          ]
+        },
+        {
+          "q": "463 + 198",
+          "a": "661",
+          "notes": "Look for: 463 + 200, then back 2. Ask: \"What's the friendly number for 198?\" Model: numberline 463 +200 -2",
+          "responses": [
+            {
+              "say": "463 + 200 is 663, minus 2: 661.",
+              "tool": "numberline",
+              "type": "463 +200 -2",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "463 + 100 + 100 − 2.",
+              "tool": "numberline",
+              "type": "463 +100 +100 -2",
+              "tip": "Two jumps of 100."
+            },
+            {
+              "say": "660",
+              "tool": "numberline",
+              "type": "463 +200 -3",
+              "tip": "Took back the wrong amount. Ask: how far is 198 from 200?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1250 + 999",
+          "a": "2249",
+          "notes": "Look for: 1250 + 1000, then back 1. Ask: \"Does it work with thousands?\" Model: numberline 1250 +1000 -1",
+          "responses": [
+            {
+              "say": "1250 + 1000 is 2250, minus 1: 2249.",
+              "tool": "numberline",
+              "type": "1250 +1000 -1"
+            }
+          ]
+        },
+        {
+          "q": "2345 + 1998",
+          "a": "4343",
+          "notes": "Look for: 2345 + 2000, then back 2. Ask: \"What do you take back?\" Model: numberline 2345 +2000 -2",
+          "responses": [
+            {
+              "say": "2345 + 2000 is 4345, minus 2: 4343.",
+              "tool": "numberline",
+              "type": "2345 +2000 -2"
+            }
+          ],
+          "optional": true
+        },
+        {
+          "q": "347 + 296",
+          "a": "643",
+          "notes": "Look for: 347 + 300, then back 4. Ask: \"Which number is the friendly one?\" Model: numberline 347 +300 -4",
+          "responses": [
+            {
+              "say": "347 + 300 is 647, minus 4: 643.",
+              "tool": "numberline",
+              "type": "347 +300 -4"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d04-give-and-take",
+      "title": "Give and Take",
+      "label": "Day 4",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "givetake",
+      "strategy": "Move some from one number to the other so one of them becomes friendly: 298 + 145 is 300 + 143. The total stays the same.",
+      "topic": "add",
+      "keywords": "give and take, compensate, friendly number, same total",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Last week we added a friendly number and took the extra back. Now we give to one number and take from the other.",
+      "watchFor": [
+        "Adjusting only one number (298 + 145 = 300 + 145): ask \"Did the total stay the same?\"",
+        "Giving and taking the wrong amounts: ask \"How much did 298 need to reach 300? Where did that come from?\"",
+        "Taking from the wrong number when both are close to friendly numbers: ask \"Which number is easier to change?\""
+      ],
+      "wrapUp": "Ask \"What stays the same?\" Land: the total. If one number goes up, the other goes down by the same amount.",
+      "problems": [
+        {
+          "q": "300 + 145",
+          "a": "445",
+          "notes": "Look for: 445 straight away. Ask: \"Hold on to this.\" Model: numberline 300 +145",
+          "responses": [
+            {
+              "say": "3 hundreds and 145: 445.",
+              "tool": "numberline",
+              "type": "300 +145"
+            }
+          ]
+        },
+        {
+          "q": "298 + 145",
+          "a": "443",
+          "notes": "Look for: Give 2 to the 298, take 2 from the 145: 300 + 143. Ask: \"How does the last one help?\" Model: givetake 298 + 145 = 300 + 143",
+          "responses": [
+            {
+              "say": "Give 2 to 298 to make 300. Take 2 off 145: 300 + 143 = 443.",
+              "tool": "givetake",
+              "type": "298 + 145 = 300 + 143",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "298 + 2 is 300, then 143 more: 443.",
+              "tool": "numberline",
+              "type": "298 +2 +143",
+              "tip": "Jump to the friendly number."
+            },
+            {
+              "say": "447",
+              "tool": "text",
+              "type": "298 + 145 = 300 + 145 = 445, then +2 = 447 ?",
+              "tip": "Added the 2 on again. Ask: did the total stay the same?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "399 + 226",
+          "a": "625",
+          "notes": "Look for: Give 1 to the 399: 400 + 225. Ask: \"What do you give? What do you take?\" Model: givetake 399 + 226 = 400 + 225",
+          "responses": [
+            {
+              "say": "Give 1 to make 400. Take 1 off: 400 + 225 = 625.",
+              "tool": "givetake",
+              "type": "399 + 226 = 400 + 225"
+            },
+            {
+              "say": "399 + 1 is 400, then 225: 625.",
+              "tool": "numberline",
+              "type": "399 +1 +225"
+            }
+          ]
+        },
+        {
+          "q": "596 + 238",
+          "a": "834",
+          "notes": "Look for: Give 4 to the 596: 600 + 234. Ask: \"How much does 596 need?\" Model: givetake 596 + 238 = 600 + 234",
+          "responses": [
+            {
+              "say": "600 + 234 is 834.",
+              "tool": "givetake",
+              "type": "596 + 238 = 600 + 234"
+            },
+            {
+              "say": "834",
+              "tool": "numberline",
+              "type": "596 +4 +234"
+            }
+          ]
+        },
+        {
+          "q": "1998 + 347",
+          "a": "2345",
+          "notes": "Look for: Give 2 to the 1998: 2000 + 345. Ask: \"Does it work with thousands?\" Model: givetake 1998 + 347 = 2000 + 345",
+          "responses": [
+            {
+              "say": "2000 + 345 is 2345.",
+              "tool": "givetake",
+              "type": "1998 + 347 = 2000 + 345"
+            }
+          ]
+        },
+        {
+          "q": "3995 + 2006",
+          "a": "6001",
+          "notes": "Look for: Give 5 to the 3995: 4000 + 2001. Ask: \"Which number is closer to a friendly number?\" Model: givetake 3995 + 2006 = 4000 + 2001",
+          "responses": [
+            {
+              "say": "4000 + 2001 is 6001.",
+              "tool": "givetake",
+              "type": "3995 + 2006 = 4000 + 2001"
+            },
+            {
+              "say": "3995 + 5 is 4000, then 2001: 6001.",
+              "tool": "numberline",
+              "type": "3995 +5 +2001"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d05-over-the-thousand",
+      "title": "Over the Thousand",
+      "label": "Day 5",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Jump to the next thousand, then add what is left. Crossing a thousand works the same as crossing a hundred.",
+      "topic": "add",
+      "keywords": "thousand, friendly number, jump, regroup",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Day 1 jumped to the next hundred. Today we jump to the next thousand.",
+      "watchFor": [
+        "Dropping the thousand (1990 + 35 = 1025): ask \"About how big should the answer be?\"",
+        "Adding all of the second number after reaching the friendly number: ask \"How much of it did you already use?\"",
+        "Miscounting the jump to 1000 (975 + 35 → 25 to 1000, but then adding 35): ask \"What's left?\""
+      ],
+      "wrapUp": "Ask \"How is this like adding across a hundred?\" Land: the same move at a bigger size. Jump to the friendly number, then add the rest.",
+      "problems": [
+        {
+          "q": "990 + 10",
+          "a": "1000",
+          "notes": "Look for: 1000. Ask: \"Hold on to this.\" Model: numberline 990 +10",
+          "responses": [
+            {
+              "say": "990 + 10 is 1000.",
+              "tool": "numberline",
+              "type": "990 +10"
+            }
+          ]
+        },
+        {
+          "q": "990 + 35",
+          "a": "1025",
+          "notes": "Look for: 10 to reach 1000, then 25 more. Ask: \"How does the last one help?\" Model: numberline 990 +10 +25",
+          "responses": [
+            {
+              "say": "10 to 1000, 25 more: 1025.",
+              "tool": "numberline",
+              "type": "990 +10 +25",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "990 + 30 is 1020, then 5: 1025.",
+              "tool": "numberline",
+              "type": "990 +30 +5",
+              "tip": "Jumping by place value."
+            }
+          ]
+        },
+        {
+          "q": "1990 + 35",
+          "a": "2025",
+          "notes": "Look for: 10 to 2000, then 25. Ask: \"What changes? What stays the same?\" Model: numberline 1990 +10 +25",
+          "responses": [
+            {
+              "say": "10 to 2000, 25 more: 2025.",
+              "tool": "numberline",
+              "type": "1990 +10 +25"
+            },
+            {
+              "say": "1025",
+              "tool": "text",
+              "type": "1990 + 35 = 1025 ?",
+              "tip": "Dropped the extra thousand. Ask: about how big should the answer be?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1975 + 48",
+          "a": "2023",
+          "notes": "Look for: 25 to 2000, then 23 more. Ask: \"What's the jump to the next thousand?\" Model: numberline 1975 +25 +23",
+          "responses": [
+            {
+              "say": "25 to 2000, 23 more: 2023.",
+              "tool": "numberline",
+              "type": "1975 +25 +23"
+            },
+            {
+              "say": "1975 + 50 is 2025, minus 2: 2023.",
+              "tool": "numberline",
+              "type": "1975 +50 -2",
+              "tip": "Friendly number, then take back."
+            }
+          ]
+        },
+        {
+          "q": "3968 + 57",
+          "a": "4025",
+          "notes": "Look for: 32 to 4000, then 25 more. Ask: \"How far is 3968 from 4000?\" Model: numberline 3968 +32 +25",
+          "responses": [
+            {
+              "say": "32 to 4000, 25 more: 4025.",
+              "tool": "numberline",
+              "type": "3968 +32 +25"
+            },
+            {
+              "say": "4015",
+              "tool": "numberline",
+              "type": "3968 +32 +15",
+              "tip": "Miscounted what was left. Ask: 57 − 32 is how much?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4875 + 250",
+          "a": "5125",
+          "notes": "Look for: 125 to 5000, then 125 more. Ask: \"Where do you land first?\" Model: numberline 4875 +125 +125",
+          "responses": [
+            {
+              "say": "125 to 5000, 125 more: 5125.",
+              "tool": "numberline",
+              "type": "4875 +125 +125"
+            },
+            {
+              "say": "4875 + 250 is 5125.",
+              "tool": "split",
+              "type": "4875 + 250"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d06-friendly-pairs",
+      "title": "Look for Friendly Pairs",
+      "label": "Day 6",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "When you add more than two numbers, look for pairs that make a friendly number first: 25 + 38 + 75 is 25 + 75 + 38.",
+      "topic": "add",
+      "keywords": "friendly pair, make a hundred, order, three numbers",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Splitting, jumping and giving and taking all ask us to find a friendly number. Today we look for friendly pairs.",
+      "watchFor": [
+        "Adding left to right without noticing a pair: that's fine, ask \"Is there a quicker way?\"",
+        "Forgetting one of the numbers (25 + 75 = 100 and stopping): ask \"Did you use all the numbers?\"",
+        "Thinking the order has to stay as written: ask \"Can we add them in a different order?\""
+      ],
+      "wrapUp": "Ask \"How did you know which numbers to add first?\" Land: look for pairs that make a ten or a hundred. We can add in any order.",
+      "problems": [
+        {
+          "q": "25 + 75",
+          "a": "100",
+          "notes": "Look for: 100. Ask: \"Hold on to this.\" Model: numberline 25 +75",
+          "responses": [
+            {
+              "say": "25 + 75 is 100.",
+              "tool": "numberline",
+              "type": "25 +75"
+            }
+          ]
+        },
+        {
+          "q": "25 + 38 + 75",
+          "a": "138",
+          "notes": "Look for: 25 + 75 first, then 38. Ask: \"Which two numbers go together?\" Model: numberline 25 +75 +38",
+          "responses": [
+            {
+              "say": "25 + 75 is 100, plus 38: 138.",
+              "tool": "numberline",
+              "type": "25 +75 +38",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "25 + 38 is 63, plus 75: 138.",
+              "tool": "numberline",
+              "type": "25 +38 +75",
+              "tip": "Left to right. Also correct."
+            },
+            {
+              "say": "100",
+              "tool": "text",
+              "type": "25 + 75 = 100",
+              "tip": "Stopped after the pair. Ask: did you use all the numbers?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "48 + 36 + 52",
+          "a": "136",
+          "notes": "Look for: 48 + 52, then 36. Ask: \"Which numbers make a hundred?\" Model: numberline 48 +52 +36",
+          "responses": [
+            {
+              "say": "48 + 52 is 100, plus 36: 136.",
+              "tool": "numberline",
+              "type": "48 +52 +36"
+            }
+          ]
+        },
+        {
+          "q": "125 + 87 + 75",
+          "a": "287",
+          "notes": "Look for: 125 + 75 is 200. Ask: \"Which pair is friendly this time?\" Model: numberline 125 +75 +87",
+          "responses": [
+            {
+              "say": "125 + 75 is 200, plus 87: 287.",
+              "tool": "numberline",
+              "type": "125 +75 +87"
+            },
+            {
+              "say": "125 + 87 is 212, plus 75: 287.",
+              "tool": "numberline",
+              "type": "125 +87 +75"
+            }
+          ]
+        },
+        {
+          "q": "340 + 270 + 60",
+          "a": "670",
+          "notes": "Look for: 340 + 60 is 400, then 270. Ask: \"Does it work with hundreds?\" Model: numberline 340 +60 +270",
+          "responses": [
+            {
+              "say": "340 + 60 is 400, plus 270: 670.",
+              "tool": "numberline",
+              "type": "340 +60 +270"
+            }
+          ]
+        },
+        {
+          "q": "295 + 148 + 5 + 52",
+          "a": "500",
+          "notes": "Look for: 295 + 5 is 300, 148 + 52 is 200. Ask: \"Are there two pairs?\" Model: numberline 295 +5 +148 +52",
+          "responses": [
+            {
+              "say": "295 + 5 is 300. 148 + 52 is 200. Together 500.",
+              "tool": "text",
+              "type": "295 + 5 = 300 ; 148 + 52 = 200 ; 300 + 200 = 500"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d07-up-to-a-hundred-or-thousand",
+      "title": "Up to a Hundred or a Thousand",
+      "label": "Day 7",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Subtraction is the distance between two numbers. Start at the smaller one and jump up to the larger through friendly numbers: 1000 − 648 is 648 up to 1000.",
+      "topic": "add",
+      "keywords": "difference, distance, count up, friendly number",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Add Up to Subtract showed that subtraction can be a distance. Today the larger number is a friendly one.",
+      "watchFor": [
+        "Subtracting digit by digit with zeros in the way (1000 − 648 = 448): ask \"Is 648 + 448 equal to 1000?\"",
+        "Counting up but forgetting a jump: ask \"Which jumps make the answer?\"",
+        "Taking away 648 from 1000 and getting lost: ask \"Are 648 and 1000 close or far?\""
+      ],
+      "wrapUp": "Ask \"Why is it easier to count up from 648?\" Land: the distance from 648 to 1000 is a few friendly jumps.",
+      "problems": [
+        {
+          "q": "100 - 65",
+          "a": "35",
+          "notes": "Look for: 65 up to 100: 35. Ask: \"How far from 65 to 100?\" Model: numberline 65 >70 >100",
+          "responses": [
+            {
+              "say": "5 to 70, 30 to 100: 35.",
+              "tool": "numberline",
+              "type": "65 >70 >100",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "65 + 35 is 100.",
+              "tool": "numberline",
+              "type": "65 +35"
+            }
+          ]
+        },
+        {
+          "q": "1000 - 650",
+          "a": "350",
+          "notes": "Look for: 650 up to 1000: 350. Ask: \"Hold on to this.\" Model: numberline 650 >700 >1000",
+          "responses": [
+            {
+              "say": "50 to 700, 300 to 1000: 350.",
+              "tool": "numberline",
+              "type": "650 >700 >1000"
+            }
+          ]
+        },
+        {
+          "q": "1000 - 648",
+          "a": "352",
+          "notes": "Look for: 2 more than the last, so 352. Ask: \"How does the last one help?\" Model: numberline 648 >650 >1000",
+          "responses": [
+            {
+              "say": "2 to 650, then 350: 352.",
+              "tool": "numberline",
+              "type": "648 >650 >1000",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "448",
+              "tool": "text",
+              "type": "1000 - 648 = 448 ?",
+              "tip": "Subtracted digit by digit. Ask: is 648 + 448 equal to 1000?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1000 - 375",
+          "a": "625",
+          "notes": "Look for: 25 to 400, then 600. Ask: \"What's the first friendly number?\" Model: numberline 375 >400 >1000",
+          "responses": [
+            {
+              "say": "25 to 400, 600 to 1000: 625.",
+              "tool": "numberline",
+              "type": "375 >400 >1000"
+            },
+            {
+              "say": "375 + 625 is 1000.",
+              "tool": "numberline",
+              "type": "375 +625"
+            }
+          ]
+        },
+        {
+          "q": "5000 - 3750",
+          "a": "1250",
+          "notes": "Look for: 250 to 4000, then 1000. Ask: \"What's the next thousand after 3750?\" Model: numberline 3750 >4000 >5000",
+          "responses": [
+            {
+              "say": "250 to 4000, 1000 to 5000: 1250.",
+              "tool": "numberline",
+              "type": "3750 >4000 >5000"
+            },
+            {
+              "say": "5000 − 3000 is 2000, minus 750: 1250.",
+              "tool": "numberline",
+              "type": "5000 -3000 -750",
+              "tip": "Taking away in chunks."
+            }
+          ]
+        },
+        {
+          "q": "10000 - 6850",
+          "a": "3150",
+          "notes": "Look for: 150 to 7000, then 3000. Ask: \"How far to the next thousand?\" Model: numberline 6850 >7000 >10000",
+          "responses": [
+            {
+              "say": "150 to 7000, 3000 to 10 000: 3150.",
+              "tool": "numberline",
+              "type": "6850 >7000 >10000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d08-take-away-or-add-up",
+      "title": "Take Away or Add Up?",
+      "label": "Day 8",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Look at the two numbers first. If they are close together, count up. If the number you subtract is small, take it away.",
+      "topic": "add",
+      "keywords": "close together, count up, take away, distance, difference",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Add Up to Subtract and Up to a Hundred or a Thousand used counting up. Now we decide when it's the best choice.",
+      "watchFor": [
+        "Always taking away even when the numbers are very close (305 − 296): ask \"How far apart are they?\"",
+        "Always counting up even when the number is small (305 − 7): ask \"Is that faster than taking 7 away?\"",
+        "Subtracting the smaller digit from the larger (91 − 86 = 15): ask \"Does 86 + 15 make 91?\""
+      ],
+      "wrapUp": "Ask \"How do you decide between taking away and counting up?\" Land: look at the numbers. Close together means count up. A small amount means take it away.",
+      "problems": [
+        {
+          "q": "91 - 4",
+          "a": "87",
+          "notes": "Look for: Take 4 away: 87. Ask: \"What did you do first?\" Model: numberline 91 -1 -3",
+          "responses": [
+            {
+              "say": "91 − 1 is 90, minus 3 more: 87.",
+              "tool": "numberline",
+              "type": "91 -1 -3",
+              "tip": "Take away."
+            },
+            {
+              "say": "87",
+              "tool": "numberline",
+              "type": "91 -4"
+            }
+          ]
+        },
+        {
+          "q": "91 - 86",
+          "a": "5",
+          "notes": "Look for: The numbers are close, so 5. Ask: \"How is this different from the last one?\" Model: numberline 86 >90 >91",
+          "responses": [
+            {
+              "say": "4 to 90, 1 to 91: 5.",
+              "tool": "numberline",
+              "type": "86 >90 >91",
+              "tip": "Count up."
+            },
+            {
+              "say": "15",
+              "tool": "text",
+              "type": "91 - 86 = 15 ?",
+              "tip": "Subtracted the smaller digit from the larger in each place. Ask: does 86 + 15 make 91?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "305 - 7",
+          "a": "298",
+          "notes": "Look for: Take 7 away: 298. Ask: \"Is this a count-up one?\" Model: numberline 305 -5 -2",
+          "responses": [
+            {
+              "say": "305 − 5 is 300, minus 2 more: 298.",
+              "tool": "numberline",
+              "type": "305 -5 -2",
+              "tip": "Take away."
+            },
+            {
+              "say": "298",
+              "tool": "numberline",
+              "type": "305 -7"
+            }
+          ]
+        },
+        {
+          "q": "305 - 296",
+          "a": "9",
+          "notes": "Look for: The numbers are very close: 9. Ask: \"How far apart are 296 and 305?\" Model: numberline 296 >300 >305",
+          "responses": [
+            {
+              "say": "4 to 300, 5 to 305: 9.",
+              "tool": "numberline",
+              "type": "296 >300 >305",
+              "tip": "Count up."
+            },
+            {
+              "say": "9",
+              "tool": "numberline",
+              "type": "296 +9"
+            }
+          ]
+        },
+        {
+          "q": "840 - 25",
+          "a": "815",
+          "notes": "Look for: Take away: 815. Ask: \"Close together or small amount?\" Model: numberline 840 -20 -5",
+          "responses": [
+            {
+              "say": "840 − 20 is 820, minus 5: 815.",
+              "tool": "numberline",
+              "type": "840 -20 -5"
+            }
+          ]
+        },
+        {
+          "q": "840 - 815",
+          "a": "25",
+          "notes": "Look for: Close together: 25. Ask: \"What do you notice about the last two?\" Model: numberline 815 >820 >840",
+          "responses": [
+            {
+              "say": "5 to 820, 20 to 840: 25.",
+              "tool": "numberline",
+              "type": "815 >820 >840"
+            }
+          ]
+        },
+        {
+          "q": "2003 - 1996",
+          "a": "7",
+          "notes": "Look for: Close together: 7. Ask: \"Which way is easier?\" Model: numberline 1996 >2000 >2003",
+          "responses": [
+            {
+              "say": "4 to 2000, 3 to 2003: 7.",
+              "tool": "numberline",
+              "type": "1996 >2000 >2003"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d09-take-too-much",
+      "title": "Take Too Much, Then Add Back",
+      "label": "Day 9",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Subtract a friendly number, then add back what you took too much: 640 − 198 is 640 − 200 + 2.",
+      "topic": "add",
+      "keywords": "friendly number, take too much, add back, compensate",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Last week we counted up. Today the number you subtract is just under a friendly number.",
+      "watchFor": [
+        "Taking away the extra twice (500 − 100 − 1 = 399): ask \"Did you take away too much or too little?\"",
+        "Adding back the wrong amount: ask \"How far is 198 from 200?\"",
+        "Using the algorithm with zeros: ask \"Is there a friendlier way to take away 198?\""
+      ],
+      "wrapUp": "Ask \"Why do we add some back?\" Land: we took away more than the problem asked for, so we give the extra back.",
+      "problems": [
+        {
+          "q": "500 - 100",
+          "a": "400",
+          "notes": "Look for: 400. Ask: \"Hold on to this.\" Model: numberline 500 -100",
+          "responses": [
+            {
+              "say": "500 minus 100 is 400.",
+              "tool": "numberline",
+              "type": "500 -100"
+            }
+          ]
+        },
+        {
+          "q": "500 - 99",
+          "a": "401",
+          "notes": "Look for: 400, then add back 1. Ask: \"How does the last one help?\" Model: numberline 500 -100 +1",
+          "responses": [
+            {
+              "say": "500 − 100 is 400, plus 1: 401.",
+              "tool": "numberline",
+              "type": "500 -100 +1",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "399",
+              "tool": "numberline",
+              "type": "500 -100 -1",
+              "tip": "Took off the extra again instead of adding it back. Ask: did you take away too much or too little?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "640 - 198",
+          "a": "442",
+          "notes": "Look for: 640 − 200, then add back 2. Ask: \"What's the friendly number?\" Model: numberline 640 -200 +2",
+          "responses": [
+            {
+              "say": "640 − 200 is 440, plus 2: 442.",
+              "tool": "numberline",
+              "type": "640 -200 +2",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "198 up to 200 is 2, up to 640 is 440: 442.",
+              "tool": "numberline",
+              "type": "198 >200 >640",
+              "tip": "Counting up. Also great."
+            }
+          ]
+        },
+        {
+          "q": "1250 - 498",
+          "a": "752",
+          "notes": "Look for: 1250 − 500, then add back 2. Ask: \"Same move, bigger numbers?\" Model: numberline 1250 -500 +2",
+          "responses": [
+            {
+              "say": "1250 − 500 is 750, plus 2: 752.",
+              "tool": "numberline",
+              "type": "1250 -500 +2"
+            },
+            {
+              "say": "752",
+              "tool": "slide",
+              "type": "1250 - 498 = 1252 - 500",
+              "tip": "Sliding both up 2. Great connection."
+            }
+          ]
+        },
+        {
+          "q": "3002 - 1999",
+          "a": "1003",
+          "notes": "Look for: 3002 − 2000, then add back 1. Ask: \"How does it work with thousands?\" Model: numberline 3002 -2000 +1",
+          "responses": [
+            {
+              "say": "3002 − 2000 is 1002, plus 1: 1003.",
+              "tool": "numberline",
+              "type": "3002 -2000 +1"
+            }
+          ]
+        },
+        {
+          "q": "4500 - 1997",
+          "a": "2503",
+          "notes": "Look for: 4500 − 2000, then add back 3. Ask: \"What's the friendly number?\" Model: numberline 4500 -2000 +3",
+          "responses": [
+            {
+              "say": "4500 − 2000 is 2500, plus 3: 2503.",
+              "tool": "numberline",
+              "type": "4500 -2000 +3"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d10-subtract-in-chunks",
+      "title": "Subtract in Chunks",
+      "label": "Day 10",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Take away a number in friendly chunks, hundreds first, then tens, then ones: 575 − 238 is 575 − 200 − 30 − 8.",
+      "topic": "add",
+      "keywords": "chunks, place value, hop back, subtract",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Counting up and taking too much both avoid regrouping. Today we hop back in chunks.",
+      "watchFor": [
+        "Subtracting the smaller digit from the larger in each place (575 − 238 = 343): ask \"Does 238 + 343 make 575?\"",
+        "Forgetting one of the chunks: ask \"Did you take away all of 238?\"",
+        "Subtracting the ones first and losing track: ask \"What chunk could you take first that's easy?\""
+      ],
+      "wrapUp": "Ask \"Which chunk did you take first?\" Land: take away a friendly chunk at a time and keep track of what's left.",
+      "problems": [
+        {
+          "q": "90 - 40",
+          "a": "50",
+          "notes": "Look for: 50. Ask: \"Hold on to this.\" Model: numberline 90 -40",
+          "responses": [
+            {
+              "say": "9 tens take 4 tens is 5 tens: 50.",
+              "tool": "numberline",
+              "type": "90 -40"
+            }
+          ]
+        },
+        {
+          "q": "90 - 43",
+          "a": "47",
+          "notes": "Look for: 50, then 3 less: 47. Ask: \"How does the last one help?\" Model: numberline 90 -40 -3",
+          "responses": [
+            {
+              "say": "90 − 40 is 50, minus 3: 47.",
+              "tool": "numberline",
+              "type": "90 -40 -3",
+              "tip": "The target strategy."
+            }
+          ]
+        },
+        {
+          "q": "575 - 200",
+          "a": "375",
+          "notes": "Look for: 375. Ask: \"What chunk is easy to take?\" Model: numberline 575 -200",
+          "responses": [
+            {
+              "say": "575 minus 200 is 375.",
+              "tool": "numberline",
+              "type": "575 -200"
+            }
+          ]
+        },
+        {
+          "q": "575 - 238",
+          "a": "337",
+          "notes": "Look for: 575 − 200 − 30 − 8. Ask: \"What chunks did you take?\" Model: numberline 575 -200 -30 -8",
+          "responses": [
+            {
+              "say": "575 − 200 is 375, − 30 is 345, − 8 is 337.",
+              "tool": "numberline",
+              "type": "575 -200 -30 -8",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "575 − 238 is 575 − 240 + 2.",
+              "tool": "numberline",
+              "type": "575 -240 +2",
+              "tip": "Take too much, add back."
+            },
+            {
+              "say": "343",
+              "tool": "text",
+              "type": "575 - 238 = 343 ?",
+              "tip": "Subtracted the smaller digit from the larger in each place. Ask: does 238 + 343 make 575?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "842 - 315",
+          "a": "527",
+          "notes": "Look for: 842 − 300 − 10 − 5. Ask: \"Does the same move work?\" Model: numberline 842 -300 -10 -5",
+          "responses": [
+            {
+              "say": "842 − 300 is 542, − 10 is 532, − 5 is 527.",
+              "tool": "numberline",
+              "type": "842 -300 -10 -5"
+            },
+            {
+              "say": "842 − 300 is 542, − 15 is 527.",
+              "tool": "numberline",
+              "type": "842 -300 -15"
+            }
+          ]
+        },
+        {
+          "q": "4750 - 1320",
+          "a": "3430",
+          "notes": "Look for: 4750 − 1000 − 300 − 20. Ask: \"Does it work with thousands?\" Model: numberline 4750 -1000 -300 -20",
+          "responses": [
+            {
+              "say": "4750 − 1000 − 300 − 20 = 3430.",
+              "tool": "numberline",
+              "type": "4750 -1000 -300 -20"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d11-hop-back-through-a-ten",
+      "title": "Hop Back Through a Friendly Number",
+      "label": "Day 11",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "When you take away, stop at a friendly number first: 503 − 28 is 503 − 3 to reach 500, then 25 more.",
+      "topic": "add",
+      "keywords": "hop back, friendly number, regroup, zeros",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Chunks took away place by place. Today we stop on a friendly number first.",
+      "watchFor": [
+        "Subtracting the smaller digit from the larger (62 − 18 = 56): ask \"Does 18 + 56 make 62?\"",
+        "Taking all of the number after landing on the friendly number: ask \"How much have you already taken?\"",
+        "Getting lost with the zeros in 503: ask \"What's the friendly number just below 503?\""
+      ],
+      "wrapUp": "Ask \"Where did you stop first?\" Land: take away just enough to land on a friendly number, then take away the rest.",
+      "problems": [
+        {
+          "q": "62 - 2",
+          "a": "60",
+          "notes": "Look for: 60. Ask: \"Hold on to this.\" Model: numberline 62 -2",
+          "responses": [
+            {
+              "say": "62 minus 2 is 60.",
+              "tool": "numberline",
+              "type": "62 -2"
+            }
+          ]
+        },
+        {
+          "q": "62 - 18",
+          "a": "44",
+          "notes": "Look for: Take 2 to reach 60, then 16 more: 44. Ask: \"How does the last one help?\" Model: numberline 62 -2 -16",
+          "responses": [
+            {
+              "say": "62 − 2 is 60, minus 16 more: 44.",
+              "tool": "numberline",
+              "type": "62 -2 -16",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "62 − 20 is 42, plus 2: 44.",
+              "tool": "numberline",
+              "type": "62 -20 +2",
+              "tip": "Take too much, add back."
+            },
+            {
+              "say": "56",
+              "tool": "text",
+              "type": "62 - 18 = 56 ?",
+              "tip": "Subtracted the smaller digit from the larger. Ask: does 18 + 56 make 62?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "503 - 3",
+          "a": "500",
+          "notes": "Look for: 500. Ask: \"What are we landing on?\" Model: numberline 503 -3",
+          "responses": [
+            {
+              "say": "503 minus 3 is 500.",
+              "tool": "numberline",
+              "type": "503 -3"
+            }
+          ]
+        },
+        {
+          "q": "503 - 28",
+          "a": "475",
+          "notes": "Look for: 503 − 3 to reach 500, then 25 more: 475. Ask: \"What's the friendly number?\" Model: numberline 503 -3 -25",
+          "responses": [
+            {
+              "say": "503 − 3 is 500, minus 25 is 475.",
+              "tool": "numberline",
+              "type": "503 -3 -25",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "28 up to 30, up to 503: 475.",
+              "tool": "numberline",
+              "type": "28 >30 >503",
+              "tip": "Counting up. Also great."
+            },
+            {
+              "say": "525",
+              "tool": "text",
+              "type": "503 - 28 = 525 ?",
+              "tip": "Regrouping slip with the zero. Ask: does 28 + 525 make 503?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1004 - 37",
+          "a": "967",
+          "notes": "Look for: 1004 − 4 to reach 1000, then 33 more: 967. Ask: \"Does it work across a thousand?\" Model: numberline 1004 -4 -33",
+          "responses": [
+            {
+              "say": "1004 − 4 is 1000, minus 33 is 967.",
+              "tool": "numberline",
+              "type": "1004 -4 -33"
+            }
+          ]
+        },
+        {
+          "q": "3002 - 145",
+          "a": "2857",
+          "notes": "Look for: 3002 − 2 to reach 3000, then 143 more: 2857. Ask: \"What's the friendly number?\" Model: numberline 3002 -2 -143",
+          "responses": [
+            {
+              "say": "3002 − 2 is 3000, minus 143 is 2857.",
+              "tool": "numberline",
+              "type": "3002 -2 -143"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d12-same-difference",
+      "title": "Same Difference",
+      "label": "Day 12",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "slide",
+      "strategy": "Add or subtract the same amount from both numbers and the difference stays the same. Slide until you subtract a friendly number: 72 − 39 is 73 − 40.",
+      "topic": "add",
+      "keywords": "same difference, constant difference, slide, distance",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Counting up showed that subtraction is a distance. Sliding both numbers keeps the distance the same.",
+      "watchFor": [
+        "Moving the numbers in opposite directions (72 − 39 = 71 − 40): ask \"Are they still the same distance apart?\"",
+        "Sliding the first number to a friendly number instead of the second: ask \"Which number would be easier to subtract?\"",
+        "Changing one number only (72 − 40 = 32 for 72 − 39): ask \"Did the distance stay the same?\""
+      ],
+      "wrapUp": "Ask \"Why does the answer stay the same when we slide both numbers?\" Land: subtraction is the distance between the numbers, and sliding both the same amount doesn't change the distance.",
+      "problems": [
+        {
+          "q": "70 - 40",
+          "a": "30",
+          "notes": "Look for: 30. Ask: \"How far apart are they?\" Model: numberline 40 >70",
+          "responses": [
+            {
+              "say": "40 to 70 is 30.",
+              "tool": "numberline",
+              "type": "40 >70"
+            }
+          ]
+        },
+        {
+          "q": "72 - 42",
+          "a": "30",
+          "notes": "Look for: 30 again. Ask: \"What changed? What didn't?\" Model: slide 70 - 40 = 72 - 42",
+          "responses": [
+            {
+              "say": "Both went up 2, so it's still 30.",
+              "tool": "slide",
+              "type": "70 - 40 = 72 - 42",
+              "tip": "Same distance."
+            },
+            {
+              "say": "30",
+              "tool": "numberline",
+              "type": "42 >72"
+            }
+          ]
+        },
+        {
+          "q": "72 - 39",
+          "a": "33",
+          "notes": "Look for: 73 − 40: slide both up 1. Ask: \"Can you slide this one to something friendlier?\" Model: slide 72 - 39 = 73 - 40",
+          "responses": [
+            {
+              "say": "Add 1 to both: 73 − 40 is 33.",
+              "tool": "slide",
+              "type": "72 - 39 = 73 - 40",
+              "tip": "The target strategy."
+            },
+            {
+              "say": "39 to 40 is 1, to 72 is 32: 33.",
+              "tool": "numberline",
+              "type": "39 >40 >72",
+              "tip": "Counting up. Also great."
+            },
+            {
+              "say": "31",
+              "tool": "text",
+              "type": "72 - 39 = 71 - 40 = 31 ?",
+              "tip": "Moved the numbers in opposite directions. Ask: are they still the same distance apart?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "95 - 58",
+          "a": "37",
+          "notes": "Look for: 97 − 60. Ask: \"What does 58 need to be friendly?\" Model: slide 95 - 58 = 97 - 60",
+          "responses": [
+            {
+              "say": "Add 2 to both: 97 − 60 is 37.",
+              "tool": "slide",
+              "type": "95 - 58 = 97 - 60"
+            },
+            {
+              "say": "58 to 60 is 2, to 95 is 35: 37.",
+              "tool": "numberline",
+              "type": "58 >60 >95"
+            }
+          ]
+        },
+        {
+          "q": "403 - 198",
+          "a": "205",
+          "notes": "Look for: 405 − 200. Ask: \"Does it work with hundreds?\" Model: slide 403 - 198 = 405 - 200",
+          "responses": [
+            {
+              "say": "Add 2 to both: 405 − 200 is 205.",
+              "tool": "slide",
+              "type": "403 - 198 = 405 - 200"
+            },
+            {
+              "say": "205",
+              "tool": "numberline",
+              "type": "403 -200 +2",
+              "tip": "Take too much, add back. Also great."
+            }
+          ]
+        },
+        {
+          "q": "900 - 596",
+          "a": "304",
+          "notes": "Look for: 904 − 600. Ask: \"What does 596 need?\" Model: slide 900 - 596 = 904 - 600",
+          "responses": [
+            {
+              "say": "Add 4 to both: 904 − 600 is 304.",
+              "tool": "slide",
+              "type": "900 - 596 = 904 - 600"
+            },
+            {
+              "say": "596 to 600 is 4, to 900 is 300: 304.",
+              "tool": "numberline",
+              "type": "596 >600 >900"
+            }
+          ]
+        },
+        {
+          "q": "2003 - 1996",
+          "a": "7",
+          "notes": "Look for: 2007 − 2000, or count up: 7. Ask: \"Which way is easier?\" Model: slide 2003 - 1996 = 2007 - 2000",
+          "responses": [
+            {
+              "say": "Add 4 to both: 2007 − 2000 is 7.",
+              "tool": "slide",
+              "type": "2003 - 1996 = 2007 - 2000"
+            },
+            {
+              "say": "1996 to 2000 is 4, to 2003 is 3: 7.",
+              "tool": "numberline",
+              "type": "1996 >2000 >2003"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d13-slide-or-count-up",
+      "title": "Slide or Count Up?",
+      "label": "Day 13",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "slide",
+      "strategy": "Sliding and counting up both use the distance between the numbers. Choose the one that is friendlier for the numbers in front of you.",
+      "topic": "add",
+      "keywords": "slide, count up, same difference, distance, choose",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Same Difference slid both numbers. Today we choose between sliding and counting up.",
+      "watchFor": [
+        "Sliding when the numbers are already close (83 − 79): ask \"Could you just count up?\"",
+        "Moving the numbers different amounts: ask \"Did you move both by the same amount?\"",
+        "Subtracting digit by digit when there's a friendlier route: ask \"Is there a friendly number nearby?\""
+      ],
+      "wrapUp": "Ask \"How do you choose between sliding and counting up?\" Land: they both keep the distance. Close together means count up. A number just under a friendly number means slide.",
+      "problems": [
+        {
+          "q": "83 - 79",
+          "a": "4",
+          "notes": "Look for: 4: count up. Ask: \"How far apart are they?\" Model: numberline 79 >83",
+          "responses": [
+            {
+              "say": "79 to 83 is 4.",
+              "tool": "numberline",
+              "type": "79 >83"
+            }
+          ]
+        },
+        {
+          "q": "83 - 48",
+          "a": "35",
+          "notes": "Look for: Slide to 85 − 50, or count up through 50. Ask: \"Which is easier?\" Model: slide 83 - 48 = 85 - 50",
+          "responses": [
+            {
+              "say": "Add 2 to both: 85 − 50 is 35.",
+              "tool": "slide",
+              "type": "83 - 48 = 85 - 50",
+              "tip": "Sliding."
+            },
+            {
+              "say": "48 to 50 is 2, to 83 is 33: 35.",
+              "tool": "numberline",
+              "type": "48 >50 >83",
+              "tip": "Counting up."
+            }
+          ]
+        },
+        {
+          "q": "504 - 497",
+          "a": "7",
+          "notes": "Look for: Count up: 7. Ask: \"Close together or far apart?\" Model: numberline 497 >500 >504",
+          "responses": [
+            {
+              "say": "497 to 500 is 3, to 504 is 4: 7.",
+              "tool": "numberline",
+              "type": "497 >500 >504"
+            },
+            {
+              "say": "Add 3 to both: 507 − 500 is 7.",
+              "tool": "slide",
+              "type": "504 - 497 = 507 - 500"
+            }
+          ]
+        },
+        {
+          "q": "504 - 297",
+          "a": "207",
+          "notes": "Look for: Slide to 507 − 300: 207. Ask: \"Are these close together?\" Model: slide 504 - 297 = 507 - 300",
+          "responses": [
+            {
+              "say": "Add 3 to both: 507 − 300 is 207.",
+              "tool": "slide",
+              "type": "504 - 297 = 507 - 300"
+            },
+            {
+              "say": "297 to 300 is 3, to 504 is 204: 207.",
+              "tool": "numberline",
+              "type": "297 >300 >504"
+            },
+            {
+              "say": "307",
+              "tool": "text",
+              "type": "504 - 297 = 307 ?",
+              "tip": "Regrouping slip. Ask: does 297 + 307 make 504?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1000 - 487",
+          "a": "513",
+          "notes": "Look for: Slide to 1013 − 500, or count up: 513. Ask: \"What does 487 need?\" Model: slide 1000 - 487 = 1013 - 500",
+          "responses": [
+            {
+              "say": "Add 13 to both: 1013 − 500 is 513.",
+              "tool": "slide",
+              "type": "1000 - 487 = 1013 - 500"
+            },
+            {
+              "say": "487 to 500 is 13, to 1000 is 500: 513.",
+              "tool": "numberline",
+              "type": "487 >500 >1000"
+            }
+          ]
+        },
+        {
+          "q": "3000 - 1998",
+          "a": "1002",
+          "notes": "Look for: 3002 − 2000: 1002. Ask: \"What does 1998 need?\" Model: slide 3000 - 1998 = 3002 - 2000",
+          "responses": [
+            {
+              "say": "Add 2 to both: 3002 − 2000 is 1002.",
+              "tool": "slide",
+              "type": "3000 - 1998 = 3002 - 2000"
+            }
+          ]
+        },
+        {
+          "q": "6004 - 5995",
+          "a": "9",
+          "notes": "Look for: Count up: 9. Ask: \"Slide or count up?\" Model: numberline 5995 >6000 >6004",
+          "responses": [
+            {
+              "say": "5995 to 6000 is 5, to 6004 is 4: 9.",
+              "tool": "numberline",
+              "type": "5995 >6000 >6004"
+            },
+            {
+              "say": "Add 5 to both: 6009 − 6000 is 9.",
+              "tool": "slide",
+              "type": "6004 - 5995 = 6009 - 6000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d14-choose-a-strategy-adding",
+      "title": "Choose a Strategy: Adding and Subtracting",
+      "label": "Day 14",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Look at the numbers first, then choose a strategy: jump, split, give and take, take too much, count up or slide.",
+      "topic": "add",
+      "keywords": "choose a strategy, friendly number, flexible, check",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "This week we choose from everything we have used.",
+      "watchFor": [
+        "Using the algorithm every time without looking at the numbers: ask \"Is there a friendlier way?\"",
+        "Picking a strategy that doesn't fit the numbers: ask \"Which number is close to a friendly number?\"",
+        "Making an error with a strategy they know: ask \"How can you check?\""
+      ],
+      "wrapUp": "Ask \"Which problem made you stop and think?\" Land: look at the numbers first. There is usually more than one good strategy.",
+      "problems": [
+        {
+          "q": "76 + 49",
+          "a": "125",
+          "notes": "Look for: 76 + 50, take back 1; or give 1 to 49: 75 + 50. Ask: \"What stands out about 49?\" Model: givetake 76 + 49 = 75 + 50",
+          "responses": [
+            {
+              "say": "Give 1 to 49: 75 + 50 is 125.",
+              "tool": "givetake",
+              "type": "76 + 49 = 75 + 50"
+            },
+            {
+              "say": "76 + 50 is 126, minus 1: 125.",
+              "tool": "numberline",
+              "type": "76 +50 -1"
+            }
+          ]
+        },
+        {
+          "q": "125 - 49",
+          "a": "76",
+          "notes": "Look for: 125 − 50 + 1: 76. Ask: \"How is this like the last problem?\" Model: numberline 125 -50 +1",
+          "responses": [
+            {
+              "say": "125 − 50 is 75, plus 1: 76.",
+              "tool": "numberline",
+              "type": "125 -50 +1"
+            },
+            {
+              "say": "49 to 50 is 1, to 125 is 75: 76.",
+              "tool": "numberline",
+              "type": "49 >50 >125"
+            },
+            {
+              "say": "124",
+              "tool": "text",
+              "type": "125 - 49 = 124 ?",
+              "tip": "Subtracted 1 instead of 49. Ask: does 49 + 124 make 125?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "402 - 396",
+          "a": "6",
+          "notes": "Look for: The numbers are close: 6. Ask: \"What did you notice about these two?\" Model: numberline 396 >400 >402",
+          "responses": [
+            {
+              "say": "396 to 400 is 4, to 402 is 2: 6.",
+              "tool": "numberline",
+              "type": "396 >400 >402"
+            },
+            {
+              "say": "Add 4 to both: 406 − 400 is 6.",
+              "tool": "slide",
+              "type": "402 - 396 = 406 - 400"
+            }
+          ]
+        },
+        {
+          "q": "402 - 98",
+          "a": "304",
+          "notes": "Look for: Take too much: 402 − 100 + 2. Ask: \"What's the friendly number?\" Model: numberline 402 -100 +2",
+          "responses": [
+            {
+              "say": "402 − 100 is 302, plus 2: 304.",
+              "tool": "numberline",
+              "type": "402 -100 +2"
+            },
+            {
+              "say": "Add 2 to both: 404 − 100 is 304.",
+              "tool": "slide",
+              "type": "402 - 98 = 404 - 100"
+            }
+          ]
+        },
+        {
+          "q": "1998 + 2475",
+          "a": "4473",
+          "notes": "Look for: Give 2: 2000 + 2473. Ask: \"What stands out?\" Model: givetake 1998 + 2475 = 2000 + 2473",
+          "responses": [
+            {
+              "say": "2000 + 2473 is 4473.",
+              "tool": "givetake",
+              "type": "1998 + 2475 = 2000 + 2473"
+            },
+            {
+              "say": "1998 + 2475 is 2000 + 2475 − 2.",
+              "tool": "numberline",
+              "type": "2475 +2000 -2"
+            }
+          ]
+        },
+        {
+          "q": "6000 - 2450",
+          "a": "3550",
+          "notes": "Look for: Count up: 2450 to 3000 is 550, to 6000 is 3000 more: 3550. Ask: \"Which friendly numbers did you use?\" Model: numberline 2450 >3000 >6000",
+          "responses": [
+            {
+              "say": "2450 to 3000 is 550, to 6000 is 3000: 3550.",
+              "tool": "numberline",
+              "type": "2450 >3000 >6000"
+            },
+            {
+              "say": "6000 − 2000 is 4000, minus 450: 3550.",
+              "tool": "numberline",
+              "type": "6000 -2000 -450"
+            }
+          ]
+        },
+        {
+          "q": "3456 + 2678",
+          "a": "6134",
+          "notes": "Look for: Split by place value: 5000, 1000, 120, 14. Ask: \"Is there a friendlier way?\" Model: split 3456 + 2678",
+          "responses": [
+            {
+              "say": "5000 + 1000 + 120 + 14 = 6134.",
+              "tool": "split",
+              "type": "3456 + 2678"
+            },
+            {
+              "say": "3456 + 2678 is 3456 + 2700 − 22.",
+              "tool": "numberline",
+              "type": "3456 +2700 -22"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "g5-w03-d15-choose-a-strategy-subtracting",
+      "title": "Choose a Strategy: Subtracting",
+      "label": "Day 15",
+      "group": "Grade 5 · Week 3 · Adding and Subtracting Whole Numbers",
+      "tool": "numberline",
+      "strategy": "Subtraction has many routes. Look at the numbers, then choose: count up, take too much, slide or chunk.",
+      "topic": "add",
+      "keywords": "choose a strategy, count up, take too much, slide, chunks",
+      "curriculum": [
+        "B2.1",
+        "B2.4"
+      ],
+      "connection": "Last time we chose between adding and subtracting strategies. Today every problem is subtraction.",
+      "watchFor": [
+        "Defaulting to the algorithm without looking at the numbers: ask \"Is there a friendlier way?\"",
+        "Choosing a strategy that makes the problem harder: ask \"Is there a number close to a friendly number?\"",
+        "Forgetting to check: ask \"How can you check using addition?\""
+      ],
+      "wrapUp": "Ask \"Which subtraction was easiest? Which strategy did you use?\" Land: the numbers tell you which strategy to choose. Always check by adding up.",
+      "problems": [
+        {
+          "q": "91 - 59",
+          "a": "32",
+          "notes": "Look for: Count up, take too much, or slide. Ask: \"What stands out?\" Model: slide 91 - 59 = 92 - 60",
+          "responses": [
+            {
+              "say": "Add 1 to both: 92 − 60 is 32.",
+              "tool": "slide",
+              "type": "91 - 59 = 92 - 60"
+            },
+            {
+              "say": "59 to 60 is 1, to 91 is 31: 32.",
+              "tool": "numberline",
+              "type": "59 >60 >91"
+            },
+            {
+              "say": "91 − 60 is 31, plus 1: 32.",
+              "tool": "numberline",
+              "type": "91 -60 +1"
+            }
+          ]
+        },
+        {
+          "q": "600 - 598",
+          "a": "2",
+          "notes": "Look for: Very close: 2. Ask: \"Close together or far apart?\" Model: numberline 598 >600",
+          "responses": [
+            {
+              "say": "598 to 600 is 2.",
+              "tool": "numberline",
+              "type": "598 >600"
+            },
+            {
+              "say": "598",
+              "tool": "text",
+              "type": "600 - 598 = 598 ?",
+              "tip": "Took the wrong number as the answer. Ask: is it close or far apart?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "600 - 298",
+          "a": "302",
+          "notes": "Look for: 600 − 300 + 2: 302. Ask: \"How is this different from the last one?\" Model: numberline 600 -300 +2",
+          "responses": [
+            {
+              "say": "600 − 300 is 300, plus 2: 302.",
+              "tool": "numberline",
+              "type": "600 -300 +2"
+            },
+            {
+              "say": "Add 2 to both: 602 − 300 is 302.",
+              "tool": "slide",
+              "type": "600 - 298 = 602 - 300"
+            },
+            {
+              "say": "298 to 300 is 2, to 600 is 300: 302.",
+              "tool": "numberline",
+              "type": "298 >300 >600"
+            }
+          ]
+        },
+        {
+          "q": "840 - 395",
+          "a": "445",
+          "notes": "Look for: Slide 5: 845 − 400. Ask: \"What does 395 need?\" Model: slide 840 - 395 = 845 - 400",
+          "responses": [
+            {
+              "say": "Add 5 to both: 845 − 400 is 445.",
+              "tool": "slide",
+              "type": "840 - 395 = 845 - 400"
+            },
+            {
+              "say": "395 to 400 is 5, to 840 is 440: 445.",
+              "tool": "numberline",
+              "type": "395 >400 >840"
+            }
+          ]
+        },
+        {
+          "q": "2000 - 1375",
+          "a": "625",
+          "notes": "Look for: Count up: 25 to 1400, 600 to 2000: 625. Ask: \"What's the first friendly number?\" Model: numberline 1375 >1400 >2000",
+          "responses": [
+            {
+              "say": "25 to 1400, 600 to 2000: 625.",
+              "tool": "numberline",
+              "type": "1375 >1400 >2000"
+            },
+            {
+              "say": "2000 − 1000 is 1000, minus 375: 625.",
+              "tool": "numberline",
+              "type": "2000 -1000 -375"
+            }
+          ]
+        },
+        {
+          "q": "10004 - 9998",
+          "a": "6",
+          "notes": "Look for: Close together: 6. Ask: \"Does the same move work with bigger numbers?\" Model: numberline 9998 >10000 >10004",
+          "responses": [
+            {
+              "say": "9998 to 10 000 is 2, to 10 004 is 4: 6.",
+              "tool": "numberline",
+              "type": "9998 >10000 >10004"
+            }
+          ]
+        },
+        {
+          "q": "12000 - 3998",
+          "a": "8002",
+          "notes": "Look for: Slide 2: 12002 − 4000: 8002. Ask: \"What does 3998 need?\" Model: slide 12000 - 3998 = 12002 - 4000",
+          "responses": [
+            {
+              "say": "Add 2 to both: 12 002 − 4000 is 8002.",
+              "tool": "slide",
+              "type": "12000 - 3998 = 12002 - 4000"
+            }
+          ],
+          "optional": true
+        }
+      ]
+    }
+  ]
+}
