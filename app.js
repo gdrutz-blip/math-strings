@@ -743,12 +743,12 @@ Rules:
     grades: ['4', '5', '6'],
     // six weeks, three strings a week; run two or three of them
     paths: {
-      '4': [['g4-w01-d1-make-the-next-ten', 'g4-w01-d2-split-by-place-value', 'g4-w01-d3-over-the-hundred'],
-        ['g4-w01-d4-add-a-friendly-number', 'g4-bank-add-01-give-and-take', 'g4-w01-d5-where-does-the-new-ten-go'],
-        ['g4-bank-sub-03-back-to-a-ten', 'g4-bank-sub-04-up-to-a-hundred', 'g4-bank-sub-01-adding-up-to-subtract'],
-        ['g4-bank-sub-05-take-too-much', 'g4-bank-sub-02-same-difference', 'g4-bank-sub-06-take-away-or-add-up'],
-        ['g4-bank-sub-07-near-a-thousand', 'g4-bank-add-02-adding-four-digit-numbers', 'g4-bank-sub-08-zeros-in-the-way'],
-        ['g4-bank-dec-01-tenths-make-a-whole', 'g4-bank-dec-02-subtracting-tenths', 'g4-bank-add-03-choosing-a-strategy']],
+      '4': [['g4-w01-d1-make-the-next-ten', 'g4-w01-d2-split-by-place-value', 'g4-w01-d4-add-a-friendly-number'],
+        ['g4-w01-d3-over-the-hundred', 'g4-bank-add-01-give-and-take', 'g4-w03-d01-friendly-pairs'],
+        ['g4-bank-sub-01-adding-up-to-subtract', 'g4-bank-sub-04-up-to-a-hundred', 'g4-bank-sub-06-take-away-or-add-up'],
+        ['g4-bank-sub-05-take-too-much', 'g4-w03-d02-subtract-in-chunks', 'g4-bank-sub-03-back-to-a-ten'],
+        ['g4-bank-sub-02-same-difference', 'g4-bank-sub-09-shift-both-numbers', 'g4-w03-d03-slide-or-count-up'],
+        ['g4-w03-d04-choose-a-strategy-subtracting', 'g4-bank-add-03-choosing-a-strategy', 'g4-bank-dec-01-tenths-make-a-whole']],
       '5': [['g5-w03-d01-make-the-next-hundred', 'g5-w03-d02-split-by-place-value', 'g5-w03-d03-add-a-friendly-number'],
         ['g5-w03-d04-give-and-take', 'g5-w03-d05-over-the-thousand', 'g5-w03-d06-friendly-pairs'],
         ['g5-bank-sub-01-add-up-to-subtract', 'g5-w03-d07-up-to-a-hundred-or-thousand', 'g5-w03-d08-take-away-or-add-up'],
@@ -1860,7 +1860,8 @@ Rules:
     if (type === 'givetake' && /^\S+\s*\+\s*\S+$/.test(qx)) input = qx + ' = ';
     if (type === 'halve' && /^\d+\s*x\s*\d+$/i.test(qx)) input = qx + ' = ';
     if (type === 'column' && /\d\s*[+\-x×*−]\s*\d/.test(q)) input = qx;
-    // Split starts blank, like the number line: filling in the problem drew the whole answer before a student spoke
+    // Split opens with the problem already typed: it is an addition, and the students' thinking is how it is split
+    if (type === 'split' && /^[\d.]+(\s*\+\s*[\d.]+)+$/.test(qx)) input = qx;
     if (type === 'estimate' && /^[\d.]+\s*[+\-]\s*[\d.]+/.test(qx)) input = qx;
     // tiles only when negatives are involved; 47 positive tiles for 38 + 9 is no help
     if (type === 'tiles' && /^-?\d+\s*[+\-x]\s*\(?-?\d+\)?$/.test(qx) && /(^-\d)|([+\-x(]\s*-\d)/.test(qx)) input = qx;
