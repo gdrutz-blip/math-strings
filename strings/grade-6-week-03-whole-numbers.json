@@ -36,7 +36,7 @@
         {
           "q": "4700 + 300",
           "a": "5000",
-          "notes": "Look for: 5000. Ask: \"How does the last one help?\" Model: numberline 4700 +300",
+          "notes": "Look for: a quick answer, 5000. Ask: \"How does the last one help?\" Model: numberline 4700 +300",
           "responses": [
             {
               "say": "4700 and 300 more is 5000.",
@@ -275,7 +275,7 @@
         {
           "q": "2500 + 1000",
           "a": "3500",
-          "notes": "Look for: 3500. Ask: \"Hold on to this.\" Model: numberline 2500 +1000",
+          "notes": "Look for: a quick answer, 3500. Ask: \"Hold on to this.\" Model: numberline 2500 +1000",
           "responses": [
             {
               "say": "2500 and 1000 more is 3500.",
@@ -418,7 +418,7 @@
         {
           "q": "3998 + 2350",
           "a": "6348",
-          "notes": "Look for: Give 2 to the 3998, take 2 from the 2350: 4000 + 2348. Ask: \"How does the last one help?\" Model: givetake 3998 + 2350 = 4000 + 2348",
+          "notes": "Look for: giving 2 to the 3998, take 2 from the 2350: 4000 + 2348. Ask: \"How does the last one help?\" Model: givetake 3998 + 2350 = 4000 + 2348",
           "responses": [
             {
               "say": "Give 2 to 3998 to make 4000. Take 2 off 2350: 4000 + 2348 = 6348.",
@@ -444,7 +444,7 @@
         {
           "q": "5997 + 2486",
           "a": "8483",
-          "notes": "Look for: Give 3: 6000 + 2483. Ask: \"What do you give? What do you take?\" Model: givetake 5997 + 2486 = 6000 + 2483",
+          "notes": "Look for: giving 3: 6000 + 2483. Ask: \"What do you give? What do you take?\" Model: givetake 5997 + 2486 = 6000 + 2483",
           "responses": [
             {
               "say": "Give 3 to make 6000. Take 3 off: 6000 + 2483 = 8483.",
@@ -461,7 +461,7 @@
         {
           "q": "19995 + 4380",
           "a": "24375",
-          "notes": "Look for: Give 5: 20 000 + 4375. Ask: \"How much does 19 995 need?\" Model: givetake 19995 + 4380 = 20000 + 4375",
+          "notes": "Look for: giving 5: 20 000 + 4375. Ask: \"How much does 19 995 need?\" Model: givetake 19995 + 4380 = 20000 + 4375",
           "responses": [
             {
               "say": "20 000 + 4375 is 24 375.",
@@ -478,7 +478,7 @@
         {
           "q": "29996 + 15409",
           "a": "45405",
-          "notes": "Look for: Give 4: 30 000 + 15 405. Ask: \"Does it work with ten thousands?\" Model: givetake 29996 + 15409 = 30000 + 15405",
+          "notes": "Look for: giving 4: 30 000 + 15 405. Ask: \"Does it work with ten thousands?\" Model: givetake 29996 + 15409 = 30000 + 15405",
           "responses": [
             {
               "say": "30 000 + 15 405 is 45 405.",
@@ -490,7 +490,7 @@
         {
           "q": "48998 + 36275",
           "a": "85273",
-          "notes": "Look for: Give 2: 49 000 + 36 273. Ask: \"Which number is closer to a friendly number?\" Model: givetake 48998 + 36275 = 49000 + 36273",
+          "notes": "Look for: giving 2: 49 000 + 36 273. Ask: \"Which number is closer to a friendly number?\" Model: givetake 48998 + 36275 = 49000 + 36273",
           "responses": [
             {
               "say": "49 000 + 36 273 is 85 273.",
@@ -531,7 +531,7 @@
         {
           "q": "9900 + 100",
           "a": "10000",
-          "notes": "Look for: 10 000. Ask: \"Hold on to this.\" Model: numberline 9900 +100",
+          "notes": "Look for: a quick answer, 10 000. Ask: \"Hold on to this.\" Model: numberline 9900 +100",
           "responses": [
             {
               "say": "9900 + 100 is 10 000.",
@@ -652,7 +652,7 @@
         {
           "q": "250 + 750",
           "a": "1000",
-          "notes": "Look for: 1000. Ask: \"Hold on to this.\" Model: numberline 250 +750",
+          "notes": "Look for: a quick answer, 1000. Ask: \"Hold on to this.\" Model: numberline 250 +750",
           "responses": [
             {
               "say": "250 + 750 is 1000.",
@@ -767,7 +767,7 @@
         {
           "q": "10000 - 6500",
           "a": "3500",
-          "notes": "Look for: 3500. Ask: \"How far from 6500 to 10 000?\" Model: numberline 6500 >7000 >10000",
+          "notes": "Look for: a quick answer, 3500. Ask: \"How far from 6500 to 10 000?\" Model: numberline 6500 >7000 >10000",
           "responses": [
             {
               "say": "500 to 7000, 3000 to 10 000: 3500.",
@@ -888,7 +888,7 @@
         {
           "q": "4003 - 8",
           "a": "3995",
-          "notes": "Look for: Take 8 away: 3995. Ask: \"What did you do first?\" Model: numberline 4003 -3 -5",
+          "notes": "Look for: taking 8 away: 3995. Ask: \"What did you do first?\" Model: numberline 4003 -3 -5",
           "responses": [
             {
               "say": "4003 − 3 is 4000, minus 5 more: 3995.",
@@ -906,7 +906,7 @@
         {
           "q": "4003 - 3996",
           "a": "7",
-          "notes": "Look for: The numbers are close, so 7. Ask: \"How is this different from the last one?\" Model: numberline 3996 >4000 >4003",
+          "notes": "Look for: the numbers are close, so 7. Ask: \"How is this different from the last one?\" Model: numberline 3996 >4000 >4003",
           "responses": [
             {
               "say": "4 to 4000, 3 to 4003: 7.",
@@ -926,7 +926,7 @@
         {
           "q": "12000 - 25",
           "a": "11975",
-          "notes": "Look for: Take 25 away: 11 975. Ask: \"Is this a count-up one?\" Model: numberline 12000 -25",
+          "notes": "Look for: taking 25 away: 11 975. Ask: \"Is this a count-up one?\" Model: numberline 12000 -25",
           "responses": [
             {
               "say": "12 000 minus 25 is 11 975.",
@@ -938,7 +938,7 @@
         {
           "q": "12000 - 11975",
           "a": "25",
-          "notes": "Look for: Close together: 25. Ask: \"What do you notice about the last two?\" Model: numberline 11975 >12000",
+          "notes": "Look for: close together, so counting up: 25. Ask: \"What do you notice about the last two?\" Model: numberline 11975 >12000",
           "responses": [
             {
               "say": "11 975 up 25 is 12 000.",
@@ -950,7 +950,7 @@
         {
           "q": "6850 - 120",
           "a": "6730",
-          "notes": "Look for: Take away: 6730. Ask: \"Close together or small amount?\" Model: numberline 6850 -100 -20",
+          "notes": "Look for: taking away: 6730. Ask: \"Close together or small amount?\" Model: numberline 6850 -100 -20",
           "responses": [
             {
               "say": "6850 − 100 is 6750, minus 20: 6730.",
@@ -962,7 +962,7 @@
         {
           "q": "6850 - 6790",
           "a": "60",
-          "notes": "Look for: Close together: 60. Ask: \"What do you notice about the last two?\" Model: numberline 6790 >6800 >6850",
+          "notes": "Look for: close together, so counting up: 60. Ask: \"What do you notice about the last two?\" Model: numberline 6790 >6800 >6850",
           "responses": [
             {
               "say": "10 to 6800, 50 to 6850: 60.",
@@ -974,7 +974,7 @@
         {
           "q": "50004 - 49997",
           "a": "7",
-          "notes": "Look for: Close together: 7. Ask: \"Which way is easier?\" Model: numberline 49997 >50000 >50004",
+          "notes": "Look for: close together, so counting up: 7. Ask: \"Which way is easier?\" Model: numberline 49997 >50000 >50004",
           "responses": [
             {
               "say": "3 to 50 000, 4 to 50 004: 7.",
@@ -1010,7 +1010,7 @@
         {
           "q": "5000 - 1000",
           "a": "4000",
-          "notes": "Look for: 4000. Ask: \"Hold on to this.\" Model: numberline 5000 -1000",
+          "notes": "Look for: a quick answer, 4000. Ask: \"Hold on to this.\" Model: numberline 5000 -1000",
           "responses": [
             {
               "say": "5000 minus 1000 is 4000.",
@@ -1127,7 +1127,7 @@
         {
           "q": "900 - 400",
           "a": "500",
-          "notes": "Look for: 500. Ask: \"Hold on to this.\" Model: numberline 900 -400",
+          "notes": "Look for: a quick answer, 500. Ask: \"Hold on to this.\" Model: numberline 900 -400",
           "responses": [
             {
               "say": "9 hundreds take 4 hundreds is 5 hundreds: 500.",
@@ -1152,7 +1152,7 @@
         {
           "q": "8750 - 3000",
           "a": "5750",
-          "notes": "Look for: 5750. Ask: \"What chunk is easy to take?\" Model: numberline 8750 -3000",
+          "notes": "Look for: a quick answer, 5750. Ask: \"What chunk is easy to take?\" Model: numberline 8750 -3000",
           "responses": [
             {
               "say": "8750 minus 3000 is 5750.",
@@ -1239,7 +1239,7 @@
         {
           "q": "8005 - 5",
           "a": "8000",
-          "notes": "Look for: 8000. Ask: \"Hold on to this.\" Model: numberline 8005 -5",
+          "notes": "Look for: a quick answer, 8000. Ask: \"Hold on to this.\" Model: numberline 8005 -5",
           "responses": [
             {
               "say": "8005 minus 5 is 8000.",
@@ -1251,7 +1251,7 @@
         {
           "q": "8005 - 38",
           "a": "7967",
-          "notes": "Look for: Take 5 to reach 8000, then 33 more: 7967. Ask: \"How does the last one help?\" Model: numberline 8005 -5 -33",
+          "notes": "Look for: taking 5 to reach 8000, then 33 more: 7967. Ask: \"How does the last one help?\" Model: numberline 8005 -5 -33",
           "responses": [
             {
               "say": "8005 − 5 is 8000, minus 33 more: 7967.",
@@ -1277,7 +1277,7 @@
         {
           "q": "3002 - 2",
           "a": "3000",
-          "notes": "Look for: 3000. Ask: \"What are we landing on?\" Model: numberline 3002 -2",
+          "notes": "Look for: a quick answer, 3000. Ask: \"What are we landing on?\" Model: numberline 3002 -2",
           "responses": [
             {
               "say": "3002 minus 2 is 3000.",
@@ -1356,7 +1356,7 @@
         {
           "q": "700 - 400",
           "a": "300",
-          "notes": "Look for: 300. Ask: \"How far apart are they?\" Model: numberline 400 >700",
+          "notes": "Look for: a quick answer, 300. Ask: \"How far apart are they?\" Model: numberline 400 >700",
           "responses": [
             {
               "say": "400 to 700 is 300.",
@@ -1500,7 +1500,7 @@
         {
           "q": "4003 - 3998",
           "a": "5",
-          "notes": "Look for: 5: count up. Ask: \"How far apart are they?\" Model: numberline 3998 >4003",
+          "notes": "Look for: counting up: 5. Ask: \"How far apart are they?\" Model: numberline 3998 >4003",
           "responses": [
             {
               "say": "3998 to 4003 is 5.",
@@ -1512,7 +1512,7 @@
         {
           "q": "4003 - 2998",
           "a": "1005",
-          "notes": "Look for: Slide to 4005 − 3000: 1005. Ask: \"Are these close together?\" Model: slide 4003 - 2998 = 4005 - 3000",
+          "notes": "Look for: sliding both to 4005 − 3000: 1005. Ask: \"Are these close together?\" Model: slide 4003 - 2998 = 4005 - 3000",
           "responses": [
             {
               "say": "Add 2 to both: 4005 − 3000 is 1005.",
@@ -1531,7 +1531,7 @@
         {
           "q": "9000 - 8996",
           "a": "4",
-          "notes": "Look for: Count up: 4. Ask: \"Close together or far apart?\" Model: numberline 8996 >9000",
+          "notes": "Look for: counting up: 4. Ask: \"Close together or far apart?\" Model: numberline 8996 >9000",
           "responses": [
             {
               "say": "8996 to 9000 is 4.",
@@ -1548,7 +1548,7 @@
         {
           "q": "9000 - 5996",
           "a": "3004",
-          "notes": "Look for: Slide to 9004 − 6000: 3004. Ask: \"Why slide here?\" Model: slide 9000 - 5996 = 9004 - 6000",
+          "notes": "Look for: sliding both to 9004 − 6000: 3004. Ask: \"Why slide here?\" Model: slide 9000 - 5996 = 9004 - 6000",
           "responses": [
             {
               "say": "Add 4 to both: 9004 − 6000 is 3004.",
@@ -1572,7 +1572,7 @@
         {
           "q": "25000 - 18750",
           "a": "6250",
-          "notes": "Look for: Slide to 25 250 − 19 000, or count up: 6250. Ask: \"What does 18 750 need?\" Model: slide 25000 - 18750 = 25250 - 19000",
+          "notes": "Look for: sliding both to 25 250 − 19 000, or count up: 6250. Ask: \"What does 18 750 need?\" Model: slide 25000 - 18750 = 25250 - 19000",
           "responses": [
             {
               "say": "Add 250 to both: 25 250 − 19 000 is 6250.",
@@ -1589,7 +1589,7 @@
         {
           "q": "100000 - 99995",
           "a": "5",
-          "notes": "Look for: Count up: 5. Ask: \"Slide or count up?\" Model: numberline 99995 >100000",
+          "notes": "Look for: counting up: 5. Ask: \"Slide or count up?\" Model: numberline 99995 >100000",
           "responses": [
             {
               "say": "99 995 to 100 000 is 5.",
@@ -1630,7 +1630,7 @@
         {
           "q": "598 + 276",
           "a": "874",
-          "notes": "Look for: Give 2: 600 + 274. Ask: \"What stands out about 598?\" Model: givetake 598 + 276 = 600 + 274",
+          "notes": "Look for: giving 2: 600 + 274. Ask: \"What stands out about 598?\" Model: givetake 598 + 276 = 600 + 274",
           "responses": [
             {
               "say": "Give 2 to 598: 600 + 274 is 874.",
@@ -1647,7 +1647,7 @@
         {
           "q": "874 - 276",
           "a": "598",
-          "notes": "Look for: Count up: 24 to 300, 574 to 874: 598. Ask: \"How is this like the last problem?\" Model: numberline 276 >300 >874",
+          "notes": "Look for: counting up: 24 to 300, 574 to 874: 598. Ask: \"How is this like the last problem?\" Model: numberline 276 >300 >874",
           "responses": [
             {
               "say": "276 to 300 is 24, to 874 is 574: 598.",
@@ -1671,7 +1671,7 @@
         {
           "q": "5003 - 4996",
           "a": "7",
-          "notes": "Look for: The numbers are close: 7. Ask: \"What did you notice about these two?\" Model: numberline 4996 >5000 >5003",
+          "notes": "Look for: the numbers are close: 7. Ask: \"What did you notice about these two?\" Model: numberline 4996 >5000 >5003",
           "responses": [
             {
               "say": "4996 to 5000 is 4, to 5003 is 3: 7.",
@@ -1688,7 +1688,7 @@
         {
           "q": "5003 - 1998",
           "a": "3005",
-          "notes": "Look for: Take too much: 5003 − 2000 + 2. Ask: \"What's the friendly number?\" Model: numberline 5003 -2000 +2",
+          "notes": "Look for: taking too much: 5003 − 2000 + 2. Ask: \"What's the friendly number?\" Model: numberline 5003 -2000 +2",
           "responses": [
             {
               "say": "5003 − 2000 is 3003, plus 2: 3005.",
@@ -1705,7 +1705,7 @@
         {
           "q": "19998 + 24375",
           "a": "44373",
-          "notes": "Look for: Give 2: 20 000 + 24 373. Ask: \"What stands out?\" Model: givetake 19998 + 24375 = 20000 + 24373",
+          "notes": "Look for: giving 2: 20 000 + 24 373. Ask: \"What stands out?\" Model: givetake 19998 + 24375 = 20000 + 24373",
           "responses": [
             {
               "say": "20 000 + 24 373 is 44 373.",
@@ -1722,7 +1722,7 @@
         {
           "q": "60000 - 24500",
           "a": "35500",
-          "notes": "Look for: Count up: 500 to 25 000, then 35 000: 35 500. Ask: \"Which friendly numbers did you use?\" Model: numberline 24500 >25000 >60000",
+          "notes": "Look for: counting up: 500 to 25 000, then 35 000: 35 500. Ask: \"Which friendly numbers did you use?\" Model: numberline 24500 >25000 >60000",
           "responses": [
             {
               "say": "500 to 25 000, 35 000 to 60 000: 35 500.",
@@ -1739,7 +1739,7 @@
         {
           "q": "38465 + 27396",
           "a": "65861",
-          "notes": "Look for: Split by place value, or give 4: 38 461 + 27 400. Ask: \"Is there a friendlier way?\" Model: split 38465 + 27396",
+          "notes": "Look for: splitting by place value, or give 4: 38 461 + 27 400. Ask: \"Is there a friendlier way?\" Model: split 38465 + 27396",
           "responses": [
             {
               "say": "50 000 + 15 000 + 700 + 150 + 11 = 65 861.",
@@ -1780,7 +1780,7 @@
         {
           "q": "7002 - 6995",
           "a": "7",
-          "notes": "Look for: Very close: 7. Ask: \"Close together or far apart?\" Model: numberline 6995 >7000 >7002",
+          "notes": "Look for: very close together: 7. Ask: \"Close together or far apart?\" Model: numberline 6995 >7000 >7002",
           "responses": [
             {
               "say": "6995 to 7000 is 5, to 7002 is 2: 7.",
@@ -1838,7 +1838,7 @@
         {
           "q": "5400 - 2985",
           "a": "2415",
-          "notes": "Look for: Slide 15: 5415 − 3000: 2415. Ask: \"What does 2985 need?\" Model: slide 5400 - 2985 = 5415 - 3000",
+          "notes": "Look for: sliding both up 15: 5415 − 3000: 2415. Ask: \"What does 2985 need?\" Model: slide 5400 - 2985 = 5415 - 3000",
           "responses": [
             {
               "say": "Add 15 to both: 5415 − 3000 is 2415.",
@@ -1855,7 +1855,7 @@
         {
           "q": "20000 - 13750",
           "a": "6250",
-          "notes": "Look for: Count up: 250 to 14 000, then 6000: 6250. Ask: \"What's the first friendly number?\" Model: numberline 13750 >14000 >20000",
+          "notes": "Look for: counting up: 250 to 14 000, then 6000: 6250. Ask: \"What's the first friendly number?\" Model: numberline 13750 >14000 >20000",
           "responses": [
             {
               "say": "250 to 14 000, 6000 to 20 000: 6250.",
@@ -1872,7 +1872,7 @@
         {
           "q": "100003 - 99996",
           "a": "7",
-          "notes": "Look for: Close together: 7. Ask: \"Does the same move work with bigger numbers?\" Model: numberline 99996 >100000 >100003",
+          "notes": "Look for: close together, so counting up: 7. Ask: \"Does the same move work with bigger numbers?\" Model: numberline 99996 >100000 >100003",
           "responses": [
             {
               "say": "99 996 to 100 000 is 4, to 100 003 is 3: 7.",

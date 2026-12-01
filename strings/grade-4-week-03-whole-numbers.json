@@ -24,7 +24,7 @@
         {
           "q": "6 + 4",
           "a": "10",
-          "notes": "Look for: 10. Ask: \"Hold on to this.\" Model: numberline 6 +4",
+          "notes": "Look for: a quick answer, 10. Ask: \"Hold on to this.\" Model: numberline 6 +4",
           "responses": [
             {
               "say": "6 + 4 is 10.",
@@ -141,7 +141,7 @@
         {
           "q": "60 - 20",
           "a": "40",
-          "notes": "Look for: 40. Ask: \"Hold on to this.\" Model: numberline 60 -20",
+          "notes": "Look for: a quick answer, 40. Ask: \"Hold on to this.\" Model: numberline 60 -20",
           "responses": [
             {
               "say": "6 tens take 2 tens is 4 tens: 40.",
@@ -166,7 +166,7 @@
         {
           "q": "83 - 40",
           "a": "43",
-          "notes": "Look for: 43. Ask: \"What chunk is easy to take?\" Model: numberline 83 -40",
+          "notes": "Look for: a quick answer, 43. Ask: \"What chunk is easy to take?\" Model: numberline 83 -40",
           "responses": [
             {
               "say": "83 minus 40 is 43.",
@@ -204,7 +204,7 @@
         {
           "q": "275 - 100",
           "a": "175",
-          "notes": "Look for: 175. Ask: \"What chunk is easy to take?\" Model: numberline 275 -100",
+          "notes": "Look for: a quick answer, 175. Ask: \"What chunk is easy to take?\" Model: numberline 275 -100",
           "responses": [
             {
               "say": "275 minus 100 is 175.",
@@ -278,7 +278,7 @@
         {
           "q": "63 - 59",
           "a": "4",
-          "notes": "Look for: 4: count up. Ask: \"How far apart are they?\" Model: numberline 59 >63",
+          "notes": "Look for: counting up: 4. Ask: \"How far apart are they?\" Model: numberline 59 >63",
           "responses": [
             {
               "say": "59 to 63 is 4.",
@@ -290,7 +290,7 @@
         {
           "q": "63 - 28",
           "a": "35",
-          "notes": "Look for: Slide to 65 − 30, or count up through 30. Ask: \"Which is easier?\" Model: slide 63 - 28 = 65 - 30",
+          "notes": "Look for: sliding both to 65 − 30, or count up through 30. Ask: \"Which is easier?\" Model: slide 63 - 28 = 65 - 30",
           "responses": [
             {
               "say": "Add 2 to both: 65 − 30 is 35.",
@@ -309,7 +309,7 @@
         {
           "q": "302 - 297",
           "a": "5",
-          "notes": "Look for: Count up: 5. Ask: \"Close together or far apart?\" Model: numberline 297 >300 >302",
+          "notes": "Look for: counting up: 5. Ask: \"Close together or far apart?\" Model: numberline 297 >300 >302",
           "responses": [
             {
               "say": "297 to 300 is 3, to 302 is 2: 5.",
@@ -326,7 +326,7 @@
         {
           "q": "302 - 198",
           "a": "104",
-          "notes": "Look for: Slide to 304 − 200: 104. Ask: \"Are these close together?\" Model: slide 302 - 198 = 304 - 200",
+          "notes": "Look for: sliding both to 304 − 200: 104. Ask: \"Are these close together?\" Model: slide 302 - 198 = 304 - 200",
           "responses": [
             {
               "say": "Add 2 to both: 304 − 200 is 104.",
@@ -350,7 +350,7 @@
         {
           "q": "500 - 287",
           "a": "213",
-          "notes": "Look for: Slide to 513 − 300, or count up: 213. Ask: \"What does 287 need?\" Model: slide 500 - 287 = 513 - 300",
+          "notes": "Look for: sliding both to 513 − 300, or count up: 213. Ask: \"What does 287 need?\" Model: slide 500 - 287 = 513 - 300",
           "responses": [
             {
               "say": "Add 13 to both: 513 − 300 is 213.",
@@ -367,7 +367,7 @@
         {
           "q": "1002 - 996",
           "a": "6",
-          "notes": "Look for: Count up: 6. Ask: \"Slide or count up?\" Model: numberline 996 >1000 >1002",
+          "notes": "Look for: counting up: 6. Ask: \"Slide or count up?\" Model: numberline 996 >1000 >1002",
           "responses": [
             {
               "say": "996 to 1000 is 4, to 1002 is 2: 6.",
@@ -408,7 +408,7 @@
         {
           "q": "82 - 49",
           "a": "33",
-          "notes": "Look for: Slide, count up, or take too much. Ask: \"What stands out?\" Model: slide 82 - 49 = 83 - 50",
+          "notes": "Look for: any of sliding, counting up or taking too much. Ask: \"What stands out?\" Model: slide 82 - 49 = 83 - 50",
           "responses": [
             {
               "say": "Add 1 to both: 83 − 50 is 33.",
@@ -430,7 +430,7 @@
         {
           "q": "200 - 198",
           "a": "2",
-          "notes": "Look for: Very close: 2. Ask: \"Close together or far apart?\" Model: numberline 198 >200",
+          "notes": "Look for: very close together: 2. Ask: \"Close together or far apart?\" Model: numberline 198 >200",
           "responses": [
             {
               "say": "198 to 200 is 2.",
@@ -471,7 +471,7 @@
         {
           "q": "350 - 195",
           "a": "155",
-          "notes": "Look for: Slide 5: 355 − 200. Ask: \"What does 195 need?\" Model: slide 350 - 195 = 355 - 200",
+          "notes": "Look for: sliding both up 5: 355 − 200. Ask: \"What does 195 need?\" Model: slide 350 - 195 = 355 - 200",
           "responses": [
             {
               "say": "Add 5 to both: 355 − 200 is 155.",
@@ -488,7 +488,7 @@
         {
           "q": "1000 - 375",
           "a": "625",
-          "notes": "Look for: Count up: 25 to 400, 600 to 1000: 625. Ask: \"What's the first friendly number?\" Model: numberline 375 >400 >1000",
+          "notes": "Look for: counting up: 25 to 400, 600 to 1000: 625. Ask: \"What's the first friendly number?\" Model: numberline 375 >400 >1000",
           "responses": [
             {
               "say": "25 to 400, 600 to 1000: 625.",
@@ -505,7 +505,7 @@
         {
           "q": "4000 - 2985",
           "a": "1015",
-          "notes": "Look for: Slide 15: 4015 − 3000: 1015. Ask: \"What does 2985 need?\" Model: slide 4000 - 2985 = 4015 - 3000",
+          "notes": "Look for: sliding both up 15: 4015 − 3000: 1015. Ask: \"What does 2985 need?\" Model: slide 4000 - 2985 = 4015 - 3000",
           "responses": [
             {
               "say": "Add 15 to both: 4015 − 3000 is 1015.",
