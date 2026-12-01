@@ -34,5 +34,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # GitHub sometimes says the uploaded site package "was not found" if we ask for it straight away; a short wait avoids that
+      - name: Give GitHub a moment to register the upload
+        run: sleep 20
       - id: deploy
         uses: actions/deploy-pages@v4
