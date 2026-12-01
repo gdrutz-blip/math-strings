@@ -575,10 +575,11 @@
       </div>
       <label><input type="checkbox" id="st-auto"${settings.autoTimer ? ' checked' : ''}> Start the think timer when a new problem appears</label>
       <label><input type="checkbox" id="st-chime"${settings.chime ? ' checked' : ''}> Soft chime when time is up</label>
+      <label><input type="checkbox" id="st-helped"${settings.helped ? ' checked' : ''}> Show “↶ helped by” (link a problem to the earlier one a student used, key H)</label>
       <div><button class="btn small" type="button" id="st-tools">Choose which modeling tools show…</button></div>`,
       [{ label: 'Save', primary: true, run: () => {
         settings.think = Math.max(0, +$('#st-think').value || 0); settings.talk = Math.max(0, +$('#st-talk').value || 0);
-        settings.autoTimer = $('#st-auto').checked; settings.chime = $('#st-chime').checked; saveSettings(); timer.reset(); toast('Settings saved');
+        settings.autoTimer = $('#st-auto').checked; settings.chime = $('#st-chime').checked; settings.helped = $('#st-helped').checked; saveSettings(); timer.reset(); toast('Settings saved');
       } }]);
     $('#st-tools').onclick = () => toolsModal();
     return m;
@@ -830,6 +831,7 @@ Rules:
   function runCardsHTML(r) {
     return r.problems.map(p => `<div class="ov-card run-card"><span class="rnum">${p.n}</span>
       <div class="ov-head"><span class="expr">${exprHTML(p.q) || '…'}</span><span class="eq-mark">${eqSym(p.q)}</span><span class="answers">${p.answers.map(a => `<span class="ans ${esc(a.mark || '')}">${exprHTML(a.t)}</span>`).join('') || '<span class="hint">no answers recorded</span>'}</span></div>
+      ${(p.links || []).map(n => `<span class="ov-link">↶ used #${n}</span>`).join('')}
       ${p.snap ? snapHTML(p.snap) : p.models.length ? `<div class="ov-models" style="grid-template-columns:repeat(${Math.min(2, p.models.length)},minmax(0,1fr))">${p.models.map(m => `<div class="ov-tile">${modelSVG(m).html}</div>`).join('')}</div>` : ''}
     </div>`).join('');
   }
@@ -1266,7 +1268,8 @@ Rules:
       const d = S.data[idx] || { answers: [], models: [] };
       return { n: idx + 1, q: S.problems[idx].q, answers: d.answers.map(a => ({ t: a.t, mark: a.mark || '' })),
         models: d.models.filter(m => String(m.input || '').trim()).map(m => ({ type: m.type, input: m.input, labels: m.labels || {}, hidden: m.hidden || [] })),
-        ...(d.snap && (d.strokes || []).some(st => st.n) ? { snap: d.snap } : {}) };
+        ...(d.snap && (d.strokes || []).some(st => st.n) ? { snap: d.snap } : {}),
+        ...(settings.helped && (d.links || []).length ? { links: d.links.map(i => i + 1) } : {}) };
     });
     if (!problems.some(p => p.answers.length || p.models.length)) { if (!quiet) toast('Nothing to save yet. Add an answer or a model first.'); return null; }
     const runs = getRuns();
@@ -1663,7 +1666,43 @@ Rules:
       : `<span class="expr">${exprHTML(prob.q) || '<span style="color:var(--faint)">…</span>'}</span>`;
     const answers = d.answers.map((a, i) => `<span class="ans ${a.mark || ''}" data-ans="${i}" title="Click: circle → cross out → plain">${exprHTML(a.t)}</span>`).join('');
     if (P.quick) return exprPart; // Quick board and Boards: just the problem, no = or answers
-    return `${exprPart}<span class="eq-mark"${wide ? ' hidden' : ''}>${P.quick ? '=' : eqSym(prob.q)}</span><span class="answers">${answers}</span><span id="ans-slot"></span><button class="add-ans" data-a="addans" title="Add a student answer (A)">＋ answer</button>`;
+    return `${exprPart}<span class="eq-mark"${wide ? ' hidden' : ''}>${P.quick ? '=' : eqSym(prob.q)}</span><span class="answers">${answers}</span><span id="ans-slot"></span><button class="add-ans" data-a="addans" title="Add a student answer (A)">＋ answer</button>${helpedHTML(idx, d)}`;
+  }
+  function helpedHTML(idx, d) {
+    if (!settings.helped) return '';
+    const pos = P.sess.shown.indexOf(idx);
+    const links = (d.links || []).filter(i => P.sess.shown.indexOf(i) > -1 && P.sess.shown.indexOf(i) < pos);
+    return `${links.map(i => `<span class="link-chip" title="A student used problem ${P.sess.shown.indexOf(i) + 1}">↶ ${linkLabel(i)}</span>`).join('')}
+      ${pos > 0 ? `<button class="add-link${links.length ? ' has' : ''}" data-a="links" title="A student used an earlier problem (H)">↶ ${links.length ? '' : 'helped by'}</button>` : ''}`;
+  }
+  // "The last one helped me": link this problem to the earlier problem(s) a student used
+  const ansShown = d => { const c = d.answers.find(a => a.mark === 'circled'); return c ? c.t : ((d.answers.find(a => a.mark !== 'crossed') || {}).t); };
+  function linkLabel(i) { const a = ansShown(pdata(i)); return `<span class="expr">${exprHTML(P.sess.problems[i].q)}</span>${a ? ` <span class="eq-mark">${eqSym(P.sess.problems[i].q)}</span> <span class="lk-a">${exprHTML(a)}</span>` : ''}`; }
+  function cycleLink() {
+    if (!P || P.overview || !settings.helped) return;
+    const S = P.sess, idx = S.shown[S.active], d = pdata(idx);
+    const before = S.shown.slice(0, S.active).reverse(); // nearest first
+    if (!before.length) { toast('This is the first problem, so there is nothing before it to link to'); return; }
+    const last = (d.links || [])[(d.links || []).length - 1], k = before.indexOf(last);
+    d.links = last == null || k < 0 ? [before[0]] : k + 1 < before.length ? [before[k + 1]] : [];
+    finishActive(true); saveSession(); renderStage(); renderRail();
+    toast(d.links.length ? `↶ Linked to problem ${S.shown.indexOf(d.links[0]) + 1}` : 'Link removed');
+  }
+  function renderLinkPop() {
+    const old = $('#link-pop'); if (old) old.remove();
+    if (!P || P.overview || !settings.helped || P.linkFor == null || P.linkFor !== P.sess.shown[P.sess.active]) return;
+    const S = P.sess, idx = P.linkFor, d = pdata(idx), before = S.shown.slice(0, S.active);
+    const pop = h(`<div class="link-pop" id="link-pop"><div class="try-head"><b>↶ Which problem helped?</b><button class="icon-btn" data-l="close" title="Close">✕</button></div>
+      <div class="lp-list">${before.map(i => `<button class="lp-item${(d.links || []).includes(i) ? ' on' : ''}" data-l="${i}"><span class="lp-n">${S.shown.indexOf(i) + 1}</span>${linkLabel(i)}</button>`).join('')}</div>
+      <div class="try-foot">Tap to link or unlink (more than one is fine). Press <kbd>H</kbd> to link the problem just before.</div></div>`);
+    pop.onclick = e => {
+      const b = e.target.closest('[data-l]'); if (!b) return;
+      if (b.dataset.l === 'close') { P.linkFor = null; renderLinkPop(); return; }
+      const i = +b.dataset.l, L = d.links || (d.links = []);
+      if (L.includes(i)) L.splice(L.indexOf(i), 1); else { L.push(i); L.sort((a, b2) => S.shown.indexOf(a) - S.shown.indexOf(b2)); }
+      saveSession(); renderStage(); renderRail();
+    };
+    $('.pres').appendChild(pop);
   }
   function barHTML(d) {
     const am = P.activeM != null ? d.models[P.activeM] : null;
@@ -1721,6 +1760,12 @@ Rules:
         ${d.models.length ? `<span class="ri-m" title="${d.models.length} model${d.models.length === 1 ? '' : 's'}">${'•'.repeat(Math.min(d.models.length, 6))}</span>` : ''}
       </div>`;
     }).join('') + (S.cursor < S.problems.length ? `<div class="rail-more">${S.problems.length - S.cursor} more to come</div>` : '');
+    const items = $$('.rail-item', rail), arcs = [];
+    if (settings.helped) S.shown.forEach((idx, pos) => (pdata(idx).links || []).forEach(i => { const from = S.shown.indexOf(i); if (from > -1 && from < pos) arcs.push([from, pos]); }));
+    if (arcs.length) {
+      const y = k => items[k].offsetTop + items[k].offsetHeight / 2, H = rail.scrollHeight;
+      rail.insertAdjacentHTML('beforeend', `<svg class="rail-links" width="14" height="${H}" viewBox="0 0 14 ${H}"><defs><marker id="rl-ah" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#7a4fd0"/></marker></defs>${arcs.map(([a, b]) => `<path d="M13 ${y(a)} C 1 ${y(a)}, 1 ${y(b)}, 11 ${y(b)}" fill="none" stroke="#7a4fd0" stroke-width="2.2" marker-end="url(#rl-ah)"/>`).join('')}</svg>`);
+    }
   }
   const refreshRailCard = () => renderRail();
 
@@ -1746,7 +1791,7 @@ Rules:
     layoutArea();
     setupInk();
     if ((d.strokes && d.strokes.length) || d.snap) snapInk();
-    renderTry();
+    renderTry(); renderLinkPop();
     if (P.quick) { sizeQuickBox(); const qf = $('#quick-file'); if (qf) qf.onchange = e => addQuickImage(e.target.files[0]); }
     const ty = $('#typer');
     if (ty && P.focusTyper) { P.focusTyper = false; ty.focus(); ty.setSelectionRange(ty.value.length, ty.value.length); }
@@ -1786,6 +1831,7 @@ Rules:
         const d = pdata(idx), ms = d.models.filter(m => String(m.input || '').trim());
         return `<div class="ov-card" data-pos="${pos}"><span class="rnum">${idx + 1}</span>
           <div class="ov-head"><span class="expr">${exprHTML(S.problems[idx].q) || '…'}</span><span class="eq-mark">${eqSym(S.problems[idx].q)}</span><span class="answers">${d.answers.map(a => `<span class="ans ${a.mark || ''}">${exprHTML(a.t)}</span>`).join('')}</span></div>
+          ${!settings.helped ? '' : (d.links || []).filter(i => S.shown.indexOf(i) > -1 && S.shown.indexOf(i) < pos).map(i => `<span class="ov-link">↶ used #${S.shown.indexOf(i) + 1}</span>`).join('')}
           ${d.snap && (d.strokes || []).some(st => st.n) ? snapHTML(d.snap) : ms.length ? `<div class="ov-models" style="grid-template-columns:repeat(${Math.min(2, ms.length)},minmax(0,1fr))">${ms.map(m => `<div class="ov-tile">${modelSVG(m).html}</div>`).join('')}</div>` : ''}
         </div>`;
       }).join('')}</div>
@@ -1916,6 +1962,7 @@ Rules:
       const tileEl = a.closest('[data-m]'), i = tileEl ? +tileEl.dataset.m : null;
       switch (a.dataset.a) {
         case 'addans': return openAnswerInput();
+        case 'links': { const idx = P.sess.shown[P.sess.active]; P.linkFor = P.linkFor === idx ? null : idx; finishActive(true); return renderStage(); }
         case 'choosetools': return toolsModal(() => renderStage());
         case 'moretools': P.moreTools = !P.moreTools; return renderStage();
         case 'qimg-x': { delete P.sess.problems[P.sess.shown[P.sess.active]].img; saveSession(); renderStage(); renderRail(); return; }
@@ -2121,7 +2168,8 @@ Rules:
     else if (k === 'l' || k === 'L') { if (P.clean) { P.railOpen = !P.railOpen; renderRail(); } else { settings.rail = settings.rail === false; saveSettings(); renderAll(); } }
     else if ((k === 'a' || k === 'A') && !P.quick) { e.preventDefault(); openAnswerInput(); }
     else if ((k === 'y' || k === 'Y') && $('#try-btn')) { P.tryOpen = !P.tryOpen; renderTry(); }
-    else if (k === 'Escape') { if (P.quick && $('#clean-menu') && !$('#clean-menu').hidden) { $('#clean-menu').hidden = true; } else if (P.tryOpen) { P.tryOpen = false; renderTry(); } else if (P.spot != null) { P.spot = null; renderStage(); } else if (P.pen) setPen(P.pen); else if (P.activeM != null) finishActive(); else if (P.overview) { P.overview = false; renderAll(); } }
+    else if ((k === 'h' || k === 'H') && settings.helped) cycleLink();
+    else if (k === 'Escape') { if (P.linkFor != null && $('#link-pop')) { P.linkFor = null; renderLinkPop(); } else if (P.quick && $('#clean-menu') && !$('#clean-menu').hidden) { $('#clean-menu').hidden = true; } else if (P.tryOpen) { P.tryOpen = false; renderTry(); } else if (P.spot != null) { P.spot = null; renderStage(); } else if (P.pen) setPen(P.pen); else if (P.activeM != null) finishActive(); else if (P.overview) { P.overview = false; renderAll(); } }
     else if (k === '?') helpModal();
     else { const t = visibleTools().find(x => x.key === k); if (t) { e.preventDefault(); addModel(t.id); } }
   }
