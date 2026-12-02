@@ -1480,16 +1480,13 @@
     return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" font-size="${o.size}" font-weight="${o.weight || 600}" fill="${o.fill || C.ink}" style="white-space:pre">${inner}</text>`;
   }
 
-  function calc(input, labels, model) {
-    const s = String(input || '').trim();
-    if (!s) return { empty: true };
+  // one calculation: worked step by step, or a student's own lines (= or ;) checked
+  function calcLines(s) {
     const HELP = 'Type a calculation like 100 x 0.75 x 1.13 or 2 + 3 x (4 - 1)^2';
     const parts = s.split(/[=;]/).map(t => t.trim()).filter(Boolean);
     const trees = parts.map(p => parseExpr(exprTokens(p, false)));
     if (!parts.length || trees.some(t => !t)) return { error: HELP };
-    const hidden = new Set((model && model.hidden) || []);
-    const lines = [];
-    let auto = trees.length === 1;
+    const lines = [], auto = trees.length === 1;
     try {
       if (auto) {
         let t = tidy(trees[0]);
@@ -1513,22 +1510,43 @@
       return { error: e === 'zero' ? 'Dividing by 0 has no answer' : e === 'big' ? 'That number is too big to show' : HELP };
     }
     if (lines.length > 12) return { error: 'Too many steps for one drawing (up to 11). Try a shorter calculation.' };
-    const last = lines[lines.length - 1];
-    if (lines.length > 1 && hidden.has('ans')) last.segs = [{ s: '?' }];
-    const n = lines.length, maxW = Math.max(...lines.map(l => segW(l.segs, 1)));
-    const size = Math.max(18, Math.min(38, (W - 160) / (maxW || 1), 620 / (n * 1.6)));
+    return { lines, auto };
+  }
+
+  // several calculations, separated by ", ", sit side by side (1,000 is still one thousand)
+  function calc(input, labels, model) {
+    const s = String(input || '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').trim();
+    if (!s) return { empty: true };
+    const cols = s.split(',').map(t => t.trim()).filter(Boolean);
+    if (cols.length > 4) return { error: 'Up to 4 calculations side by side' };
+    const res = cols.map(calcLines);
+    const bad = res.findIndex(r => r.error);
+    if (bad >= 0) return { error: (cols.length > 1 ? `Calculation ${bad + 1}: ` : '') + res[bad].error };
+    const hidden = new Set((model && model.hidden) || []);
+    const key = i => (i ? 'ans' + i : 'ans');
+    res.forEach((r, i) => { if (r.lines.length > 1 && hidden.has(key(i))) r.lines[r.lines.length - 1].segs = [{ s: '?' }]; });
+    // each column's width (in font-size units, with room for the = sign) decides one shared font size
+    const widths = res.map(r => Math.max(...r.lines.map(l => segW(l.segs, 1))) + 1.3);
+    const most = Math.max(...res.map(r => r.lines.length)), colGap = 2;
+    const size = Math.max(16, Math.min(38, (W - 120) / (widths.reduce((a, b) => a + b, 0) + colGap * (cols.length - 1)), 620 / (most * 1.6)));
     const lineH = size * 1.6, eqW = size * 1.3;
-    const x0 = Math.max(30, (W - eqW - maxW * size) / 2);
-    let body = '', y = 30 + size;
-    lines.forEach((l, i) => {
-      const isAns = i === n - 1 && n > 1;
-      const fill = l.bad ? C.back : isAns && auto ? C.gap : C.ink;
-      if (l.sign) body += text(x0 + eqW / 2, y, l.sign, { size, weight: 700, fill: l.bad ? C.back : C.ink });
-      if (isAns) body += `<rect class="cell-toggle" data-cell="ans" x="${x0}" y="${y - size}" width="${eqW + Math.max(80, segW(l.segs, size)) + 20}" height="${size * 1.35}" fill="transparent"/>`;
-      body += richText(x0 + eqW, y, l.segs, { size, fill });
-      y += lineH;
+    let x0 = Math.max(20, (W - (widths.reduce((a, b) => a + b, 0) + colGap * (cols.length - 1)) * size) / 2);
+    let body = '';
+    res.forEach((r, ci) => {
+      const n = r.lines.length;
+      let y = 30 + size;
+      r.lines.forEach((l, i) => {
+        const isAns = i === n - 1 && n > 1;
+        const fill = l.bad ? C.back : isAns && r.auto ? C.gap : C.ink;
+        if (l.sign) body += text(x0 + eqW / 2, y, l.sign, { size, weight: 700, fill: l.bad ? C.back : C.ink });
+        if (isAns) body += `<rect class="cell-toggle" data-cell="${key(ci)}" x="${x0}" y="${y - size}" width="${eqW + Math.max(80, segW(l.segs, size)) + 20}" height="${size * 1.35}" fill="transparent"/>`;
+        body += richText(x0 + eqW, y, l.segs, { size, fill });
+        y += lineH;
+      });
+      if (ci) body += `<line x1="${x0 - (colGap * size) / 2}" y1="${12}" x2="${x0 - (colGap * size) / 2}" y2="${30 + size + (most - 1) * lineH + size * 0.4}" stroke="#d5dae3" stroke-width="2"/>`;
+      x0 += (widths[ci] + colGap) * size;
     });
-    return { svg: svg(y - lineH + size * 0.9, body) };
+    return { svg: svg(30 + size + (most - 1) * lineH + size * 0.9, body) };
   }
 
   // a side of an equation as a·x + b
@@ -1708,7 +1726,7 @@
     { id: 'clock', name: 'Clock', key: '', icon: '◷', render: clock, help: '1/4 + 1/3  ·  3/4 - 1/6  ·  1 1/2 - 1/4  (minutes of an hour)' },
     { id: 'split', name: 'Split by place value', short: 'Split', key: '', icon: '⋔', render: split, help: '36 + 47  ·  368 + 457  ·  2.7 + 0.5  ·  25 + 36 + 14 + 48 (up to 8 numbers)  ·  click the total to hide it' },
     { id: 'estimate', name: 'Estimate', short: 'Estimate', key: '', icon: '≈', render: estimate, help: '36 + 47  ·  368 + 457  ·  82 - 37  ·  3.99 + 2.45  ·  36 + 47 + 22 (up to 8)  ·  their own friendly numbers: 36 + 47 ≈ 35 + 45' },
-    { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
+    { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  several side by side: 3 x 4 + 2, 3 x (4 + 2)  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
     { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'text', name: 'Words & equations', short: 'Words', key: '0', icon: '✎', render: null, help: 'Words or math, ; for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
   ];
