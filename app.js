@@ -971,7 +971,7 @@ Rules:
         <div class="keys">
           <kbd>→</kbd><span>next problem (or Space)</span><kbd>←</kbd><span>back</span><kbd>A</kbd><span>add a student answer</span>
           <kbd>Enter</kbd><span>finish the model you're typing</span>
-          <kbd>T</kbd><span>timer</span><kbd>R</kbd><span>random name</span><kbd>O</kbd><span>whole string</span><kbd>L</kbd><span>problem list</span><kbd>Y</kbd><span>try a likely response</span>
+          <kbd>T</kbd><span>timer</span><kbd>K</kbd><span>random name</span><kbd>O</kbd><span>whole string</span><kbd>L</kbd><span>problem list</span><kbd>Y</kbd><span>try a likely response</span>
           <kbd>P</kbd><span>pen</span><kbd>E</kbd><span>eraser</span><span class="kc"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>undo (pen, models, answers)</span><kbd>Esc</kbd><span>stop / close</span><kbd>?</kbd><span>all keys</span>
         </div>
         <p style="margin:10px 0 6px"><b>Number keys add a model</b> (the number also shows on each tool button):</p>
@@ -984,18 +984,18 @@ Rules:
     window.scrollTo(0, 0);
   }
 
-  const toolKeysHTML = () => TOOLS.filter(t => t.key).sort((a, b) => (a.key === '0') - (b.key === '0') || a.key.localeCompare(b.key))
-    .map(t => `<kbd>${t.key}</kbd><span>${esc(t.name)}</span>`).join('');
+  const toolKeysHTML = () => TOOLS.filter(t => t.key || t.letter).sort((a, b) => !a.key - !b.key || (a.key === '0') - (b.key === '0') || (a.key || '').localeCompare(b.key || ''))
+    .map(t => `<span class="kc">${[t.letter, t.key].filter(Boolean).map(k => `<kbd>${k.toUpperCase()}</kbd>`).join(' / ')}</span><span>${esc(t.name)}</span>`).join('');
   function helpModal() {
     modal('How it works', `
       <div><b>Presenting.</b> Click <b>▶ Present</b> on a string. Problems appear one at a time and earlier ones shrink into the column on the left so the whole string stays visible.</div>
       <div><b>Recording answers.</b> Click <b>＋ answer</b> (or press <kbd>A</kbd>) and type what a student says, even if it is wrong. Click an answer to circle it, click again to cross it out.</div>
       <div><b>Modeling.</b> Pick a tool at the bottom and type in the box there. The drawing appears big while you type; press <kbd>Enter</kbd> and it shrinks into the grid so every student's model fits on one screen. Click a model to spotlight it; ✎ changes it. Click any label on a drawing to use the student's words. ⚙ chooses which tools show. Press <kbd>P</kbd> for the pen.</div>
       <div class="keys">
-        <kbd>→</kbd><span>Next problem (also Space, N or Page Down, so a presentation clicker works)</span>
+        <kbd>→</kbd><span>Next problem (also Space or Page Down, so a presentation clicker works)</span>
         <kbd>←</kbd><span>Back (also Page Up)</span>
         <kbd>T</kbd><span>Start / pause the timer</span>
-        <kbd>R</kbd><span>Random name picker</span>
+        <kbd>K</kbd><span>Random name picker</span>
         <kbd>A</kbd><span>Add a student answer</span>
         <kbd>Y</kbd><span>💡 Try: likely student responses for this problem</span>
         <span class="kc"><kbd>P</kbd> / <kbd>E</kbd></span><span>Pen / eraser</span>
@@ -1006,7 +1006,7 @@ Rules:
         <kbd>Esc</kbd><span>Stop typing or drawing, or close a panel</span>
         <kbd>?</kbd><span>This help</span>
       </div>
-      <div><b>Add a model</b> with a number key (also shown on each tool button). Tools without a number are under the tool bar or <b>More tools</b>.</div>
+      <div><b>Add a model</b> with a letter key (shown on each tool button) or the number beside it. Tools without a key are under the tool bar or <b>More tools</b>.</div>
       <div class="keys">${toolKeysHTML()}</div>
       <div><b>Adding strings with Claude.</b> Copy the instructions below into your planning chat. Claude will make a <code>.json</code> file you can bring in with <b>☰ More → Import</b>.</div>
       <button class="btn" id="copy-fmt">📋 Copy instructions for Claude</button>`, [], { wide: true });
@@ -1213,7 +1213,7 @@ Rules:
     const onKey = e => {
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { if (e.key === 'Escape') e.target.blur(); return; }
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
-      else if ((e.key === ' ' || e.key === 'Enter' || e.key.toLowerCase() === 'r') && !editing) { e.preventDefault(); e.stopPropagation(); pick(); }
+      else if ((e.key === ' ' || e.key === 'Enter' || e.key.toLowerCase() === 'k') && !editing) { e.preventDefault(); e.stopPropagation(); pick(); }
       else e.stopPropagation();
     };
     document.addEventListener('keydown', onKey, true);
@@ -1427,7 +1427,7 @@ Rules:
           <button class="auto-btn" data-a="auto" id="auto-btn"></button>
           <div class="timer idle" id="timer" title="Click to start or pause (T)"><div class="fill"></div><span class="phase"></span><span class="time"></span><button class="tbtn" data-t="play" title="Start / pause">▶</button><button class="tbtn" data-t="skip" title="Skip ahead">⏭</button><button class="tbtn" data-t="reset" title="Reset">↺</button></div>
           <span class="sep"></span>
-          <button class="btn ghost" data-a="pick" title="Random name (R)">🎲 Pick</button>
+          <button class="btn ghost" data-a="pick" title="Random name (K)">🎲 Pick</button>
           ${s.problems && s.problems.some(p => p.responses) ? '<button class="btn ghost" data-a="try" id="try-btn" title="Likely student responses for this problem: tap one to draw it (Y)">💡 Try</button>' : ''}
           <button class="btn ghost" data-a="pen" id="pen-btn" title="Pen (P)">✏️ Pen</button>
           <span class="pen-tools hidden" id="pen-tools">
@@ -1723,7 +1723,7 @@ Rules:
     const sug = P.quick || settings.suggestFirst === false ? [] : suggestedTools(P.s).map(id => TOOL[id]).filter(x => all.includes(x));
     let main = all, more = [];
     if (sug.length >= 3) { main = sug; if (t && !main.includes(t)) main = [...main, t]; more = all.filter(x => !main.includes(x)); }
-    const btn = x => `<button class="tool-btn${x.id === P.s.tool ? ' default' : ''}${am && am.type === x.id ? ' on' : ''}" data-tool="${x.id}" title="${esc(x.name)}${x.key ? ` (${x.key})` : ''}"><span class="ico">${x.icon}</span>${esc(x.short || x.name)}${x.key ? `<kbd class="tk">${x.key}</kbd>` : ''}</button>`;
+    const btn = x => `<button class="tool-btn${x.id === P.s.tool ? ' default' : ''}${am && am.type === x.id ? ' on' : ''}" data-tool="${x.id}" title="${esc(x.name)}${x.letter || x.key ? ` (${[x.letter, x.key].filter(Boolean).map(k => k.toUpperCase()).join(' or ')})` : ''}"><span class="ico">${x.icon}</span>${esc(x.short || x.name)}${x.letter || x.key ? `<kbd class="tk">${(x.letter || x.key).toUpperCase()}</kbd>` : ''}</button>`;
     const moreHTML = !more.length ? '' : P.moreTools
       ? `<span class="more-sep" title="Other tools"></span>${more.map(btn).join('')}<button class="tool-btn more" data-a="moretools" title="Show only this string's suggested tools">Fewer ▴</button>`
       : `<button class="tool-btn more" data-a="moretools" title="Show all the other tools: ${esc(more.map(x => x.short || x.name).join(', '))}">More tools ▾</button>`;
@@ -2171,10 +2171,10 @@ Rules:
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || k === 'n' || k === 'N' || k === ' ') { e.preventDefault(); goNext(); }
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); goNext(); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); goPrev(); }
     else if (k === 't' || k === 'T') timer.start();
-    else if (k === 'r' || k === 'R') pickerOverlay(false);
+    else if (k === 'k' || k === 'K') pickerOverlay(false);
     else if (k === 'p' || k === 'P') setPen('draw');
     else if (k === 'e' || k === 'E') setPen('erase');
     else if (k === 'o' || k === 'O') { finishActive(true); P.overview = !P.overview; renderAll(); }
@@ -2184,7 +2184,7 @@ Rules:
     else if ((k === 'h' || k === 'H') && settings.helped) cycleLink();
     else if (k === 'Escape') { if (P.linkFor != null && $('#link-pop')) { P.linkFor = null; renderLinkPop(); } else if (P.quick && $('#clean-menu') && !$('#clean-menu').hidden) { $('#clean-menu').hidden = true; } else if (P.tryOpen) { P.tryOpen = false; renderTry(); } else if (P.spot != null) { P.spot = null; renderStage(); } else if (P.pen) setPen(P.pen); else if (P.activeM != null) finishActive(); else if (P.overview) { P.overview = false; renderAll(); } }
     else if (k === '?') helpModal();
-    else { const t = visibleTools().find(x => x.key === k); if (t) { e.preventDefault(); addModel(t.id); } }
+    else { const t = visibleTools().find(x => x.key === k || (x.letter && x.letter === k.toLowerCase())); if (t) { e.preventDefault(); addModel(t.id); } }
   }
 
   /* ================= start ================= */

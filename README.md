@@ -84,9 +84,11 @@ bottom of the library brings it back.
 
 ## Keyboard (while presenting)
 
-`→` / Space / `N` / Page Down next · `←` / Page Up back · `T` timer · `R` random name · `A` add answer ·
+`→` / Space / Page Down next · `←` / Page Up back · `T` timer · `K` random name · `A` add answer ·
 `Y` try a likely response · `P` pen · `E` eraser · `Ctrl+Z` undo a stroke · `L` problem list · `O` whole-string overview ·
 `Enter` finish a model · `Esc` stop typing/drawing · `?` help
+
+Tools: `N` number line · `V` vertical number line · `D` double number line · `R` ratio table · `B` bar · `X` array · `Q` area · `I` integer tiles · `S` slide · `G` give & take · `F` doubling & halving · `C` calculate · `=` solve · `W` words. The number keys 1 to 9 and 0 still work too.
 
 Number keys add a model (shown on each tool button): `1` Number line · `2` Double number line · `3` Area model · `4` Array ·
 `5` Ratio table · `6` Bar model · `7` Integer tiles · `8` Algorithm · `9` Slide · `0` Words (for anything else).
