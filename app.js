@@ -587,7 +587,7 @@
       <div><button class="btn small" type="button" id="st-tools">Choose which modeling tools show…</button></div>`,
       [{ label: 'Save', primary: true, run: () => {
         settings.think = Math.max(0, +$('#st-think').value || 0); settings.talk = Math.max(0, +$('#st-talk').value || 0);
-        settings.autoTimer = $('#st-auto').checked; settings.chime = $('#st-chime').checked; settings.helped = $('#st-helped').checked; saveSettings(); timer.reset(); toast('Settings saved');
+        settings.autoTimer = $('#st-auto').checked; settings.chime = $('#st-chime').checked; settings.helped = $('#st-helped').checked; saveSettings(); timer.reset(); renderAuto(); toast('Settings saved');
       } }]);
     $('#st-tools').onclick = () => toolsModal();
     return m;
@@ -924,7 +924,7 @@ Rules:
       <section class="panel"><h2>2 · The routine in class</h2>
         <table class="gtable">
           <tr><th>Step</th><th>What you do</th></tr>
-          <tr><td>Show a problem</td><td>Press <kbd>→</kbd> (or click <b>Next</b>). The think timer starts.</td></tr>
+          <tr><td>Show a problem</td><td>Press <kbd>→</kbd> (or click <b>Next</b>). The think timer starts, unless you switch <b>Auto</b> off beside the timer.</td></tr>
           <tr><td>Collect answers</td><td>Press <kbd>A</kbd>, type what a student says, even a wrong answer, then press <kbd>Enter</kbd>. Don't confirm yet.</td></tr>
           <tr><td>Model a strategy</td><td>Pick a tool at the bottom (e.g. <b>Number line</b>), type the student's thinking, and press <kbd>Enter</kbd>. It shrinks into the grid so you can add another student's way.</td></tr>
           <tr><td>Check the answer</td><td>Click an answer to <b>circle</b> it; click again to <b>cross it out</b>.</td></tr>
@@ -995,7 +995,6 @@ Rules:
         <kbd>→</kbd><span>Next problem (also Space, N or Page Down, so a presentation clicker works)</span>
         <kbd>←</kbd><span>Back (also Page Up)</span>
         <kbd>T</kbd><span>Start / pause the timer</span>
-        <kbd>M</kbd><span>Mute / unmute the chime</span>
         <kbd>R</kbd><span>Random name picker</span>
         <kbd>A</kbd><span>Add a student answer</span>
         <kbd>Y</kbd><span>💡 Try: likely student responses for this problem</span>
@@ -1131,13 +1130,18 @@ Rules:
   };
   function stopTimerUI() { /* timer keeps its state across views */ }
   let audioCtx;
-  // The bell beside the timer: on = a soft chime when time is up
-  function renderMute() {
-    const b = $('#mute-btn'); if (!b) return;
-    b.textContent = settings.chime ? '🔔' : '🔕';
-    b.title = settings.chime ? 'Chime is on: click to mute (M)' : 'Chime is muted: click to turn it on (M)';
-    b.setAttribute('aria-label', settings.chime ? 'Mute the chime' : 'Turn the chime on');
-    b.classList.toggle('muted', !settings.chime);
+  // The switch beside the timer: on = the think timer starts by itself on each new problem
+  function renderAuto() {
+    const b = $('#auto-btn'); if (!b) return;
+    b.textContent = settings.autoTimer ? 'Auto: on' : 'Auto: off';
+    b.title = settings.autoTimer ? 'The timer starts by itself on each new problem. Click to turn that off.' : 'The timer waits for you. Click to start it by itself on each new problem.';
+    b.setAttribute('aria-pressed', settings.autoTimer ? 'true' : 'false');
+    b.classList.toggle('off', !settings.autoTimer);
+  }
+  function toggleAuto() {
+    settings.autoTimer = !settings.autoTimer; saveSettings(); renderAuto();
+    if (!settings.autoTimer) timer.reset();
+    toast(settings.autoTimer ? 'Timer starts on each new problem' : 'Timer off: it will not start by itself');
   }
   function chime(n) {
     if (!settings.chime) return;
@@ -1420,7 +1424,7 @@ Rules:
           <button class="icon-btn" data-a="rail" id="rail-btn" title="Show / hide the list of problems (L)">☰</button>
           <div class="title">${s.label ? esc(s.label) + ' · ' : ''}<b>${esc(s.title)}</b></div>
           ${P.quick ? '<button class="btn ghost" data-a="clean" title="Hide this bar and the list: just the problem and your tools">🧼 Clean view</button>' : ''}
-          <button class="icon-btn mute-btn" data-a="mute" id="mute-btn"></button>
+          <button class="auto-btn" data-a="auto" id="auto-btn"></button>
           <div class="timer idle" id="timer" title="Click to start or pause (T)"><div class="fill"></div><span class="phase"></span><span class="time"></span><button class="tbtn" data-t="play" title="Start / pause">▶</button><button class="tbtn" data-t="skip" title="Skip ahead">⏭</button><button class="tbtn" data-t="reset" title="Reset">↺</button></div>
           <span class="sep"></span>
           <button class="btn ghost" data-a="pick" title="Random name (R)">🎲 Pick</button>
@@ -1451,7 +1455,7 @@ Rules:
     renderAll();
     window.onresize = () => { if (P) renderAll(); };
     $('.topbar').onclick = topbarClick;
-    renderMute();
+    renderAuto();
     if (P.quick) {
       const pres = $('.pres');
       pres.addEventListener('click', cleanClick);
@@ -2145,7 +2149,7 @@ Rules:
       case 'skipnext': skipNext(); break;
       case 'pick': pickerOverlay(false); break;
       case 'pen': setPen('draw'); break;
-      case 'mute': settings.chime = !settings.chime; saveSettings(); renderMute(); toast(settings.chime ? 'Chime on' : 'Chime muted'); break;
+      case 'auto': toggleAuto(); break;
       case 'pen-done': if (P.pen) setPen(P.pen); break;
       case 'try': P.tryOpen = !P.tryOpen; renderTry(); break;
       case 'erase': setPen('erase'); break;
@@ -2169,7 +2173,6 @@ Rules:
     else if (k === 't' || k === 'T') timer.start();
     else if (k === 'r' || k === 'R') pickerOverlay(false);
     else if (k === 'p' || k === 'P') setPen('draw');
-    else if (k === 'm' || k === 'M') { settings.chime = !settings.chime; saveSettings(); renderMute(); toast(settings.chime ? 'Chime on' : 'Chime muted'); }
     else if (k === 'e' || k === 'E') setPen('erase');
     else if (k === 'o' || k === 'O') { finishActive(true); P.overview = !P.overview; renderAll(); }
     else if (k === 'l' || k === 'L') { if (P.clean) { P.railOpen = !P.railOpen; renderRail(); } else { settings.rail = settings.rail === false; saveSettings(); renderAll(); } }
