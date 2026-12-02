@@ -77,7 +77,7 @@ bottom of the library brings it back.
 ```
 
 - `id` is unique and stays the same when a string is revised.
-- `tool` is one of: `numberline`, `slide`, `givetake`, `halve`, `tiles`, `split`, `estimate`, `column`, `ratio`, `area`, `array`, `doubleline`, `clock`, `bar`, `text`.
+- `tool` is one of: `numberline`, `slide`, `givetake`, `halve`, `tiles`, `split`, `estimate`, `column`, `calc`, `solve`, `ratio`, `area`, `array`, `doubleline`, `clock`, `bar`, `text`.
 - Problems are written plainly: `38 + 9`, `100 - 76`, `3/4 + 1/3`, `1 1/2 x 4`, `2^3 × 2^4`.
 - `a` (answer), `notes`, `strategy`, `keywords`, `connection`, `watchFor`, `wrapUp` are for the teacher only.
   Students never see them.
@@ -90,7 +90,7 @@ bottom of the library brings it back.
 
 Number keys add a model (shown on each tool button): `1` Number line · `2` Double number line · `3` Area model · `4` Array ·
 `5` Ratio table · `6` Bar model · `7` Integer tiles · `8` Algorithm · `9` Slide · `0` Words (for anything else).
-The other tools (vertical number line, give & take, halving, clock, split, estimate) show in the tool bar when a string uses them, or under **More tools**.
+The other tools (vertical number line, give & take, halving, clock, split, estimate, calculate, solve) show in the tool bar when a string uses them, or under **More tools**.
 
 ## Model input cheat sheet
 
@@ -119,6 +119,10 @@ The other tools (vertical number line, give & take, halving, clock, split, estim
 | Integer tiles | `3 + -5` · `-2 - 4` · `3 x -2` | yellow/red tiles with zero pairs |
 | Split by place value | `36 + 47` | tens with tens, ones with ones |
 | Estimate | `36 + 47` · `3.99 + 2.45` · `36 + 47 ≈ 35 + 45` | nearest friendly numbers (decimals to the nearest half), then the estimate |
+| Calculate | `100 x 0.75 x 1.13` · `2 + 3 x (4 - 1)^2` | one step per line in BEDMAS order, the part done next underlined |
+| | `2 + 3 x 4 = 5 x 4 = 20` | a student's own lines; ≠ (in red) marks a line that changes the value |
+| Solve | `3x + 5 = 20` · `2(x + 3) = 14` · `5x - 4 = 2x + 8` | each move written under both sides (−5, ÷3) down to x = 5 |
+| | `3x + 5 = 20 ; -5 ; /3` · `3x + 5 = 20 ; 3x = 15` | a student's moves, or their own lines (a line with a different answer is marked) |
 | Words & equations | `38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40` | student words or equations; `;` starts a new line |
 | Bar model | `3/4 of 24` · `24 = 10 + ?` · `Ana: 12; Ben: 12 + 5` · `Juice: 5x2; Water: 5x5` (5x2 is two boxes of 5) | tape diagrams |
 
