@@ -266,9 +266,11 @@
     // a whole number divided evenly shows its result; a mixed number keeps its single space
     const tidy = t => { t = t.trim().replace(/\s+/g, ' '); const m = t.match(/^(-?\d+)\/(\d+)$/); return m && +m[2] > 1 && +m[1] % +m[2] === 0 ? String(+m[1] / +m[2]) : t; };
     const TERM1 = '(-?\\d+\\s+\\d+\\/\\d+|[^\\s,;:|]+)';
-    const TERM = '(-?\\d+\\s+\\d+\\/\\d+(?!\\s*[:|])|[^\\s,;:|]+)'; // "3:24 1/2:12" is two pairs, not 3 : 24 1/2
+    // "3:24 1/2:12" is two pairs, not 3 : 24 1/2; and "3:4x2" is 3:4 then x2
+    const TERM = '(-?\\d+\\s+\\d+\\/\\d+(?!\\s*[:|])|(?:(?![x*]\\d)[^\\s,;:|])+)';
     const TUP = new RegExp('[\\s,;]*' + TERM1 + '\\s*[:|]\\s*' + TERM + '(?:\\s*[:|]\\s*' + TERM + ')?', 'y');
-    const STEP = /[\s,;]*(?:([x*\/])\s*(\d+(?:\.\d+)?%?|\d+\/\d+)|([+-])\s*(\d+(?:\.\d+)?)%)(?=$|[\s,;])/iy;
+    // a step can follow another with no space: x2x2
+    const STEP = /[\s,;]*(?:([x*\/])\s*(\d+(?:\.\d+)?%?|\d+\/\d+)|([+-])\s*(\d+(?:\.\d+)?)%)(?=$|[\s,;]|[x*]\s*\d)/iy;
     const same = (a, b) => Math.abs(a - b) < 1e-9;
     // money: a row typed with $ or two decimals keeps two decimals in the rows it makes ($1.20, not 1.2)
     const money = [];
@@ -305,7 +307,9 @@
       if (prev && !prev.step && !prev.isHead && before && !before.isHead && before.length === prev.length) {
         const L = prev.map(parseVal), B = before.map(parseVal);
         const unknown = L.some(v => !v) && L.some(v => v);
-        const scaled = L.every(v => v) && B.every(v => v) && L.every((v, r) => same(B[r].v * k, v.v));
+        // ...but a whole-number step (x2, ÷3) already shows on that arrow by itself, so "3:4, 6:8, x2" goes on to 12:16
+        const whole = /^\d+$/.test(m[2]) && Number.isInteger(round(k > 1 ? k : 1 / k)) && Math.abs(k) !== 1;
+        const scaled = !whole && L.every(v => v) && B.every(v => v) && L.every((v, r) => same(B[r].v * k, v.v));
         if (unknown || scaled) { prev.step = typedStep; prev.labelOnly = true; continue; }
       }
       if (!prev || prev.isHead) continue;
@@ -1735,7 +1739,7 @@
     { id: 'doubleline', name: 'Double number line', short: 'Dbl. line', key: '2', icon: '☰', render: doubleline, help: 'miles:hours, 0:0, 60:1, 30:0.5  ·  x2 or ÷2 makes the next mark from the one before' },
     { id: 'area', name: 'Area model', short: 'Area', key: '3', icon: '▣', render: area, help: '30+8 x 7  ·  40x20 - 2x20  ·  divide: 84 / 7 = 70 + 14  ·  fractions: 2/3 x 3/4  ·  click a box to hide its product' },
     { id: 'array', name: 'Array', key: '4', icon: '⁘', render: array, help: '6 x 8  ·  6 x 5+3 (split)  ·  10-1 x 12 (take a row away)  ·  40x20 - 2x20' },
-    { id: 'ratio', name: 'Ratio table', short: 'Ratio', key: '5', icon: '▦', render: ratio, help: '1:7, 10:70, 5:35  ·  3:4 x2 makes the next column 6:8 (also ÷2, x18/4, x110% or +10%)  ·  names first: bags:apples, 1:7  ·  three rows: juice:water:total, 2:5:7' },
+    { id: 'ratio', name: 'Ratio table', short: 'Ratio', key: '5', icon: '▦', render: ratio, help: '1:7, 10:70, 5:35  ·  3:4 x2 x2 makes 6:8, then 12:16 (also ÷2, x18/4, x110% or +10%)  ·  names first: bags:apples, 1:7  ·  three rows: juice:water:total, 2:5:7' },
     { id: 'bar', name: 'Bar model', short: 'Bar', key: '6', icon: '▭', render: bar, help: '3/4 of 24  ·  24 = 10 + ?  ·  Ana: 12; Ben: 12 + 5  ·  Juice: 5x2; Water: 5x5 (two boxes of 5, five boxes of 5)' },
     { id: 'tiles', name: 'Integer tiles', short: 'Tiles', key: '7', icon: '±', render: tiles, help: '3 + -5  ·  3 + -5 + 2 + -4  ·  -2 - 4  ·  3 - -2  ·  3 x -2  ·  click the caption to reword it' },
     { id: 'column', name: 'Standard algorithm', short: 'Algorithm', key: '8', icon: '▤', render: column, help: '38 + 9  ·  100 - 76  ·  2.5 + 1.9  ·  38 x 7  ·  24 x 13  ·  click the answer to hide it' },
