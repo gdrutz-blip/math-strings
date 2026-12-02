@@ -308,13 +308,21 @@
     const filtering = (topicFilter !== 'all' && tf) || lf;
 
     const list = inTopic.filter(s => (!lf || lf.test(s)) && (!q || [s.title, s.label, s.group, s.strategy, ...currOf(s), ...s.problems.map(p => p.q)].join(' ').toLowerCase().includes(q)));
+    // Grades 4-6: the PD plan's strings are grouped by PD week, ahead of the grade's other units
+    const pdSpot = new Map();
+    Object.entries(PD.paths).forEach(([g, weeks]) => weeks.forEach((w, i) => w.forEach((id, j) => pdSpot.set(id, { name: `Grade ${g} · PD Week ${i + 1} · ${PD.weekWhen[i] || ''}`, at: j }))));
+    // a PD string also stays in its own unit, so it shows twice; its ✓ shows in both places
+    const inGroup = (s, name) => (s.group || 'Other strings') === name || (pdSpot.get(s.id) || {}).name === name;
     const groups = [];
-    list.forEach(s => { const g = s.group || 'Other strings'; let G = groups.find(x => x.name === g); if (!G) groups.push(G = { name: g, items: [] }); G.items.push(s); });
+    const addTo = (g, s) => { let G = groups.find(x => x.name === g); if (!G) groups.push(G = { name: g, items: [] }); G.items.push(s); };
+    list.forEach(s => { if (pdSpot.has(s.id)) addTo(pdSpot.get(s.id).name, s); addTo(s.group || 'Other strings', s); });
+    groups.forEach(G => { if (/·\s*PD Week/.test(G.name)) G.items.sort((a, b) => pdSpot.get(a.id).at - pdSpot.get(b.id).at); });
+    const isPD = name => /·\s*PD Week\s*\d/i.test(name);
     // within a grade, the weekly units come before the string bank
     const isBank = name => /·\s*Bank\s*·/i.test(name);
     const weekOf = name => { const w = name.match(/Week\s*(\d+)/i), u = name.match(/Unit\s*(\d+)/i); return w ? +w[1] : u ? 20 + +u[1] : 50; }; // weeks, then numbered units (15-20 days), then the rest
-    groups.sort((a, b) => { const ga = parseInt(gradeOf(a.items[0])) || 99, gb = parseInt(gradeOf(b.items[0])) || 99; return ga - gb || (isBank(a.name) - isBank(b.name)) || weekOf(a.name) - weekOf(b.name); });
-    const unitProgress = name => { const all = library.filter(s => (s.group || 'Other strings') === name); const n = all.filter(s => isDone(s.id)).length; return { n, of: all.length }; };
+    groups.sort((a, b) => { const ga = parseInt(gradeOf(a.items[0])) || 99, gb = parseInt(gradeOf(b.items[0])) || 99; return ga - gb || (isPD(b.name) - isPD(a.name)) || (isBank(a.name) - isBank(b.name)) || weekOf(a.name) - weekOf(b.name); });
+    const unitProgress = name => { const all = library.filter(s => inGroup(s, name)); const n = all.filter(s => isDone(s.id)).length; return { n, of: all.length }; };
     app.innerHTML = `
       <div class="lib">
         <div class="lib-head">
@@ -363,8 +371,8 @@
         </div>
         <div id="groups">
           ${groups.length ? groups.map(G => { const pr = unitProgress(G.name); return `
-            <div class="group-title"><span>${esc(G.name)}</span>${currBadges(gradeOf(G.items[0]), unitCodes(library.filter(x => (x.group || 'Other strings') === G.name)))}${pr.of > 1 ? `<span class="unit-prog${pr.n === pr.of ? ' all' : ''}" title="Strings you've done in this unit"><span class="bar"><span style="width:${Math.round(100 * pr.n / pr.of)}%"></span></span>${pr.n} of ${pr.of} done</span>` : ''}</div>
-            <div class="cards">${G.items.map(cardHTML).join('')}</div>`; }).join('')
+            <div class="group-title"><span>${esc(G.name)}</span>${currBadges(gradeOf(G.items[0]), unitCodes(library.filter(x => inGroup(x, G.name))))}${pr.of > 1 ? `<span class="unit-prog${pr.n === pr.of ? ' all' : ''}" title="Strings you've done in this unit"><span class="bar"><span style="width:${Math.round(100 * pr.n / pr.of)}%"></span></span>${pr.n} of ${pr.of} done</span>` : ''}</div>
+            <div class="cards">${G.items.map(x => cardHTML(x, isPD(G.name))).join('')}</div>`; }).join('')
             : `<div class="empty">${!library.length ? 'Your library is empty. Use <b>☰ More</b> to add a new string or import some.' : q ? 'No strings match your search.' : lf ? esc(lf.empty) : 'No strings here yet.'}</div>`}
         </div>
         ${bundled.some(b => deleted.has(b.id)) ? `<div class="lib-foot"><button class="btn small ghost" data-act="unhide">↺ Show hidden strings (${bundled.filter(b => deleted.has(b.id)).length})</button></div>` : ''}
@@ -408,13 +416,13 @@
       if (act === 'revert') { const b2 = bundled.find(x => x.id === id); if (b2 && confirm('Replace your edits with the version on the website?')) { library[library.findIndex(x => x.id === id)] = normalizeString(JSON.parse(JSON.stringify(b2))); saveLibrary(); libraryView(); toast('Restored the website version'); } }
     };
   }
-  function cardHTML(s) {
+  function cardHTML(s, noLabel) {
     const site = bundled.find(b => b.id === s.id);
     const edited = s._edited && site && !same(s, site);
     const newer = edited && s._siteSig && s._siteSig !== sig(site);
     const t = T_(s.id), done = t.done || [];
     return `<div class="card${done.length ? ' is-done' : ''}">
-      <div class="card-top">${s.label ? `<span class="card-label">${esc(s.label)}</span>` : ''}<h3>${esc(s.title)}</h3>
+      <div class="card-top">${s.label && !noLabel ? `<span class="card-label">${esc(s.label)}</span>` : ''}<h3>${esc(s.title)}</h3>
         <span class="marks"><button class="mark donemark${done.length ? ' on' : ''}" data-act="done" data-id="${esc(s.id)}" title="${done.length ? 'Done (click to clear)' : 'Mark as done'}" aria-pressed="${!!done.length}">✓</button></span></div>
       ${newer ? `<div class="site-newer"><span>🔄 <b>Updated on the website</b> since you edited your copy.</span><span class="sn-btns"><button class="btn small primary" data-act="revert" data-id="${esc(s.id)}">Use website version</button><button class="btn small ghost" data-act="keepmine" data-id="${esc(s.id)}">Keep mine</button></span></div>` : ''}
       ${done.length ? `<div class="done-line">✓ Done ${esc(shortDate(done[done.length - 1]))}${done.length > 1 ? ` · ${done.length} times` : ''}${(n => n ? ` · <a href="#/runs/${encodeURIComponent(s.id)}">${n} saved run${n === 1 ? '' : 's'}</a>` : '')(runsOf(s.id).length)}</div>` : ''}
