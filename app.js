@@ -1870,6 +1870,9 @@ Rules:
     if (type === 'givetake' && /^\S+\s*\+\s*\S+$/.test(qx)) input = qx + ' = ';
     if (type === 'halve' && /^\d+\s*x\s*\d+$/i.test(qx)) input = qx + ' = ';
     if (type === 'column' && /\d\s*[+\-x×*−]\s*\d/.test(q)) input = qx;
+    // Calculate and Solve start with the problem (a calculation, or an equation with a letter)
+    if (type === 'calc' && !/=/.test(qx)) input = qx;
+    if (type === 'solve' && /=/.test(qx) && /[a-z]/i.test(qx)) input = qx;
     // Split opens with the problem already typed: it is an addition, and the students' thinking is how it is split
     if (type === 'split' && /^[\d.]+(\s*\+\s*[\d.]+)+$/.test(qx)) input = qx;
     if (type === 'estimate' && /^[\d.]+\s*[+\-]\s*[\d.]+/.test(qx)) input = qx;

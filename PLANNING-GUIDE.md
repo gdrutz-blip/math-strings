@@ -138,6 +138,8 @@ In `notes`, suggest how to model the expected strategy using `Model: <tool> <inp
 | `split` | Adding by place value (tens first, then ones), up to 6 numbers | `36 + 47` · `368 + 457` · `25 + 36 + 14 + 48` | Each number broken into hundreds/tens/ones, added place by place |
 | `estimate` | Estimating with friendly numbers | `36 + 47` · `82 - 37` · `36 + 47 ≈ 35 + 45` | Small number lines showing the nearest friendly number, then the estimate |
 | `column` | A student who used the standard (column) algorithm | `38 + 9` · `100 - 76` · `2.5 + 1.9` · `38 x 7` · `24 x 13` | Stacked algorithm with carries, regrouping or partial products |
+| `calc` | Order of operations (BEDMAS), multistep calculations | `100 x 0.75 x 1.13` · `2 + 3 x (4 - 1)^2` · a student's lines: `2 + 3 x 4 = 5 x 4 = 20` | One step per line in BEDMAS order, the part done next underlined; with typed lines, ≠ marks a line that changes the value |
+| `solve` | One-variable equations | `3x + 5 = 20` · `2(x + 3) = 14` · `5x - 4 = 2x + 8` · a student's moves: `3x + 5 = 20 ; -5 ; /3` | Each move written under both sides down to x = 5; a typed line with a different answer is marked |
 | `text` | Recording a student's words or an equation chain | `38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40` (`;` = new line) | Large text and equations |
 
 Choose the string's `tool` as the model that best shows the **target strategy**, not just any model that works.

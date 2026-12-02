@@ -1346,6 +1346,352 @@
     return { svg: svg(yEq + 58, body) };
   }
 
+  /* ---------- Calculate (order of operations) and Solve (equations) ----------
+     Calculate:  100 x 0.75 x 1.13         one step per line, in BEDMAS order; the part done next is underlined
+                 2 + 3 x 4 = 5 x 4 = 20     a student's own lines: a line that changes the value gets ≠
+     Solve:      3x + 5 = 20                solved, with each move written under both sides
+                 3x + 5 = 20 ; -5 ; /3      the student's moves (or their own lines: 3x + 5 = 20 ; 3x = 15)  */
+  function exprTokens(s, allowVar) {
+    s = norm(s).replace(/²/g, '^2').replace(/³/g, '^3').replace(/[\[{]/g, '(').replace(/[\]}]/g, ')').replace(/\*\*/g, '^');
+    const out = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      const m = s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);
+      if (m) { out.push({ t: 'num', v: +m[1] }); i += m[1].length; continue; }
+      if ('+-*/^()'.includes(c)) { out.push({ t: c }); i++; continue; }
+      if (/[a-z]/i.test(c) && !/[a-z]/i.test(s[i + 1] || '')) {
+        // x between two numbers is "times"; otherwise (in Solve) it is the unknown
+        const prev = out[out.length - 1], rest = s.slice(i + 1).trimStart();
+        if (c.toLowerCase() === 'x' && (!allowVar || (prev && (prev.t === 'num' || prev.t === ')') && /^[\d.(]/.test(rest)))) { out.push({ t: '*' }); i++; continue; }
+        if (!allowVar) return null;
+        out.push({ t: 'var', name: c }); i++; continue;
+      }
+      return null;
+    }
+    return out.length ? out : null;
+  }
+  function parseExpr(tokens) {
+    if (!tokens) return null;
+    let p = 0;
+    const eat = t => (tokens[p] && tokens[p].t === t ? tokens[p++] : null);
+    function expr() { let l = term(), o; while ((o = eat('+') || eat('-'))) l = { t: 'op', op: o.t, l, r: term() }; return l; }
+    function term() {
+      let l = unary();
+      for (;;) {
+        const o = eat('*') || eat('/');
+        if (o) { l = { t: 'op', op: o.t, l, r: unary() }; continue; }
+        const n = tokens[p];
+        if (n && (n.t === '(' || n.t === 'var')) { l = { t: 'op', op: '*', imp: true, l, r: power() }; continue; }
+        return l;
+      }
+    }
+    function unary() {
+      if (eat('-')) { const e = unary(); return e.t === 'num' ? { t: 'num', v: -e.v } : { t: 'neg', e }; }
+      if (eat('+')) return unary();
+      return power();
+    }
+    function power() { const b = atom(); return eat('^') ? { t: 'op', op: '^', l: b, r: unary() } : b; }
+    function atom() {
+      const n = tokens[p++];
+      if (!n) throw 0;
+      if (n.t === 'num') return { t: 'num', v: n.v };
+      if (n.t === 'var') return { t: 'var', name: n.name };
+      if (n.t === '(') { const e = expr(); if (!eat(')')) throw 0; return { t: 'par', e }; }
+      throw 0;
+    }
+    try { const e = expr(); return p === tokens.length ? e : null; } catch (e) { return null; }
+  }
+  const isN = n => n.t === 'num' || (n.t === 'par' && n.e.t === 'num');
+  const nv = n => (n.t === 'num' ? n.v : n.e.v);
+  // drop brackets around a single number (a negative keeps them), fold −(number)
+  function tidy(n) {
+    if (n.t === 'op') return { ...n, l: tidy(n.l), r: tidy(n.r) };
+    if (n.t === 'neg') { const e = tidy(n.e); return isN(e) ? { t: 'num', v: -nv(e) } : { t: 'neg', e }; }
+    if (n.t === 'par') { const e = tidy(n.e); return (e.t === 'num' && e.v >= 0) || e.t === 'par' || e.t === 'var' ? e : { t: 'par', e }; }
+    return n;
+  }
+  function calcOp(op, a, b) {
+    if (op === '+') return a + b;
+    if (op === '-') return a - b;
+    if (op === '*') return a * b;
+    if (op === '/') { if (b === 0) throw 'zero'; return a / b; }
+    const r = Math.pow(a, b); if (!isFinite(r)) throw 'big'; return r;
+  }
+  // BEDMAS: the deepest brackets first, then powers, then × ÷, then + −, left to right
+  function nextStep(t) {
+    const rank = { '^': 3, '*': 2, '/': 2, '+': 1, '-': 1 };
+    let best = null, order = 0;
+    (function walk(n, d) {
+      if (n.t === 'par') return walk(n.e, d + 1);
+      if (n.t === 'neg') return walk(n.e, d);
+      if (n.t !== 'op') return;
+      walk(n.l, d);
+      if (isN(n.l) && isN(n.r)) {
+        const k = [d, rank[n.op], -order];
+        if (!best || k[0] > best.k[0] || (k[0] === best.k[0] && (k[1] > best.k[1] || (k[1] === best.k[1] && k[2] > best.k[2])))) best = { n, k };
+      }
+      order++;
+      walk(n.r, d);
+    })(t, 0);
+    return best && best.n;
+  }
+  function swapNode(n, target, rep) {
+    if (n === target) return rep;
+    if (n.t === 'op') return { ...n, l: swapNode(n.l, target, rep), r: swapNode(n.r, target, rep) };
+    if (n.t === 'par' || n.t === 'neg') return { ...n, e: swapNode(n.e, target, rep) };
+    return n;
+  }
+  const doStep = (t, nx) => tidy(swapNode(t, nx, { t: 'num', v: round(calcOp(nx.op, nv(nx.l), nv(nx.r))) }));
+  function evalAll(t) {
+    t = tidy(t);
+    for (let i = 0; i < 60; i++) { const nx = nextStep(t); if (!nx) break; t = doStep(t, nx); }
+    if (!isN(t)) throw 'bad';
+    return nv(t);
+  }
+  // the expression as pieces of text; hl marks the part done next, sup marks an exponent
+  function segs(n, hl, lead, on, slash) {
+    on = on || n === hl;
+    const out = [], put = s => out.push({ s, hl: on });
+    if (n.t === 'num') put(n.v < 0 && !lead ? '(' + minus(fmt(n.v)) + ')' : minus(fmt(n.v)));
+    else if (n.t === 'var') put(n.name);
+    else if (n.t === 'par') { put('('); out.push(...segs(n.e, hl, true, on, slash)); put(')'); }
+    else if (n.t === 'neg') { put('−'); out.push(...segs(n.e, hl, false, on, slash)); }
+    else if (n.op === '^') {
+      out.push(...segs(n.l, hl, lead, on, slash));
+      segs(n.r, hl, true, on, slash).forEach(g => out.push({ ...g, sup: true }));
+    } else {
+      out.push(...segs(n.l, hl, lead, on, slash));
+      if (!(n.imp && (n.r.t === 'var' || n.r.t === 'par'))) put({ '+': ' + ', '-': ' − ', '*': ' × ', '/': slash ? '/' : ' ÷ ' }[n.op]);
+      out.push(...segs(n.r, hl, false, on, slash));
+    }
+    return out;
+  }
+  const segText = sg => sg.map(g => g.s).join('');
+  const segW = (sg, size) => sg.reduce((w, g) => w + g.s.length * size * (g.sup ? 0.38 : 0.56), 0);
+  function richText(x, y, sg, o) {
+    let inner = '', up = false;
+    const lift = Math.round(o.size * 0.42);
+    sg.forEach(g => {
+      let dy = 0;
+      if (g.sup && !up) { dy = -lift; up = true; } else if (!g.sup && up) { dy = lift; up = false; }
+      inner += `<tspan${dy ? ` dy="${dy}"` : ''}${g.sup ? ` font-size="${Math.round(o.size * 0.65)}"` : ''}${g.hl ? ` fill="${C.fwd}" style="text-decoration:underline"` : ''}>${esc(g.s)}</tspan>`;
+    });
+    return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" font-size="${o.size}" font-weight="${o.weight || 600}" fill="${o.fill || C.ink}" style="white-space:pre">${inner}</text>`;
+  }
+
+  function calc(input, labels, model) {
+    const s = String(input || '').trim();
+    if (!s) return { empty: true };
+    const HELP = 'Type a calculation like 100 x 0.75 x 1.13 or 2 + 3 x (4 - 1)^2';
+    const parts = s.split(/[=;]/).map(t => t.trim()).filter(Boolean);
+    const trees = parts.map(p => parseExpr(exprTokens(p, false)));
+    if (!parts.length || trees.some(t => !t)) return { error: HELP };
+    const hidden = new Set((model && model.hidden) || []);
+    const lines = [];
+    let auto = trees.length === 1;
+    try {
+      if (auto) {
+        let t = tidy(trees[0]);
+        if (!nextStep(t)) return { error: HELP };
+        for (let i = 0; i < 40; i++) {
+          const nx = nextStep(t);
+          lines.push({ segs: segs(t, nx, true), sign: i ? '=' : '' });
+          if (!nx) break;
+          t = doStep(t, nx);
+        }
+      } else {
+        let prev = null;
+        trees.forEach((t0, i) => {
+          const t = tidy(t0), v = evalAll(t);
+          const same = i && Math.abs(v - prev) < 1e-9 * Math.max(1, Math.abs(v));
+          lines.push({ segs: segs(t, null, true), sign: i ? (same ? '=' : '≠') : '', bad: i && !same });
+          prev = v;
+        });
+      }
+    } catch (e) {
+      return { error: e === 'zero' ? 'Dividing by 0 has no answer' : e === 'big' ? 'That number is too big to show' : HELP };
+    }
+    if (lines.length > 12) return { error: 'Too many steps for one drawing (up to 11). Try a shorter calculation.' };
+    const last = lines[lines.length - 1];
+    if (lines.length > 1 && hidden.has('ans')) last.segs = [{ s: '?' }];
+    const n = lines.length, maxW = Math.max(...lines.map(l => segW(l.segs, 1)));
+    const size = Math.max(18, Math.min(38, (W - 160) / (maxW || 1), 620 / (n * 1.6)));
+    const lineH = size * 1.6, eqW = size * 1.3;
+    const x0 = Math.max(30, (W - eqW - maxW * size) / 2);
+    let body = '', y = 30 + size;
+    lines.forEach((l, i) => {
+      const isAns = i === n - 1 && n > 1;
+      const fill = l.bad ? C.back : isAns && auto ? C.gap : C.ink;
+      if (l.sign) body += text(x0 + eqW / 2, y, l.sign, { size, weight: 700, fill: l.bad ? C.back : C.ink });
+      if (isAns) body += `<rect class="cell-toggle" data-cell="ans" x="${x0}" y="${y - size}" width="${eqW + Math.max(80, segW(l.segs, size)) + 20}" height="${size * 1.35}" fill="transparent"/>`;
+      body += richText(x0 + eqW, y, l.segs, { size, fill });
+      y += lineH;
+    });
+    return { svg: svg(y - lineH + size * 0.9, body) };
+  }
+
+  // a side of an equation as a·x + b
+  function lin(n, st) {
+    if (n.t === 'num') return { a: 0, b: n.v };
+    if (n.t === 'var') { if (st.v && st.v !== n.name) throw 'vars'; st.v = n.name; return { a: 1, b: 0 }; }
+    if (n.t === 'par') return lin(n.e, st);
+    if (n.t === 'neg') { const e = lin(n.e, st); return { a: -e.a, b: -e.b }; }
+    const L = lin(n.l, st), R = lin(n.r, st);
+    let f;
+    if (n.op === '+') f = { a: L.a + R.a, b: L.b + R.b };
+    else if (n.op === '-') f = { a: L.a - R.a, b: L.b - R.b };
+    else if (n.op === '*') { if (L.a && R.a) throw 'power'; f = { a: L.a * R.b + R.a * L.b, b: L.b * R.b }; }
+    else if (n.op === '/') { if (R.a) throw 'power'; if (!R.b) throw 'zero'; f = { a: L.a / R.b, b: L.b / R.b }; }
+    else { if (L.a || R.a) throw 'power'; f = { a: 0, b: calcOp('^', L.b, R.b) }; }
+    return { a: round(f.a), b: round(f.b) };
+  }
+  // slash: the equation was typed with x/3, so coefficients show as fractions (x/3, 2x/3), not 0.3333x
+  function linStr(f, v, slash) {
+    const a = round(f.a), b = round(f.b);
+    let s = '';
+    if (a) {
+      const A = Math.abs(a), fr = toFrac(A);
+      let term;
+      if (A === 1) term = v;
+      else if (Number.isInteger(A)) term = fmt(A) + v;
+      else if (!slash && Number.isInteger(round(A * 10000))) term = fmt(A) + v;
+      else if (/^1\/\d+$/.test(fr)) term = v + '/' + fr.split('/')[1];
+      else if (/^\d+\/\d+$/.test(fr)) term = fr.split('/')[0] + v + '/' + fr.split('/')[1];
+      else term = fmt(A) + v;
+      s = (a < 0 ? '−' : '') + term;
+    }
+    if (b || !a) s += s ? (b < 0 ? ' − ' : ' + ') + fmt(Math.abs(b)) : minus(fmt(b));
+    return s;
+  }
+  const numLbl = v => (v < 0 ? '(' + minus(fmt(v)) + ')' : fmt(v));
+  function moveLabel(m, v) {
+    if (m.op === 'mul') return '×' + numLbl(m.k);
+    if (m.op === 'div') return '÷' + numLbl(m.k);
+    const s = linStr(m.k, v, true);
+    return s[0] === '−' ? s : '+' + s;
+  }
+  const snap = v => (Math.abs(v - Math.round(v)) < 1e-7 ? Math.round(v) : round(v)); // x/3 × 3 is x, not 0.999999999x
+  function applyMove(f, m) {
+    if (m.op === 'add') return { a: snap(f.a + m.k.a), b: snap(f.b + m.k.b) };
+    if (m.op === 'mul') return { a: snap(f.a * m.k), b: snap(f.b * m.k) };
+    if (!m.k) throw 'zero';
+    return { a: snap(f.a / m.k), b: snap(f.b / m.k) };
+  }
+  // x = ?  (null: no value works; 'all': every value works)
+  function solution(L, R) {
+    const a = round(L.a - R.a), c = round(R.b - L.b);
+    return a ? round(c / a) : c ? null : 'all';
+  }
+
+  function solve(input, labels, model) {
+    const s = String(input || '').trim();
+    if (!s) return { empty: true };
+    const HELP = 'Type an equation like 3x + 5 = 20 or 2(x + 3) = 14';
+    const items = s.split(';').map(t => t.trim()).filter(Boolean);
+    const eqOf = str => {
+      const sides = str.split('=');
+      if (sides.length !== 2) return null;
+      const tr = sides.map(x => parseExpr(exprTokens(x, true)));
+      return tr.some(t => !t) ? null : tr.map(tidy);
+    };
+    const first = eqOf(items[0]);
+    if (!first) return { error: HELP };
+    const hidden = new Set((model && model.hidden) || []);
+    const st = {};
+    const rows = [];
+    try {
+      let L = lin(first[0], st), R = lin(first[1], st);
+      if (!st.v) return { error: 'Put a letter in it, like 3x + 5 = 20 (for a calculation, use Calculate)' };
+      const v = st.v, slash = /[a-z)]\s*\//i.test(items[0]);
+      const sg = t => segs(t, null, true, false, true);
+      rows.push({ ls: sg(first[0]), rs: sg(first[1]), L, R });
+      const push = (nL, nR, extra) => { L = nL; R = nR; rows.push({ ls: [{ s: linStr(L, v, slash) }], rs: [{ s: linStr(R, v, slash) }], L, R, ...extra }); };
+      const move = m => push(applyMove(L, m), applyMove(R, m), { move: moveLabel(m, v) });
+      if (items.length === 1) {
+        // 2(x + 3) = 14: divide by the 2 first; anything else not yet in a·x + b form is simplified
+        const [tl, tr] = first;
+        const kOf = (side, other) => side.t === 'op' && side.op === '*' && side.l.t === 'num' && side.l.v && side.r.t === 'par' && !lin(other, {}).a ? side.l.v : 0;
+        const k = kOf(tl, tr) || kOf(tr, tl);
+        if (k) move({ op: 'div', k });
+        else if (segText(rows[0].ls) !== linStr(L, v, slash) || segText(rows[0].rs) !== linStr(R, v, slash)) push(L, R, { note: 'simplify' });
+        for (let i = 0; i < 8; i++) {
+          if (L.a && R.a) { move({ op: 'add', k: { a: -Math.min(L.a, R.a), b: 0 } }); continue; }
+          const f = L.a ? L : R.a ? R : null;
+          if (!f) break;
+          if (f.b) { move({ op: 'add', k: { a: 0, b: -f.b } }); continue; }
+          if (f.a === 1) break;
+          const unit = toFrac(Math.abs(f.a)).match(/^1\/(\d+)$/); // x/3: multiply by 3
+          if (unit) move({ op: 'mul', k: Math.sign(f.a) * +unit[1] });
+          else move({ op: 'div', k: f.a });
+        }
+      } else {
+        items.slice(1).forEach(it => {
+          if (it.includes('=')) {
+            const e = eqOf(it);
+            if (!e) throw 'help';
+            const nL = lin(e[0], st), nR = lin(e[1], st);
+            const was = solution(L, R), now = solution(nL, nR);
+            L = nL; R = nR;
+            rows.push({ ls: sg(e[0]), rs: sg(e[1]), L, R, bad: was !== now });
+            return;
+          }
+          const t = norm(it).replace(/\*/g, 'x').trim();
+          let m;
+          const val = str => evalAll(parseExpr(exprTokens(str, false)) || (() => { throw 'move'; })());
+          if ((m = t.match(/^x\s*([\d.(\-].*)$/i))) move({ op: 'mul', k: val(m[1]) });
+          else if ((m = t.match(/^\/\s*(.+)$/))) move({ op: 'div', k: val(m[1]) });
+          else if ((m = t.match(/^([+-])\s*(.+)$/))) {
+            const k = lin(tidy(parseExpr(exprTokens(m[2], true)) || (() => { throw 'move'; })()), st);
+            move({ op: 'add', k: m[1] === '-' ? { a: -k.a, b: -k.b } : k });
+          } else throw 'move';
+        });
+      }
+    } catch (e) {
+      if (e === 'move') return { error: 'After the equation, type moves like ; -5 ; /3 ; x2 ; -2x (or a new line like ; 3x = 15)' };
+      if (e === 'vars') return { error: 'Use one letter for the unknown' };
+      if (e === 'power') return { error: 'This tool solves equations like 3x + 5 = 20 (no x² or x × x)' };
+      if (e === 'zero') return { error: 'Dividing by 0 has no answer' };
+      return { error: HELP };
+    }
+    if (rows.length > 10) return { error: 'Up to 9 steps at a time' };
+    const lastR = rows[rows.length - 1], sol = solution(lastR.L, lastR.R);
+    if (sol === null) lastR.note2 = 'no value works';
+    else if (sol === 'all') lastR.note2 = 'every value works';
+    lastR.bad && (lastR.note2 = lastR.note2 || 'check this line');
+    rows.forEach(r => { if (r.bad && !r.note2) r.note2 = 'check this line'; });
+    // hide the number once it's solved (x = 5 or 5 = x)
+    const solved = r => (r.L.a && !r.L.b && !r.R.a ? 'rs' : r.R.a && !r.R.b && !r.L.a ? 'ls' : null);
+    const hideSide = rows.length > 1 && solved(lastR);
+    if (hideSide && hidden.has('ans')) lastR[hideSide] = [{ s: '?' }];
+    const wL = Math.max(...rows.map(r => segW(r.ls, 1))), wR = Math.max(...rows.map(r => segW(r.rs, 1)));
+    const nMoves = rows.filter(r => r.move || r.note).length;
+    const size = Math.max(18, Math.min(38, (W - 260) / (wL + wR + 1.2), 640 / (rows.length * 1.5 + nMoves * 1.05)));
+    const gap = size * 0.6;
+    let xEq = W / 2 + ((wL - wR) * size) / 2;
+    xEq = Math.max(wL * size + gap + 20, Math.min(W - wR * size - gap - 20, xEq));
+    let body = '', y = 26 + size;
+    rows.forEach((r, i) => {
+      if (i && (r.move || r.note)) {
+        const ms = size * 0.72;
+        if (r.move) {
+          body += text(xEq - gap, y - size * 0.35, r.move, { size: ms, weight: 700, fill: C.fwd, anchor: 'end' });
+          body += text(xEq + gap, y - size * 0.35, r.move, { size: ms, weight: 700, fill: C.fwd, anchor: 'start' });
+        } else body += `<text x="${xEq}" y="${y - size * 0.35}" text-anchor="middle" font-size="${ms}" font-style="italic" fill="${C.soft}">${esc(r.note)}</text>`;
+        y += size * 1.05;
+      }
+      const isAns = i === rows.length - 1 && hideSide;
+      const fill = r.bad ? C.back : isAns ? C.gap : C.ink;
+      body += richText(xEq - gap, y, r.ls, { size, fill, anchor: 'end' });
+      body += text(xEq, y, '=', { size, weight: 700, fill });
+      body += richText(xEq + gap, y, r.rs, { size, fill });
+      if (r.note2) body += text(Math.min(W - 10, xEq + gap + segW(r.rs, size) + 24), y, r.note2, { size: size * 0.55, weight: 600, fill: r.bad ? C.back : C.soft, anchor: 'start' });
+      if (isAns) body += `<rect class="cell-toggle" data-cell="ans" x="${xEq - gap - wL * size}" y="${y - size}" width="${(wL + wR) * size + 2 * gap}" height="${size * 1.35}" fill="transparent"/>`;
+      y += size * 1.5;
+    });
+    return { svg: svg(y - size * 1.5 + size * 0.9, body) };
+  }
+
   const TOOLS = [
     { id: 'numberline', name: 'Number line', key: '1', icon: '⟷', render: numberline, help: '38 +10 -1  ·  38 to 48 to 47  ·  start 38, jump 10, back 1  ·  0 +20x3  ·  89 gap 100' },
     { id: 'doubleline', name: 'Double number line', short: 'Dbl. line', key: '2', icon: '☰', render: doubleline, help: 'miles:hours, 0:0, 60:1, 30:0.5  ·  x2 or ÷2 makes the next mark from the one before' },
@@ -1362,6 +1708,8 @@
     { id: 'clock', name: 'Clock', key: '', icon: '◷', render: clock, help: '1/4 + 1/3  ·  3/4 - 1/6  ·  1 1/2 - 1/4  (minutes of an hour)' },
     { id: 'split', name: 'Split by place value', short: 'Split', key: '', icon: '⋔', render: split, help: '36 + 47  ·  368 + 457  ·  2.7 + 0.5  ·  25 + 36 + 14 + 48 (up to 8 numbers)  ·  click the total to hide it' },
     { id: 'estimate', name: 'Estimate', short: 'Estimate', key: '', icon: '≈', render: estimate, help: '36 + 47  ·  368 + 457  ·  82 - 37  ·  3.99 + 2.45  ·  36 + 47 + 22 (up to 8)  ·  their own friendly numbers: 36 + 47 ≈ 35 + 45' },
+    { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
+    { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'text', name: 'Words & equations', short: 'Words', key: '0', icon: '✎', render: null, help: 'Words or math, ; for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
   ];
 
