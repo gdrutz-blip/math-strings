@@ -15,7 +15,7 @@ Before **Dec 4**:
 - [x] Practice `responses` on every problem of every string, including Grade 4 Days 3–5 and the Grade 8 Weeks 1–2 (Nov 18). Now the standard for new strings (planning guide).
 - [x] Test the site on the school network/laptops: works, and progress saves (Nov 18)
 - [x] **Save a run / benchmark strings**: done (🗂 My runs, with Compare). (Nov 17)
-- [x] Exit ticket for each session (a 2-minute Google Form; Session 1's is linked on the PD page). No separate evidence tracker: saved runs plus the exit tickets cover it. Sessions 2 and 3 tickets: add their links to `PD.sessions` in app.js when they're made (Nov 18)
+- [x] Exit tickets dropped from the PD page at the owner's request (Dec 1).
 
 
 
