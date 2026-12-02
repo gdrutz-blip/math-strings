@@ -1357,8 +1357,8 @@
     while (i < s.length) {
       const c = s[i];
       if (/\s/.test(c)) { i++; continue; }
-      const m = s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);
-      if (m) { out.push({ t: 'num', v: +m[1] }); i += m[1].length; continue; }
+      const m = s.slice(i).match(/^(\$?\s*)(\d+\.?\d*|\.\d+)/); // $ marks money: $100 x 0.75 shows $75
+      if (m) { out.push({ t: 'num', v: +m[2], money: !!m[1] }); i += m[0].length; continue; }
       if ('+-*/^()'.includes(c)) { out.push({ t: c }); i++; continue; }
       if (/[a-z]/i.test(c) && !/[a-z]/i.test(s[i + 1] || '')) {
         // x between two numbers is "times"; otherwise (in Solve) it is the unknown
@@ -1387,7 +1387,7 @@
       }
     }
     function unary() {
-      if (eat('-')) { const e = unary(); return e.t === 'num' ? { t: 'num', v: -e.v } : { t: 'neg', e }; }
+      if (eat('-')) { const e = unary(); return e.t === 'num' ? { ...e, v: -e.v } : { t: 'neg', e }; }
       if (eat('+')) return unary();
       return power();
     }
@@ -1395,7 +1395,7 @@
     function atom() {
       const n = tokens[p++];
       if (!n) throw 0;
-      if (n.t === 'num') return { t: 'num', v: n.v };
+      if (n.t === 'num') return { t: 'num', v: n.v, money: n.money };
       if (n.t === 'var') return { t: 'var', name: n.name };
       if (n.t === '(') { const e = expr(); if (!eat(')')) throw 0; return { t: 'par', e }; }
       throw 0;
@@ -1404,10 +1404,14 @@
   }
   const isN = n => n.t === 'num' || (n.t === 'par' && n.e.t === 'num');
   const nv = n => (n.t === 'num' ? n.v : n.e.v);
+  const nm = n => !!(n.t === 'num' ? n.money : n.e.money);
+  // money in, money out: $ + $ or $ × number stays money; $ ÷ $ is a plain number (how many times)
+  const moneyOf = (op, l, r) => (op === '+' || op === '-' ? l || r : op === '*' ? l !== r : op === '/' ? l && !r : false);
+  const money = v => (v < 0 ? '−' : '') + '$' + (Number.isInteger(round(v)) ? fmt(Math.abs(v)) : Math.abs(v).toFixed(2));
   // drop brackets around a single number (a negative keeps them), fold −(number)
   function tidy(n) {
     if (n.t === 'op') return { ...n, l: tidy(n.l), r: tidy(n.r) };
-    if (n.t === 'neg') { const e = tidy(n.e); return isN(e) ? { t: 'num', v: -nv(e) } : { t: 'neg', e }; }
+    if (n.t === 'neg') { const e = tidy(n.e); return isN(e) ? { t: 'num', v: -nv(e), money: nm(e) } : { t: 'neg', e }; }
     if (n.t === 'par') { const e = tidy(n.e); return (e.t === 'num' && e.v >= 0) || e.t === 'par' || e.t === 'var' ? e : { t: 'par', e }; }
     return n;
   }
@@ -1442,7 +1446,7 @@
     if (n.t === 'par' || n.t === 'neg') return { ...n, e: swapNode(n.e, target, rep) };
     return n;
   }
-  const doStep = (t, nx) => tidy(swapNode(t, nx, { t: 'num', v: round(calcOp(nx.op, nv(nx.l), nv(nx.r))) }));
+  const doStep = (t, nx) => tidy(swapNode(t, nx, { t: 'num', v: round(calcOp(nx.op, nv(nx.l), nv(nx.r))), money: moneyOf(nx.op, nm(nx.l), nm(nx.r)) }));
   function evalAll(t) {
     t = tidy(t);
     for (let i = 0; i < 60; i++) { const nx = nextStep(t); if (!nx) break; t = doStep(t, nx); }
@@ -1453,7 +1457,7 @@
   function segs(n, hl, lead, on, slash) {
     on = on || n === hl;
     const out = [], put = s => out.push({ s, hl: on });
-    if (n.t === 'num') put(n.v < 0 && !lead ? '(' + minus(fmt(n.v)) + ')' : minus(fmt(n.v)));
+    if (n.t === 'num') { const l = n.money ? money(n.v) : minus(fmt(n.v)); put(n.v < 0 && !lead ? '(' + l + ')' : l); }
     else if (n.t === 'var') put(n.name);
     else if (n.t === 'par') { put('('); out.push(...segs(n.e, hl, true, on, slash)); put(')'); }
     else if (n.t === 'neg') { put('−'); out.push(...segs(n.e, hl, false, on, slash)); }
@@ -1513,40 +1517,54 @@
     return { lines, auto };
   }
 
-  // several calculations, separated by ", ", sit side by side (1,000 is still one thousand)
+  // several calculations, separated by ", ", sit side by side, up to 8 (1,000 is still one thousand)
   function calc(input, labels, model) {
     const s = String(input || '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').trim();
     if (!s) return { empty: true };
     const cols = s.split(',').map(t => t.trim()).filter(Boolean);
-    if (cols.length > 4) return { error: 'Up to 4 calculations side by side' };
+    if (cols.length > 8) return { error: 'Up to 8 calculations at a time' };
     const res = cols.map(calcLines);
     const bad = res.findIndex(r => r.error);
     if (bad >= 0) return { error: (cols.length > 1 ? `Calculation ${bad + 1}: ` : '') + res[bad].error };
     const hidden = new Set((model && model.hidden) || []);
     const key = i => (i ? 'ans' + i : 'ans');
     res.forEach((r, i) => { if (r.lines.length > 1 && hidden.has(key(i))) r.lines[r.lines.length - 1].segs = [{ s: '?' }]; });
-    // each column's width (in font-size units, with room for the = sign) decides one shared font size
-    const widths = res.map(r => Math.max(...r.lines.map(l => segW(l.segs, 1))) + 1.3);
-    const most = Math.max(...res.map(r => r.lines.length)), colGap = 2;
-    const size = Math.max(16, Math.min(38, (W - 120) / (widths.reduce((a, b) => a + b, 0) + colGap * (cols.length - 1)), 620 / (most * 1.6)));
-    const lineH = size * 1.6, eqW = size * 1.3;
-    let x0 = Math.max(20, (W - (widths.reduce((a, b) => a + b, 0) + colGap * (cols.length - 1)) * size) / 2);
-    let body = '';
-    res.forEach((r, ci) => {
-      const n = r.lines.length;
-      let y = 30 + size;
-      r.lines.forEach((l, i) => {
-        const isAns = i === n - 1 && n > 1;
-        const fill = l.bad ? C.back : isAns && r.auto ? C.gap : C.ink;
-        if (l.sign) body += text(x0 + eqW / 2, y, l.sign, { size, weight: 700, fill: l.bad ? C.back : C.ink });
-        if (isAns) body += `<rect class="cell-toggle" data-cell="${key(ci)}" x="${x0}" y="${y - size}" width="${eqW + Math.max(80, segW(l.segs, size)) + 20}" height="${size * 1.35}" fill="transparent"/>`;
-        body += richText(x0 + eqW, y, l.segs, { size, fill });
-        y += lineH;
-      });
-      if (ci) body += `<line x1="${x0 - (colGap * size) / 2}" y1="${12}" x2="${x0 - (colGap * size) / 2}" y2="${30 + size + (most - 1) * lineH + size * 0.4}" stroke="#d5dae3" stroke-width="2"/>`;
-      x0 += (widths[ci] + colGap) * size;
+    // up to 4 side by side; 5 to 8 go in two rows. Each column's width (in font-size units, with room
+    // for the = sign) and each row's tallest column decide one shared font size.
+    const perRow = res.length <= 4 ? res.length : Math.ceil(res.length / 2);
+    const rows = [];
+    for (let i = 0; i < res.length; i += perRow) rows.push(res.slice(i, i + perRow).map((r, j) => ({ r, ci: i + j })));
+    const colGap = 2, rowGap = 1.4;
+    rows.forEach(row => {
+      row.forEach(c => { c.w = Math.max(...c.r.lines.map(l => segW(l.segs, 1))) + 1.3; });
+      row.w = row.reduce((a, c) => a + c.w, 0) + colGap * (row.length - 1);
+      row.most = Math.max(...row.map(c => c.r.lines.length));
     });
-    return { svg: svg(30 + size + (most - 1) * lineH + size * 0.9, body) };
+    const totalLines = rows.reduce((a, row) => a + row.most, 0);
+    const size = Math.max(14, Math.min(38, (W - 120) / Math.max(...rows.map(r => r.w)), 640 / (totalLines * 1.6 + (rows.length - 1) * rowGap)));
+    const lineH = size * 1.6, eqW = size * 1.3;
+    let body = '', top = 30 + size;
+    rows.forEach((row, ri) => {
+      const bottom = top + (row.most - 1) * lineH;
+      if (ri) body += `<line x1="20" y1="${top - size - (rowGap * size) / 2}" x2="${W - 20}" y2="${top - size - (rowGap * size) / 2}" stroke="#d5dae3" stroke-width="2"/>`;
+      let x0 = Math.max(20, (W - row.w * size) / 2);
+      row.forEach((c, k) => {
+        const { r, ci } = c, n = r.lines.length;
+        let y = top;
+        r.lines.forEach((l, i) => {
+          const isAns = i === n - 1 && n > 1;
+          const fill = l.bad ? C.back : isAns && r.auto ? C.gap : C.ink;
+          if (l.sign) body += text(x0 + eqW / 2, y, l.sign, { size, weight: 700, fill: l.bad ? C.back : C.ink });
+          if (isAns) body += `<rect class="cell-toggle" data-cell="${key(ci)}" x="${x0}" y="${y - size}" width="${eqW + Math.max(80, segW(l.segs, size)) + 20}" height="${size * 1.35}" fill="transparent"/>`;
+          body += richText(x0 + eqW, y, l.segs, { size, fill });
+          y += lineH;
+        });
+        if (k) body += `<line x1="${x0 - (colGap * size) / 2}" y1="${top - size * 1.1}" x2="${x0 - (colGap * size) / 2}" y2="${bottom + size * 0.4}" stroke="#d5dae3" stroke-width="2"/>`;
+        x0 += (c.w + colGap) * size;
+      });
+      top = bottom + lineH + rowGap * size;
+    });
+    return { svg: svg(top - lineH - rowGap * size + size * 0.9, body) };
   }
 
   // a side of an equation as a·x + b
@@ -1603,7 +1621,7 @@
   }
 
   function solve(input, labels, model) {
-    const s = String(input || '').trim();
+    const s = String(input || '').replace(/\$/g, '').trim(); // money signs don't change the solving
     if (!s) return { empty: true };
     const HELP = 'Type an equation like 3x + 5 = 20 or 2(x + 3) = 14';
     const items = s.split(';').map(t => t.trim()).filter(Boolean);

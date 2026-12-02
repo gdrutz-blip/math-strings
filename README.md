@@ -119,8 +119,8 @@ The other tools (vertical number line, give & take, halving, clock, split, estim
 | Integer tiles | `3 + -5` · `-2 - 4` · `3 x -2` | yellow/red tiles with zero pairs |
 | Split by place value | `36 + 47` | tens with tens, ones with ones |
 | Estimate | `36 + 47` · `3.99 + 2.45` · `36 + 47 ≈ 35 + 45` | nearest friendly numbers (decimals to the nearest half), then the estimate |
-| Calculate | `100 x 0.75 x 1.13` · `2 + 3 x (4 - 1)^2` | one step per line in BEDMAS order, the part done next underlined |
-| | `3 x 4 + 2, 3 x (4 + 2)` | a comma and space puts up to 4 calculations side by side (1,000 stays one number) |
+| Calculate | `100 x 0.75 x 1.13` · `$100 x 0.75` (money stays money: $75) · `2 + 3 x (4 - 1)^2` | one step per line in BEDMAS order, the part done next underlined |
+| | `3 x 4 + 2, 3 x (4 + 2)` | a comma and space puts up to 8 calculations side by side (5 or more go in two rows) (1,000 stays one number) |
 | | `2 + 3 x 4 = 5 x 4 = 20` | a student's own lines; ≠ (in red) marks a line that changes the value |
 | Solve | `3x + 5 = 20` · `2(x + 3) = 14` · `5x - 4 = 2x + 8` | each move written under both sides (−5, ÷3) down to x = 5 |
 | | `3x + 5 = 20 ; -5 ; /3` · `3x + 5 = 20 ; 3x = 15` | a student's moves, or their own lines (a line with a different answer is marked) |
