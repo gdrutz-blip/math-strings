@@ -1524,6 +1524,8 @@
     const cols = s.split(',').map(t => t.trim()).filter(Boolean);
     if (cols.length > 8) return { error: 'Up to 8 calculations at a time' };
     const res = cols.map(calcLines);
+    // the last one is still being typed (3 x 4, 2 +): keep showing the others instead of an error
+    if (res.length > 1 && res[res.length - 1].error) res.pop();
     const bad = res.findIndex(r => r.error);
     if (bad >= 0) return { error: (cols.length > 1 ? `Calculation ${bad + 1}: ` : '') + res[bad].error };
     const hidden = new Set((model && model.hidden) || []);
