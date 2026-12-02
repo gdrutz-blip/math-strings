@@ -726,19 +726,17 @@ Rules:
   // School PD hub: the timeline, the sessions, and each grade's six weeks of addition and subtraction strings
   const PD = {
     title: 'Number strings PD · Grades 4–6',
-    // exit: the session's 2-minute exit ticket (a Google Form); add the link when it's ready
     sessions: [
       { date: 'December 4, 2026', name: 'Session 1 · Launch', what: 'See what our students showed us, why additive reasoning matters, and get to know the app.',
-        exit: 'https://docs.google.com/forms/d/e/1FAIpQLSdXow8jntjSn6yRDTUD6A0KwChNpLafDdQLNnyhr6y7Fr60Lg/viewform',
         plan: [['5 min', 'What our students showed us: we look at the results of our common task.'],
           ['5 min', 'Why additive reasoning: the two meanings of subtraction, the Big 4, and what each model shows.'],
           ['5 min', 'A string on the whiteboard with you as the students, then the same string in the app.'],
-          ['15 min', 'Explore the app: open your grade\'s Week 1, present a string to a partner, and press Try to see what students might say. Then the exit ticket.']] },
-      { date: 'February 1, 2027', name: 'Session 2 · Reflect', what: 'Compare your class\'s two common tasks, then plan your next strings in the app.', exit: '',
+          ['15 min', 'Explore the app: open your grade\'s Week 1, present a string to a partner, and press Try to see what students might say.']] },
+      { date: 'February 1, 2027', name: 'Session 2 · Reflect', what: 'Compare your class\'s two common tasks, then plan your next strings in the app.',
         plan: [['15 min', 'In small groups, put your December and January tasks side by side. What changed in how students model? More strategies? More number lines?'],
           ['10 min', 'Back in the app: plan what comes next for your class.'],
           ['5 min', 'Questions.']] },
-      { date: 'April 1, 2027', name: 'Session 3', what: 'Details to come.', exit: '', plan: [] },
+      { date: 'April 1, 2027', name: 'Session 3', what: 'Details to come.', plan: [] },
     ],
     grades: ['4', '5', '6'],
     // six weeks, three strings a week; run two or three of them
