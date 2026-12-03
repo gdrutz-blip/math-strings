@@ -953,7 +953,46 @@
 
   /* ---------- Standard algorithm (column method) ----------
      38 + 9   ·   2.5 + 1.9   ·   100 - 76   ·   38 x 7   ·   24 x 13   ·   38 + 9 = 48 (show a student's answer) */
+  // several problems, separated by ", ", sit side by side like Calculate, up to 8 (1,000 is still one thousand).
+  // Each is drawn on its own, then scaled to share the width; its answer toggles as ans, ans1, ans2...
   function column(input, labels, model) {
+    const s = String(input || '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').trim();
+    if (!s) return { empty: true };
+    const probs = s.split(',').map(t => t.trim()).filter(Boolean);
+    if (probs.length <= 1) return columnOne(probs[0] || '', labels, model);
+    if (probs.length > 8) return { error: 'Up to 8 problems at a time' };
+    const hidden = new Set((model && model.hidden) || []);
+    const key = i => (i ? 'ans' + i : 'ans');
+    const res = probs.map((p, i) => columnOne(p, labels, { hidden: hidden.has(key(i)) ? ['ans'] : [] }));
+    // the last one is still being typed (38 +): keep showing the others instead of an error
+    if (res[res.length - 1].error && !/\d\s*[-+x*×−]\s*\d/i.test(probs[probs.length - 1])) res.pop();
+    const bad = res.findIndex(r => r.error);
+    if (bad >= 0) return { error: `Problem ${bad + 1}: ` + res[bad].error };
+    if (res.length === 1) return columnOne(probs[0], labels, model);
+    res.forEach((r, i) => { r.w = r.x1 - r.x0; r.body = r.body.replace(/data-cell="ans"/g, `data-cell="${key(i)}"`); });
+    // up to 4 side by side; 5 to 8 go in two rows, all at one shared size
+    const perRow = res.length <= 4 ? res.length : Math.ceil(res.length / 2);
+    const rows = [];
+    for (let i = 0; i < res.length; i += perRow) rows.push(res.slice(i, i + perRow));
+    const gap = 60;
+    const rowW = row => row.reduce((a, r) => a + r.w, 0) + gap * (row.length - 1);
+    const k = Math.min(1, (W - 40) / Math.max(...rows.map(rowW)));
+    let body = '', top = 0;
+    rows.forEach((row, ri) => {
+      const h = Math.max(...row.map(r => r.h));
+      if (ri) body += `<line x1="20" y1="${top + 10}" x2="${W - 20}" y2="${top + 10}" stroke="#d5dae3" stroke-width="2"/>`, (top += 20);
+      let x = (W - rowW(row) * k) / 2;
+      row.forEach((r, j) => {
+        if (j) body += `<line x1="${x - (gap * k) / 2}" y1="${top + 20}" x2="${x - (gap * k) / 2}" y2="${top + h * k - 10}" stroke="#d5dae3" stroke-width="2"/>`;
+        body += `<g transform="translate(${x - r.x0 * k} ${top}) scale(${k})">${r.body}</g>`;
+        x += (r.w + gap) * k;
+      });
+      top += h * k;
+    });
+    return { svg: svg(top, body) };
+  }
+
+  function columnOne(input, labels, model) {
     let s = norm(input).replace(/\*/g, 'x').trim();
     if (!s) return { empty: true };
     let typed = null;
@@ -974,12 +1013,14 @@
     const ink = C.ink, carryC = C.back, soft = '#9aa3b2';
 
     // shared drawing: rows of digit strings right-aligned on a grid (with an optional decimal point)
-    let body = '';
+    let body = '', x0 = 0, x1 = W;
     const draw = (rows, d, extra) => {
       // rows: [{ digits: [{ch, gray, cross}], prefix, y, dot }]; column k counts from the right
       const width = Math.max(...rows.map(r => r.digits.length));
       const xRight = W / 2 + ((width * cw + (d ? dw : 0)) / 2) + 30;
       const colX = k => xRight - k * cw - (d && k >= d ? dw : 0) - cw / 2;
+      // how far the drawing reaches left (the + or × sign) and right, for placing several side by side
+      x0 = colX(width - 1) - cw * 1.6 - 20; x1 = xRight + 16;
       rows.forEach(r => {
         const n = r.digits.length;
         r.digits.forEach((g, i) => {
@@ -1053,7 +1094,7 @@
       extra.push({ line: lineY });
       rows.push(answerRow(res.toString(), d, lineY + 56));
       draw(rows, d, extra);
-      return { svg: svg(lineY + 80, body) };
+      return { svg: svg(lineY + 80, body), body, x0, x1, h: lineY + 80 };
     }
 
     // multiplication: partial products under the line, then their sum
@@ -1091,7 +1132,7 @@
       ? { digits: [{ ch: '?' }], y: y + 56, cls: 'cell-toggle', color: C.fwd }
       : { digits: ansStr.split('').map(ch => ({ ch })), y: y + 56, cls: 'cell-toggle', color: C.fwd });
     draw(rows, 0, extra);
-    return { svg: svg(y + 80, body) };
+    return { svg: svg(y + 80, body), body, x0, x1, h: y + 80 };
   }
 
   /* ---------- Integer tiles ----------  3 + -5  ·  -2 - 4  ·  3 - -2  ·  3 x -2  ·  -3 x 2 */
@@ -1742,7 +1783,7 @@
     { id: 'ratio', name: 'Ratio table', short: 'Ratio', key: '5', letter: 'r', icon: '▦', render: ratio, help: '1:7, 10:70, 5:35  ·  3:4 x2 x2 makes 6:8, then 12:16 (also ÷2, x18/4, x110% or +10%)  ·  names first: bags:apples, 1:7  ·  three rows: juice:water:total, 2:5:7' },
     { id: 'bar', name: 'Bar model', short: 'Bar', key: '6', letter: 'b', icon: '▭', render: bar, help: '3/4 of 24  ·  24 = 10 + ?  ·  Ana: 12; Ben: 12 + 5  ·  Juice: 5x2; Water: 5x5 (two boxes of 5, five boxes of 5)' },
     { id: 'tiles', name: 'Integer tiles', short: 'Tiles', key: '7', letter: 'i', icon: '±', render: tiles, help: '3 + -5  ·  3 + -5 + 2 + -4  ·  -2 - 4  ·  3 - -2  ·  3 x -2  ·  click the caption to reword it' },
-    { id: 'column', name: 'Standard algorithm', short: 'Algorithm', key: '8', icon: '▤', render: column, help: '38 + 9  ·  100 - 76  ·  2.5 + 1.9  ·  38 x 7  ·  24 x 13  ·  click the answer to hide it' },
+    { id: 'column', name: 'Standard algorithm', short: 'Algorithm', key: '8', icon: '▤', render: column, help: '38 + 9  ·  100 - 76  ·  2.5 + 1.9  ·  38 x 7  ·  24 x 13  ·  several side by side: 38 + 9, 48 + 9  ·  click an answer to hide it' },
     { id: 'slide', name: 'Slide (same difference)', short: 'Slide', key: '9', letter: 's', icon: '⇉', render: slide, help: '62 - 49 = 63 - 50  ·  62 - 49 up 1  ·  add more: = 73 - 60' },
     { id: 'vline', name: 'Vertical number line', short: 'Vertical', key: '', letter: 'v', icon: '↕', render: (i, l, m) => numberline(i, l, m, true), help: '-8 +8 +7  ·  like a thermometer: up is more, down is less  ·  same typing as the number line' },
     { id: 'givetake', name: 'Give & take', key: '', letter: 'g', icon: '⇄', render: givetake, help: '49 + 26 = 50 + 25  ·  49 + 26 give 1' },
