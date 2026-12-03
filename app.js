@@ -141,6 +141,7 @@
     if (view === 'present' && id) return presenter(decodeURIComponent(id), id2 === 'practice');
     if (view === 'quick') return presenter('__quick');
     if (view === 'board') return id ? (id2 === 'edit' ? boardsPage(decodeURIComponent(id)) : presenter('__board:' + decodeURIComponent(id))) : boardsPage();
+    if (view === 'free') { if (P && P.board) { clearTimeout(sessT); saveBoard(); } P = null; window.onresize = null; app.onclick = app.oninput = app.onchange = app.onkeydown = null; return window.MSFree.open(id ? decodeURIComponent(id) : null); }
     if (view === 'start') return startPage();
     if (view === 'pd') return pdPage(id ? decodeURIComponent(id) : store.get('pdGrade', null));
     if (view === 'practice' && id) return practicePage(decodeURIComponent(id));
@@ -1014,7 +1015,7 @@ Rules:
   }
 
   function exportAll() {
-    download(`math-strings-${today()}.json`, JSON.stringify({ version: 1, exported: today(), strings: library.map(clean), track, runs: getRuns(), boards: getBoards() }, null, 2));
+    download(`math-strings-${today()}.json`, JSON.stringify({ version: 1, exported: today(), strings: library.map(clean), track, runs: getRuns(), boards: getBoards(), free: store.get('free', []) }, null, 2));
     toast(`Exported ${library.length} strings`);
   }
 
@@ -1072,7 +1073,7 @@ Rules:
         if (i >= 0) { library[i] = s; updated++; } else { library.push(s); added++; }
       });
       let tracked = 0, boardsN = 0;
-      try { const raw = JSON.parse(text.trim().replace(/^```(json)?|```$/g, '')); if (raw && raw.track && typeof raw.track === 'object') { mergeTrack(raw.track); tracked = Object.keys(raw.track).length; } if (raw && raw.runs) tracked += mergeRuns(raw.runs); if (raw && Array.isArray(raw.boards)) boardsN = mergeBoards(raw.boards); } catch (e) { /* plain text */ }
+      try { const raw = JSON.parse(text.trim().replace(/^```(json)?|```$/g, '')); if (raw && raw.track && typeof raw.track === 'object') { mergeTrack(raw.track); tracked = Object.keys(raw.track).length; } if (raw && raw.runs) tracked += mergeRuns(raw.runs); if (raw && Array.isArray(raw.boards)) boardsN = mergeBoards(raw.boards); if (raw && Array.isArray(raw.free)) boardsN += window.MSFree.merge(raw.free); } catch (e) { /* plain text */ }
       saveLibrary(); libraryView();
       m.close();
       toast(`Imported: ${added} new${updated ? `, ${updated} updated` : ''}${tracked ? ', plus your progress and saved runs' : ''}${boardsN ? `, ${boardsN} board${boardsN === 1 ? '' : 's'}` : ''}`);
@@ -2188,5 +2189,7 @@ Rules:
   }
 
   /* ================= start ================= */
+  // free.js (the Free board) uses these
+  window.MSApp = { store, toast, modelSVG, exprHTML, shrinkImage, go, today };
   loadLibrary().then(() => { ready = true; route(); });
 })();

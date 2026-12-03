@@ -18,6 +18,14 @@ Live at **https://gdrutz-blip.github.io/math-strings/**. Plain HTML, CSS and Jav
 | `build.js` | The publish step runs this to combine the `strings/` files into `strings.json` (generated; don't edit) |
 | `PLANNING-GUIDE.md` | Instructions for a Claude planning chat: the file format and model inputs |
 
+## Free board (Grade 8, link only)
+
+**Free board** is at `#/free` (https://gdrutz-blip.github.io/math-strings/#/free). Nothing in the menus links to it, so PD teachers don't see it.
+It is one big page that grows as you write: **T Text** (click anywhere and type; Esc when done), **＋ Model** (any tool, placed
+below what's on screen), **↖ Move** (drag anything; the blue corner resizes; click a selected thing again to change it; ✕ or Delete removes it),
+**✏️ Pen**, **🖍 Highlight**, **➝ Arrow**, **⌫ Eraser** and **↶ Undo**. Pen marks drawn on top of something move and resize with it.
+Paste a picture with Ctrl+V. Keys: V T P H A E, M for models. Code: `free.js`; saved in localStorage `ms.free` and included in Export.
+
 ## Quick board
 
 **⚡ Quick board** (top of the library, beside Getting started) is a blank board for any math problem, not just strings. Type or paste the question
