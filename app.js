@@ -1488,6 +1488,7 @@ Rules:
           <button data-c="rail">☰ Problem list</button>
           <button data-c="pen">✏️ Pen</button>
           <button data-c="undo">↶ Undo (Ctrl+Z)</button>
+          <button data-c="delprob">🗑 Delete this problem</button>
           <hr>
           <button data-c="clear">${P.board ? '↺ Clear answers and models' : '↺ Clear the board (start fresh)'}</button>
           <button data-c="full">Show all the controls</button>
@@ -1518,6 +1519,22 @@ Rules:
     const all = getBoards(); all.push(nb); setBoards(all); boardSpaceCheck();
     toast('Saved as a board. Find it under ☰ More → Boards.');
   }
+  // Quick board and Boards: take the problem on screen out (its models and drawing go with it)
+  function deleteProblem() {
+    finishActive(true);
+    const S = P.sess, idx = S.shown[S.active]; if (idx == null) return;
+    const d = S.data[idx], has = (S.problems[idx].q || S.problems[idx].img) || (d && ((d.models || []).length || (d.strokes || []).length || (d.answers || []).length));
+    if (has && !confirm('Delete this problem and its models and drawing?')) return;
+    S.problems.splice(idx, 1);
+    const data = {}; Object.keys(S.data).forEach(k => { const n = +k; if (n < idx) data[n] = S.data[k]; else if (n > idx) data[n - 1] = S.data[k]; });
+    S.data = data;
+    S.shown = S.shown.filter(i => i !== idx).map(i => (i > idx ? i - 1 : i));
+    if (S.cursor > idx) S.cursor--;
+    if (!S.problems.length) { S.problems.push({ q: '' }); S.cursor = 1; S.shown = [0]; }
+    S.active = Math.min(S.active, S.shown.length - 1);
+    P.activeM = null; P.spot = null; P.overview = false;
+    saveSession(); renderAll(); toast('Problem deleted');
+  }
   function addProblem() {
     finishActive(true);
     const S = P.sess; S.problems.push({ q: '' }); S.cursor = S.problems.length; S.shown.push(S.problems.length - 1); S.active = S.shown.length - 1; P.overview = false;
@@ -1542,6 +1559,7 @@ Rules:
       else if (confirm('Clear the Quick board? Its problems, models and drawings will be removed.')) { P.sess = newSession(P.s.id, P.s); P.activeM = null; P.spot = null; P.sess.problems.push({ q: '' }); revealNext(true); saveSession(); renderAll(); }
     }
     else if (c === 'saveboard') quickToBoard();
+    else if (c === 'delprob') deleteProblem();
   }
   // A two-finger swipe left or right on the trackpad moves between problems (a swipe's momentum counts once)
   let wheelAcc = 0, wheelLock = false, wheelT = 0;
@@ -1612,7 +1630,8 @@ Rules:
     let r;
     try { r = TOOL[m.type].render(m.input || '', m.labels || {}, m); } catch (e) { r = { error: 'Could not draw that yet' }; }
     if (r.empty) return { html: `<div class="placeholder">Type below to draw</div>` };
-    if (r.error) return { html: `<div class="err">${esc(r.error)}</div>` };
+    // can't draw it yet: show what was typed (students see this), and give the tool's hint to the typing box only
+    if (r.error) return String(m.input || '').trim() ? { html: `<div class="typed-raw">${exprHTML(m.input)}</div>`, msg: r.error } : { html: `<div class="err">${esc(r.error)}</div>`, msg: r.error };
     const vb = r.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
     return { ok: true, w: vb ? +vb[1] : 940, h: vb ? +vb[2] : 200, html: r.svg };
   }
@@ -1958,6 +1977,8 @@ Rules:
         act.dataset.w = r.w || 940; act.dataset.h = r.h || 120;
         act.style.setProperty('--mw', r.w || 940); act.style.setProperty('--mh', r.h || 120);
         act.classList.toggle('msg', !r.ok);
+        const help = $('.typer-help'), t = TOOL[cur().models[i].type];
+        if (help && t) { help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg); }
         layoutArea();
         return;
       }
@@ -2190,6 +2211,6 @@ Rules:
 
   /* ================= start ================= */
   // free.js (the Free board) uses these
-  window.MSApp = { store, toast, modelSVG, exprHTML, shrinkImage, go, today };
+  window.MSApp = { store, toast, modelSVG, exprHTML, shrinkImage, go, today, parseProblems, pickerOverlay };
   loadLibrary().then(() => { ready = true; route(); });
 })();
