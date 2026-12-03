@@ -311,7 +311,7 @@
     const list = inTopic.filter(s => (!lf || lf.test(s)) && (!q || [s.title, s.label, s.group, s.strategy, ...currOf(s), ...s.problems.map(p => p.q)].join(' ').toLowerCase().includes(q)));
     // Grades 4-6: the PD plan's strings are grouped by PD week, ahead of the grade's other units
     const pdSpot = new Map();
-    Object.entries(PD.paths).forEach(([g, weeks]) => weeks.forEach((w, i) => w.forEach((id, j) => pdSpot.set(id, { name: `Grade ${g} · PD Week ${i + 1} · ${PD.weekWhen[i] || ''}`, at: j }))));
+    Object.entries(PD.paths).forEach(([g, weeks]) => weeks.forEach((w, i) => w.forEach((id, j) => pdSpot.set(id, { name: `Grade ${g} · PD Week ${i + 1}${PD.weekFocus[i] ? ` · ${PD.weekFocus[i]}` : ''} · ${PD.weekWhen[i] || ''}`, at: j }))));
     // a PD string also stays in its own unit, so it shows twice; its ✓ shows in both places
     const inGroup = (s, name) => (s.group || 'Other strings') === name || (pdSpot.get(s.id) || {}).name === name;
     const groups = [];
