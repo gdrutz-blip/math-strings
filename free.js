@@ -342,7 +342,7 @@
     if (S.typing) closeTyper();
     S.picker = false; $('#fb-picker').hidden = true;
     remember();
-    const it = { id: newId(), k: 'model', type, input: '', x: 80, y: freeY(), w: 760 };
+    const sp = freeSpot(760), it = { id: newId(), k: 'model', type, input: '', x: sp.x, y: sp.y, w: sp.w };
     PG().items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); openTyper(it);
   }
   // a new model or picture goes just below whatever is on screen, so it doesn't land on top of your writing
@@ -353,6 +353,23 @@
     PG().strokes.forEach(st => { const ys = st.pts.map(p => p[1]), lo = Math.max(...ys); if (lo > top && Math.min(...ys) < bottom) y = Math.max(y, lo + 30); });
     if (y > bottom - 200) { y = Math.max(y, top + 40); setTimeout(() => { scroll.scrollTo({ top: (y - 120) * sc, behavior: 'smooth' }); }, 0); }
     return Math.round(y);
+  }
+  // Where a new model or picture goes: beside what is already on screen when there is room
+  // (so a problem and its models can stay on one page), otherwise just below it
+  function freeSpot(want) {
+    const sc = scale(), scroll = $('#fb-scroll'), top = scroll.scrollTop / sc, bottom = top + scroll.clientHeight / sc;
+    const GAP = 40, H = 260, MIN = 480, boxes = [];
+    PG().items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (el) boxes.push({ x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight }); });
+    PG().strokes.forEach(st => { const xs = st.pts.map(p => p[0]), ys = st.pts.map(p => p[1]); boxes.push({ x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }); });
+    const seen = boxes.filter(b => b.y + b.h > top && b.y < bottom);
+    const hits = (x, y, w) => seen.some(b => x < b.x + b.w + GAP && x + w + GAP > b.x && y < b.y + b.h + GAP && y + H + GAP > b.y);
+    const cands = [{ x: 80, y: top + GAP }, ...seen.map(b => ({ x: b.x + b.w + GAP, y: Math.max(b.y, top + GAP) }))].sort((a, b) => a.y - b.y || a.x - b.x);
+    for (const c of cands) {
+      if (c.y + H > bottom - 100) continue; // keep clear of the toolbar
+      const room = W - 60 - c.x; if (room < MIN) continue;
+      const w = Math.min(want, room); if (!hits(c.x, c.y, w)) return { x: Math.round(c.x), y: Math.round(c.y), w };
+    }
+    return { x: 80, y: freeY(), w: want };
   }
   function openTyper(it) {
     S.typing = it.id; S.typingBefore = snapshot(); S.sel = it.id; render();
@@ -385,7 +402,7 @@
     e.preventDefault();
     A().shrinkImage(f).then(src => {
       remember();
-      const it = { id: newId(), k: 'img', src, x: 80, y: freeY(), w: 700 };
+      const sp = freeSpot(700), it = { id: newId(), k: 'img', src, x: sp.x, y: sp.y, w: sp.w };
       PG().items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); save();
     }).catch(() => A().toast('That picture could not be opened'));
   });

@@ -348,6 +348,7 @@
                 <button data-act="import">⤓ Import</button>
                 <hr>
                 <div class="menu-head">More teacher tools</div>
+                <a class="menu-tool" href="#/free">Free board</a>
                 <!-- Keep in step with https://gdrutz-blip.github.io/random/tools.json -->
                 <a class="menu-tool" href="https://gdrutz-blip.github.io/random/" target="_blank" rel="noopener">Randomizer</a>
                 <a class="menu-tool" href="https://gdrutz-blip.github.io/seatingplanner/" target="_blank" rel="noopener">Seating Planner</a>
