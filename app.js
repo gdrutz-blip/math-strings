@@ -738,10 +738,10 @@ Rules:
     title: 'Number strings PD · Grades 4–6',
     sessions: [
       { date: 'December 4, 2026', name: 'Session 1 · Launch', what: 'See what our students showed us, why additive reasoning matters, and get to know the app.',
-        plan: [['5 min', 'What our students showed us: we look at the results of our common task.'],
-          ['5 min', 'Why additive reasoning: the two meanings of subtraction, the Big 4, and what each model shows.'],
-          ['5 min', 'A string on the whiteboard with you as the students, then the same string in the app.'],
-          ['15 min', 'Explore the app: open your grade\'s Week 1, present a string to a partner, and press Try to see what students might say.']] },
+        plan: [['3 min', 'What our students showed us: the results of our common task, and the focus for each week.'],
+          ['2 min', 'Why additive reasoning, in one problem.'],
+          ['4 min', 'A string together: open the string from Session 1 on your own device and follow along.'],
+          ['11 min', 'Your turn: open your grade\'s Week 1, present a string to a partner, and press Try to see what students might say. Before you leave, pick the string you\'ll run first.']] },
       { date: 'February 1, 2027', name: 'Session 2 · Reflect', what: 'Compare your class\'s two common tasks, then plan your next strings in the app.',
         plan: [['15 min', 'In small groups, put your December and January tasks side by side. What changed in how students model? More strategies? More number lines?'],
           ['10 min', 'Back in the app: plan what comes next for your class.'],
@@ -749,27 +749,29 @@ Rules:
       { date: 'April 1, 2027', name: 'Session 3', what: 'Details to come.', plan: [] },
     ],
     grades: ['4', '5', '6'],
-    // six weeks, three strings a week; run two or three of them
+    // six weeks, three strings a week (one or two before the break); each week pairs addition with subtraction where it can.
+    // Tools ramp up gently: number line in Weeks 1-2, give and take in Week 3, slide in Week 4.
     paths: {
-      '4': [['g4-w01-d1-make-the-next-ten', 'g4-w01-d2-split-by-place-value', 'g4-w01-d4-add-a-friendly-number'],
-        ['g4-w01-d3-over-the-hundred', 'g4-bank-add-01-give-and-take', 'g4-w03-d01-friendly-pairs'],
-        ['g4-bank-sub-01-adding-up-to-subtract', 'g4-bank-sub-04-up-to-a-hundred', 'g4-bank-sub-06-take-away-or-add-up'],
-        ['g4-bank-sub-05-take-too-much', 'g4-w03-d02-subtract-in-chunks', 'g4-bank-sub-03-back-to-a-ten'],
+      '4': [['g4-w01-d1-make-the-next-ten', 'g4-bank-sub-03-back-to-a-ten', 'g4-w03-d02-subtract-in-chunks'],
+        ['g4-w01-d3-over-the-hundred', 'g4-bank-sub-01-adding-up-to-subtract', 'g4-bank-sub-04-up-to-a-hundred'],
+        ['g4-w01-d4-add-a-friendly-number', 'g4-bank-sub-05-take-too-much', 'g4-bank-add-01-give-and-take'],
         ['g4-bank-sub-02-same-difference', 'g4-bank-sub-09-shift-both-numbers', 'g4-w03-d03-slide-or-count-up'],
-        ['g4-w03-d04-choose-a-strategy-subtracting', 'g4-bank-add-03-choosing-a-strategy', 'g4-bank-dec-01-tenths-make-a-whole']],
-      '5': [['g5-w03-d01-make-the-next-hundred', 'g5-w03-d02-split-by-place-value', 'g5-w03-d03-add-a-friendly-number'],
-        ['g5-w03-d04-give-and-take', 'g5-w03-d05-over-the-thousand', 'g5-w03-d06-friendly-pairs'],
-        ['g5-bank-sub-01-add-up-to-subtract', 'g5-w03-d07-up-to-a-hundred-or-thousand', 'g5-w03-d08-take-away-or-add-up'],
-        ['g5-w03-d09-take-too-much', 'g5-w03-d10-subtract-in-chunks', 'g5-w03-d11-hop-back-through-a-ten'],
+        ['g4-bank-dec-01-tenths-make-a-whole', 'g4-bank-dec-02-subtracting-tenths', 'g4-bank-sub-06-take-away-or-add-up'],
+        ['g4-w03-d04-choose-a-strategy-subtracting', 'g4-bank-add-03-choosing-a-strategy', 'g4-bank-sub-07-near-a-thousand']],
+      '5': [['g5-w03-d01-make-the-next-hundred', 'g5-w03-d11-hop-back-through-a-ten', 'g5-w03-d10-subtract-in-chunks'],
+        ['g5-w03-d05-over-the-thousand', 'g5-bank-sub-01-add-up-to-subtract', 'g5-w03-d07-up-to-a-hundred-or-thousand'],
+        ['g5-w03-d03-add-a-friendly-number', 'g5-w03-d09-take-too-much', 'g5-w03-d04-give-and-take'],
         ['g5-w03-d12-same-difference', 'g5-w03-d13-slide-or-count-up', 'g5-bank-sub-03-big-numbers-same-difference'],
-        ['g5-w03-d14-choose-a-strategy-adding', 'g5-w03-d15-choose-a-strategy-subtracting', 'g5-bank-dec-04-making-change']],
-      '6': [['g6-w03-d01-make-the-next-thousand', 'g6-w03-d02-split-by-place-value', 'g6-w03-d03-add-a-friendly-number'],
-        ['g6-w03-d04-give-and-take', 'g6-w03-d05-over-the-ten-thousand', 'g6-w03-d06-friendly-pairs'],
-        ['g6-bank-sub-01-count-up-through-thousands', 'g6-w03-d07-up-to-a-thousand-or-ten-thousand', 'g6-w03-d08-take-away-or-add-up'],
-        ['g6-w03-d09-take-too-much', 'g6-w03-d10-subtract-in-chunks', 'g6-w03-d11-hop-back-through-a-friendly-number'],
+        ['g5-w01-d3-subtraction-as-distance', 'g5-bank-dec-04-making-change', 'g5-bank-frac-04-count-up-with-fractions'],
+        ['g5-w03-d15-choose-a-strategy-subtracting', 'g5-w03-d14-choose-a-strategy-adding', 'g5-w03-d08-take-away-or-add-up']],
+      '6': [['g6-w03-d01-make-the-next-thousand', 'g6-w03-d11-hop-back-through-a-friendly-number', 'g6-w03-d10-subtract-in-chunks'],
+        ['g6-w03-d05-over-the-ten-thousand', 'g6-bank-sub-01-count-up-through-thousands', 'g6-w03-d07-up-to-a-thousand-or-ten-thousand'],
+        ['g6-w03-d03-add-a-friendly-number', 'g6-w03-d09-take-too-much', 'g6-w03-d04-give-and-take'],
         ['g6-w03-d12-same-difference', 'g6-w03-d13-slide-or-count-up', 'g6-bank-dec-05-same-difference-with-decimals'],
-        ['g6-w03-d14-choose-a-strategy-adding', 'g6-w03-d15-choose-a-strategy-subtracting', 'g6-bank-dec-06-count-up-with-decimals']],
+        ['g6-bank-dec-06-count-up-with-decimals', 'g6-bank-frac-04-count-up-with-fractions', 'g6-bank-frac-05-fractions-or-decimals'],
+        ['g6-w03-d15-choose-a-strategy-subtracting', 'g6-w03-d14-choose-a-strategy-adding', 'g6-bank-add-04-undo-it']],
     },
+    weekFocus: ['Bridging and place value', 'Counting up: part and whole', 'Compensation', 'Constant difference', 'Beyond whole numbers', 'Choose and justify'],
     weekWhen: ['Before the break', 'Before the break', 'January', 'January', 'January', 'January, then the task again'],
   };
   function pdPage(grade) {
@@ -796,7 +798,8 @@ Rules:
         <ol class="steps pd-timeline">
           <li><b>Before December 4:</b> your class does the common task.</li>
           <li><b>December 4, Session 1:</b> we look at the results, talk about why additive reasoning matters, and get to know the app.</li>
-          <li><b>Six weeks of strings.</b> Aim for 2–3 strings a week, 10–15 minutes each.</li>
+          <li><b>Six weeks of strings,</b> each week with a focus from our results. Before the break, one or two strings a week is plenty. After the break, aim for 2–3 a week, 10–15 minutes each.</li>
+          <li><b>Mid-January:</b> a quick check-in on how it's going.</li>
           <li><b>Last week of January:</b> your class does the same common task again.</li>
           <li><b>February 1, Session 2:</b> we compare the two tasks and plan what's next.</li>
           <li><b>April 1, Session 3:</b> details to come.</li>
@@ -825,7 +828,7 @@ Rules:
         ${!grade ? '<p class="hint">Pick your grade to see its suggested six weeks.</p>'
           : `<p>Press <b>Present</b> to run one with your class, or open the <b>Teacher card</b> to read it first.</p>
              ${codes.length ? `<details class="pd-curr"><summary>Ontario curriculum ${currBadges(grade, codes)}</summary><ul>${codes.map(c => `<li><b>${esc(c)}</b> ${esc(expectText(grade, c) || '')}</li>`).join('')}</ul></details>` : ''}
-             ${weeks.map((w, i) => `<div class="pd-unit"><h3>Week ${i + 1} <span class="pd-when">${esc(PD.weekWhen[i] || '')}</span></h3><div class="pd-days">${w.map(row).join('')}</div></div>`).join('')}`}
+             ${weeks.map((w, i) => `<div class="pd-unit"><h3>Week ${i + 1}${PD.weekFocus[i] ? ` · ${esc(PD.weekFocus[i])}` : ''} <span class="pd-when">${esc(PD.weekWhen[i] || '')}</span></h3><div class="pd-days">${w.map(row).join('')}</div></div>`).join('')}`}
       </section>
 
       <p class="hint">Based on the Ontario monograph <i>Making Space for Students to Think Mathematically</i>.</p>
