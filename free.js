@@ -162,6 +162,7 @@
     const sel = S.sel === it.id;
     let body = '';
     if (it.k === 'text') body = `<div class="fb-words">${String(it.t || '').split('\n').map(l => `<div>${l.trim() ? A().exprHTML(l) : '&nbsp;'}</div>`).join('')}</div>`;
+    else if (it.k === 'model' && !String(it.input || '').trim()) body = '<div class="fb-blank"></div>';
     else if (it.k === 'model') body = A().modelSVG({ type: it.type, input: it.input, labels: it.labels || {} }).html;
     else if (it.k === 'img') body = `<img src="${it.src}" alt="" draggable="false">`;
     const style = it.k === 'text' ? `left:${it.x}px;top:${it.y}px;font-size:${it.fs || 44}px;color:${it.c || COLORS[0]};max-width:${Math.max(200, W - it.x - 140)}px` : `left:${it.x}px;top:${it.y}px;width:${it.w}px`;
@@ -190,7 +191,6 @@
     // highlighter sits on its own layer that blends like a real highlighter; pen and arrows go on top
     const hl = PG().strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = PG().strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
     layer.innerHTML = `${PG().items.map(itemHTML).join('')}<svg class="fb-ink fb-under" id="fb-under">${hl}</svg><svg class="fb-ink" id="fb-ink">${ink}</svg>`;
-    if (!PG().items.length && !PG().strokes.length) layer.insertAdjacentHTML('beforeend', `<div class="fb-empty">Pick <b>T Text</b> and click anywhere to type, <b>＋ Model</b> to draw a model, or <b>✏️ Pen</b> to write.<br>Drag things with <b>↖ Move</b>. The page grows as you go.</div>`);
     sizePage(sc);
     if (S.editing) placeEditor();
   }
@@ -321,7 +321,6 @@
     const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (el) el.style.visibility = 'hidden';
     const ta = document.createElement('textarea');
     ta.className = 'fb-editor'; ta.rows = 1; ta.value = it.t || ''; ta.spellcheck = false;
-    ta.placeholder = 'Type here · Esc when done';
     ta.style.cssText = `left:${it.x}px;top:${it.y}px;font-size:${it.fs || 44}px;color:${it.c || COLORS[0]}`;
     const fit = () => { const lines = ta.value.split('\n'); ta.style.width = Math.min(Math.max(200, W - it.x - 140), Math.max(10, ...lines.map(l => l.length), ta.value ? 1 : 16) * 0.62 * (it.fs || 44) + 40) + 'px'; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
     ta.oninput = () => { it.t = ta.value; fit(); };
@@ -359,7 +358,7 @@
     S.typing = it.id; S.typingBefore = snapshot(); S.sel = it.id; render();
     const t = TOOL[it.type], ty = $('#fb-typer');
     ty.hidden = false;
-    ty.innerHTML = `<div class="fb-typer-row"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="fb-in" value="${esc(it.input || '')}" autocomplete="off" spellcheck="false" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, ; for a new line, e\.g\. /, ''))}"><button class="btn primary" data-c="typer-done">Done ✓</button><button class="icon-btn" data-c="typer-rm" title="Remove this model">🗑</button></div><div class="typer-help">${esc(t.help)}  ·  Enter when done</div>`;
+    ty.innerHTML = `<div class="fb-typer-row"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="fb-in" value="${esc(it.input || '')}" autocomplete="off" spellcheck="false"><button class="btn primary" data-c="typer-done">Done ✓</button><button class="icon-btn" data-c="typer-rm" title="Remove this model">🗑</button></div><div class="typer-help">${esc(t.help)}  ·  Enter when done</div>`;
     const inp = $('#fb-in');
     const help = $('.typer-help', ty);
     inp.oninput = () => {

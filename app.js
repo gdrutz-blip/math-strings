@@ -585,7 +585,8 @@
       <label><input type="checkbox" id="st-auto"${settings.autoTimer ? ' checked' : ''}> Start the think timer when a new problem appears</label>
       <label><input type="checkbox" id="st-chime"${settings.chime ? ' checked' : ''}> Soft chime when time is up</label>
       <label><input type="checkbox" id="st-helped"${settings.helped ? ' checked' : ''}> Show “↶ helped by” (link a problem to the earlier one a student used, key H)</label>
-      <div><button class="btn small" type="button" id="st-tools">Choose which modeling tools show…</button></div>`,
+      <div><button class="btn small" type="button" id="st-tools">Choose which modeling tools show…</button></div>
+      <div><a class="btn small" href="#/free">✍️ Free board</a> <span class="hint">A blank page for your own class: type, place models and write anywhere.</span></div>`,
       [{ label: 'Save', primary: true, run: () => {
         settings.think = Math.max(0, +$('#st-think').value || 0); settings.talk = Math.max(0, +$('#st-talk').value || 0);
         settings.autoTimer = $('#st-auto').checked; settings.chime = $('#st-chime').checked; settings.helped = $('#st-helped').checked; saveSettings(); timer.reset(); renderAuto(); toast('Settings saved');
