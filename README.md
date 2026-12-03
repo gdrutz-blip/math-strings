@@ -21,10 +21,13 @@ Live at **https://gdrutz-blip.github.io/math-strings/**. Plain HTML, CSS and Jav
 ## Free board (Grade 8, link only)
 
 **Free board** is at `#/free` (https://gdrutz-blip.github.io/math-strings/#/free). Nothing in the menus links to it, so PD teachers don't see it.
-It is one big page that grows as you write: **T Text** (click anywhere and type; Esc when done), **＋ Model** (any tool, placed
-below what's on screen), **↖ Move** (drag anything; the blue corner resizes; click a selected thing again to change it; ✕ or Delete removes it),
-**✏️ Pen**, **🖍 Highlight**, **➝ Arrow**, **⌫ Eraser** and **↶ Undo**. Pen marks drawn on top of something move and resize with it.
-Paste a picture with Ctrl+V. Keys: V T P H A E, M for models. Code: `free.js`; saved in localStorage `ms.free` and included in Export.
+Each free board is a set of pages, and each page grows as you write. When you make one you can paste problems (like Boards): each
+starts its own page. ← → / Space, a two-finger swipe or the edge arrows turn pages; → on the last page adds one. The ⋯ menu adds or
+deletes a page and hides the toolbar.
+Tools: **T Text** (click anywhere and type; Esc when done), **＋ Model** (M, or the usual tool keys: N, R, 1–9...), **Move** (Esc; drag
+anything, the blue corner resizes, click a selected thing again to change it, ✕ or Delete removes it), **P** pen, **H** highlight,
+**A** arrow, **E** eraser, Ctrl+Z undo, **K** random name, **L** hide or show the toolbar. Pen marks drawn on top of something move and
+resize with it. Paste a picture with Ctrl+V. Code: `free.js`; saved in localStorage `ms.free` and included in Export.
 
 ## Quick board
 

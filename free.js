@@ -11,7 +11,7 @@
   const W = 1600;                       // the page is 1600 units wide, scaled to fit the screen
   const COLORS = ['#1d2433', '#1f5fd1', '#d0461a', '#0d8a55'];
   const HL = '#ffd43b';                 // highlighter
-  const MODES = { move: ['↖', 'Move', 'V'], text: ['T', 'Text', 'T'], pen: ['✏️', 'Pen', 'P'], hl: ['🖍', 'Highlight', 'H'], arrow: ['➝', 'Arrow', 'A'], erase: ['⌫', 'Eraser', 'E'] };
+  const MODES = { move: ['↖', 'Move', 'Esc'], text: ['T', 'Text', 'T'], pen: ['✏️', 'Pen', 'P'], hl: ['🖍', 'Highlight', 'H'], arrow: ['➝', 'Arrow', 'A'], erase: ['⌫', 'Eraser', 'E'] };
 
   const all = () => { const b = A().store.get('free', []); return Array.isArray(b) ? b : []; };
   const setAll = b => A().store.set('free', b);
@@ -20,6 +20,7 @@
   let B = null;   // the board that is open
   let S = null;   // screen state: mode, color, selection, undo stack...
   let saveT = 0;
+  const PG = () => B.pages[B.page];   // the page on screen
 
   /* ---------- saving and undo ---------- */
   function save(now) {
@@ -27,12 +28,12 @@
     const run = () => { if (!B) return; B.updated = Date.now(); const list = all(), i = list.findIndex(x => x.id === B.id); if (i >= 0) list[i] = B; else list.push(B); setAll(list); };
     if (now) run(); else saveT = setTimeout(run, 300);
   }
-  const snapshot = () => JSON.stringify({ items: B.items, strokes: B.strokes });
+  const snapshot = () => JSON.stringify({ items: PG().items, strokes: PG().strokes });
   function remember() { S.undo.push(snapshot()); if (S.undo.length > 60) S.undo.shift(); }
   function undo() {
     if (S.editing) finishText();
     const last = S.undo.pop(); if (!last) { A().toast('Nothing to undo'); return; }
-    const o = JSON.parse(last); B.items = o.items; B.strokes = o.strokes; S.sel = null; closeTyper(true); render(); save();
+    const o = JSON.parse(last); PG().items = o.items; PG().strokes = o.strokes; S.sel = null; closeTyper(true); render(); save();
   }
 
   /* ---------- the list of free boards ---------- */
@@ -46,10 +47,16 @@
       <div class="ed-head no-print"><a class="btn ghost" href="#/">← Library</a></div>
       <h1>✍️ Free boards</h1>
       <p class="lead">One big page that grows as you write. Type anywhere, put models anywhere, drag them around, and circle, underline or connect ideas with the pen and arrows.</p>
-      <div class="ed-head"><button class="btn primary" data-f="new">＋ New free board</button></div>
+      <div class="panel board-new">
+        <h2>New free board</h2>
+        <label class="field">Name<input id="nf-name" placeholder="e.g. Worksheet 3.2" maxlength="60"></label>
+        <label class="field">Problems <span class="hint">(optional: each one starts its own page)</span><textarea id="nf-text" rows="6" placeholder="Paste your problems here, one per line.&#10;For longer problems, leave a blank line between them."></textarea></label>
+        <label class="board-check"><input type="checkbox" id="nf-strip" checked> Remove question numbers at the start (1.  2)  Q3:)</label>
+        <div class="ed-head"><button class="btn primary" data-f="new">Create and open</button></div>
+      </div>
       ${boards.length ? `<h2 class="boards-mine">My free boards</h2><div class="run-list">${boards.map(b => `
         <div class="run-row">
-          <a class="run-main" href="#/free/${encodeURIComponent(b.id)}"><span class="run-title">${esc(b.name)}</span><span class="run-meta">${date(b)}</span></a>
+          <a class="run-main" href="#/free/${encodeURIComponent(b.id)}"><span class="run-title">${esc(b.name)}</span><span class="run-meta">${(b.pages || [1]).length} page${(b.pages || [1]).length === 1 ? '' : 's'} · ${date(b)}</span></a>
           <span class="run-acts"><a class="btn small primary" href="#/free/${encodeURIComponent(b.id)}">▶ Open</a><button class="btn small" data-f="rename" data-id="${esc(b.id)}">Rename</button><button class="icon-btn" data-f="del" data-id="${esc(b.id)}" title="Delete this free board">🗑</button></span>
         </div>`).join('')}</div>` : ''}
       <p class="hint">Free boards are saved in this browser on this computer. <b>Export</b> (under ☰ More on the library page) includes them.</p>
@@ -58,12 +65,19 @@
     app.onclick = e => {
       const b = e.target.closest('[data-f]'); if (!b) return;
       const list = all(), t = list.find(x => x.id === b.dataset.id);
-      if (b.dataset.f === 'new') { const nb = blank(); list.push(nb); setAll(list); A().go('free/' + encodeURIComponent(nb.id)); }
+      if (b.dataset.f === 'new') {
+        const nb = blank(), qs = A().parseProblems($('#nf-text').value, $('#nf-strip').checked), name = $('#nf-name').value.trim();
+        if (name) nb.name = name.slice(0, 60);
+        if (qs.length) nb.pages = qs.map(problemPage);
+        list.push(nb); setAll(list); A().go('free/' + encodeURIComponent(nb.id));
+      }
       else if (b.dataset.f === 'rename' && t) { const n = prompt('Name for this free board:', t.name); if (n && n.trim()) { t.name = n.trim().slice(0, 60); setAll(list); listPage(); } }
       else if (b.dataset.f === 'del' && t && confirm(`Delete the free board “${t.name}”? This can't be undone.`)) { setAll(list.filter(x => x !== t)); listPage(); A().toast('Free board deleted'); }
     };
   }
-  const blank = () => ({ id: newId(), name: 'Free board ' + A().today(), created: Date.now(), updated: Date.now(), items: [], strokes: [] });
+  const blank = () => ({ id: newId(), name: 'Free board ' + A().today(), created: Date.now(), updated: Date.now(), pages: [{ items: [], strokes: [] }], page: 0 });
+  // a page that starts with a problem written at the top
+  const problemPage = q => ({ items: [{ id: newId(), k: 'text', x: 60, y: 40, fs: q.length > 120 ? 36 : 44, c: COLORS[0], t: q }], strokes: [] });
 
   /* ---------- the board ---------- */
   function open(id) {
@@ -71,30 +85,43 @@
     if (!id) return listPage();
     B = all().find(x => x.id === id);
     if (!B) return listPage();
-    B.items = B.items || []; B.strokes = B.strokes || [];
+    // older free boards were a single page
+    if (!Array.isArray(B.pages)) { B.pages = [{ items: B.items || [], strokes: B.strokes || [] }]; delete B.items; delete B.strokes; }
+    if (!B.pages.length) B.pages.push({ items: [], strokes: [] });
+    B.pages.forEach(pg => { pg.items = pg.items || []; pg.strokes = pg.strokes || []; });
+    B.page = Math.min(Math.max(+B.page || 0, 0), B.pages.length - 1);
     S = { mode: 'move', color: COLORS[0], sel: null, undo: [], typing: null, editing: null, picker: false, menu: false };
     document.title = B.name + ' · Math Strings';
     app.onclick = app.oninput = app.onchange = app.onkeydown = null;
     app.innerHTML = `
       <div class="fb mode-move">
         <div class="fb-scroll" id="fb-scroll"><div class="fb-page" id="fb-page"><div class="fb-layer" id="fb-layer"></div></div></div>
+        <button class="edge-btn edge-prev" data-c="prev" aria-label="Previous page" title="Previous page (←)">‹</button>
+        <button class="edge-btn edge-next" data-c="next" aria-label="Next page" title="Next page (→)">›</button>
+        <button class="fb-showdock" data-c="dock" title="Show the toolbar (L)">⌃ Tools</button>
         <div class="fb-corner">
+          <span class="clean-pos" id="fb-pos"></span>
           <button class="fb-cbtn" data-c="menu" title="Menu">⋯</button>
           <div class="fb-menu" id="fb-menu" hidden>
             <a href="#/free">✍️ All my free boards</a>
             <button data-c="new">＋ New free board</button>
             <button data-c="rename">✎ Rename this board</button>
             <hr>
-            <button data-c="clear">🗑 Clear this board</button>
+            <button data-c="addpage">＋ New page</button>
+            <button data-c="delpage">🗑 Delete this page</button>
+            <button data-c="dock">⌨ Hide the toolbar (L)</button>
             <a href="#/">⌂ Back to the library</a>
           </div>
         </div>
         <div class="fb-typer" id="fb-typer" hidden></div>
-        <div class="fb-picker" id="fb-picker" hidden>${TOOLS.map(t => `<button data-tool="${t.id}"><span class="ico">${t.icon}</span>${esc(t.short || t.name)}</button>`).join('')}</div>
+        <div class="fb-picker" id="fb-picker" hidden>${TOOLS.map(t => `<button data-tool="${t.id}"><span class="ico">${t.icon}</span>${esc(t.short || t.name)}${t.letter || t.key ? `<kbd class="tk">${(t.letter || t.key).toUpperCase()}</kbd>` : ''}</button>`).join('')}</div>
         <div class="fb-dock" id="fb-dock"></div>
       </div>`;
+    S.dockHidden = !!A().store.get('freeDockHidden', false);
     renderDock(); render();
     $('.fb').addEventListener('click', chromeClick);
+    $('.fb').addEventListener('wheel', swipeWheel, { passive: false });
+    document.documentElement.style.overscrollBehaviorX = 'none'; // a two-finger swipe never triggers the browser's Back
     setupPointer();
     document.onkeydown = keys;
     window.onresize = () => { if (S) render(); };
@@ -109,7 +136,11 @@
       <span class="fb-sep"></span>${m('pen')}${m('hl')}${m('arrow')}${m('erase')}
       <span class="fb-colors${['pen', 'arrow', 'text'].includes(S.mode) ? '' : ' dim'}">${COLORS.map(c => `<button class="swatch${S.color === c ? ' sel' : ''}" data-color="${c}" style="background:${c}" title="Colour"></button>`).join('')}</span>
       <span class="fb-sep"></span><button class="fb-tool" data-c="undo" title="Undo (Ctrl+Z)"><span class="ico">↶</span>Undo</button>`;
-    $('.fb').className = 'fb mode-' + S.mode;
+    $('.fb').className = 'fb mode-' + S.mode + (S.dockHidden ? ' dock-hidden' : '');
+    const n = B.pages.length, pos = $('#fb-pos');
+    if (pos) pos.textContent = n > 1 ? `${B.page + 1} / ${n}` : '';
+    $('.edge-prev').hidden = B.page <= 0;
+    $('.edge-next').title = B.page >= n - 1 ? 'New page (→)' : 'Next page (→)';
   }
   function setMode(k) {
     if (S.editing) finishText();
@@ -122,8 +153,8 @@
   function pageHeight() {
     const sc = scale(), view = ($('#fb-scroll').clientHeight || 800) / sc;
     let bottom = 0;
-    B.items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); bottom = Math.max(bottom, it.y + (el ? el.offsetHeight : 200)); });
-    B.strokes.forEach(st => st.pts.forEach(p => { bottom = Math.max(bottom, p[1]); }));
+    PG().items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); bottom = Math.max(bottom, it.y + (el ? el.offsetHeight : 200)); });
+    PG().strokes.forEach(st => st.pts.forEach(p => { bottom = Math.max(bottom, p[1]); }));
     return Math.max(view, bottom + view * 0.8);
   }
 
@@ -133,7 +164,7 @@
     if (it.k === 'text') body = `<div class="fb-words">${String(it.t || '').split('\n').map(l => `<div>${l.trim() ? A().exprHTML(l) : '&nbsp;'}</div>`).join('')}</div>`;
     else if (it.k === 'model') body = A().modelSVG({ type: it.type, input: it.input, labels: it.labels || {} }).html;
     else if (it.k === 'img') body = `<img src="${it.src}" alt="" draggable="false">`;
-    const style = it.k === 'text' ? `left:${it.x}px;top:${it.y}px;font-size:${it.fs || 44}px;color:${it.c || COLORS[0]}` : `left:${it.x}px;top:${it.y}px;width:${it.w}px`;
+    const style = it.k === 'text' ? `left:${it.x}px;top:${it.y}px;font-size:${it.fs || 44}px;color:${it.c || COLORS[0]};max-width:${Math.max(200, W - it.x - 140)}px` : `left:${it.x}px;top:${it.y}px;width:${it.w}px`;
     return `<div class="fb-item fb-${it.k}${sel ? ' sel' : ''}${S.typing === it.id ? ' typing' : ''}" data-id="${it.id}" style="${style}">${body}
       ${sel ? `<button class="fb-x" data-x="1" title="Remove (Delete)">✕</button><span class="fb-h" data-h="1" title="Drag to resize"></span>` : ''}</div>`;
   }
@@ -157,9 +188,9 @@
     const layer = $('#fb-layer'); if (!layer || !B) return;
     const sc = scale();
     // highlighter sits on its own layer that blends like a real highlighter; pen and arrows go on top
-    const hl = B.strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = B.strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
-    layer.innerHTML = `${B.items.map(itemHTML).join('')}<svg class="fb-ink fb-under" id="fb-under">${hl}</svg><svg class="fb-ink" id="fb-ink">${ink}</svg>`;
-    if (!B.items.length && !B.strokes.length) layer.insertAdjacentHTML('beforeend', `<div class="fb-empty">Pick <b>T Text</b> and click anywhere to type, <b>＋ Model</b> to draw a model, or <b>✏️ Pen</b> to write.<br>Drag things with <b>↖ Move</b>. The page grows as you go.</div>`);
+    const hl = PG().strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = PG().strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
+    layer.innerHTML = `${PG().items.map(itemHTML).join('')}<svg class="fb-ink fb-under" id="fb-under">${hl}</svg><svg class="fb-ink" id="fb-ink">${ink}</svg>`;
+    if (!PG().items.length && !PG().strokes.length) layer.insertAdjacentHTML('beforeend', `<div class="fb-empty">Pick <b>T Text</b> and click anywhere to type, <b>＋ Model</b> to draw a model, or <b>✏️ Pen</b> to write.<br>Drag things with <b>↖ Move</b>. The page grows as you go.</div>`);
     sizePage(sc);
     if (S.editing) placeEditor();
   }
@@ -183,7 +214,7 @@
     page.onpointerdown = e => {
       if (e.button > 0) return;
       if (S.editing && e.target.closest('.fb-editor')) return;
-      const p = pt(e), itemEl = e.target.closest('.fb-item'), it = itemEl && B.items.find(x => x.id === itemEl.dataset.id);
+      const p = pt(e), itemEl = e.target.closest('.fb-item'), it = itemEl && PG().items.find(x => x.id === itemEl.dataset.id);
       if (S.picker) { S.picker = false; $('#fb-picker').hidden = true; renderDock(); }
       if (S.mode === 'pen' || S.mode === 'hl' || S.mode === 'arrow') {
         e.preventDefault(); page.setPointerCapture(e.pointerId);
@@ -199,7 +230,7 @@
         if (S.editing) finishText();
         if (it && it.k === 'text') return editText(it);
         remember(); const nt = { id: newId(), k: 'text', x: p[0], y: p[1] - 24, fs: 44, c: S.color, t: '' };
-        B.items.push(nt); render(); return editText(nt, true);
+        PG().items.push(nt); render(); return editText(nt, true);
       }
       // move mode
       if (S.editing) finishText();
@@ -217,7 +248,7 @@
       const box = { x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight };
       // pen marks drawn on top of this item travel (and grow or shrink) with it
       const pad = 30, inside = st => st.pts.every(q => q[0] >= box.x - pad && q[0] <= box.x + box.w + pad && q[1] >= box.y - pad && q[1] <= box.y + box.h + pad);
-      const marks = B.strokes.filter(inside).map(st => [st, st.pts.map(q => q.slice())]);
+      const marks = PG().strokes.filter(inside).map(st => [st, st.pts.map(q => q.slice())]);
       if (e.target.closest('[data-h]')) { act = { kind: 'resize', it, p, w: it.w || box.w, fs: it.fs || 44, bw: box.w, marks, before: snapshot() }; return; }
       act = { kind: 'drag', it, p, x: it.x, y: it.y, marks, before: snapshot(), moved: false };
     };
@@ -255,7 +286,7 @@
       if (a.kind === 'draw') {
         const st = a.st;
         if (st.arrow && (st.pts.length < 2 || Math.hypot(st.pts[1][0] - st.pts[0][0], st.pts[1][1] - st.pts[0][1]) < 12)) { render(); return; }
-        remember(); B.strokes.push(st); save(); render();
+        remember(); PG().strokes.push(st); save(); render();
       } else if (a.kind === 'erase') { if (a.done) save(); }
       else if (a.kind === 'drag' || a.kind === 'resize') {
         if (a.kind === 'resize' || a.moved) { S.undo.push(a.before); save(); render(); }
@@ -263,19 +294,19 @@
     };
   }
   function redrawInk() {
-    const hl = B.strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = B.strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
+    const hl = PG().strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = PG().strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
     $('#fb-under').innerHTML = hl; $('#fb-ink').innerHTML = ink;
   }
   function eraseAt(e, act) {
     const t = document.elementFromPoint(e.clientX, e.clientY);
     if (t && t.dataset && t.dataset.s != null && t.closest('.fb-ink')) {
-      const st = B.strokes[+t.dataset.s]; if (!st) return;
+      const st = PG().strokes[+t.dataset.s]; if (!st) return;
       if (!act.done) { remember(); act.done = true; }
-      B.strokes = B.strokes.filter(x => x !== st); redrawInk();
+      PG().strokes = PG().strokes.filter(x => x !== st); redrawInk();
     }
   }
   function removeItem(it) {
-    remember(); B.items = B.items.filter(x => x !== it);
+    remember(); PG().items = PG().items.filter(x => x !== it);
     if (S.sel === it.id) S.sel = null; if (S.typing === it.id) closeTyper(true);
     save(); render();
   }
@@ -286,13 +317,13 @@
     S.sel = null; render();
   }
   function placeEditor() {
-    const it = B.items.find(x => x.id === S.editing.id); if (!it) { S.editing = null; return; }
+    const it = PG().items.find(x => x.id === S.editing.id); if (!it) { S.editing = null; return; }
     const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (el) el.style.visibility = 'hidden';
     const ta = document.createElement('textarea');
-    ta.className = 'fb-editor'; ta.value = it.t || ''; ta.spellcheck = false;
+    ta.className = 'fb-editor'; ta.rows = 1; ta.value = it.t || ''; ta.spellcheck = false;
     ta.placeholder = 'Type here · Esc when done';
     ta.style.cssText = `left:${it.x}px;top:${it.y}px;font-size:${it.fs || 44}px;color:${it.c || COLORS[0]}`;
-    const fit = () => { const lines = ta.value.split('\n'); ta.rows = Math.max(1, lines.length); ta.style.width = Math.min(W - it.x, Math.max(10, ...lines.map(l => l.length), ta.value ? 1 : 16) * 0.62 * (it.fs || 44) + 40) + 'px'; };
+    const fit = () => { const lines = ta.value.split('\n'); ta.style.width = Math.min(Math.max(200, W - it.x - 140), Math.max(10, ...lines.map(l => l.length), ta.value ? 1 : 16) * 0.62 * (it.fs || 44) + 40) + 'px'; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
     ta.oninput = () => { it.t = ta.value; fit(); };
     ta.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); finishText(); } e.stopPropagation(); };
     ta.onblur = () => setTimeout(() => { if (ta.isConnected && S && S.editing && S.editing.id === it.id) finishText(); }, 0);
@@ -300,8 +331,8 @@
   }
   function finishText() {
     const ed = S.editing; if (!ed) return; S.editing = null;
-    const it = B.items.find(x => x.id === ed.id);
-    if (it && !String(it.t || '').trim()) { B.items = B.items.filter(x => x !== it); if (ed.isNew) S.undo.pop(); }
+    const it = PG().items.find(x => x.id === ed.id);
+    if (it && !String(it.t || '').trim()) { PG().items = PG().items.filter(x => x !== it); if (ed.isNew) S.undo.pop(); }
     else if (ed.before && it) { S.undo.push(ed.before); }
     save(); render();
   }
@@ -313,14 +344,14 @@
     S.picker = false; $('#fb-picker').hidden = true;
     remember();
     const it = { id: newId(), k: 'model', type, input: '', x: 80, y: freeY(), w: 760 };
-    B.items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); openTyper(it);
+    PG().items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); openTyper(it);
   }
   // a new model or picture goes just below whatever is on screen, so it doesn't land on top of your writing
   function freeY() {
     const sc = scale(), scroll = $('#fb-scroll'), top = scroll.scrollTop / sc, bottom = top + scroll.clientHeight / sc;
     let y = top + 40;
-    B.items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`), b = it.y + (el ? el.offsetHeight : 100); if (b > top && it.y < bottom) y = Math.max(y, b + 40); });
-    B.strokes.forEach(st => { const ys = st.pts.map(p => p[1]), lo = Math.max(...ys); if (lo > top && Math.min(...ys) < bottom) y = Math.max(y, lo + 30); });
+    PG().items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`), b = it.y + (el ? el.offsetHeight : 100); if (b > top && it.y < bottom) y = Math.max(y, b + 40); });
+    PG().strokes.forEach(st => { const ys = st.pts.map(p => p[1]), lo = Math.max(...ys); if (lo > top && Math.min(...ys) < bottom) y = Math.max(y, lo + 30); });
     if (y > bottom - 200) { y = Math.max(y, top + 40); setTimeout(() => { scroll.scrollTo({ top: (y - 120) * sc, behavior: 'smooth' }); }, 0); }
     return Math.round(y);
   }
@@ -330,7 +361,11 @@
     ty.hidden = false;
     ty.innerHTML = `<div class="fb-typer-row"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="fb-in" value="${esc(it.input || '')}" autocomplete="off" spellcheck="false" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, ; for a new line, e\.g\. /, ''))}"><button class="btn primary" data-c="typer-done">Done ✓</button><button class="icon-btn" data-c="typer-rm" title="Remove this model">🗑</button></div><div class="typer-help">${esc(t.help)}  ·  Enter when done</div>`;
     const inp = $('#fb-in');
-    inp.oninput = () => { it.input = inp.value; it.labels = {}; rerenderItem(it); sizePage(); };
+    const help = $('.typer-help', ty);
+    inp.oninput = () => {
+      it.input = inp.value; it.labels = {}; rerenderItem(it); sizePage();
+      const r = A().modelSVG({ type: it.type, input: it.input }); help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg);
+    };
     inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeTyper(); } };
     inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
   }
@@ -338,8 +373,8 @@
     const id = S.typing; S.typing = null;
     const ty = $('#fb-typer'); if (ty) { ty.hidden = true; ty.innerHTML = ''; }
     if (silent || !id) return;
-    const it = B.items.find(x => x.id === id);
-    if (it && !String(it.input || '').trim()) { B.items = B.items.filter(x => x !== it); S.sel = null; }
+    const it = PG().items.find(x => x.id === id);
+    if (it && !String(it.input || '').trim()) { PG().items = PG().items.filter(x => x !== it); S.sel = null; }
     save(); render();
   }
 
@@ -352,7 +387,7 @@
     A().shrinkImage(f).then(src => {
       remember();
       const it = { id: newId(), k: 'img', src, x: 80, y: freeY(), w: 700 };
-      B.items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); save();
+      PG().items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); save();
     }).catch(() => A().toast('That picture could not be opened'));
   });
 
@@ -369,35 +404,80 @@
       case 'picker': togglePicker(); return;
       case 'undo': undo(); return;
       case 'typer-done': closeTyper(); return;
-      case 'typer-rm': { const it = B.items.find(x => x.id === S.typing); if (it) removeItem(it); return; }
+      case 'typer-rm': { const it = PG().items.find(x => x.id === S.typing); if (it) removeItem(it); return; }
       case 'new': { menu.hidden = true; save(true); const nb = blank(), list = all(); list.push(nb); setAll(list); A().go('free/' + encodeURIComponent(nb.id)); return; }
       case 'rename': { menu.hidden = true; const n = prompt('Name for this free board:', B.name); if (n && n.trim()) { B.name = n.trim().slice(0, 60); document.title = B.name + ' · Math Strings'; save(true); } return; }
-      case 'clear': { menu.hidden = true; if (confirm('Clear everything on this board? (Undo can bring it back.)')) { remember(); B.items = []; B.strokes = []; S.sel = null; closeTyper(true); save(); render(); } return; }
+      case 'prev': goPage(B.page - 1); return;
+      case 'next': goPage(B.page + 1); return;
+      case 'addpage': menu.hidden = true; addPage(); return;
+      case 'delpage': menu.hidden = true; deletePage(); return;
+      case 'dock': menu.hidden = true; toggleDock(); return;
+      case 'clear': { menu.hidden = true; if (confirm('Clear everything on this board? (Undo can bring it back.)')) { remember(); PG().items = []; PG().strokes = []; S.sel = null; closeTyper(true); save(); render(); } return; }
     }
+  }
+  /* ---------- pages ---------- */
+  function leavePage() { if (S.editing) finishText(); if (S.typing) closeTyper(); S.sel = null; S.picker = false; $('#fb-picker').hidden = true; S.undo = []; }
+  function goPage(i) {
+    if (i < 0) return;
+    leavePage();
+    if (i >= B.pages.length && !PG().items.length && !PG().strokes.length) return; // already on a blank last page
+    if (i >= B.pages.length) { B.pages.push({ items: [], strokes: [] }); i = B.pages.length - 1; }
+    B.page = i; $('#fb-scroll').scrollTop = 0; renderDock(); render(); save();
+  }
+  function addPage() { leavePage(); B.pages.splice(B.page + 1, 0, { items: [], strokes: [] }); goPage(B.page + 1); }
+  function deletePage() {
+    const pg = PG(), has = pg.items.length || pg.strokes.length;
+    if (has && !confirm(B.pages.length > 1 ? 'Delete this page and everything on it?' : 'This is the only page. Clear everything on it?')) return;
+    leavePage();
+    if (B.pages.length > 1) { B.pages.splice(B.page, 1); B.page = Math.min(B.page, B.pages.length - 1); }
+    else B.pages[0] = { items: [], strokes: [] };
+    renderDock(); render(); save(); A().toast('Page deleted');
+  }
+  function toggleDock() {
+    S.dockHidden = !S.dockHidden; A().store.set('freeDockHidden', S.dockHidden);
+    if (S.dockHidden && S.picker) togglePicker();
+    renderDock();
+  }
+  // A two-finger swipe left or right on the trackpad turns the page (a swipe's momentum counts once)
+  let wheelAcc = 0, wheelLock = false, wheelT = 0;
+  function swipeWheel(e) {
+    if (!S || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(wheelT); wheelT = setTimeout(() => { wheelLock = false; wheelAcc = 0; }, 180);
+    if (wheelLock) return;
+    wheelAcc += e.deltaX;
+    if (Math.abs(wheelAcc) > 90) { wheelLock = true; const d = wheelAcc; wheelAcc = 0; goPage(B.page + (d > 0 ? 1 : -1)); }
   }
   function togglePicker() {
     if (S.editing) finishText();
     S.picker = !S.picker; $('#fb-picker').hidden = !S.picker; renderDock();
   }
   function keys(e) {
-    if (!S) return;
+    if (!S || document.querySelector('.picker-back, .modal-back')) return;
     const tag = e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
-    if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel) { e.preventDefault(); const it = B.items.find(x => x.id === S.sel); if (it) removeItem(it); return; }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel) { e.preventDefault(); const it = PG().items.find(x => x.id === S.sel); if (it) removeItem(it); return; }
     if (e.key === 'Escape') { if (S.picker) togglePicker(); else if (S.sel) { S.sel = null; render(); } else if (S.mode !== 'move') setMode('move'); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goPage(B.page + 1); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goPage(B.page - 1); return; }
     if (k === 'm') { e.preventDefault(); togglePicker(); return; }
+    if (k === 'l') { e.preventDefault(); toggleDock(); return; }
+    if (k === 'k') { e.preventDefault(); A().pickerOverlay(false); return; }
     const mode = Object.keys(MODES).find(x => MODES[x][2].toLowerCase() === k);
-    if (mode) { e.preventDefault(); setMode(mode); }
+    if (mode) { e.preventDefault(); setMode(mode); return; }
+    // the same tool keys as everywhere else: N number line, R ratio table, 1–9...
+    const t = TOOLS.find(x => x.key === e.key || (x.letter && x.letter === k));
+    if (t) { e.preventDefault(); addModel(t.id); }
   }
 
   // Import: add free boards that aren't here yet (by id); a newer copy replaces an older one
   function merge(list) {
     const have = all(); let n = 0;
     list.forEach(b => {
-      if (!b || !b.id || !Array.isArray(b.items)) return;
+      if (!b || !b.id || (!Array.isArray(b.pages) && !Array.isArray(b.items))) return;
       const i = have.findIndex(x => x.id === b.id);
       if (i < 0) { have.push(b); n++; } else if ((b.updated || 0) > (have[i].updated || 0)) { have[i] = b; n++; }
     });
@@ -405,7 +485,7 @@
   }
 
   // leaving the page saves straight away
-  window.addEventListener('hashchange', () => { if (B && !/^#\/free\//.test(location.hash)) { if (S && S.editing) finishText(); save(true); B = null; S = null; } });
+  window.addEventListener('hashchange', () => { if (B && !/^#\/free\//.test(location.hash)) { if (S && S.editing) finishText(); save(true); B = null; S = null; document.documentElement.style.overscrollBehaviorX = ''; } });
   window.addEventListener('beforeunload', () => { if (B) save(true); });
 
   window.MSFree = { open, merge };
