@@ -107,7 +107,8 @@
             <button data-c="new">＋ New free board</button>
             <button data-c="rename">✎ Rename this board</button>
             <hr>
-            <button data-c="addpage">＋ New page</button>
+            <button data-c="addpage">＋ New blank page (next to this one)</button>
+            <button data-c="duppage">⧉ Duplicate this page</button>
             <button data-c="delpage">🗑 Delete this page</button>
             <button data-c="dock">⌨ Hide the toolbar (L)</button>
             <a href="#/">⌂ Back to the library</a>
@@ -140,7 +141,8 @@
     const n = B.pages.length, pos = $('#fb-pos');
     if (pos) pos.textContent = n > 1 ? `${B.page + 1} / ${n}` : '';
     $('.edge-prev').hidden = B.page <= 0;
-    $('.edge-next').title = B.page >= n - 1 ? 'New page (→)' : 'Next page (→)';
+    const last = B.page >= n - 1, nx = $('.edge-next');
+    nx.title = last ? 'New blank page (→)' : 'Next page (→)'; nx.textContent = last ? '+' : '›';
   }
   function setMode(k) {
     if (S.editing) finishText();
@@ -193,6 +195,8 @@
     layer.innerHTML = `${PG().items.map(itemHTML).join('')}<svg class="fb-ink fb-under" id="fb-under">${hl}</svg><svg class="fb-ink" id="fb-ink">${ink}</svg>`;
     fitModels();
     sizePage(sc);
+    // the + on the right edge (a new page) shows once the last page has something on it
+    const nx = $('.edge-next'); if (nx) nx.hidden = B.page >= B.pages.length - 1 && !PG().items.length && !PG().strokes.length;
     if (S.editing) placeEditor();
   }
   function sizePage(sc) {
@@ -473,6 +477,7 @@
       case 'prev': goPage(B.page - 1); return;
       case 'next': goPage(B.page + 1); return;
       case 'addpage': menu.hidden = true; addPage(); return;
+      case 'duppage': menu.hidden = true; duplicatePage(); return;
       case 'delpage': menu.hidden = true; deletePage(); return;
       case 'dock': menu.hidden = true; toggleDock(); return;
       case 'clear': { menu.hidden = true; if (confirm('Clear everything on this board? (Undo can bring it back.)')) { remember(); PG().items = []; PG().strokes = []; S.sel = null; closeTyper(true); save(); render(); } return; }
@@ -488,6 +493,13 @@
     B.page = i; $('#fb-scroll').scrollTop = 0; renderDock(); render(); save();
   }
   function addPage() { leavePage(); B.pages.splice(B.page + 1, 0, { items: [], strokes: [] }); goPage(B.page + 1); }
+  // a copy of this page goes right after it (new ids, so the two pages stay separate)
+  function duplicatePage() {
+    leavePage();
+    const cp = JSON.parse(JSON.stringify(PG()));
+    cp.items.forEach(it => { it.id = newId(); });
+    B.pages.splice(B.page + 1, 0, cp); goPage(B.page + 1); A().toast('Page duplicated');
+  }
   function deletePage() {
     const pg = PG(), has = pg.items.length || pg.strokes.length;
     if (has && !confirm(B.pages.length > 1 ? 'Delete this page and everything on it?' : 'This is the only page. Clear everything on it?')) return;
