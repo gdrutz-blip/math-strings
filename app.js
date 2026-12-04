@@ -741,6 +741,7 @@ Rules:
   }
 
   // School PD hub: the timeline, the sessions, and each grade's six weeks of addition and subtraction strings
+  const isPDString = id => Object.values(PD.paths).some(g => g.some(w => w.includes(id)));
   const PD = {
     title: 'Number strings PD · Grades 4–6',
     sessions: [
@@ -756,6 +757,7 @@ Rules:
       { date: 'April 1, 2027', name: 'Session 3', what: 'Details to come.', plan: [] },
     ],
     grades: ['4', '5', '6'],
+    barTools: ['ratio', 'split', 'givetake', 'column'], // always in the tool bar on PD strings
     // six weeks, three strings a week (one or two before the break); each week pairs addition with subtraction where it can.
     // Tools ramp up gently: number line in Weeks 1-2, give and take in Week 3, slide in Week 4.
     paths: {
@@ -1754,6 +1756,8 @@ Rules:
     const sug = P.quick || settings.suggestFirst === false ? [] : suggestedTools(P.s).map(id => TOOL[id]).filter(x => all.includes(x));
     let main = all, more = [];
     if (sug.length >= 3) { main = sug; if (t && !main.includes(t)) main = [...main, t]; more = all.filter(x => !main.includes(x)); }
+    // PD strings: these tools always sit in the bar so teachers can practise with them
+    if (!P.quick && isPDString(P.s.id)) { const fixed = PD.barTools.map(id => TOOL[id]).filter(x => x && !main.includes(x)); main = [...main, ...fixed]; more = more.filter(x => !fixed.includes(x)); }
     const btn = x => `<button class="tool-btn${x.id === P.s.tool ? ' default' : ''}${am && am.type === x.id ? ' on' : ''}" data-tool="${x.id}" title="${esc(x.name)}${x.letter || x.key ? ` (${[x.letter, x.key].filter(Boolean).map(k => k.toUpperCase()).join(' or ')})` : ''}"><span class="ico">${x.icon}</span>${esc(x.short || x.name)}${x.letter || x.key ? `<kbd class="tk">${(x.letter || x.key).toUpperCase()}</kbd>` : ''}</button>`;
     const moreHTML = !more.length ? '' : P.moreTools
       ? `<span class="more-sep" title="Other tools"></span>${more.map(btn).join('')}<button class="tool-btn more" data-a="moretools" title="Show only this string's suggested tools">Fewer ▴</button>`
