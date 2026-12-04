@@ -191,6 +191,7 @@
     // highlighter sits on its own layer that blends like a real highlighter; pen and arrows go on top
     const hl = PG().strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = PG().strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
     layer.innerHTML = `${PG().items.map(itemHTML).join('')}<svg class="fb-ink fb-under" id="fb-under">${hl}</svg><svg class="fb-ink" id="fb-ink">${ink}</svg>`;
+    fitModels();
     sizePage(sc);
     if (S.editing) placeEditor();
   }
@@ -203,7 +204,45 @@
   }
   function rerenderItem(it) {
     const el = document.querySelector(`.fb-item[data-id="${it.id}"]`);
-    if (el) el.outerHTML = itemHTML(it); else render();
+    if (el) { el.outerHTML = itemHTML(it); fitModels(it.id); } else render();
+  }
+
+  // Each model's bubble hugs the drawing: the empty margins the tool leaves around it are trimmed off.
+  // it.w stays the width of the tool's whole drawing, so a model keeps its size and the bubble grows
+  // as more is typed. Models saved before this (no it.fit) move by the trimmed margin once, so they
+  // stay under any pen marks drawn on them.
+  function fitModels(only) {
+    let moved = false;
+    PG().items.forEach(it => {
+      if (it.k !== 'model' || (only && it.id !== only)) return;
+      const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (!el) return;
+      el.dataset.r = '';
+      const svg = el.querySelector('svg.model-svg');
+      if (!svg) { if (el.querySelector('.typed-raw')) { el.style.width = 'max-content'; el.style.maxWidth = it.w + 'px'; } return; }
+      const vb = svg.viewBox.baseVal, vw = vb.width;
+      let x0, y0, x1, y1;
+      try {
+        const fo = svg.querySelector('foreignObject');
+        if (fo) {
+          // typed words: measure the words themselves, not the full-width box around them
+          const s = svg.getBoundingClientRect(), k = vw / s.width, rg = document.createRange();
+          x0 = y0 = Infinity; x1 = y1 = -Infinity;
+          fo.querySelectorAll('.wline').forEach(l => { rg.selectNodeContents(l); [...rg.getClientRects()].forEach(c => { if (!c.width) return; x0 = Math.min(x0, c.left); x1 = Math.max(x1, c.right); y0 = Math.min(y0, c.top); y1 = Math.max(y1, c.bottom); }); });
+          if (x1 < x0) return;
+          x0 = (x0 - s.left) * k; x1 = (x1 - s.left) * k; y0 = (y0 - s.top) * k; y1 = (y1 - s.top) * k;
+        } else {
+          const bb = svg.getBBox(); if (!bb.width) return;
+          x0 = bb.x; y0 = bb.y; x1 = bb.x + bb.width; y1 = bb.y + bb.height;
+        }
+      } catch (e) { return; }
+      const pad = 14; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+      const r = (x1 - x0) / vw, f = it.w / vw;
+      svg.setAttribute('viewBox', `${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1 - x0).toFixed(1)} ${(y1 - y0).toFixed(1)}`);
+      svg.setAttribute('width', (x1 - x0).toFixed(1)); svg.setAttribute('height', (y1 - y0).toFixed(1));
+      el.dataset.r = r; el.style.width = Math.round(it.w * r) + 'px';
+      if (!it.fit) { it.fit = 1; it.x = Math.round(it.x + x0 * f); it.y = Math.round(it.y + y0 * f); el.style.left = it.x + 'px'; el.style.top = it.y + 'px'; moved = true; }
+    });
+    if (moved) save();
   }
 
   /* ---------- pointer: drawing, dragging, resizing, placing text ---------- */
@@ -243,7 +282,7 @@
       if (S.sel === it.id && S.lastTap && S.lastTap.id === it.id && now - S.lastTap.t < 450) { S.lastTap = null; if (it.k === 'text') return editText(it); if (it.k === 'model') return openTyper(it); }
       S.lastTap = { id: it.id, t: now };
       page.setPointerCapture(e.pointerId);
-      if (S.sel !== it.id) { S.sel = it.id; rerenderItem(it); }
+      if (S.sel !== it.id) { const was = PG().items.find(x => x.id === S.sel); S.sel = it.id; if (was) rerenderItem(was); rerenderItem(it); }
       const el = document.querySelector(`.fb-item[data-id="${it.id}"]`);
       const box = { x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight };
       // pen marks drawn on top of this item travel (and grow or shrink) with it
@@ -275,7 +314,7 @@
       } else if (act.kind === 'resize') {
         const k = Math.max(0.2, (act.bw + dx) / act.bw);
         if (act.it.k === 'text') { act.it.fs = Math.round(Math.max(16, Math.min(200, act.fs * k))); if (el) el.style.fontSize = act.it.fs + 'px'; }
-        else { act.it.w = Math.round(Math.max(120, Math.min(W, act.w * k))); if (el) el.style.width = act.it.w + 'px'; }
+        else { act.it.w = Math.round(Math.max(120 / (+el.dataset.r || 1), Math.min(W, act.w * k))); if (el) el.style.width = Math.round(act.it.w * (+el.dataset.r || 1)) + 'px'; }
         const f = act.it.k === 'text' ? act.it.fs / act.fs : act.it.w / act.w, ox = act.it.x, oy = act.it.y;
         if (act.marks.length) { act.marks.forEach(([st, orig]) => { st.pts = orig.map(q => [+(ox + (q[0] - ox) * f).toFixed(1), +(oy + (q[1] - oy) * f).toFixed(1)]); }); redrawInk(); }
       }
@@ -342,7 +381,7 @@
     if (S.typing) closeTyper();
     S.picker = false; $('#fb-picker').hidden = true;
     remember();
-    const sp = freeSpot(760), it = { id: newId(), k: 'model', type, input: '', x: sp.x, y: sp.y, w: sp.w };
+    const sp = freeSpot(760), it = { id: newId(), k: 'model', type, input: '', x: sp.x, y: sp.y, w: sp.w, fit: 1 };
     PG().items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); openTyper(it);
   }
   // a new model or picture goes just below whatever is on screen, so it doesn't land on top of your writing
@@ -387,7 +426,7 @@
     const inp = $('#fb-in');
     const help = $('.typer-help', ty);
     inp.oninput = () => {
-      it.input = inp.value; it.labels = {}; rerenderItem(it); sizePage();
+      it.input = inp.value; it.labels = {}; it.fit = 1; rerenderItem(it); sizePage();
       const r = A().modelSVG({ type: it.type, input: it.input }); help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg);
     };
     inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeTyper(); } };
