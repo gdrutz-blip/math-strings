@@ -57,9 +57,9 @@
       ${boards.length ? `<h2 class="boards-mine">My free boards</h2><div class="run-list">${boards.map(b => `
         <div class="run-row">
           <a class="run-main" href="#/free/${encodeURIComponent(b.id)}"><span class="run-title">${esc(b.name)}</span><span class="run-meta">${(b.pages || [1]).length} page${(b.pages || [1]).length === 1 ? '' : 's'} · ${date(b)}</span></a>
-          <span class="run-acts"><a class="btn small primary" href="#/free/${encodeURIComponent(b.id)}">▶ Open</a><button class="btn small" data-f="rename" data-id="${esc(b.id)}">Rename</button><button class="icon-btn" data-f="del" data-id="${esc(b.id)}" title="Delete this free board">🗑</button></span>
+          <span class="run-acts"><a class="btn small primary" href="#/free/${encodeURIComponent(b.id)}">▶ Open</a><button class="btn small" data-f="rename" data-id="${esc(b.id)}">Rename</button><button class="btn small" data-f="copy" data-id="${esc(b.id)}" title="Make a copy to reuse, and keep this one as it is">Copy</button><button class="icon-btn" data-f="del" data-id="${esc(b.id)}" title="Delete this free board">🗑</button></span>
         </div>`).join('')}</div>` : ''}
-      <p class="hint">Free boards are saved in this browser on this computer. <b>Export</b> (under ☰ More on the library page) includes them.</p>
+      <p class="hint">Free boards save as you go, in this browser on this computer. Open one to pick up where you left off, or <b>Copy</b> it to reuse a lesson and keep the original. <b>Export</b> (under ☰ More on the library page) includes them.</p>
     </div>`;
     window.scrollTo(0, 0);
     app.onclick = e => {
@@ -71,6 +71,7 @@
         if (qs.length) nb.pages = qs.map(problemPage);
         list.push(nb); setAll(list); A().go('free/' + encodeURIComponent(nb.id));
       }
+      else if (b.dataset.f === 'copy' && t) { const cp = JSON.parse(JSON.stringify(t)); Object.assign(cp, { id: newId(), name: (t.name + ' (copy)').slice(0, 60), created: Date.now(), updated: Date.now(), page: 0 }); list.push(cp); setAll(list); listPage(); A().toast('Copied'); }
       else if (b.dataset.f === 'rename' && t) { const n = prompt('Name for this free board:', t.name); if (n && n.trim()) { t.name = n.trim().slice(0, 60); setAll(list); listPage(); } }
       else if (b.dataset.f === 'del' && t && confirm(`Delete the free board “${t.name}”? This can't be undone.`)) { setAll(list.filter(x => x !== t)); listPage(); A().toast('Free board deleted'); }
     };
