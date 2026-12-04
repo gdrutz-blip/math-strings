@@ -2,7 +2,7 @@
 
 An easy number-strings board for Grades 4–8 math. Show one problem at a time, run a think timer,
 record student answers (even wrong ones), and model their thinking with an open number line,
-ratio table, area model, array, double number line, clock, bar model, integer tiles, or the student's own words.
+ratio table, area model, array, double number line, clock, bar model, strips, base ten blocks, counting or integer tiles, or the student's own words.
 Earlier problems stay visible, shrunk down in the column on the left. Teachers pick their grade and a topic,
 and the app keeps track of which strings they've done (✓).
 
@@ -99,10 +99,10 @@ bottom of the library brings it back.
 `Y` try a likely response · `P` pen · `E` eraser · `Ctrl+Z` undo a stroke · `L` problem list · `O` whole-string overview ·
 `Enter` finish a model · `Esc` stop typing/drawing · `?` help
 
-Tools: `N` number line · `V` vertical number line · `D` double number line · `R` ratio table · `B` bar · `X` array · `Q` area · `I` integer tiles · `S` slide · `G` give & take · `F` doubling & halving · `C` calculate · `=` solve · `W` words. The number keys 1 to 9 and 0 still work too.
+Tools: `N` number line · `V` vertical number line · `D` double number line · `R` ratio table · `B` bar · `X` array · `Q` area · `I` tiles · `S` slide · `G` give & take · `F` doubling & halving · `C` calculate · `=` solve · `W` words. The number keys 1 to 9 and 0 still work too.
 
 Number keys add a model (shown on each tool button): `1` Number line · `2` Double number line · `3` Area model · `4` Array ·
-`5` Ratio table · `6` Bar model · `7` Integer tiles · `8` Algorithm · `9` Slide · `0` Words (for anything else).
+`5` Ratio table · `6` Bar model · `7` Tiles · `8` Algorithm · `9` Slide · `0` Words (for anything else).
 The other tools (vertical number line, give & take, halving, clock, split, estimate, calculate, solve) show in the tool bar when a string uses them, or under **More tools**.
 
 ## Model input cheat sheet
@@ -129,7 +129,8 @@ The other tools (vertical number line, give & take, halving, clock, split, estim
 | Double number line | `miles:hours, 0:0, 60:1, 150:2.5` | two aligned lines (spaced evenly, marked "not to scale", when marks would overlap) |
 | Clock | `3/4 + 1/3` | shaded minutes of an hour |
 | Standard algorithm | `38 + 9` · `100 - 76` · `2.5 + 1.9` · `24 x 13` | column method with carries / regrouping / partial products |
-| Integer tiles | `3 + -5` · `-2 - 4` · `3 x -2` | yellow/red tiles with zero pairs |
+| Tiles | `12` · `7 + 5` · `12 - 5` · `3 x 4` · `12 / 3` | counting tiles: rows of 10 (each part its own colour), crossed out, or in groups |
+| | `3 + -5` · `-2 - 4` · `3 x -2` · `+7 - +3` | integer tiles (yellow +, red −) with zero pairs; any sign on a number gives integer tiles |
 | Split by place value | `36 + 47` | tens with tens, ones with ones |
 | Estimate | `36 + 47` · `3.99 + 2.45` · `36 + 47 ≈ 35 + 45` | nearest friendly numbers (decimals to the nearest half), then the estimate |
 | Calculate | `100 x 0.75 x 1.13` · `$100 x 0.75` (money stays money: $75) · `2 + 3 x (4 - 1)^2` | one step per line in BEDMAS order, the part done next underlined |

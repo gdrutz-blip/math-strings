@@ -590,7 +590,7 @@
         {
           "q": "7 - 3",
           "a": "4",
-          "notes": "Look for: a known fact. Ask: \"Hold on to this.\" Model: tiles 7 - 3",
+          "notes": "Look for: a known fact. Ask: \"Hold on to this.\" Model: tiles +7 - +3",
           "responses": [
             {
               "say": "Take 3 positives away from 7: 4.",
