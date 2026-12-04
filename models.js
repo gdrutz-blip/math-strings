@@ -1569,10 +1569,10 @@
     const cols = s.split(',').map(t => t.trim()).filter(Boolean);
     if (cols.length > 8) return { error: 'Up to 8 calculations at a time' };
     const res = cols.map(calcLines);
-    // the last one is still being typed (3 x 4, 2 +): keep showing the others instead of an error
-    if (res.length > 1 && res[res.length - 1].error) res.pop();
-    const bad = res.findIndex(r => r.error);
-    if (bad >= 0) return { error: (cols.length > 1 ? `Calculation ${bad + 1}: ` : '') + res[bad].error };
+    // one calculation that can't be worked out yet: the app shows what was typed and gives the hint
+    if (res.length === 1 && res[0].error) return { error: res[0].error };
+    // several: one still being typed (3 x 4, 2 +) shows just as typed, so the board matches the typing box
+    res.forEach((r, i) => { if (r.error) res[i] = { lines: [{ segs: [{ s: cols[i] }] }] }; });
     const hidden = new Set((model && model.hidden) || []);
     const key = i => (i ? 'ans' + i : 'ans');
     res.forEach((r, i) => { if (r.lines.length > 1 && hidden.has(key(i))) r.lines[r.lines.length - 1].segs = [{ s: '?' }]; });
