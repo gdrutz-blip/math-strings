@@ -1136,10 +1136,53 @@
   }
 
   /* ---------- Integer tiles ----------  3 + -5  ·  -2 - 4  ·  3 - -2  ·  3 x -2  ·  -3 x 2 */
+  /* ---------- Counting tiles (whole numbers, no signs) ----------
+     12 · 7 + 5 (each part its own colour, in rows of 10) · 12 - 5 (5 crossed out)
+     3 x 4 (3 groups of 4) · 12 / 3 (groups of 3, any left over sit outside)   */
+  function countTiles(s) {
+    let m, parts = null, take = 0, groups = null, left = 0;
+    if ((m = s.match(/^(\d+)x(\d+)$/i))) groups = { n: +m[1], size: +m[2] };
+    else if ((m = s.match(/^(\d+)\/(\d+)$/))) { if (!+m[2]) return null; groups = { n: Math.floor(+m[1] / +m[2]), size: +m[2] }; left = +m[1] % +m[2]; }
+    else if ((m = s.match(/^(\d+)-(\d+)$/))) { if (+m[2] > +m[1]) return null; parts = [+m[1]]; take = +m[2]; }
+    else if (/^\d+(\+\d+)*$/.test(s)) parts = s.split('+').map(Number);
+    else return null;
+    const total = groups ? groups.n * groups.size + left : parts.reduce((a, b) => a + b, 0);
+    if (total > 100) return { error: 'Too many tiles to show (keep it under 100). Try base ten blocks.' };
+    if (groups && groups.size > 12) return { error: 'Keep each group to 12 tiles or less' };
+    const tile = (x, y, T, fill, crossed) => `<rect x="${x}" y="${y}" width="${T}" height="${T}" rx="${T / 6}" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>`
+      + (crossed ? `<path d="M${x + 5} ${y + 5} L${x + T - 5} ${y + T - 5} M${x + T - 5} ${y + 5} L${x + 5} ${y + T - 5}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>` : '');
+    let body = '', H;
+    if (groups) {
+      const T = groups.size > 6 ? 28 : 38, G = 6;
+      const gw = groups.size * (T + G) - G + 20, gh = T + 20;
+      const perRow = Math.max(1, Math.min(groups.n + (left ? 1 : 0), Math.floor((W - 40) / (gw + 16))));
+      const cells = groups.n + (left ? 1 : 0), rowsN = Math.ceil(cells / perRow);
+      const x0 = (W - (Math.min(perRow, cells) * (gw + 16) - 16)) / 2;
+      for (let g = 0; g < cells; g++) {
+        const gx = x0 + (g % perRow) * (gw + 16), gy = 20 + Math.floor(g / perRow) * (gh + 16), extra = g === groups.n;
+        if (!extra) body += `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="12" fill="none" stroke="${C.fwd}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+        for (let i = 0; i < (extra ? left : groups.size); i++) body += tile(gx + 10 + i * (T + G), gy + 10, T, extra ? '#c9ced8' : C.fills[0]);
+      }
+      H = 20 + rowsN * (gh + 16);
+    } else {
+      // rows of 10 with a space after 5, like a ten frame; each part keeps its colour
+      const T = 40, G = 6, MID = 14, rowW = 10 * (T + G) - G + MID, x0 = (W - rowW) / 2;
+      const all = []; parts.forEach((n, pi) => { for (let i = 0; i < n; i++) all.push(pi); });
+      all.forEach((pi, i) => {
+        const r = Math.floor(i / 10), c = i % 10, x = x0 + c * (T + G) + (c >= 5 ? MID : 0), y = 20 + r * (T + G);
+        body += tile(x, y, T, C.fills[pi % C.fills.length], i >= all.length - take);
+      });
+      H = 20 + Math.max(1, Math.ceil(all.length / 10)) * (T + G) + 4;
+    }
+    return { svg: svg(H + 6, body) };
+  }
+
   function tiles(input, labels) {
     let s = norm(input).replace(/\*/g, 'x').replace(/[()\s]/g, '');
     if (!s) return { empty: true };
     s = s.split('=')[0];
+    // whole numbers with no signs are counting tiles; any sign (-3, +5) means integer tiles
+    if (/^\d+([+\-x\/]\d+)*$/i.test(s)) { const ct = countTiles(s); if (ct) return ct; }
     let a, op = null, b;
     let m = s.match(/^([+-]?\d+)([+\-x])([+-]?\d+)$/i), addTerms = null;
     if (!m && /^[+-]?\d+(?:\+[+-]?\d+){2,}$/.test(s)) addTerms = s.split(/(?<=\d)\+/).map(Number);
@@ -2043,7 +2086,7 @@
     { id: 'array', name: 'Array', key: '4', letter: 'x', icon: '⁘', render: array, help: '6 x 8  ·  6 x 5+3 (split)  ·  10-1 x 12 (take a row away)  ·  40x20 - 2x20' },
     { id: 'ratio', name: 'Ratio table', short: 'Ratio', key: '5', letter: 'r', icon: '▦', render: ratio, help: '1:7, 10:70, 5:35  ·  3:4 x2 x2 makes 6:8, then 12:16 (also ÷2, x18/4, x110% or +10%)  ·  names first: bags:apples, 1:7  ·  three rows: juice:water:total, 2:5:7' },
     { id: 'bar', name: 'Bar model', short: 'Bar', key: '6', letter: 'b', icon: '▭', render: bar, help: '3/4 of 24  ·  24 = 10 + ?  ·  Ana: 12; Ben: 12 + 5  ·  Juice: 5x2; Water: 5x5 (two boxes of 5, five boxes of 5)' },
-    { id: 'tiles', name: 'Integer tiles', short: 'Tiles', key: '7', letter: 'i', icon: '±', render: tiles, help: '3 + -5  ·  3 + -5 + 2 + -4  ·  -2 - 4  ·  3 - -2  ·  3 x -2  ·  click the caption to reword it' },
+    { id: 'tiles', name: 'Tiles (counting and integer)', short: 'Tiles', key: '7', letter: 'i', icon: '±', render: tiles, help: 'counting: 12  ·  7 + 5 (rows of 10)  ·  12 - 5  ·  3 x 4 (groups)  ·  12 / 3 (groups of 3)  ·  integers: 3 + -5  ·  -2 - 4  ·  3 x -2  ·  +7 - +3 (a sign gives integer tiles)' },
     { id: 'column', name: 'Standard algorithm', short: 'Algorithm', key: '8', icon: '▤', render: column, help: '38 + 9  ·  100 - 76  ·  2.5 + 1.9  ·  38 x 7  ·  24 x 13  ·  several side by side: 38 + 9, 48 + 9  ·  click an answer to hide it' },
     { id: 'slide', name: 'Slide (same difference)', short: 'Slide', key: '9', letter: 's', icon: '⇉', render: slide, help: '62 - 49 = 63 - 50  ·  62 - 49 up 1  ·  add more: = 73 - 60' },
     { id: 'vline', name: 'Vertical number line', short: 'Vertical', key: '', letter: 'v', icon: '↕', render: (i, l, m) => numberline(i, l, m, true), help: '-8 +8 +7  ·  like a thermometer: up is more, down is less  ·  same typing as the number line' },

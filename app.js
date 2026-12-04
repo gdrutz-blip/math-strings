@@ -964,7 +964,7 @@ Rules:
           <tr><td><code>100:60, 10:6, 5:3, 15:9</code></td><td>Ratio</td><td>a ratio table; 15% is marked as 10 + 5</td></tr>
           <tr><td><code>-8 +8 +7</code></td><td>Vertical</td><td>a thermometer-style number line</td></tr>
         </table>
-        <p>Click any label on a drawing (like <b>+10</b>) to replace it with the student's own words. Every tool (ratio table, area model, array, integer tiles, standard algorithm, and more) shows grey example hints under the typing box.</p>
+        <p>Click any label on a drawing (like <b>+10</b>) to replace it with the student's own words. Every tool (ratio table, area model, array, tiles, standard algorithm, and more) shows grey example hints under the typing box.</p>
       </section>
 
       <section class="panel"><h2>4 · Handy tips</h2>

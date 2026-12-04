@@ -180,7 +180,7 @@
         {
           "q": "3 x 2",
           "a": "6",
-          "notes": "Look for: a known fact. Ask: \"Hold on to this.\" Model: tiles 3 x 2",
+          "notes": "Look for: a known fact. Ask: \"Hold on to this.\" Model: tiles 3 x +2",
           "responses": [
             {
               "say": "Three groups of two: 6.",

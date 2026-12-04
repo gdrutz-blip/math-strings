@@ -40,7 +40,7 @@ You can type it the way you'd say it:
 
 Click any label on a drawing (like **+10**) to replace it with the student's own words.
 
-Other tools (ratio table, area model, array, integer tiles, standard algorithm and more) show a grey hint with examples when you pick them.
+Other tools (ratio table, area model, array, tiles, standard algorithm and more) show a grey hint with examples when you pick them.
 
 ## Handy tips
 
