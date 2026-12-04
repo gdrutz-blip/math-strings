@@ -1910,6 +1910,132 @@
     return { svg: svg(y + 6, body) };
   }
 
+  /* ---------- Base ten blocks ----------
+     347 · 38 + 24 (combined, 10 ones ringed to trade) · 82 - 37 (a ten traded for 10 ones, 37 crossed out)
+     82 = 7 tens 12 ones (trade either way) · rows separated by = or ;                     */
+  const PLACE = ['ones', 'tens', 'hundreds', 'thousands'], PLACE1 = ['one', 'ten', 'hundred', 'thousand'];
+  const BT = ['#f5c84c', '#5b8def', '#4cbf7f', '#ef8a4a'];
+  const describe = c => c.map((n, p) => [n, p]).reverse().filter(([n]) => n).map(([n, p]) => `${n} ${n === 1 ? PLACE1[p] : PLACE[p]}`).join(' ') || '0';
+  function blocks(input, labels) {
+    const s = norm(input).trim().replace(/(\d),(?=\d{3}\b)/g, '$1');
+    if (!s) return { empty: true };
+    const err = { error: 'Type it like 347, 38 + 24, 82 - 37, or 82 = 7 tens 12 ones' };
+    const counts = t => {
+      t = t.trim();
+      if (/^\d+$/.test(t)) return String(+t).split('').reverse().map(Number);
+      const c = [0, 0, 0, 0]; let ok = false;
+      const rest = t.replace(/(\d+)\s*(thousands?|hundreds?|tens?|ones?)\b/gi, (_, n, w) => { ok = true; c[PLACE.findIndex(p => p.startsWith(w.toLowerCase().slice(0, 3)))] += +n; return ''; });
+      return ok && !rest.replace(/[\s+and,]/gi, '') ? c : null;
+    };
+    const pad = c => [0, 1, 2, 3].map(i => c[i] || 0);
+    // rows: { c: counts, label, added: per place, crossed: per place, ring: per place }
+    const rows = [];
+    const row = (c, label, key) => ({ c: pad(c), label, key, added: [0, 0, 0, 0], crossed: [0, 0, 0, 0], ring: [false, false, false, false] });
+    let caption = '';
+    let m = s.match(/^\d+(\s*\+\s*\d+){1,3}$/);
+    if (m) {
+      const nums = s.split('+').map(t => t.trim());
+      nums.forEach((n, i) => rows.push(row(counts(n), String(+n), 'r' + i)));
+      const tot = row([0, 1, 2, 3].map(p => rows.reduce((a, r) => a + r.c[p], 0)), 'together', 'tog');
+      tot.ring = tot.c.map((n, p) => n >= 10 && p < 3);
+      rows.push(tot);
+    } else if ((m = s.match(/^(\d+)\s*-\s*(\d+)$/))) {
+      const a = +m[1], b = +m[2];
+      if (b > a) return { error: 'Take away a smaller number (blocks cannot go below zero). Try integer tiles.' };
+      const A = pad(counts(m[1])), B = pad(counts(m[2])), c = A.slice(), got = [0, 0, 0, 0];
+      // trade from the next place up, only when a place does not have enough
+      for (let p = 0; p < 4; p++) {
+        if (c[p] >= B[p]) continue;
+        let q = p + 1; while (q < 4 && !c[q]) q++;
+        for (let k = q; k > p; k--) { c[k]--; c[k - 1] += 10; got[k - 1] += 10; got[k] = Math.max(0, got[k] - 1); }
+      }
+      rows.push(row(A, String(a), 'r0'));
+      const last = got.some(Boolean) ? row(c, describe(c), 'r1') : rows.pop();
+      last.added = got; last.crossed = B;
+      rows.push(last);
+      caption = 'take away ' + b;
+    } else {
+      const parts = s.split(/\s*[=;\n]\s*/).filter(Boolean);
+      if (!parts.length || parts.length > 5) return err;
+      for (let i = 0; i < parts.length; i++) {
+        const c = counts(parts[i]);
+        if (!c) return err;
+        rows.push(row(c, /^\d+$/.test(parts[i]) ? String(+parts[i]) : parts[i].replace(/\s+/g, ' '), 'r' + i));
+      }
+    }
+    if (rows.some(r => !r.c)) return err;
+    const lim = [40, 40, 19, 9];
+    if (rows.some(r => r.c.some((n, p) => n > lim[p]))) return { error: 'Too many blocks to show. Keep it under 10,000 with up to 40 tens or ones.' };
+    const top = Math.max(0, ...rows.map(r => r.c.reduce((a, n, p) => (n ? p : a), 0)));
+    // width of each place column, in units u, from the busiest row
+    const maxN = p => Math.max(...rows.map(r => r.c[p]));
+    const colW = p => { const n = maxN(p); if (!n) return 4; return p === 0 ? Math.ceil(n / 10) * 1.6 : p === 1 ? n * 1.6 : p === 2 ? 10 + (n - 1) * 3 : 13 + (n - 1) * 5; };
+    const places = []; for (let p = top; p >= 0; p--) places.push(p);
+    const GAPU = 4, needU = places.reduce((a, p) => a + colW(p), 0) + GAPU * (places.length - 1);
+    const u = Math.max(5, Math.min(14, (W - 80) / needU));
+    const totalW = needU * u, x0 = (W - totalW) / 2;
+    const colX = {}; let cx = x0; places.forEach(p => { colX[p] = cx; cx += (colW(p) + GAPU) * u; });
+    let body = '', y = 10;
+    // place headings
+    places.forEach(p => (body += text(colX[p] + Math.max(colW(p), 4) * u / 2 - (p === 0 ? 0 : 0), y + 16, PLACE[p], { size: 16, weight: 700, fill: C.soft })));
+    y += 30;
+    const X = (x, y2, w, h) => `<path d="M${x + 2} ${y2 + 2} L${x + w - 2} ${y2 + h - 2} M${x + w - 2} ${y2 + 2} L${x + 2} ${y2 + h - 2}" stroke="${C.back}" stroke-width="${Math.max(2.5, u / 3)}" stroke-linecap="round"/>`;
+    const sq = (x, yy, fill, dashed) => `<rect x="${x}" y="${yy}" width="${u}" height="${u}" fill="${fill}" stroke="${dashed ? C.ink : 'rgba(0,0,0,.45)'}" stroke-width="${dashed ? 1.6 : 1}"${dashed ? ' stroke-dasharray="3 2"' : ''}/>`;
+    const rod = (x, yy, dashed) => {
+      let o = `<rect x="${x}" y="${yy}" width="${u}" height="${10 * u}" fill="${BT[1]}" stroke="${dashed ? C.ink : 'rgba(0,0,0,.55)'}" stroke-width="${dashed ? 2 : 1.2}"${dashed ? ' stroke-dasharray="5 3"' : ''}/>`;
+      for (let i = 1; i < 10; i++) o += `<line x1="${x}" y1="${yy + i * u}" x2="${x + u}" y2="${yy + i * u}" stroke="rgba(0,0,0,.3)" stroke-width="1"/>`;
+      return o;
+    };
+    const flat = (x, yy, dashed) => {
+      let o = `<rect x="${x}" y="${yy}" width="${10 * u}" height="${10 * u}" fill="${BT[2]}" stroke="${dashed ? C.ink : 'rgba(0,0,0,.6)'}" stroke-width="${dashed ? 2 : 1.4}"${dashed ? ' stroke-dasharray="6 4"' : ''}/>`;
+      for (let i = 1; i < 10; i++) o += `<line x1="${x + i * u}" y1="${yy}" x2="${x + i * u}" y2="${yy + 10 * u}" stroke="rgba(0,0,0,.22)" stroke-width="1"/><line x1="${x}" y1="${yy + i * u}" x2="${x + 10 * u}" y2="${yy + i * u}" stroke="rgba(0,0,0,.22)" stroke-width="1"/>`;
+      return o;
+    };
+    const cube = (x, yy, dashed) => {
+      const s2 = 10 * u, d = 3 * u, st = `stroke="${dashed ? C.ink : 'rgba(0,0,0,.6)'}" stroke-width="1.4"${dashed ? ' stroke-dasharray="6 4"' : ''}`;
+      return `<path d="M${x} ${yy + d} L${x + d} ${yy} L${x + s2 + d} ${yy} L${x + s2} ${yy + d} Z" fill="#f6b07f" ${st}/>`
+        + `<path d="M${x + s2} ${yy + d} L${x + s2 + d} ${yy} L${x + s2 + d} ${yy + s2} L${x + s2} ${yy + s2 + d} Z" fill="#d4733a" ${st}/>`
+        + flat(x, yy + d, dashed).replace(BT[2], BT[3]);
+    };
+    rows.forEach(r => {
+      const l = editable(r.key, labels, r.label);
+      body += text(x0, y + 18, l.text, { size: 20, weight: 700, anchor: 'start', edit: r.key, custom: l.custom });
+      const by = y + 30, H = 10 * u, base = by + (top === 3 ? 3 * u : 0);
+      places.forEach(p => {
+        const n = r.c[p], x = colX[p], add0 = n - r.added[p], cross0 = n - r.crossed[p];
+        for (let i = 0; i < n; i++) {
+          const dashed = i >= add0, crossed = i >= cross0;
+          if (crossed) body += '<g opacity=".55">';
+          if (p === 0) {
+            const col = Math.floor(i / 10), k = i % 10, xx = x + col * 1.6 * u, yy = base + H - (k + 1) * u;
+            body += sq(xx, yy, BT[0], dashed); if (crossed) body += X(xx, yy, u, u);
+          } else if (p === 1) {
+            const xx = x + i * 1.6 * u; body += rod(xx, base, dashed); if (crossed) body += X(xx, base, u, H);
+          } else if (p === 2) {
+            const xx = x + i * 3 * u; body += flat(xx, base, dashed); if (crossed) body += X(xx, base, H, H);
+          } else {
+            const xx = x + i * 5 * u; body += cube(xx, by, dashed); if (crossed) body += X(xx, by + 3 * u, H, H);
+          }
+          if (crossed) body += '</g>';
+        }
+        if (r.ring[p]) {
+          const w = p === 0 ? u : (p === 1 ? 9 * 1.6 * u + u : 9 * 3 * u + H), h = p === 2 ? H : H;
+          // every full column of 10 ones gets a ring; tens and hundreds ring the first 10
+          for (let k = 0; k < (p === 0 ? Math.floor(r.c[0] / 10) : 1); k++) body += `<rect x="${x - 5 + k * 1.6 * u}" y="${base - 5}" width="${w + 10}" height="${h + 10}" rx="9" fill="none" stroke="${C.gap}" stroke-width="3" stroke-dasharray="7 4"/>`;
+          const key = 'ring' + p, lt = editable(key, labels, `10 ${PLACE[p]} = 1 ${PLACE1[p + 1]}`);
+          body += text(x - 5, base + h + 26, lt.text, { size: 17, weight: 700, fill: C.gap, anchor: 'start', edit: key, custom: lt.custom });
+        }
+      });
+      y = base + H + (r.ring.some(Boolean) ? 40 : 18);
+    });
+    if (caption) {
+      const l = editable('cap', labels, caption);
+      body += text(W / 2, y + 14, l.text, { size: 20, weight: 700, fill: C.soft, edit: 'cap', custom: l.custom });
+      y += 30;
+    }
+    return { svg: svg(y + 4, body) };
+  }
+
   const TOOLS = [
     { id: 'numberline', name: 'Number line', key: '1', letter: 'n', icon: '⟷', render: numberline, help: '38 +10 -1  ·  38 to 48 to 47  ·  start 38, jump 10, back 1  ·  0 +20x3  ·  89 gap 100' },
     { id: 'doubleline', name: 'Double number line', short: 'Dbl. line', key: '2', letter: 'd', icon: '☰', render: doubleline, help: 'miles:hours, 0:0, 60:1, 30:0.5  ·  x2 or ÷2 makes the next mark from the one before' },
@@ -1929,6 +2055,7 @@
     { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', letter: 'c', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  several side by side: 3 x 4 + 2, 3 x (4 + 2)  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
     { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'strips', name: 'Strips (fraction tiles and rods)', short: 'Strips', key: '', icon: '▬', render: strips, help: 'fractions: 3/4  ·  1/2 + 1/4  ·  1/2 = 2/4 = 4/8  ·  3/4 - 1/3  ·  1 = 1/3 + ?  ·  rods: 10 = 7 + 3  ·  10 = 6 + ?  ·  3x4 (four rods of 3)  ·  = or ; starts a new row' },
+    { id: 'blocks', name: 'Base ten blocks', short: 'Base ten', key: '', icon: '▥', render: blocks, help: '347  ·  38 + 24 (10 ones ringed to trade for a ten)  ·  82 - 37 (a ten traded for 10 ones)  ·  82 = 7 tens 12 ones  ·  click a label to reword it' },
     { id: 'text', name: 'Words & equations', short: 'Words', key: '0', letter: 'w', icon: '✎', render: null, help: 'Words or math, ; for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
   ];
 
