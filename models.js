@@ -1234,8 +1234,13 @@
     let s = norm(input).trim();
     if (!s) return { empty: true };
     s = s.split('=')[0].replace(/\s+/g, '');
-    const nums = s.split('+');
-    if (nums.length < 2 || nums.some(n => !/^(\d{1,6}(\.\d{1,3})?|\.\d{1,3})$/.test(n))) return { error: 'Type numbers to add, like 36 + 47, 368 + 457 or 2.7 + 0.5' };
+    const NUM = /^(\d{1,6}(\.\d{1,3})?|\.\d{1,3})$/;
+    // subtraction: two numbers, the first one bigger (82 - 37 splits 82 into 70 + 12 so each place can be taken away)
+    const sub = /^[^+]+-[^+]+$/.test(s);
+    const nums = sub ? s.split('-') : s.split('+');
+    if (sub && (nums.length !== 2 || nums.some(n => !NUM.test(n)))) return { error: 'Type two numbers to subtract, like 82 - 37 or 5.2 - 1.8' };
+    if (sub && Number(nums[1]) > Number(nums[0])) return { error: 'Put the bigger number first, like 82 - 37' };
+    if (nums.length < 2 || nums.some(n => !NUM.test(n))) return { error: 'Type numbers to add or subtract, like 36 + 47, 368 + 457, 82 - 37 or 2.7 + 0.5' };
     if (nums.length > 8) return { error: 'Up to 8 numbers at a time' };
     // work in whole units of the smallest place used, so decimals add exactly
     const dec = Math.max(0, ...nums.map(n => (n.split('.')[1] || '').length)), k = Math.pow(10, dec);
@@ -1245,7 +1250,18 @@
       .map(([p, name, col]) => [Math.round(p * k), name, col]).filter(([p]) => p >= 1);
     const show = x => fmt(x / k);
     const partsOf = v => PLACES.map(([p]) => Math.floor((v % (p * 10)) / p) * p);
-    const used = PLACES.filter(([p]) => vals.some(v => Math.floor((v % (p * 10)) / p) > 0) || (p === k && vals.some(v => v >= p)));
+    // each number's parts, biggest place first; for subtraction the first number is regrouped where a place is too small
+    const partsList = vals.map(partsOf);
+    if (sub) {
+      const top = partsList[0].map((pv, j) => pv / PLACES[j][0]), bot = partsList[1].map((pv, j) => pv / PLACES[j][0]);
+      for (let j = PLACES.length - 1; j > 0; j--) {
+        if (top[j] >= bot[j]) continue;
+        let i = j - 1; while (i > 0 && top[i] === 0) i--; // borrow from the next place up that has some
+        top[i]--; for (let m = i + 1; m < j; m++) top[m] += 9; top[j] += 10;
+      }
+      partsList[0] = top.map((d, j) => d * PLACES[j][0]);
+    }
+    const used = PLACES.filter(([p], j) => partsList.some(pl => pl[j] > 0) || (p === k && vals.some(v => v >= p)));
     const hidden = new Set((model && model.hidden) || []);
     let body = '';
     // top: each number with branches down to its parts
@@ -1255,8 +1271,8 @@
     vals.forEach((v, i) => {
       const cx = 20 + colW * (i + 0.5);
       body += text(cx, yTop, show(v), { size: numSize, weight: 700 });
-      if (i < vals.length - 1) body += text(20 + colW * (i + 1), yTop, '+', { size: numSize - 4, fill: C.soft });
-      const parts = partsOf(v).map((pv, k) => [pv, PLACES[k]]).filter(([pv, [p]]) => pv > 0 && used.some(u => u[0] === p));
+      if (i < vals.length - 1) body += text(20 + colW * (i + 1), yTop, sub ? '−' : '+', { size: numSize - 4, fill: C.soft });
+      const parts = partsList[i].map((pv, k) => [pv, PLACES[k]]).filter(([pv, [p]]) => pv > 0 && used.some(u => u[0] === p));
       const n = parts.length;
       // boxes shrink to fit when there are many numbers
       const bw = Math.max(34, Math.min(80, (colW - 12) / n - 6)), fsz = Math.max(15, Math.min(26, bw / 3.1));
@@ -1272,14 +1288,21 @@
     // below: add each place, biggest first, then put it together
     // leave out zeros: "tens: 30 + 40 = 70", "hundreds: 300"; skip a place that is all zeros
     const items = used.map(([p, name, col]) => {
-      const ps = vals.map(v => Math.floor((v % (p * 10)) / p) * p).filter(x => x > 0);
+      const j = PLACES.findIndex(pl => pl[0] === p), key = 'p' + p;
+      if (sub) {
+        const [a, b] = [partsList[0][j], partsList[1][j]];
+        if (!a && !b) return null;
+        return { p, col, sum: a - b, key, l: editable(key, labels, b ? `${name}: ${show(a)} − ${show(b)} = ${show(a - b)}` : `${name}: ${show(a)}`) };
+      }
+      const ps = partsList.map(pl => pl[j]).filter(x => x > 0);
       if (!ps.length) return null;
-      const sum = ps.reduce((a, b) => a + b, 0), key = 'p' + p;
+      const sum = ps.reduce((a, b) => a + b, 0);
       const l = editable(key, labels, ps.length === 1 ? `${name}: ${show(sum)}` : `${name}: ${ps.map(show).join(' + ')} = ${show(sum)}`);
       return { p, col, sum, key, l };
     }).filter(Boolean);
     const total = items.reduce((a, it) => a + it.sum, 0);
-    const totalText = items.map(it => show(it.sum)).join(' + ') + ' = ' + (hidden.has('ans') ? '?' : show(total));
+    const kept = sub && items.some(it => it.sum) ? items.filter(it => it.sum) : items; // 30 − 30 = 0 adds nothing to the total
+    const totalText = kept.map(it => show(it.sum)).join(' + ') + ' = ' + (hidden.has('ans') ? '?' : show(total));
     // the sums sit side by side when they fit, like the branches above them; otherwise they stack
     const cellW = (W - 40) / Math.max(items.length, 1), fsz = 26;
     const parts2 = t => { const k = t.indexOf(': '); return k < 0 ? ['', t] : [t.slice(0, k), t.slice(k + 2)]; };
@@ -1789,7 +1812,7 @@
     { id: 'givetake', name: 'Give & take', key: '', letter: 'g', icon: '⇄', render: givetake, help: '49 + 26 = 50 + 25  ·  49 + 26 give 1' },
     { id: 'halve', name: 'Doubling & halving', short: 'Halving', key: '', letter: 'f', icon: '◫', render: halve, help: '16 x 25 = 8 x 50 = 4 x 100  ·  also ×3 ÷3: 12 x 15 = 4 x 45' },
     { id: 'clock', name: 'Clock', key: '', icon: '◷', render: clock, help: '1/4 + 1/3  ·  3/4 - 1/6  ·  1 1/2 - 1/4  (minutes of an hour)' },
-    { id: 'split', name: 'Split by place value', short: 'Split', key: '', icon: '⋔', render: split, help: '36 + 47  ·  368 + 457  ·  2.7 + 0.5  ·  25 + 36 + 14 + 48 (up to 8 numbers)  ·  click the total to hide it' },
+    { id: 'split', name: 'Split by place value', short: 'Split', key: '', icon: '⋔', render: split, help: '36 + 47  ·  368 + 457  ·  2.7 + 0.5  ·  82 - 37 (82 splits into 70 + 12)  ·  25 + 36 + 14 + 48 (up to 8 numbers)  ·  click the total to hide it' },
     { id: 'estimate', name: 'Estimate', short: 'Estimate', key: '', icon: '≈', render: estimate, help: '36 + 47  ·  368 + 457  ·  82 - 37  ·  3.99 + 2.45  ·  36 + 47 + 22 (up to 8)  ·  their own friendly numbers: 36 + 47 ≈ 35 + 45' },
     { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', letter: 'c', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  several side by side: 3 x 4 + 2, 3 x (4 + 2)  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
     { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
