@@ -136,6 +136,8 @@
     document.querySelectorAll('.modal-back [data-close]').forEach(b => b.click()); // close any open dialog when the page changes
     const hash = location.hash.replace(/^#\/?/, '');
     const [view, id, id2] = hash.split('/');
+    if (view === 'pd') fromPD = true; else if (!view || view === 'grade') fromPD = false;
+    try { sessionStorage.setItem('ms.fromPD', fromPD ? '1' : ''); } catch (e) {}
     document.onkeydown = null;
     document.documentElement.style.overscrollBehaviorX = '';
     if (view === 'present' && id) return presenter(decodeURIComponent(id), id2 === 'practice');
@@ -154,6 +156,10 @@
   }
   window.addEventListener('hashchange', route);
   const go = path => { location.hash = '#/' + path; };
+  // Strings opened from the PD page go back to the PD page (Back, ⌂ and Finish); otherwise back to the library.
+  let fromPD = (() => { try { return !!sessionStorage.getItem('ms.fromPD'); } catch (e) { return false; } })();
+  const backHome = () => (fromPD ? 'pd' : '');
+  const backLink = () => `<a class="btn ghost" href="#/${backHome()}">← ${fromPD ? 'PD' : 'Library'}</a>`;
 
   /* ================= library ================= */
   let searchText = '';
@@ -656,7 +662,7 @@ Rules:
     app.innerHTML = `
     <div class="guide tcard">
       <div class="ed-head no-print">
-        <a class="btn ghost" href="#/">← Library</a>
+        ${backLink()}
         <span style="flex:1"></span>
         <button class="btn" onclick="window.print()">🖨 Print</button>
         ${s.problems.some(p => p.responses) ? `<a class="btn" href="#/practice/${encodeURIComponent(s.id)}">📝 Practice card</a>` : ''}
@@ -693,7 +699,7 @@ Rules:
     app.innerHTML = `
     <div class="${split ? 'pt-split' : ''}"><div class="guide practice">
       <div class="ed-head no-print">
-        <a class="btn ghost" href="#/">← Library</a>
+        ${backLink()}
         <span style="flex:1"></span>
         <button class="btn" onclick="window.print()">🖨 Print</button>
         <a class="btn" href="#/card/${encodeURIComponent(s.id)}" title="One printable page to keep beside you">🗒 Teacher card</a>
@@ -910,7 +916,7 @@ Rules:
     app.innerHTML = `
     <div class="guide">
       <div class="ed-head no-print">
-        <a class="btn ghost" href="#/">← Library</a>
+        ${backLink()}
         <span style="flex:1"></span>
         <button class="btn" onclick="window.print()">🖨 Print</button>
         <a class="btn primary" href="#/">Try a string →</a>
@@ -1426,7 +1432,7 @@ Rules:
     app.innerHTML = `
       <div class="pres${P.quick ? ' quick' : ''}${P.board ? ' board' : ''}${P.clean ? ' clean' : ''}">
         <div class="topbar">
-          ${sandbox ? '<span class="sandbox-tag" title="Practice board: nothing here is saved or marked done">🧪 Practice</span>' : '<button class="icon-btn" data-a="home" title="Back to library">⌂</button>'}
+          ${sandbox ? '<span class="sandbox-tag" title="Practice board: nothing here is saved or marked done">🧪 Practice</span>' : `<button class="icon-btn" data-a="home" title="${fromPD ? 'Back to the PD page' : 'Back to library'}">⌂</button>`}
           <button class="icon-btn" data-a="rail" id="rail-btn" title="Show / hide the list of problems (L)">☰</button>
           <div class="title">${s.label ? esc(s.label) + ' · ' : ''}<b>${esc(s.title)}</b></div>
           ${P.quick ? '<button class="btn ghost" data-a="clean" title="Hide this bar and the list: just the problem and your tools">🧼 Clean view</button>' : ''}
@@ -1589,7 +1595,7 @@ Rules:
   }
   function goPrev() { finishActive(true); P.spot = null; if (P.overview) { P.overview = false; } else if (P.sess.active > 0) P.sess.active--; saveSession(); renderAll(); }
   function goNext() { finishActive(true); P.spot = null; if (P.sandbox && P.overview && P.sess.active >= P.sess.shown.length - 1 && P.sess.cursor >= P.sess.problems.length) { P.sess = newSession(P.s.id, P.s); P.overview = false; revealNext(true); store.set(sessKey(true), P.sess); renderAll(); toast('Practice finished. Nothing was saved, so start again any time.'); return; }
-    if (!P.quick && P.overview && P.sess.active >= P.sess.shown.length - 1 && P.sess.cursor >= P.sess.problems.length) { markDone(P.s.id); const saved = saveRun(true); clearTimeout(sessT); store.set('session', null); P = null; window.onresize = null; go(''); toast(saved ? '✓ Done. This run is saved in 🗂 My runs' : '✓ Nice! Marked as done'); return; } P.overview = false; revealNext(); renderAll(); }
+    if (!P.quick && P.overview && P.sess.active >= P.sess.shown.length - 1 && P.sess.cursor >= P.sess.problems.length) { markDone(P.s.id); const saved = saveRun(true); clearTimeout(sessT); store.set('session', null); P = null; window.onresize = null; go(backHome()); toast(saved ? '✓ Done. This run is saved in 🗂 My runs' : '✓ Nice! Marked as done'); return; } P.overview = false; revealNext(); renderAll(); }
   function skipNext() { finishActive(true); const S = P.sess; if (S.cursor < S.problems.length) { S.cursor++; S.active = S.shown.length - 1; revealNext(); renderAll(); toast('Skipped the optional problem'); } }
 
   /* ---- tools shown in the bar (teacher can hide the ones they don't use) ---- */
@@ -1766,7 +1772,7 @@ Rules:
     const atEnd = S.active >= S.shown.length - 1 && S.cursor >= S.problems.length;
     const nb = $('#next-btn');
     nb.textContent = P.quick && atEnd ? 'New problem ▶' : atEnd ? (P.overview ? 'Finish ✓' : 'Wrap-up ▶') : 'Next ▶';
-    nb.title = atEnd && P.overview && !P.quick ? 'Back to the library (this run is kept; ↺ starts it fresh)' : 'Next (→)';
+    nb.title = atEnd && P.overview && !P.quick ? `Back to the ${fromPD ? 'PD page' : 'library'} (this run is kept; ↺ starts it fresh)` : 'Next (→)';
     nb.disabled = false;
     if (P.board && atEnd) { nb.textContent = 'Last problem'; nb.disabled = true; }
     $('[data-a=prev]').disabled = S.active <= 0 && !P.overview;
@@ -2172,7 +2178,7 @@ Rules:
     if (e.target.closest('#timer')) { timer.start(); return; }
     const a = e.target.closest('[data-a]'); if (!a) return;
     switch (a.dataset.a) {
-      case 'home': { const to = P.board ? 'board' : ''; if (P.board) { clearTimeout(sessT); saveBoard(); } P = null; window.onresize = null; go(to); break; }
+      case 'home': { const to = P.board ? 'board' : backHome(); if (P.board) { clearTimeout(sessT); saveBoard(); } P = null; window.onresize = null; go(to); break; }
       case 'clean': setClean(true); break;
       case 'next': goNext(); break;
       case 'prev': goPrev(); break;
