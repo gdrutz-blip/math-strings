@@ -348,7 +348,7 @@
                 <button data-act="import">⤓ Import</button>
                 <hr>
                 <div class="menu-head">More teacher tools</div>
-                <a class="menu-tool" href="#/free">Free board</a>
+                <a class="menu-tool" href="#/free">Free board <span class="beta" title="Still being worked on">Beta</span></a>
                 <!-- Keep in step with https://gdrutz-blip.github.io/random/tools.json -->
                 <a class="menu-tool" href="https://gdrutz-blip.github.io/random/" target="_blank" rel="noopener">Randomizer</a>
                 <a class="menu-tool" href="https://gdrutz-blip.github.io/seatingplanner/" target="_blank" rel="noopener">Seating Planner</a>
@@ -587,7 +587,7 @@
       <label><input type="checkbox" id="st-chime"${settings.chime ? ' checked' : ''}> Soft chime when time is up</label>
       <label><input type="checkbox" id="st-helped"${settings.helped ? ' checked' : ''}> Show “↶ helped by” (link a problem to the earlier one a student used, key H)</label>
       <div><button class="btn small" type="button" id="st-tools">Choose which modeling tools show…</button></div>
-      <div><a class="btn small" href="#/free">✍️ Free board</a> <span class="hint">A blank page for your own class: type, place models and write anywhere.</span></div>`,
+      <div><a class="btn small" href="#/free">✍️ Free board <span class="beta" title="Still being worked on">Beta</span></a> <span class="hint">A blank page for your own class: type, place models and write anywhere.</span></div>`,
       [{ label: 'Save', primary: true, run: () => {
         settings.think = Math.max(0, +$('#st-think').value || 0); settings.talk = Math.max(0, +$('#st-talk').value || 0);
         settings.autoTimer = $('#st-auto').checked; settings.chime = $('#st-chime').checked; settings.helped = $('#st-helped').checked; saveSettings(); timer.reset(); renderAuto(); toast('Settings saved');

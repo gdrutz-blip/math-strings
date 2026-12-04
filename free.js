@@ -45,7 +45,7 @@
     app.innerHTML = `
     <div class="guide boards-page">
       <div class="ed-head no-print"><a class="btn ghost" href="#/">← Library</a></div>
-      <h1>✍️ Free boards</h1>
+      <h1>✍️ Free boards <span class="beta" title="Still being worked on">Beta</span></h1>
       <p class="lead">One big page that grows as you write. Type anywhere, put models anywhere, drag them around, and circle, underline or connect ideas with the pen and arrows.</p>
       <div class="panel board-new">
         <h2>New free board</h2>
@@ -354,20 +354,28 @@
     if (y > bottom - 200) { y = Math.max(y, top + 40); setTimeout(() => { scroll.scrollTo({ top: (y - 120) * sc, behavior: 'smooth' }); }, 0); }
     return Math.round(y);
   }
-  // Where a new model or picture goes: beside what is already on screen when there is room
-  // (so a problem and its models can stay on one page), otherwise just below it
+  // Where a new model or picture goes: to the right of a model or picture already on screen when
+  // there is room, so models fill a row across the page; otherwise at the left, just below what is there.
+  // Models never start beside a line of text, because that wastes the space under it and leaves
+  // no room on the right for the next model.
   function freeSpot(want) {
     const sc = scale(), scroll = $('#fb-scroll'), top = scroll.scrollTop / sc, bottom = top + scroll.clientHeight / sc;
     const GAP = 40, H = 260, MIN = 480, boxes = [];
-    PG().items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (el) boxes.push({ x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight }); });
+    PG().items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (el) boxes.push({ x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight, model: it.k !== 'text' }); });
     PG().strokes.forEach(st => { const xs = st.pts.map(p => p[0]), ys = st.pts.map(p => p[1]); boxes.push({ x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }); });
     const seen = boxes.filter(b => b.y + b.h > top && b.y < bottom);
     const hits = (x, y, w) => seen.some(b => x < b.x + b.w + GAP && x + w + GAP > b.x && y < b.y + b.h + GAP && y + H + GAP > b.y);
-    const cands = [{ x: 80, y: top + GAP }, ...seen.map(b => ({ x: b.x + b.w + GAP, y: Math.max(b.y, top + GAP) }))].sort((a, b) => a.y - b.y || a.x - b.x);
+    // beside a model: its top only has to be on screen (with room under it for a model to show)
+    const cands = seen.filter(b => b.model).map(b => ({ x: b.x + b.w + GAP, y: Math.max(b.y, top + GAP) })).sort((a, b) => a.y - b.y || a.x - b.x);
+    if (!seen.length) cands.unshift({ x: 80, y: top + GAP });
     for (const c of cands) {
-      if (c.y + H > bottom - 100) continue; // keep clear of the toolbar
+      if (c.y > bottom - 240) continue;
       const room = W - 60 - c.x; if (room < MIN) continue;
-      const w = Math.min(want, room); if (!hits(c.x, c.y, w)) return { x: Math.round(c.x), y: Math.round(c.y), w };
+      const w = Math.min(want, room);
+      if (hits(c.x, c.y, w)) continue;
+      // make sure the new model can be seen if it runs below the screen
+      if (c.y + H > bottom - 100) setTimeout(() => { scroll.scrollTo({ top: (c.y - 120) * sc, behavior: 'smooth' }); }, 0);
+      return { x: Math.round(c.x), y: Math.round(c.y), w };
     }
     return { x: 80, y: freeY(), w: want };
   }
