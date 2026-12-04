@@ -1798,6 +1798,108 @@
     return { svg: svg(y - size * 1.5 + size * 0.9, body) };
   }
 
+  /* ---------- Strips: fraction tiles and number rods ----------
+     Fractions (any /): pieces lined up under a whole strip marked 1.
+       3/4 · 1/2 + 1/4 · 1/2 = 2/4 = 4/8 · 3/4 - 1/3 · 1 = 1/3 + ? · 1/4x3 · 1 1/2
+     Whole numbers: rods 1 to 10 (bigger numbers are a train of 10s).
+       7 + 3 · 10 = 7 + 3 · 10 = 6 + ? · 10 - 7 · 3x4
+     Rows are separated by = ; , and each row's pieces start at the left. */
+  const ROD = { 1: '#f4f2ec', 2: '#e2403a', 3: '#8cc63f', 4: '#9b3fa6', 5: '#f6d21e', 6: '#1f7a3a', 7: '#2b2b2b', 8: '#8a5a2b', 9: '#2463c9', 10: '#f28a1a' };
+  const FRAC = { 1: '#e5534b', 2: '#f2a33a', 3: '#f5d34c', 4: '#4cbf7f', 5: '#3bb3c9', 6: '#5b8def', 8: '#b57be0', 10: '#ef8fb8', 12: '#b08a6e' };
+  const darkFill = c => /^#(e2403a|9b3fa6|1f7a3a|2b2b2b|8a5a2b|2463c9)$/.test(c);
+  function strips(input, labels) {
+    let s = norm(input).trim();
+    if (!s) return { empty: true };
+    const fracMode = /\//.test(s);
+    const err = { error: fracMode ? 'Type it like 1/2 + 1/4, 1/2 = 2/4, 3/4 - 1/3, or 1 = 1/3 + ?' : 'Type it like 7 + 3, 10 = 7 + ?, 10 - 7, or 3x4 (four rods of 3)' };
+    // a subtraction becomes two rows, with the gap between them marked ?
+    const rowsT = s.split(/\s*[=;,<>]\s*|\n/).filter(Boolean).flatMap(r => {
+      const m = r.match(/^(.+?\S)\s+-\s*(.+)$/) || r.match(/^([^-]+?)-(.+)$/);
+      return m && !/\?/.test(r) ? [m[1], m[2] + ' + ?'] : [r];
+    });
+    if (!rowsT.length || rowsT.length > 12) return err;
+    // a piece: { v (length in wholes or units), d (denominator, fractions), n (rod length), q (unknown) }
+    const piecesOf = term => {
+      term = term.trim();
+      if (term === '?') return [{ q: true }];
+      let k = 1, m = term.match(/^(.+?)\s*x\s*(\d+)$/i);
+      if (m) { k = +m[2]; term = m[1].trim(); }
+      if (k < 1 || k > 60) return null;
+      let one;
+      if (fracMode) {
+        m = term.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/);
+        if (m) {
+          const w = +(m[1] || 0), a = +m[2], b = +m[3];
+          if (!b || b > 24) return null;
+          one = [...Array(w).fill({ v: 1, d: 1 }), ...Array(a).fill({ v: 1 / b, d: b })];
+        } else if (/^\d+$/.test(term)) one = Array(+term).fill({ v: 1, d: 1 });
+        else return null;
+      } else {
+        if (!/^\d+$/.test(term) || +term < 1) return null;
+        const n = +term; one = [...Array(Math.floor(n / 10)).fill(10), ...(n % 10 ? [n % 10] : [])].map(x => ({ v: x, n: x }));
+      }
+      const out = []; for (let i = 0; i < k; i++) out.push(...one);
+      return out;
+    };
+    const rows = [];
+    for (const r of rowsT) {
+      const ps = r.split('+').map(t => t.trim()).filter(Boolean).map(piecesOf);
+      if (!ps.length || ps.some(p => !p)) return err;
+      rows.push(ps.flat());
+    }
+    // "1 = 1/3 + ?": the whole strip is already the 1
+    if (fracMode && rows.length > 1 && rows[0].length === 1 && rows[0][0].d === 1) rows.shift();
+    const known = r => r.filter(p => !p.q).reduce((a, p) => a + p.v, 0);
+    // the ? fills a row out to the row above it (or the longest row)
+    const longest = Math.max(...rows.map(known));
+    rows.forEach((r, i) => {
+      const unk = r.filter(p => p.q);
+      if (!unk.length) return;
+      const target = i > 0 ? known(rows[i - 1]) : fracMode ? Math.max(1, longest) : longest;
+      const left = Math.max(target - known(r), 0) / unk.length;
+      unk.forEach(p => (p.v = left));
+    });
+    const total = Math.max(fracMode ? 1 : 0, ...rows.map(r => r.reduce((a, p) => a + (p.v || 0), 0)));
+    if (!total) return err;
+    if (rows.reduce((a, r) => a + r.length, 0) > 160) return { error: 'Too many pieces to show. Try fewer or bigger pieces.' };
+    if (total > (fracMode ? 4 : 100)) return { error: fracMode ? 'Keep it to 4 wholes or less' : 'Keep the rods to 100 or less' };
+    const x0 = 60, span = W - 2 * x0, unit = span / Math.max(total, fracMode ? 0 : 10), RH = 52, GAP = 14;
+    let body = '', y = 20;
+    const ink = C.ink;
+    if (fracMode) {
+      // the whole strip, and faint lines at each whole so pieces can be checked against it
+      const l = editable('whole', labels, '1');
+      body += `<rect x="${x0}" y="${y}" width="${unit}" height="${RH}" rx="4" fill="${FRAC[1]}" fill-opacity=".85" stroke="${ink}" stroke-width="2.5"/>`;
+      body += text(x0 + unit / 2, y + RH / 2 + 9, l.text, { size: 26, weight: 700, fill: '#fff', edit: 'whole', custom: l.custom });
+      y += RH + GAP;
+    }
+    rows.forEach((r, ri) => {
+      let x = x0;
+      r.forEach((p, pi) => {
+        const w = p.v * unit;
+        if (p.q) {
+          if (w < 1) return;
+          const key = 'q' + ri + '_' + pi, l = editable(key, labels, '?');
+          body += `<rect x="${x}" y="${y}" width="${w}" height="${RH}" rx="4" fill="#fff" stroke="${C.gap}" stroke-width="3" stroke-dasharray="8 5"/>`;
+          body += text(x + w / 2, y + RH / 2 + 9, l.text, { size: 26, weight: 700, fill: C.gap, edit: key, custom: l.custom });
+        } else {
+          const fill = fracMode ? (FRAC[p.d] || '#aab2c0') : ROD[p.n], dark = fracMode ? p.d === 1 : darkFill(fill);
+          body += `<rect x="${x}" y="${y}" width="${w}" height="${RH}" rx="4" fill="${fill}" fill-opacity="${fracMode && p.d === 1 ? 0.85 : 1}" stroke="${ink}" stroke-width="2"/>`;
+          const lbl = fracMode ? (p.d === 1 ? '1' : '1/' + p.d) : String(p.n);
+          const fs = Math.min(24, w / (lbl.length * 0.62 + 0.4));
+          if (fs >= 12) body += text(x + w / 2, y + RH / 2 + fs / 3, lbl, { size: Math.round(fs), weight: 700, fill: dark ? '#fff' : ink });
+        }
+        x += w;
+      });
+      y += RH + GAP;
+    });
+    if (fracMode && total > 1) for (let k = 1; k <= Math.floor(total + 1e-9); k++) {
+      const xx = x0 + k * unit;
+      body += `<line x1="${xx}" y1="10" x2="${xx}" y2="${y - GAP + 8}" stroke="${C.soft}" stroke-width="2" stroke-dasharray="4 5"/>`;
+    }
+    return { svg: svg(y + 6, body) };
+  }
+
   const TOOLS = [
     { id: 'numberline', name: 'Number line', key: '1', letter: 'n', icon: '⟷', render: numberline, help: '38 +10 -1  ·  38 to 48 to 47  ·  start 38, jump 10, back 1  ·  0 +20x3  ·  89 gap 100' },
     { id: 'doubleline', name: 'Double number line', short: 'Dbl. line', key: '2', letter: 'd', icon: '☰', render: doubleline, help: 'miles:hours, 0:0, 60:1, 30:0.5  ·  x2 or ÷2 makes the next mark from the one before' },
@@ -1816,6 +1918,7 @@
     { id: 'estimate', name: 'Estimate', short: 'Estimate', key: '', icon: '≈', render: estimate, help: '36 + 47  ·  368 + 457  ·  82 - 37  ·  3.99 + 2.45  ·  36 + 47 + 22 (up to 8)  ·  their own friendly numbers: 36 + 47 ≈ 35 + 45' },
     { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', letter: 'c', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  several side by side: 3 x 4 + 2, 3 x (4 + 2)  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
     { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
+    { id: 'strips', name: 'Strips (fraction tiles and rods)', short: 'Strips', key: '', icon: '▬', render: strips, help: 'fractions: 3/4  ·  1/2 + 1/4  ·  1/2 = 2/4 = 4/8  ·  3/4 - 1/3  ·  1 = 1/3 + ?  ·  rods: 10 = 7 + 3  ·  10 = 6 + ?  ·  3x4 (four rods of 3)  ·  = or ; starts a new row' },
     { id: 'text', name: 'Words & equations', short: 'Words', key: '0', letter: 'w', icon: '✎', render: null, help: 'Words or math, ; for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
   ];
 
