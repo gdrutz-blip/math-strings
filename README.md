@@ -88,7 +88,7 @@ bottom of the library brings it back.
 ```
 
 - `id` is unique and stays the same when a string is revised.
-- `tool` is one of: `numberline`, `slide`, `givetake`, `halve`, `tiles`, `split`, `estimate`, `column`, `calc`, `solve`, `ratio`, `area`, `array`, `doubleline`, `clock`, `bar`, `text`.
+- `tool` is one of: `numberline`, `slide`, `givetake`, `halve`, `tiles`, `split`, `estimate`, `column`, `calc`, `solve`, `strips`, `ratio`, `area`, `array`, `doubleline`, `clock`, `bar`, `text`.
 - Problems are written plainly: `38 + 9`, `100 - 76`, `3/4 + 1/3`, `1 1/2 x 4`, `2^3 × 2^4`.
 - `a` (answer), `notes`, `strategy`, `keywords`, `connection`, `watchFor`, `wrapUp` are for the teacher only.
   Students never see them.
@@ -138,6 +138,8 @@ The other tools (vertical number line, give & take, halving, clock, split, estim
 | Solve | `3x + 5 = 20` · `2(x + 3) = 14` · `5x - 4 = 2x + 8` | each move written under both sides (−5, ÷3) down to x = 5 |
 | | `3x + 5 = 20 ; -5 ; /3` · `3x + 5 = 20 ; 3x = 15` | a student's moves, or their own lines (a line with a different answer is marked) |
 | Words & equations | `38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40` | student words or equations; `;` starts a new line |
+| Strips (fraction tiles and rods) | `3/4` · `1/2 + 1/4` · `1/2 = 2/4 = 4/8` · `3/4 - 1/3` · `1 = 1/3 + ?` | fraction pieces lined up under a whole strip marked 1 (click the 1 to name the whole); `-` and `?` show the gap |
+| | `10 = 7 + 3` · `10 = 6 + ?` · `10 - 7` · `3x4` | coloured rods 1 to 10 (bigger numbers are a train of 10s); `=` or `;` starts a new row |
 | Bar model | `3/4 of 24` · `24 = 10 + ?` · `Ana: 12; Ben: 12 + 5` · `Juice: 5x2; Water: 5x5` (5x2 is two boxes of 5) | tape diagrams |
 
 Click any label on a drawing to replace it with the student's words.
