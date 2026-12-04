@@ -748,3 +748,10 @@ details.menu-wrap .menu > a.menu-tool { font-size: 13.5px; font-weight: 500; col
 .fb-corner { display: flex; align-items: center; gap: 8px; }
 .fb-corner .fb-menu { top: 46px; }
 .fb-blank { height: 120px; border: 2px dashed var(--line-strong); border-radius: 10px; }
+/* Free board: cover and reveal */
+.fb-cover { background: repeating-linear-gradient(135deg, #c9d4e6 0 14px, #bfcbe0 14px 28px); border: 3px solid #9fb0cc; border-radius: 12px; z-index: 2; }
+.fb.mode-move .fb-cover, .fb.mode-cover .fb-cover, .fb.mode-text .fb-cover { cursor: pointer; }
+.fb.mode-cover .fb-page { cursor: crosshair; }
+.fb-cover.open { background: transparent; border: 3px dashed #c9d4e6; pointer-events: none; }
+.fb-cover.open .fb-cv, .fb-cover.open .fb-x, .fb-cover.open .fb-h { pointer-events: auto; }
+.fb-cv { position: absolute; top: -16px; left: -16px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #9fb0cc; background: #fff; color: #6b7d9c; font-size: 14px; cursor: pointer; padding: 0; }

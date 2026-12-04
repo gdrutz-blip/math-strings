@@ -11,7 +11,7 @@
   const W = 1600;                       // the page is 1600 units wide, scaled to fit the screen
   const COLORS = ['#1d2433', '#1f5fd1', '#d0461a', '#0d8a55'];
   const HL = '#ffd43b';                 // highlighter
-  const MODES = { move: ['↖', 'Move', 'Esc'], text: ['T', 'Text', 'T'], pen: ['✏️', 'Pen', 'P'], hl: ['🖍', 'Highlight', 'H'], arrow: ['➝', 'Arrow', 'A'], erase: ['⌫', 'Eraser', 'E'] };
+  const MODES = { move: ['↖', 'Move', 'Esc'], text: ['T', 'Text', 'T'], pen: ['✏️', 'Pen', 'P'], hl: ['🖍', 'Highlight', 'H'], arrow: ['➝', 'Arrow', 'A'], erase: ['⌫', 'Eraser', 'E'], cover: ['▬', 'Cover', 'O'] };
 
   const all = () => { const b = A().store.get('free', []); return Array.isArray(b) ? b : []; };
   const setAll = b => A().store.set('free', b);
@@ -136,7 +136,7 @@
     const d = $('#fb-dock'); if (!d) return;
     const m = (k) => `<button class="fb-tool${S.mode === k ? ' on' : ''}" data-mode="${k}" title="${MODES[k][1]} (${MODES[k][2]})"><span class="ico">${MODES[k][0]}</span>${MODES[k][1]}</button>`;
     d.innerHTML = `${m('move')}${m('text')}<button class="fb-tool${S.picker ? ' on' : ''}" data-c="picker" title="Put a model on the board (M)"><span class="ico">＋</span>Model</button>
-      <span class="fb-sep"></span>${m('pen')}${m('hl')}${m('arrow')}${m('erase')}
+      <span class="fb-sep"></span>${m('pen')}${m('hl')}${m('arrow')}${m('erase')}${m('cover')}
       <span class="fb-colors${['pen', 'arrow', 'text'].includes(S.mode) ? '' : ' dim'}">${COLORS.map(c => `<button class="swatch${S.color === c ? ' sel' : ''}" data-color="${c}" style="background:${c}" title="Colour"></button>`).join('')}</span>
       <span class="fb-sep"></span><button class="fb-tool" data-c="undo" title="Undo (Ctrl+Z)"><span class="ico">↶</span>Undo</button>`;
     $('.fb').className = 'fb mode-' + S.mode + (S.dockHidden ? ' dock-hidden' : '');
@@ -169,8 +169,9 @@
     else if (it.k === 'model' && !String(it.input || '').trim()) body = '<div class="fb-blank"></div>';
     else if (it.k === 'model') body = A().modelSVG({ type: it.type, input: it.input, labels: it.labels || {} }).html;
     else if (it.k === 'img') body = `<img src="${it.src}" alt="" draggable="false">`;
-    const style = it.k === 'text' ? `left:${it.x}px;top:${it.y}px;font-size:${it.fs || 44}px;color:${it.c || COLORS[0]};max-width:${Math.max(200, W - it.x - 140)}px` : `left:${it.x}px;top:${it.y}px;width:${it.w}px`;
-    return `<div class="fb-item fb-${it.k}${sel ? ' sel' : ''}${S.typing === it.id ? ' typing' : ''}" data-id="${it.id}" style="${style}">${body}
+    else if (it.k === 'cover' && it.open) body = '<button class="fb-cv" data-cv="1" title="Cover it again">▬</button>';
+    const style = it.k === 'cover' ? `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px` : it.k === 'text' ? `left:${it.x}px;top:${it.y}px;font-size:${it.fs || 44}px;color:${it.c || COLORS[0]};max-width:${Math.max(200, W - it.x - 140)}px` : `left:${it.x}px;top:${it.y}px;width:${it.w}px`;
+    return `<div class="fb-item fb-${it.k}${it.k === 'cover' && it.open ? ' open' : ''}${sel ? ' sel' : ''}${S.typing === it.id ? ' typing' : ''}" data-id="${it.id}" style="${style}">${body}
       ${sel ? `<button class="fb-x" data-x="1" title="Remove (Delete)">✕</button><span class="fb-h" data-h="1" title="Drag to resize"></span>` : ''}</div>`;
   }
   function strokeSVG(st, i) {
@@ -194,7 +195,8 @@
     const sc = scale();
     // highlighter sits on its own layer that blends like a real highlighter; pen and arrows go on top
     const hl = PG().strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = PG().strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
-    layer.innerHTML = `${PG().items.map(itemHTML).join('')}<svg class="fb-ink fb-under" id="fb-under">${hl}</svg><svg class="fb-ink" id="fb-ink">${ink}</svg>`;
+    // covers sit on top of everything, pen marks included
+    layer.innerHTML = `${PG().items.filter(it => it.k !== 'cover').map(itemHTML).join('')}<svg class="fb-ink fb-under" id="fb-under">${hl}</svg><svg class="fb-ink" id="fb-ink">${ink}</svg>${PG().items.filter(it => it.k === 'cover').map(itemHTML).join('')}`;
     fitModels();
     sizePage(sc);
     // the + on the right edge (a new page) shows once the last page has something on it
@@ -261,6 +263,14 @@
       if (S.editing && e.target.closest('.fb-editor')) return;
       const p = pt(e), itemEl = e.target.closest('.fb-item'), it = itemEl && PG().items.find(x => x.id === itemEl.dataset.id);
       if (S.picker) { S.picker = false; $('#fb-picker').hidden = true; renderDock(); }
+      // covers: the small tab on an uncovered panel covers it again; a tap on a panel uncovers it
+      if (e.target.closest('[data-cv]') && it) { e.preventDefault(); toggleCover(it); return; }
+      if (it && it.k === 'cover' && (S.mode === 'cover' || S.mode === 'text')) { e.preventDefault(); toggleCover(it); return; }
+      if (S.mode === 'cover') {
+        e.preventDefault(); page.setPointerCapture(e.pointerId);
+        const el = document.createElement('div'); el.className = 'fb-item fb-cover'; $('#fb-layer').appendChild(el);
+        act = { kind: 'cover', p, el }; return;
+      }
       if (S.mode === 'pen' || S.mode === 'hl' || S.mode === 'arrow') {
         e.preventDefault(); page.setPointerCapture(e.pointerId);
         const st = S.mode === 'hl' ? { c: HL, w: 26, o: 0.45, pts: [p] } : { c: S.color, w: S.mode === 'arrow' ? 5 : 4, pts: [p], ...(S.mode === 'arrow' ? { arrow: 1 } : {}) };
@@ -288,19 +298,21 @@
       if (S.sel === it.id && S.lastTap && S.lastTap.id === it.id && now - S.lastTap.t < 450) { S.lastTap = null; if (it.k === 'text') return editText(it); if (it.k === 'model') return openTyper(it); }
       S.lastTap = { id: it.id, t: now };
       page.setPointerCapture(e.pointerId);
+      const wasSel = S.sel === it.id || it.k === 'cover';
       if (S.sel !== it.id) { const was = PG().items.find(x => x.id === S.sel); S.sel = it.id; if (was) rerenderItem(was); rerenderItem(it); }
       const el = document.querySelector(`.fb-item[data-id="${it.id}"]`);
       const box = { x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight };
       // pen marks drawn on top of this item travel (and grow or shrink) with it
       const pad = 30, inside = st => st.pts.every(q => q[0] >= box.x - pad && q[0] <= box.x + box.w + pad && q[1] >= box.y - pad && q[1] <= box.y + box.h + pad);
-      const marks = PG().strokes.filter(inside).map(st => [st, st.pts.map(q => q.slice())]);
-      if (e.target.closest('[data-h]')) { act = { kind: 'resize', it, p, w: it.w || box.w, fs: it.fs || 44, bw: box.w, marks, before: snapshot() }; return; }
-      act = { kind: 'drag', it, p, x: it.x, y: it.y, marks, before: snapshot(), moved: false };
+      const marks = it.k === 'cover' ? [] : PG().strokes.filter(inside).map(st => [st, st.pts.map(q => q.slice())]);
+      if (e.target.closest('[data-h]')) { act = { kind: 'resize', it, p, w: it.w || box.w, h: it.h, fs: it.fs || 44, bw: box.w, marks, before: snapshot() }; return; }
+      act = { kind: 'drag', it, p, x: it.x, y: it.y, marks, before: snapshot(), moved: false, wasSel };
     };
     page.onpointermove = e => {
       if (!act) return;
       if (act.kind === 'erase') return eraseAt(e, act);
       const p = pt(e);
+      if (act.kind === 'cover') { act.last = p; const r = coverRect(act.p, p); Object.assign(act.el.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); return; }
       if (act.kind === 'draw') {
         const pts = act.st.pts, l = pts[pts.length - 1];
         if (act.st.arrow) { pts[1] = p; } else { if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 2) return; pts.push(p); }
@@ -315,12 +327,13 @@
         act.moved = true;
         act.it.x = Math.round(Math.max(0, Math.min(W - 40, act.x + dx))); act.it.y = Math.round(Math.max(0, act.y + dy));
         // a model dragged near another model's top lines up with it
-        if (act.it.k !== 'text') { const near = PG().items.filter(o => o !== act.it && o.k !== 'text' && Math.abs(o.y - act.it.y) < 18).sort((a, b) => Math.abs(a.y - act.it.y) - Math.abs(b.y - act.it.y))[0]; if (near) act.it.y = near.y; }
+        if (act.it.k !== 'text' && act.it.k !== 'cover') { const near = PG().items.filter(o => o !== act.it && o.k !== 'text' && o.k !== 'cover' && Math.abs(o.y - act.it.y) < 18).sort((a, b) => Math.abs(a.y - act.it.y) - Math.abs(b.y - act.it.y))[0]; if (near) act.it.y = near.y; }
         if (el) { el.style.left = act.it.x + 'px'; el.style.top = act.it.y + 'px'; }
         const mx = act.it.x - act.x, my = act.it.y - act.y;
         if (act.marks.length) { act.marks.forEach(([st, orig]) => { st.pts = orig.map(q => [+(q[0] + mx).toFixed(1), +(q[1] + my).toFixed(1)]); }); redrawInk(); }
       } else if (act.kind === 'resize') {
         const k = Math.max(0.2, (act.bw + dx) / act.bw);
+        if (act.it.k === 'cover') { act.it.w = Math.round(Math.max(40, act.w + dx)); act.it.h = Math.round(Math.max(30, act.h + dy)); if (el) { el.style.width = act.it.w + 'px'; el.style.height = act.it.h + 'px'; } return; }
         if (act.it.k === 'text') { act.it.fs = Math.round(Math.max(16, Math.min(200, act.fs * k))); if (el) el.style.fontSize = act.it.fs + 'px'; }
         else { act.it.w = Math.round(Math.max(120 / (+el.dataset.r || 1), Math.min(W, act.w * k))); if (el) el.style.width = Math.round(act.it.w * (+el.dataset.r || 1)) + 'px'; }
         const f = act.it.k === 'text' ? act.it.fs / act.fs : act.it.w / act.w, ox = act.it.x, oy = act.it.y;
@@ -330,16 +343,25 @@
     page.onpointerup = page.onpointercancel = () => {
       if (!act) return;
       const a = act; act = null;
+      if (a.kind === 'cover') {
+        const r = coverRect(a.p, a.last || a.p); a.el.remove();
+        if (r.w >= 30 && r.h >= 30) { remember(); PG().items.push({ id: newId(), k: 'cover', x: r.x, y: r.y, w: r.w, h: r.h }); save(); render(); }
+        return;
+      }
       if (a.kind === 'draw') {
         const st = a.st;
         if (st.arrow && (st.pts.length < 2 || Math.hypot(st.pts[1][0] - st.pts[0][0], st.pts[1][1] - st.pts[0][1]) < 12)) { render(); return; }
         remember(); PG().strokes.push(st); save(); render();
       } else if (a.kind === 'erase') { if (a.done) save(); }
       else if (a.kind === 'drag' || a.kind === 'resize') {
-        if (a.kind === 'resize' || a.moved) { S.undo.push(a.before); save(); render(); }
+        if (a.kind === 'drag' && !a.moved && a.it.k === 'cover' && a.wasSel) toggleCover(a.it);
+        else if (a.kind === 'resize' || a.moved) { S.undo.push(a.before); save(); render(); }
       }
     };
   }
+  const coverRect = (a, b) => ({ x: Math.round(Math.min(a[0], b[0])), y: Math.round(Math.min(a[1], b[1])), w: Math.round(Math.abs(b[0] - a[0])), h: Math.round(Math.abs(b[1] - a[1])) });
+  // uncover (or cover again) a panel; this isn't something to undo
+  function toggleCover(it) { it.open = it.open ? 0 : 1; rerenderItem(it); save(); }
   function redrawInk() {
     const hl = PG().strokes.map((st, i) => st.o ? strokeSVG(st, i) : '').join(''), ink = PG().strokes.map((st, i) => st.o ? '' : strokeSVG(st, i)).join('');
     $('#fb-under').innerHTML = hl; $('#fb-ink').innerHTML = ink;
@@ -408,7 +430,7 @@
   function freeSpot(want) {
     const sc = scale(), scroll = $('#fb-scroll'), top = scroll.scrollTop / sc, bottom = top + scroll.clientHeight / sc;
     const GAP = 40, H = 260, MIN = 480, boxes = [];
-    PG().items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (el) boxes.push({ x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight, model: it.k !== 'text' }); });
+    PG().items.forEach(it => { const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (el && it.k !== 'cover') boxes.push({ x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight, model: it.k !== 'text' }); });
     PG().strokes.forEach(st => { const xs = st.pts.map(p => p[0]), ys = st.pts.map(p => p[1]); boxes.push({ x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }); });
     const seen = boxes.filter(b => b.y + b.h > top && b.y < bottom);
     const hits = (x, y, w) => seen.some(b => x < b.x + b.w + GAP && x + w + GAP > b.x && y < b.y + b.h + GAP && y + H + GAP > b.y);
@@ -458,7 +480,7 @@
     if (S.typing) closeTyper();
     const GAP = 40, boxes = [];
     PG().items.forEach(it => {
-      if (it.k === 'text') return;
+      if (it.k === 'text' || it.k === 'cover') return;
       const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (!el) return;
       boxes.push({ it, x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight, r: el.offsetWidth / (it.w || el.offsetWidth) });
     });
