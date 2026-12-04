@@ -110,6 +110,7 @@
             <hr>
             <button data-c="addpage">＋ New blank page (next to this one)</button>
             <button data-c="duppage">⧉ Duplicate this page</button>
+            <button data-c="lineup">▤ Line up the models</button>
             <button data-c="delpage">🗑 Delete this page</button>
             <button data-c="dock">⌨ Hide the toolbar (L)</button>
             <a href="#/">⌂ Back to the library</a>
@@ -313,6 +314,8 @@
         if (!act.moved && Math.hypot(dx, dy) < 3) return;
         act.moved = true;
         act.it.x = Math.round(Math.max(0, Math.min(W - 40, act.x + dx))); act.it.y = Math.round(Math.max(0, act.y + dy));
+        // a model dragged near another model's top lines up with it
+        if (act.it.k !== 'text') { const near = PG().items.filter(o => o !== act.it && o.k !== 'text' && Math.abs(o.y - act.it.y) < 18).sort((a, b) => Math.abs(a.y - act.it.y) - Math.abs(b.y - act.it.y))[0]; if (near) act.it.y = near.y; }
         if (el) { el.style.left = act.it.x + 'px'; el.style.top = act.it.y + 'px'; }
         const mx = act.it.x - act.x, my = act.it.y - act.y;
         if (act.marks.length) { act.marks.forEach(([st, orig]) => { st.pts = orig.map(q => [+(q[0] + mx).toFixed(1), +(q[1] + my).toFixed(1)]); }); redrawInk(); }
@@ -446,6 +449,47 @@
     save(); render();
   }
 
+  /* ---------- line up the models ---------- */
+  // Models and pictures that sit roughly side by side become a tidy row: same top, same size,
+  // even gaps, shrunk together if the row is too wide. Rows never overlap. Writing stays put;
+  // pen marks on a model move and resize with it.
+  function lineUp() {
+    if (S.editing) finishText();
+    if (S.typing) closeTyper();
+    const GAP = 40, boxes = [];
+    PG().items.forEach(it => {
+      if (it.k === 'text') return;
+      const el = document.querySelector(`.fb-item[data-id="${it.id}"]`); if (!el) return;
+      boxes.push({ it, x: it.x, y: it.y, w: el.offsetWidth, h: el.offsetHeight, r: el.offsetWidth / (it.w || el.offsetWidth) });
+    });
+    if (boxes.length < 2) { A().toast('Put two or more models on the page first'); return; }
+    remember();
+    const pad = 30, inside = (b, st) => st.pts.every(q => q[0] >= b.x - pad && q[0] <= b.x + b.w + pad && q[1] >= b.y - pad && q[1] <= b.y + b.h + pad);
+    boxes.forEach(b => { b.marks = PG().strokes.filter(st => inside(b, st)).map(st => [st, st.pts.map(q => q.slice())]); });
+    // group into rows: a model joins the row when its top is above the row's bottom
+    boxes.sort((a, b) => a.y - b.y);
+    const rows = [];
+    boxes.forEach(b => { const row = rows[rows.length - 1]; if (row && b.y < Math.max(...row.map(o => o.y + o.h)) - 20) row.push(b); else rows.push([b]); });
+    let floor = 0;
+    rows.forEach(row => {
+      row.sort((a, b) => a.x - b.x);
+      const left = Math.min(...row.map(b => b.x)), room = W - 60 - left - GAP * (row.length - 1);
+      let w = Math.min(760, Math.max(...row.map(b => b.it.w || b.w)));
+      const total = row.reduce((t, b) => t + w * b.r, 0);
+      if (total > room) w = Math.max(160, w * room / total);
+      const top = Math.max(Math.min(...row.map(b => b.y)), floor);
+      let x = left, bottom = top;
+      row.forEach(b => {
+        const f = w / (b.it.w || b.w);
+        b.it.w = Math.round(w); b.it.x = Math.round(x); b.it.y = Math.round(top);
+        b.marks.forEach(([st, orig]) => { st.pts = orig.map(q => [+(b.it.x + (q[0] - b.x) * f).toFixed(1), +(b.it.y + (q[1] - b.y) * f).toFixed(1)]); });
+        x += w * b.r + GAP; bottom = Math.max(bottom, top + b.h * f);
+      });
+      floor = bottom + GAP;
+    });
+    save(); render();
+  }
+
   /* ---------- pictures ---------- */
   document.addEventListener('paste', e => {
     if (!B || !S || !/^#\/free\//.test(location.hash) || S.editing || S.typing) return;
@@ -479,6 +523,7 @@
       case 'next': goPage(B.page + 1); return;
       case 'addpage': menu.hidden = true; addPage(); return;
       case 'duppage': menu.hidden = true; duplicatePage(); return;
+      case 'lineup': menu.hidden = true; lineUp(); return;
       case 'delpage': menu.hidden = true; deletePage(); return;
       case 'dock': menu.hidden = true; toggleDock(); return;
       case 'clear': { menu.hidden = true; if (confirm('Clear everything on this board? (Undo can bring it back.)')) { remember(); PG().items = []; PG().strokes = []; S.sel = null; closeTyper(true); save(); render(); } return; }
