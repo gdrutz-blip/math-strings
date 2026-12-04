@@ -1913,6 +1913,7 @@ Rules:
     if (type === 'estimate' && /^[\d.]+\s*[+\-]\s*[\d.]+/.test(qx)) input = qx;
     // tiles only when negatives are involved; 47 positive tiles for 38 + 9 is no help
     if (type === 'tiles' && /^-?\d+\s*[+\-x]\s*\(?-?\d+\)?$/.test(qx) && /(^-\d)|([+\-x(]\s*-\d)/.test(qx)) input = qx;
+    if (type === 'blocks' && /^\d+(\s*\+\s*\d+){1,3}$|^\d+\s*-\s*\d+$/.test(qx)) input = qx;
     if (type === 'strips' && /\d\/\d/.test(qx) && /^[\d\s\/+-]+$/.test(qx)) input = qx;
     if (type === 'bar' && /^\s*\d+\s*\/\s*\d+\s+of\s+[\d.]+\s*$/i.test(q)) input = q.trim();
     // Words starts blank, so it doesn't suggest one way in; the "+ problem" button adds it in one tap
