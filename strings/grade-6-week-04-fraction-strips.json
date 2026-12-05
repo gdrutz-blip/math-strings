@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g6-w04-d1-same-length-different-pieces",
+      "title": "Same Length, Different Pieces",
+      "label": "Day 1",
+      "group": "Grade 6 · Fractions with Strips",
+      "tool": "strips",
+      "strategy": "Equivalent fractions are the same length of the same whole, cut into more (smaller) or fewer (bigger) pieces.",
+      "topic": "frac",
+      "keywords": "whole, equivalent, same length, pieces, numerator, denominator",
+      "connection": "Starts the strips work. Every later day uses equivalent pieces to compare, add and subtract.",
+      "curriculum": ["B1.3", "B2.5"],
+      "watchFor": [
+        "Adding the same number to top and bottom (1/2 = 2/3): ask \"Line them up. Are they the same length?\"",
+        "Thinking more pieces means a bigger amount (4/8 is more than 1/2): ask \"What happens to each piece when you cut the whole into more pieces?\"",
+        "Forgetting the whole: before the first problem, click the 1 and name the whole with the class (a chocolate bar, a metre of ribbon)."
+      ],
+      "wrapUp": "Ask \"How do you know 2/3 and 8/12 are the same amount?\" Land: same whole, same length. Cut each piece into 4 and you get 4 times as many pieces, each a quarter as big.",
+      "problems": [
+        {
+          "q": "1/2 = ?/4",
+          "a": "2",
+          "notes": "Look for: two quarters fill a half. Ask: \"Name the whole first. What is it?\" Word choice: same length. Model: strips 1/2 = 2/4",
+          "responses": [
+            { "say": "Two 1/4 pieces line up with the 1/2 piece.", "tool": "strips", "type": "1/2 = 2/4" },
+            { "say": "Half of 4 is 2.", "tool": "bar", "type": "1/2 of 4" },
+            { "say": "1", "tool": "strips", "type": "1/2 = 1/4", "kind": "error", "tip": "Ask: is 1/4 the same length as 1/2?" }
+          ]
+        },
+        {
+          "q": "1/2 = ?/8",
+          "a": "4",
+          "notes": "Look for: cut each quarter in two, 2/4 becomes 4/8. Ask: \"Can the last one help?\" Model: strips 1/2 = 2/4 = 4/8",
+          "responses": [
+            { "say": "2/4 is a half, and each quarter is two eighths, so 4.", "tool": "strips", "type": "1/2 = 2/4 = 4/8" },
+            { "say": "Half of 8 is 4.", "tool": "strips", "type": "1/2 = 4/8" },
+            { "say": "2", "tool": "strips", "type": "1/2 = 2/8", "kind": "error", "tip": "Kept the 2 from 2/4. Ask: are eighths bigger or smaller than quarters?" }
+          ]
+        },
+        {
+          "q": "3/4 = ?/8",
+          "a": "6",
+          "notes": "Look for: each quarter is two eighths, 3 × 2 = 6. Ask: \"How many eighths fit in one quarter?\" Model: strips 3/4 = 6/8",
+          "responses": [
+            { "say": "Each quarter is 2 eighths, so 3 quarters is 6 eighths.", "tool": "strips", "type": "3/4 = 6/8" },
+            { "say": "4/8 is a half and 2/8 is a quarter, so 6/8.", "tool": "strips", "type": "1/2 + 1/4 = 4/8 + 2/8" },
+            { "say": "7", "tool": "strips", "type": "3/4 = 7/8", "kind": "error", "tip": "Added 4 to the bottom, so added 4 to the top. Ask: line them up. Same length?" }
+          ]
+        },
+        {
+          "q": "1/3 = ?/6",
+          "a": "2",
+          "notes": "Look for: cut each third in two. Ask: \"What changed from the last ones?\" Model: strips 1/3 = 2/6",
+          "responses": [
+            { "say": "Two sixths fit under one third.", "tool": "strips", "type": "1/3 = 2/6" },
+            { "say": "6 is double 3, so double the 1.", "tool": "text", "type": "1/3 = 2/6 ; double the pieces, double the count" },
+            { "say": "4", "tool": "strips", "type": "1/3 = 4/6", "kind": "error", "tip": "Added 3 to the top and bottom. Ask: is 4/6 more or less than a half?" }
+          ]
+        },
+        {
+          "q": "2/3 = ?/12",
+          "a": "8",
+          "notes": "Look for: 2/3 = 4/6 = 8/12, cutting each piece in two twice. Ask: \"How many twelfths in one third?\" Model: strips 2/3 = 4/6 = 8/12",
+          "responses": [
+            { "say": "2/3 is 4/6, and that is 8/12.", "tool": "strips", "type": "2/3 = 4/6 = 8/12" },
+            { "say": "Each third is 4 twelfths, so 2 thirds is 8.", "tool": "strips", "type": "1/3 = 4/12 ; 2/3 = 8/12" },
+            { "say": "11", "tool": "strips", "type": "2/3 = 11/12", "kind": "error", "tip": "Added 9 to top and bottom. Ask: is 11/12 almost a whole? Is 2/3?" }
+          ]
+        },
+        {
+          "q": "5/6 = ?/12",
+          "a": "10",
+          "optional": true,
+          "notes": "Look for: one piece short of a whole either way: 1/6 short is 2/12 short, so 10/12. Ask: \"How far is each from 1?\" Model: strips 5/6 = 10/12",
+          "responses": [
+            { "say": "Each sixth is 2 twelfths, so 10.", "tool": "strips", "type": "5/6 = 10/12" },
+            { "say": "5/6 is 1/6 short of 1. That's 2/12 short, so 10/12.", "tool": "strips", "type": "1 = 5/6 + ? ; 1 = 10/12 + ?" },
+            { "say": "11", "tool": "strips", "type": "5/6 = 11/12", "kind": "error", "tip": "Thought both are one piece short. Ask: are the missing pieces the same size?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6-w04-d2-compare-the-missing-piece",
+      "title": "Compare: Look at What's Missing",
+      "label": "Day 2",
+      "group": "Grade 6 · Fractions with Strips",
+      "tool": "strips",
+      "strategy": "To compare fractions, line them up under the same whole and look at the gap to 1 or to 1/2, or rename them with the same size pieces.",
+      "topic": "frac",
+      "keywords": "compare, greater, gap to one, benchmark, half, same whole",
+      "connection": "Day 1's same-length pieces become the check for which fraction is longer.",
+      "curriculum": ["B1.3"],
+      "watchFor": [
+        "Bigger denominator means bigger fraction (5/12 more than 5/8): ask \"Which pieces are bigger, eighths or twelfths?\"",
+        "Comparing the gap in number of pieces, not size (3/4 and 4/5 are both one piece short, so equal): ask \"Is the missing piece the same size?\"",
+        "Comparing fractions of different wholes: ask \"Are both strips under the same 1?\""
+      ],
+      "wrapUp": "Ask \"When was it easiest to look at what's missing?\" Land: the smaller the gap to 1, the bigger the fraction. Under 1/2 or over 1/2 is another quick check. If neither helps, cut both into the same size pieces.",
+      "problems": [
+        {
+          "q": "3/4 or 4/5",
+          "a": "4/5",
+          "notes": "Look for: each is one piece short of 1, and a fifth is smaller than a quarter. Ask: \"Which is bigger? How far is each from 1?\" Model: strips 3/4 ; 4/5",
+          "responses": [
+            { "say": "Both are one piece short of 1. The fifth is the smaller piece, so 4/5 is closer.", "tool": "strips", "type": "1 = 3/4 + ? ; 1 = 4/5 + ?" },
+            { "say": "3/4 is 0.75 and 4/5 is 0.8.", "tool": "numberline", "type": "@3/4 @4/5 @1" },
+            { "say": "The same, both are one away.", "tool": "strips", "type": "3/4 ; 4/5", "kind": "error", "tip": "Ask: is the missing piece the same size in both?" }
+          ]
+        },
+        {
+          "q": "5/6 or 9/10",
+          "a": "9/10",
+          "notes": "Look for: 1/6 short vs 1/10 short. Ask: \"Can the last one help?\" Model: strips 1 = 5/6 + ? ; 1 = 9/10 + ?",
+          "responses": [
+            { "say": "9/10 is only 1/10 short of 1, and 1/10 is smaller than 1/6.", "tool": "strips", "type": "1 = 5/6 + ? ; 1 = 9/10 + ?" },
+            { "say": "5/6 is about 0.83 and 9/10 is 0.9.", "tool": "numberline", "type": "@5/6 @9/10 @1" },
+            { "say": "5/6, because sixths are bigger pieces.", "tool": "strips", "type": "5/6 ; 9/10", "kind": "error", "tip": "Bigger pieces, but how many? Ask: which strip reaches closer to the end of the whole?" }
+          ]
+        },
+        {
+          "q": "3/8 or 2/3",
+          "a": "2/3",
+          "notes": "Look for: 3/8 is less than 4/8 (a half), 2/3 is more than a half. Ask: \"Where is 1/2?\" Word choice: benchmark. Model: strips 1/2 ; 3/8 ; 2/3",
+          "responses": [
+            { "say": "3/8 is less than half and 2/3 is more than half.", "tool": "strips", "type": "1/2 ; 3/8 ; 2/3" },
+            { "say": "Half is 4/8, and 3/8 is under it.", "tool": "numberline", "type": "@3/8 @1/2 @2/3" },
+            { "say": "3/8, because 3 and 8 are bigger numbers.", "tool": "strips", "type": "3/8 ; 2/3", "kind": "error", "tip": "Ask: line them up. Which strip is longer?" }
+          ]
+        },
+        {
+          "q": "5/12 or 5/8",
+          "a": "5/8",
+          "notes": "Look for: same number of pieces, and eighths are bigger than twelfths. Ask: \"What is the same? What is different?\" Model: strips 5/12 ; 5/8",
+          "responses": [
+            { "say": "Five pieces each, and eighths are bigger.", "tool": "strips", "type": "5/12 ; 5/8" },
+            { "say": "5/12 is less than half (6/12), 5/8 is more than half (4/8).", "tool": "strips", "type": "1/2 ; 5/12 ; 5/8" },
+            { "say": "5/12, because 12 is bigger.", "tool": "strips", "type": "5/12 ; 5/8", "kind": "error", "tip": "Ask: when you cut the whole into 12, are the pieces bigger or smaller?" }
+          ]
+        },
+        {
+          "q": "2/3 or 3/4",
+          "a": "3/4 (by 1/12)",
+          "notes": "Look for: 1/3 short vs 1/4 short, so 3/4. Push: by how much? 8/12 and 9/12. Ask: \"Which is bigger, and by how much?\" Model: strips 2/3 = 8/12 ; 3/4 = 9/12",
+          "responses": [
+            { "say": "2/3 is a third short of 1, 3/4 is only a quarter short.", "tool": "strips", "type": "1 = 2/3 + ? ; 1 = 3/4 + ?" },
+            { "say": "8/12 and 9/12, so 3/4 by 1/12.", "tool": "strips", "type": "2/3 = 8/12 ; 3/4 = 9/12" },
+            { "say": "They're the same, both are one piece short.", "tool": "strips", "type": "2/3 ; 3/4", "kind": "error", "tip": "Ask: is a third the same size as a quarter?" }
+          ]
+        },
+        {
+          "q": "7/12 or 2/3",
+          "a": "2/3",
+          "optional": true,
+          "notes": "Look for: 2/3 = 8/12, which is more than 7/12. Ask: \"Can you make them the same size pieces?\" Model: strips 2/3 = 8/12 ; 7/12",
+          "responses": [
+            { "say": "2/3 is 8/12, so it's one twelfth more.", "tool": "strips", "type": "2/3 = 8/12 ; 7/12" },
+            { "say": "7/12 is just over half. 2/3 is further over.", "tool": "strips", "type": "1/2 ; 7/12 ; 2/3" },
+            { "say": "7/12, it has more pieces.", "tool": "strips", "type": "7/12 ; 2/3", "kind": "error", "tip": "Ask: are the pieces the same size?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6-w04-d3-add-and-fill-the-whole",
+      "title": "Add Pieces, Then Fill the Whole",
+      "label": "Day 3",
+      "group": "Grade 6 · Fractions with Strips",
+      "tool": "strips",
+      "strategy": "Add fractions by lining up the pieces, renaming them as same-size pieces when they don't match; past 1, fill the whole first and see what's left over.",
+      "topic": "frac",
+      "keywords": "add, same size pieces, rename, fill the whole, mixed number",
+      "connection": "Uses Day 1's equivalent pieces. Like making the next ten with whole numbers: fill the whole first.",
+      "curriculum": ["B2.5"],
+      "watchFor": [
+        "Adding tops and bottoms (1/2 + 1/3 = 2/5): ask \"Is 2/5 more or less than the 1/2 you started with?\"",
+        "Naming the answer with one of the starting pieces (1/2 + 1/3 = 2/3): ask \"Which one piece fills the space exactly?\"",
+        "Losing the extra past 1 (3/4 + 1/2 = 1): ask \"After you fill the whole, is anything left?\""
+      ],
+      "wrapUp": "Ask \"When did you need to rename the pieces?\" Land: line up the pieces, find one size that fits them all, and fill the whole first when the total goes past 1.",
+      "problems": [
+        {
+          "q": "1/2 + 1/4",
+          "a": "3/4",
+          "notes": "Look for: a half is two quarters. Ask: \"What one kind of piece fits both?\" Model: strips 1/2 + 1/4 = 3/4",
+          "responses": [
+            { "say": "1/2 is 2/4, plus 1/4 is 3/4.", "tool": "strips", "type": "1/2 + 1/4 = 3/4" },
+            { "say": "Half and a quarter is three quarters, like money.", "tool": "numberline", "type": "0 +1/2 +1/4" },
+            { "say": "2/6", "tool": "strips", "type": "1/2 + 1/4 ; 2/6", "kind": "error", "tip": "Added tops and bottoms. Ask: is 2/6 more or less than 1/2?" }
+          ]
+        },
+        {
+          "q": "1/2 + 1/3",
+          "a": "5/6",
+          "notes": "Look for: sixths fit under both: 3/6 + 2/6. Ask: \"Which pieces fit under the half and the third?\" Model: strips 1/2 + 1/3 = 3/6 + 2/6",
+          "responses": [
+            { "say": "Sixths fit both: 3/6 + 2/6 = 5/6.", "tool": "strips", "type": "1/2 + 1/3 = 3/6 + 2/6" },
+            { "say": "It's 1/6 short of a whole.", "tool": "strips", "type": "1 = 1/2 + 1/3 + ?" },
+            { "say": "2/5", "tool": "strips", "type": "1/2 + 1/3 ; 2/5", "kind": "error", "tip": "Ask: is 2/5 more or less than the 1/2 we started with?" }
+          ]
+        },
+        {
+          "q": "2/3 + 1/6",
+          "a": "5/6",
+          "notes": "Look for: 2/3 = 4/6, plus 1/6. Ask: \"Same answer as the last one. Why?\" Model: strips 2/3 + 1/6 = 4/6 + 1/6",
+          "responses": [
+            { "say": "2/3 is 4/6, plus 1/6 is 5/6.", "tool": "strips", "type": "2/3 + 1/6 = 4/6 + 1/6" },
+            { "say": "Same as 1/2 + 1/3: the third moved a sixth over to the half.", "tool": "strips", "type": "1/2 + 1/3 = 2/3 + 1/6" },
+            { "say": "3/9", "tool": "strips", "type": "2/3 + 1/6 ; 3/9", "kind": "error", "tip": "Ask: can the answer be smaller than 2/3?" }
+          ]
+        },
+        {
+          "q": "3/4 + 1/2",
+          "a": "1 1/4",
+          "notes": "Look for: 3/4 + 1/4 fills the whole, 1/4 left over. Ask: \"Does it go past 1? By how much?\" Model: strips 3/4 + 1/2 = 3/4 + 1/4 + 1/4",
+          "responses": [
+            { "say": "3/4 and 1/4 make 1, then 1/4 more.", "tool": "strips", "type": "3/4 + 1/2 = 3/4 + 1/4 + 1/4" },
+            { "say": "3/4 + 2/4 = 5/4, that's 1 1/4.", "tool": "numberline", "type": "3/4 +1/4 +1/4" },
+            { "say": "4/6", "tool": "strips", "type": "3/4 + 1/2 ; 4/6", "kind": "error", "tip": "Ask: 3/4 and then half more. Is it more than 1?" }
+          ]
+        },
+        {
+          "q": "2/3 + 1/2",
+          "a": "1 1/6",
+          "notes": "Look for: 2/3 + 1/3 fills the whole, 1/2 − 1/3 = 1/6 left over. Or 4/6 + 3/6 = 7/6. Ask: \"How much of the 1/2 fills the whole?\" Model: strips 2/3 + 1/2 = 2/3 + 1/3 + 1/6",
+          "responses": [
+            { "say": "2/3 needs 1/3 to make 1. The half is 1/3 and 1/6, so 1 1/6.", "tool": "strips", "type": "2/3 + 1/2 = 2/3 + 1/3 + 1/6" },
+            { "say": "4/6 + 3/6 = 7/6 = 1 1/6.", "tool": "strips", "type": "2/3 + 1/2 = 4/6 + 3/6" },
+            { "say": "1 1/2", "tool": "strips", "type": "2/3 + 1/2 ; 1 1/2", "kind": "error", "tip": "Counted the whole and kept the half. Ask: how much of the 1/2 did it take to fill the whole?" }
+          ]
+        },
+        {
+          "q": "3/4 + 2/3",
+          "a": "1 5/12",
+          "optional": true,
+          "notes": "Look for: 9/12 + 8/12 = 17/12, or 3/4 + 1/4 = 1, and 2/3 − 1/4 = 5/12 left. Ask: \"What size piece fits both?\" Model: strips 3/4 + 2/3 = 9/12 + 8/12",
+          "responses": [
+            { "say": "Twelfths: 9/12 + 8/12 = 17/12, which is 1 5/12.", "tool": "strips", "type": "3/4 + 2/3 = 9/12 + 8/12" },
+            { "say": "3/4 needs 1/4 (3/12) to fill. 8/12 − 3/12 leaves 5/12.", "tool": "strips", "type": "3/4 + 2/3 = 3/4 + 3/12 + 5/12" },
+            { "say": "5/7", "tool": "strips", "type": "3/4 + 2/3 ; 5/7", "kind": "error", "tip": "Ask: both are more than a half. Can the total be less than 1?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6-w04-d4-how-far-apart",
+      "title": "How Far Apart? Subtracting Fractions",
+      "label": "Day 4",
+      "group": "Grade 6 · Fractions with Strips",
+      "tool": "strips",
+      "strategy": "Subtraction is the distance between two fractions: line them up under the same whole and name the gap.",
+      "topic": "frac",
+      "keywords": "difference, distance, gap, count up, same whole",
+      "connection": "Subtraction as distance from the whole-number weeks, now with fraction strips. Day 3's fill the whole helps count up past 1.",
+      "curriculum": ["B2.5"],
+      "watchFor": [
+        "Subtracting tops and bottoms (3/4 − 1/2 = 2/2): ask \"Can the gap between 3/4 and 1/2 be a whole?\"",
+        "Naming the gap with the wrong piece (the gap under 5/6 − 1/2 called 1/2 or 2/3): ask \"Which one piece fits the gap exactly?\"",
+        "Taking away from the wrong number: ask \"Which strip is longer? Start there.\""
+      ],
+      "wrapUp": "Ask \"How is subtracting fractions like finding how far apart two numbers are?\" Land: line both up under the same whole, find the gap, and name it with pieces that fit. Counting up through 1 works for fractions too.",
+      "problems": [
+        {
+          "q": "1 - 1/3",
+          "a": "2/3",
+          "notes": "Look for: the gap from 1/3 to the whole is 2/3. Ask: \"How much more to fill the whole?\" Model: strips 1 = 1/3 + ?",
+          "responses": [
+            { "say": "1/3 and two more thirds make the whole.", "tool": "strips", "type": "1 = 1/3 + ?" },
+            { "say": "3/3 − 1/3 = 2/3.", "tool": "numberline", "type": "1 -1/3" },
+            { "say": "1/3", "tool": "strips", "type": "1 = 1/3 + 1/3", "kind": "error", "tip": "Ask: does that fill the whole?" }
+          ]
+        },
+        {
+          "q": "3/4 - 1/2",
+          "a": "1/4",
+          "notes": "Look for: from 1/2 up to 3/4 is 1/4. Ask: \"How far apart are 3/4 and 1/2?\" Word choice: gap, distance. Model: strips 3/4 - 1/2",
+          "responses": [
+            { "say": "Line them up. The gap is one quarter.", "tool": "strips", "type": "3/4 - 1/2" },
+            { "say": "From 1/2 to 3/4 is 1/4.", "tool": "numberline", "type": "1/2 ~3/4" },
+            { "say": "2/2", "tool": "strips", "type": "3/4 - 1/2 ; 2/2", "kind": "error", "tip": "Ask: can the gap be a whole?" }
+          ]
+        },
+        {
+          "q": "5/6 - 1/2",
+          "a": "1/3",
+          "notes": "Look for: 1/2 = 3/6, gap is 2/6 = 1/3. Ask: \"Is there one piece that fits the gap?\" Model: strips 5/6 - 1/2 then 5/6 = 1/2 + 1/3",
+          "responses": [
+            { "say": "The gap is 2 sixths, and that's the same as a third.", "tool": "strips", "type": "5/6 = 1/2 + 2/6 ; 1/2 + 1/3" },
+            { "say": "5/6 − 3/6 = 2/6.", "tool": "numberline", "type": "1/2 ~5/6" },
+            { "say": "4/4", "tool": "strips", "type": "5/6 - 1/2 ; 4/4", "kind": "error", "tip": "Ask: is the gap smaller than 1/2?" }
+          ]
+        },
+        {
+          "q": "5/6 - 2/3",
+          "a": "1/6",
+          "notes": "Look for: 2/3 = 4/6, one sixth apart. Ask: \"Can the last one help?\" Model: strips 5/6 - 2/3",
+          "responses": [
+            { "say": "2/3 is 4/6, so they're 1/6 apart.", "tool": "strips", "type": "5/6 = 2/3 + ?" },
+            { "say": "Last time 1/2 to 5/6 was 1/3. 2/3 is 1/6 further up, so 1/6.", "tool": "numberline", "type": "1/2 +1/6 ~5/6" },
+            { "say": "3/3", "tool": "strips", "type": "5/6 - 2/3 ; 3/3", "kind": "error", "tip": "Ask: 5/6 and 2/3 are both under 1. Can they be a whole apart?" }
+          ]
+        },
+        {
+          "q": "3/4 - 1/3",
+          "a": "5/12",
+          "notes": "Look for: 9/12 − 4/12. Or from 1/3 up to 1/2 is 1/6, then 1/4 more: 2/12 + 3/12. Ask: \"What pieces fit the gap?\" Model: strips 3/4 - 1/3 then 3/4 = 1/3 + 5/12",
+          "responses": [
+            { "say": "Twelfths: 9/12 − 4/12 = 5/12.", "tool": "strips", "type": "3/4 = 9/12 ; 1/3 + 5/12" },
+            { "say": "1/3 up to 1/2 is 2/12, then up to 3/4 is 3/12 more.", "tool": "numberline", "type": "1/3 >1/2 >3/4" },
+            { "say": "2/1", "tool": "strips", "type": "3/4 - 1/3 ; 2", "kind": "error", "tip": "Ask: can the gap be bigger than 3/4?" }
+          ]
+        },
+        {
+          "q": "1 1/4 - 3/4",
+          "a": "1/2",
+          "optional": true,
+          "notes": "Look for: count up 3/4 to 1 is 1/4, then 1/4 more is 1/2. Ask: \"Does going through 1 help?\" Model: strips 1 1/4 - 3/4",
+          "responses": [
+            { "say": "3/4 up to 1 is 1/4, then up to 1 1/4 is 1/4 more. That's 1/2.", "tool": "strips", "type": "1 1/4 = 3/4 + 1/4 + 1/4" },
+            { "say": "5/4 − 3/4 = 2/4.", "tool": "numberline", "type": "3/4 >1 >1 1/4" },
+            { "say": "1 1/2", "tool": "strips", "type": "1 1/4 - 3/4 ; 1 1/2", "kind": "error", "tip": "Took 1/4 from 3/4 and kept the 1. Ask: 3/4 is almost 1. Can it be more than a whole away from 1 1/4?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6-w04-d5-same-gap-friendlier-fractions",
+      "title": "Same Gap, Friendlier Fractions",
+      "label": "Day 5",
+      "group": "Grade 6 · Fractions with Strips",
+      "tool": "strips",
+      "strategy": "Slide both fractions up by the same amount and the gap stays the same; slide so the number you subtract is a whole.",
+      "topic": "frac",
+      "keywords": "same difference, constant difference, slide, gap, friendly number",
+      "connection": "Same difference from the whole-number weeks (62 − 49 = 63 − 50), with Day 4's fraction gaps.",
+      "curriculum": ["B2.1", "B2.5"],
+      "watchFor": [
+        "Sliding only one number (1 1/4 − 3/4 becomes 1 1/4 − 1): ask \"Is the gap still the same?\"",
+        "Sliding the numbers in opposite directions (adding to one, taking from the other): ask \"Did both strips move the same way?\"",
+        "Choosing a slide that makes neither number friendlier: ask \"What would make the second number a whole?\""
+      ],
+      "wrapUp": "Ask \"Why does sliding both numbers keep the same answer?\" Land: the gap doesn't change when both strips move the same amount. Slide so you subtract a whole.",
+      "problems": [
+        {
+          "q": "1 1/2 - 1",
+          "a": "1/2",
+          "notes": "Look for: a quick known one. Ask: \"Hold on to this answer.\" Model: strips 1 1/2 - 1",
+          "responses": [
+            { "say": "Take away the 1, a half is left.", "tool": "strips", "type": "1 1/2 - 1" },
+            { "say": "From 1 to 1 1/2 is 1/2.", "tool": "numberline", "type": "1 ~1 1/2" },
+            { "say": "1", "tool": "strips", "type": "1 1/2 - 1 ; 1", "kind": "error", "tip": "Ask: line them up. How long is the gap?" }
+          ]
+        },
+        {
+          "q": "1 1/4 - 3/4",
+          "a": "1/2",
+          "notes": "Look for: add 1/4 to both: 1 1/2 − 1. Ask: \"Can the last one help?\" Word choice: slide, same gap. Model: strips 1 1/4 - 3/4 ; 1 1/2 - 1",
+          "responses": [
+            { "say": "Slide both up 1/4: 1 1/2 − 1 is 1/2.", "tool": "strips", "type": "1 1/4 - 3/4 ; 1 1/2 - 1" },
+            { "say": "Count up 3/4 to 1, then 1/4 more: 1/2.", "tool": "numberline", "type": "3/4 >1 >1 1/4" },
+            { "say": "1/4", "tool": "strips", "type": "1 1/4 - 1", "kind": "error", "tip": "Moved only the 3/4 up to 1. Ask: did the gap stay the same?" }
+          ]
+        },
+        {
+          "q": "1 1/3 - 5/6",
+          "a": "1/2",
+          "notes": "Look for: add 1/6 to both: 1 1/2 − 1. Ask: \"What slide makes 5/6 a whole?\" Model: strips 1 1/3 - 5/6 ; 1 1/2 - 1",
+          "responses": [
+            { "say": "Add 1/6 to both. 1 1/3 + 1/6 is 1 1/2, minus 1.", "tool": "strips", "type": "1 1/3 - 5/6 ; 1 1/2 - 1" },
+            { "say": "8/6 − 5/6 = 3/6.", "tool": "numberline", "type": "5/6 ~1 1/3" },
+            { "say": "1/3", "tool": "strips", "type": "1 1/3 - 1 ; 1/3", "kind": "error", "tip": "Slid only the 5/6. Ask: what happened to the gap?" }
+          ]
+        },
+        {
+          "q": "1 1/4 - 2/3",
+          "a": "7/12",
+          "notes": "Look for: add 1/3 to both: 1 1/4 + 1/3 = 1 7/12, minus 1. Ask: \"What slide makes 2/3 a whole?\" Model: strips 1 1/4 - 2/3 ; 1 7/12 - 1",
+          "responses": [
+            { "say": "Add 1/3 to both: 1 7/12 − 1 = 7/12.", "tool": "strips", "type": "1 1/4 - 2/3 ; 1 7/12 - 1" },
+            { "say": "Count up: 2/3 to 1 is 4/12, then 3/12 more. 7/12.", "tool": "numberline", "type": "2/3 >1 >1 1/4" },
+            { "say": "1/4", "tool": "strips", "type": "1 1/4 - 1", "kind": "error", "tip": "Slid the 2/3 up to 1 but not the 1 1/4. Ask: did both strips move?" }
+          ]
+        },
+        {
+          "q": "2 1/6 - 3/4",
+          "a": "1 5/12",
+          "optional": true,
+          "notes": "Look for: add 1/4 to both: 2 5/12 − 1 = 1 5/12. Ask: \"Which slide makes this friendly?\" Model: strips 2 1/6 - 3/4 ; 2 5/12 - 1",
+          "responses": [
+            { "say": "Add 1/4 to both: 2 5/12 − 1 = 1 5/12.", "tool": "strips", "type": "2 1/6 - 3/4 ; 2 5/12 - 1" },
+            { "say": "3/4 up to 1 is 1/4, up to 2 is 1 more, then 1/6: 1 5/12.", "tool": "numberline", "type": "3/4 >1 >2 >2 1/6" },
+            { "say": "1 1/6", "tool": "strips", "type": "2 1/6 - 1", "kind": "error", "tip": "Slid only the 3/4 up to 1. Ask: did both strips move the same amount?" }
+          ]
+        }
+      ]
+    }
+  ]
+}
