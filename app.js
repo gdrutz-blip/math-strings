@@ -96,7 +96,7 @@
 
   // Pretty math: 3/4 -> stacked fraction, 2^3 -> superscript, - -> −, * -> ×
   // a problem that already has an = in it (like 2 : 3 = 8 : ?) gets an arrow before its answer
-  const eqSym = q => /=/.test(String(q || '')) ? '→' : '=';
+  const eqSym = q => /=| or /.test(String(q || '')) ? '→' : '='; // "3/4 or 4/5" (which is more?) gets an arrow too
   function exprHTML(q) {
     const s = String(q || '').trim();
     let out = '', i = 0;
@@ -106,12 +106,13 @@
       const rest = s.slice(i);
       let m = rest.match(/^(\d+)\s+(\d+)\/(\d+)(?![\d.])/) ;
       if (m && (i === 0 || /[\s(]/.test(s[i - 1]))) { out += `<span class="whole">${m[1]}</span>${frac(m[2], m[3])}`; i += m[0].length; continue; }
-      m = rest.match(/^([A-Za-z0-9.]+)\/([A-Za-z0-9.]+)/);
+      m = rest.match(/^([A-Za-z0-9.?]+)\/([A-Za-z0-9.]+)/); // ?/4: a missing numerator stacks too
       if (m) { out += frac(m[1], m[2]); i += m[0].length; continue; }
       m = rest.match(/^\^\(?(-?[A-Za-z0-9.]+)\)?/);
       if (m) { out += `<sup>${esc(m[1].replace('-', '−'))}</sup>`; i += m[0].length; continue; }
       const c = s[i];
       if (/\s/.test(c)) {
+        if ((m = rest.match(/^\s+or\s+/))) { out += op('or'); i += m[0].length; continue; }
         m = rest.match(/^\s+([xX×*\/÷:])\s+/);
         if (m && !(/[xX]/.test(m[1]) && !/[\d.)\]]/.test(s.slice(0, i).trim().slice(-1)))) { out += op(m[1]); i += m[0].length; continue; }
         out += ' '; i++; continue;

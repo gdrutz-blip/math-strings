@@ -108,6 +108,8 @@ The app displays these nicely: stacked fractions, × and −, superscripts.
 | `38 + 9`, `100 - 76` | 38 + 9, 100 − 76 |
 | `6 x 8` or `6 × 8` | 6 × 8 |
 | `3/4 + 1/3` | stacked fractions |
+| `1/2 = ?/8` | a missing numerator, stacked |
+| `3/4 or 4/5` | a comparison (which is more?), shown with an arrow before the answer |
 | `1 1/2 x 4` | mixed number 1½ × 4 |
 | `2^3 × 2^4` | exponents as superscripts |
 | `24 / 6` (spaces around `/`) | 24 ÷ 6 |
