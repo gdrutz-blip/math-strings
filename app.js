@@ -130,8 +130,25 @@
 
   /* ================= router ================= */
   let ready = false;
+  // Going back to a list page (library, PD, guide, runs, boards) puts you where you were scrolled.
+  const scrollMem = {};
+  let scrollKey = null;
+  const keyOf = h => {
+    const [v, id] = h.replace(/^#\/?/, '').split('/');
+    if (!v || v === 'grade') return 'lib';
+    if (v === 'pd' || v === 'start') return v;
+    if (v === 'runs') return 'runs/' + (id || '');
+    if ((v === 'board' || v === 'free') && !id) return v;
+    return null; // strings, boards and editors open at the top
+  };
   function route() {
     if (!ready) return; // the first route runs once the library has loaded
+    if (scrollKey) scrollMem[scrollKey] = window.scrollY;
+    scrollKey = keyOf(location.hash);
+    show();
+    if (scrollKey && scrollMem[scrollKey]) window.scrollTo(0, scrollMem[scrollKey]);
+  }
+  function show() {
     { const tp = document.getElementById('tcard-page'); if (tp) tp.remove(); }
     stopTimerUI();
     document.querySelectorAll('.modal-back [data-close]').forEach(b => b.click()); // close any open dialog when the page changes
@@ -1496,7 +1513,7 @@ Rules:
         <div class="clean-menu" id="clean-menu" hidden>
           ${P.board ? `<a href="#/board">📋 All my boards</a>
           <a href="#/board/${encodeURIComponent(P.board.id)}/edit">✎ Edit this board's problems</a>
-          <button data-c="add">＋ Add a problem</button>` : `<a href="#/">⌂ Back to the library</a>
+          <button data-c="add">＋ Add a problem</button>` : `<a href="#/${backHome()}">⌂ Back to the ${fromPD ? 'PD page' : 'library'}</a>
           <button data-c="add">＋ New problem</button>
           <button data-c="saveboard">📋 Save these problems as a board</button>`}
           <button data-c="rail">☰ Problem list</button>
