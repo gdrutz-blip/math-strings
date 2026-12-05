@@ -1137,42 +1137,111 @@
 
   /* ---------- Integer tiles ----------  3 + -5  ·  -2 - 4  ·  3 - -2  ·  3 x -2  ·  -3 x 2 */
   /* ---------- Counting tiles (whole numbers, no signs) ----------
-     12 · 7 + 5 (each part its own colour, in rows of 10) · 12 - 5 (5 crossed out)
-     3 x 4 (3 groups of 4) · 12 / 3 (groups of 3, any left over sit outside)   */
+     12 · 7 + 5 (each part its own colour, in rows of 10) · 12 - 5 (5 crossed out) · 7 + 5 - 3
+     3 x 4 (3 groups of 4) · 2 x 3 x 4 (2 big groups, each 3 groups of 4) · 3 x 4 + 2
+     12 / 3 (groups of 3, any left over sit outside) · 24 / 2 / 3 (groups of 2, gathered in threes)   */
+  const TILE_MAX = 200, GROUP_MAX = 20;
+  // lay blocks { w, h, draw(x, y) } in rows no wider than maxW, each row centred
+  function flow(items, maxW, gap) {
+    const rows = []; let cur = [], cw = 0;
+    items.forEach(it => {
+      if (cur.length && cw + gap + it.w > maxW) { rows.push(cur); cur = []; cw = 0; }
+      cw += (cur.length ? gap : 0) + it.w; cur.push(it);
+    });
+    if (cur.length) rows.push(cur);
+    const rw = r => r.reduce((a, it) => a + it.w, 0) + gap * (r.length - 1);
+    const w = Math.max(0, ...rows.map(rw));
+    const h = rows.reduce((a, r) => a + Math.max(...r.map(it => it.h)), 0) + gap * Math.max(0, rows.length - 1);
+    return {
+      w, h, draw(x, y) {
+        let out = '', yy = y;
+        rows.forEach(r => {
+          let xx = x + (w - rw(r)) / 2;
+          r.forEach(it => { out += it.draw(xx, yy); xx += it.w + gap; });
+          yy += Math.max(...r.map(it => it.h)) + gap;
+        });
+        return out;
+      },
+    };
+  }
+  // n tiles in rows of up to 10 (12 sits as 2 rows of 6); boxed draws the dashed group outline
+  function tileBlock(tiles, T, G, tileFn, boxed) {
+    const n = tiles.length, cols = n <= 10 ? Math.max(n, 1) : Math.ceil(n / Math.ceil(n / 10)), rowsN = Math.max(1, Math.ceil(n / cols));
+    const pad = boxed ? 10 : 0;
+    return {
+      w: cols * (T + G) - G + 2 * pad, h: rowsN * (T + G) - G + 2 * pad,
+      draw(x, y) {
+        let out = boxed ? `<rect x="${x}" y="${y}" width="${this.w}" height="${this.h}" rx="12" fill="none" stroke="${C.fwd}" stroke-width="2.5" stroke-dasharray="7 5"/>` : '';
+        tiles.forEach((t, i) => (out += tileFn(x + pad + (i % cols) * (T + G), y + pad + Math.floor(i / cols) * (T + G), t)));
+        return out;
+      },
+    };
+  }
+  // outer big groups, each holding `inner` dashed groups; tiles is a flat list in group order
+  function groupBlocks(tiles, outer, inner, size, T, G, tileFn) {
+    const blocks = [];
+    for (let o = 0; o < outer; o++) {
+      const gs = [];
+      for (let g = 0; g < inner; g++) { const k = (o * inner + g) * size; gs.push(tileBlock(tiles.slice(k, k + size), T, G, tileFn, true)); }
+      if (outer === 1) { blocks.push(...gs); continue; }
+      const f = flow(gs, W - 80, 10);
+      blocks.push({ w: f.w + 24, h: f.h + 24, draw: (x, y) => `<rect x="${x}" y="${y}" width="${f.w + 24}" height="${f.h + 24}" rx="16" fill="none" stroke="${C.soft}" stroke-width="2.5"/>` + f.draw(x + 12, y + 12) });
+    }
+    return blocks;
+  }
   function countTiles(s) {
-    let m, parts = null, take = 0, groups = null, left = 0;
-    if ((m = s.match(/^(\d+)x(\d+)$/i))) groups = { n: +m[1], size: +m[2] };
-    else if ((m = s.match(/^(\d+)\/(\d+)$/))) { if (!+m[2]) return null; groups = { n: Math.floor(+m[1] / +m[2]), size: +m[2] }; left = +m[1] % +m[2]; }
-    else if ((m = s.match(/^(\d+)-(\d+)$/))) { if (+m[2] > +m[1]) return null; parts = [+m[1]]; take = +m[2]; }
-    else if (/^\d+(\+\d+)*$/.test(s)) parts = s.split('+').map(Number);
-    else return null;
-    const total = groups ? groups.n * groups.size + left : parts.reduce((a, b) => a + b, 0);
-    if (total > 100) return { error: 'Too many tiles to show (keep it under 100). Try base ten blocks.' };
-    if (groups && groups.size > 12) return { error: 'Keep each group to 12 tiles or less' };
-    const tile = (x, y, T, fill, crossed) => `<rect x="${x}" y="${y}" width="${T}" height="${T}" rx="${T / 6}" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>`
-      + (crossed ? `<path d="M${x + 5} ${y + 5} L${x + T - 5} ${y + T - 5} M${x + T - 5} ${y + 5} L${x + 5} ${y + T - 5}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>` : '');
-    let body = '', H;
-    if (groups) {
-      const T = groups.size > 6 ? 28 : 38, G = 6;
-      const gw = groups.size * (T + G) - G + 20, gh = T + 20;
-      const perRow = Math.max(1, Math.min(groups.n + (left ? 1 : 0), Math.floor((W - 40) / (gw + 16))));
-      const cells = groups.n + (left ? 1 : 0), rowsN = Math.ceil(cells / perRow);
-      const x0 = (W - (Math.min(perRow, cells) * (gw + 16) - 16)) / 2;
-      for (let g = 0; g < cells; g++) {
-        const gx = x0 + (g % perRow) * (gw + 16), gy = 20 + Math.floor(g / perRow) * (gh + 16), extra = g === groups.n;
-        if (!extra) body += `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="12" fill="none" stroke="${C.fwd}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
-        for (let i = 0; i < (extra ? left : groups.size); i++) body += tile(gx + 10 + i * (T + G), gy + 10, T, extra ? '#c9ced8' : C.fills[0]);
+    const terms = s.split(/(?=[+\-])/), first = terms[0];
+    if (terms.slice(1).some(t => /[x\/]/i.test(t))) return { error: 'Put the x or ÷ part first, like 3 x 4 + 2' };
+    let outer = 1, inner = 0, size = 0, left = 0, m;
+    const tiles = []; // { fill, crossed }
+    if (/[x\/]/i.test(first)) {
+      const f = first.split(/[x\/]/i).map(Number), div = first.includes('/');
+      if (div && /x/i.test(first)) return { error: 'Use x or ÷, not both, like 24 / 2 / 3' };
+      if (div) {
+        if (f.slice(1).some(d => !d)) return { error: 'You cannot divide by zero' };
+        if (f.length > 3) return { error: 'Divide up to two times, like 24 / 2 / 3' };
+        size = f[1];
+        if (f.length === 2) { inner = Math.floor(f[0] / size); left = f[0] % size; }
+        else { if (f[0] % (f[1] * f[2])) return { error: `${f[0]} / ${f[1]} / ${f[2]} does not share out evenly. Try numbers that do.` }; inner = f[2]; outer = f[0] / (f[1] * f[2]); }
+      } else {
+        size = f[f.length - 1]; inner = f[f.length - 2]; outer = f.slice(0, -2).reduce((a, b) => a * b, 1);
       }
-      H = 20 + rowsN * (gh + 16);
+      if (size > GROUP_MAX) return { error: `Keep each group to ${GROUP_MAX} tiles or less` };
+      if (outer * inner * size + left > TILE_MAX) return { error: `Too many tiles to show (keep it to ${TILE_MAX} or less). Try base ten blocks.` };
+      for (let i = 0; i < outer * inner * size; i++) tiles.push({ fill: C.fills[0] });
+      for (let i = 0; i < left; i++) tiles.push({ fill: '#c9ced8' });
     } else {
-      // rows of 10 with a space after 5, like a ten frame; each part keeps its colour
-      const T = 40, G = 6, MID = 14, rowW = 10 * (T + G) - G + MID, x0 = (W - rowW) / 2;
-      const all = []; parts.forEach((n, pi) => { for (let i = 0; i < n; i++) all.push(pi); });
-      all.forEach((pi, i) => {
-        const r = Math.floor(i / 10), c = i % 10, x = x0 + c * (T + G) + (c >= 5 ? MID : 0), y = 20 + r * (T + G);
-        body += tile(x, y, T, C.fills[pi % C.fills.length], i >= all.length - take);
-      });
-      H = 20 + Math.max(1, Math.ceil(all.length / 10)) * (T + G) + 4;
+      if (+first > TILE_MAX) return { error: `Too many tiles to show (keep it to ${TILE_MAX} or less). Try base ten blocks.` };
+      for (let i = 0; i < +first; i++) tiles.push({ fill: C.fills[0] });
+    }
+    let part = 0;
+    for (const t of terms.slice(1)) {
+      const n = +t.slice(1);
+      if (tiles.length + (t[0] === '+' ? n : 0) > TILE_MAX) return { error: `Too many tiles to show (keep it to ${TILE_MAX} or less). Try base ten blocks.` };
+      if (t[0] === '+') { part++; for (let i = 0; i < n; i++) tiles.push({ fill: C.fills[part % C.fills.length] }); }
+      else {
+        // take away the last tiles still standing; too many means integer tiles take over
+        const live = tiles.filter(x => !x.crossed);
+        if (n > live.length) return null;
+        live.slice(live.length - n).forEach(x => (x.crossed = true));
+      }
+    }
+    const tile = (x, y, t, T) => `<rect x="${x}" y="${y}" width="${T}" height="${T}" rx="${T / 6}" fill="${t.fill}" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>`
+      + (t.crossed ? `<path d="M${x + 5} ${y + 5} L${x + T - 5} ${y + T - 5} M${x + T - 5} ${y + 5} L${x + 5} ${y + T - 5}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>` : '');
+    let body = '', H;
+    if (size) {
+      const T = Math.min(size, 10) > 6 || tiles.length > 100 ? 28 : 38, G = 6, fn = (x, y, t) => tile(x, y, t, T);
+      const nG = outer * inner * size, blocks = groupBlocks(tiles.slice(0, nG), outer, inner, size, T, G, fn);
+      if (tiles.length > nG) blocks.push(tileBlock(tiles.slice(nG), T, G, fn, false));
+      const f = flow(blocks, W - 40, 16);
+      body = f.draw((W - f.w) / 2, 20); H = 20 + f.h + 16;
+    } else {
+      // rows of 10 with a space after 5, like a ten frame; past 100, two ten frames side by side
+      const wide = tiles.length > 100, per = wide ? 20 : 10, T = wide ? 34 : 40, G = 6, MID = wide ? 10 : 14, BIG = 26;
+      const off = c => (c >= 5 ? MID : 0) + (c >= 10 ? BIG : 0) + (c >= 15 ? MID : 0);
+      const rowW = per * (T + G) - G + off(per - 1), x0 = (W - rowW) / 2;
+      tiles.forEach((t, i) => { const r = Math.floor(i / per), c = i % per; body += tile(x0 + c * (T + G) + off(c), 20 + r * (T + G), t, T); });
+      H = 20 + Math.max(1, Math.ceil(tiles.length / per)) * (T + G) + 4;
     }
     return { svg: svg(H + 6, body) };
   }
@@ -1183,54 +1252,53 @@
     s = s.split('=')[0];
     // whole numbers with no signs are counting tiles; any sign (-3, +5) means integer tiles
     if (/^\d+([+\-x\/]\d+)*$/i.test(s)) { const ct = countTiles(s); if (ct) return ct; }
-    let a, op = null, b;
-    let m = s.match(/^([+-]?\d+)([+\-x])([+-]?\d+)$/i), addTerms = null;
-    if (!m && /^[+-]?\d+(?:\+[+-]?\d+){2,}$/.test(s)) addTerms = s.split(/(?<=\d)\+/).map(Number);
-    if (m) { a = +m[1]; op = m[2].toLowerCase(); b = +m[3]; }
-    else if (addTerms) { op = 'sum'; a = addTerms[0]; }
-    else if ((m = s.match(/^[+-]?\d+$/))) a = +s;
-    else return { error: 'Type it like 3 + -5, -2 - 4, or 3 x -2' };
+    const m = s.match(/^([+-]?\d+)((?:[+\-x][+-]?\d+)*)$/i);
+    if (!m) return { error: 'Type it like 3 + -5, -2 - 4, or 3 x -2' };
+    const a = +m[1], steps = [...m[2].matchAll(/([+\-x])([+-]?\d+)/gi)].map(x => ({ op: x[1].toLowerCase(), n: +x[2] }));
+    const mult = steps.some(t => t.op === 'x');
+    if (mult && steps.some(t => t.op !== 'x')) return { error: 'Use x on its own, like 2 x 3 x -2, or + and − together, like 3 + -5 - 2' };
     const POS = '#f5c84c', NEG = '#e5534b';
+    const tooMany = { error: `Too many tiles to show (keep it to ${TILE_MAX} or less). Try the number line.` };
     // each tile: { sign: 1|-1, added: bool, crossed: bool }
     let pos = [], neg = [], caption = '', groups = null;
     const make = (n, sign, added) => Array.from({ length: n }, () => ({ sign, added, crossed: false }));
     const put = (v, added) => { if (v > 0) pos.push(...make(v, 1, added)); else if (v < 0) neg.push(...make(-v, -1, added)); };
-    if (op === 'sum') {
-      addTerms.forEach(t => put(t));
-      const zp = Math.min(pos.length, neg.length);
-      caption = zp ? `${zp} zero pair${zp === 1 ? '' : 's'}` : 'no zero pairs';
-    } else if (op === null) { put(a); caption = a === 0 ? 'zero' : `${Math.abs(a)} ${a > 0 ? 'positive' : 'negative'} tile${Math.abs(a) === 1 ? '' : 's'}`; }
-    else if (op === '+') {
-      put(a); put(b);
-      const zp = Math.min(pos.length, neg.length);
-      caption = zp ? `${zp} zero pair${zp === 1 ? '' : 's'}` : 'no zero pairs';
-    } else if (op === '-') {
-      put(a);
-      const want = b > 0 ? pos : neg, other = b > 0 ? neg : pos, need = Math.abs(b);
-      const add = Math.max(0, need - want.length);
-      if (add) { want.push(...make(add, b > 0 ? 1 : -1, true)); other.push(...make(add, b > 0 ? -1 : 1, true)); }
-      for (let i = 0; i < need; i++) want[want.length - 1 - i].crossed = true;
-      caption = (add ? `added ${add} zero pair${add === 1 ? '' : 's'}, then ` : '') + `took away ${need} ${b > 0 ? 'positive' : 'negative'}${need === 1 ? '' : 's'}`;
-      if (!need) caption = 'took away nothing';
-    } else {
-      const ga = Math.abs(a), gb = Math.abs(b);
-      if (a >= 0) {
-        groups = { n: ga, size: gb, sign: b >= 0 ? 1 : -1 };
-        caption = `${ga} group${ga === 1 ? '' : 's'} of ${b}`;
+    const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    let pairs = 0;
+    if (mult) {
+      const f = [a, ...steps.map(t => t.n)], b = f[f.length - 1], lead = f.slice(0, -1);
+      if (Math.abs(b) > GROUP_MAX) return { error: `Keep each group to ${GROUP_MAX} tiles or less` };
+      if (Math.abs(lead.reduce((x, y) => x * y, 1) * b) > TILE_MAX) return tooMany;
+      if (lead.every(v => v >= 0)) {
+        const inner = lead[lead.length - 1], outer = lead.slice(0, -1).reduce((x, y) => x * y, 1);
+        groups = { outer, inner, size: Math.abs(b), sign: b >= 0 ? 1 : -1 };
+        caption = (lead.length > 1 ? `${pl(outer, 'group')} of ` : '') + `${pl(inner, 'group')} of ${b}`;
       } else {
-        // take away |a| groups of b, starting from zero pairs
-        const n = ga * gb, sgn = b >= 0 ? 1 : -1;
+        // a negative count of groups: take away groups, starting from zero pairs
+        const ga = Math.abs(lead.reduce((x, y) => x * y, 1)), n = ga * Math.abs(b), sgn = b >= 0 ? 1 : -1;
         put(n * sgn, true); put(-n * sgn, true);
         (sgn > 0 ? pos : neg).forEach(t => (t.crossed = true));
-        caption = `added ${n} zero pair${n === 1 ? '' : 's'}, then took away ${ga} group${ga === 1 ? '' : 's'} of ${b}`;
+        caption = `added ${pl(n, 'zero pair')}, then took away ${pl(ga, 'group')} of ${b}`;
       }
+    } else {
+      put(a);
+      const said = [];
+      if (!steps.length) said.push(a === 0 ? 'zero' : `${pl(Math.abs(a), a > 0 ? 'positive tile' : 'negative tile')}`);
+      for (const { op, n } of steps) {
+        if (pos.length + neg.length + 2 * Math.abs(n) > TILE_MAX) return tooMany;
+        if (op === '+') { put(n); continue; }
+        // take away: add zero pairs first if there are not enough of that kind still standing
+        const want = n > 0 ? pos : neg, other = n > 0 ? neg : pos, need = Math.abs(n);
+        const live = want.filter(t => !t.crossed), add = Math.max(0, need - live.length);
+        if (add) { const w = make(add, n > 0 ? 1 : -1, true); want.push(...w); live.push(...w); other.push(...make(add, n > 0 ? -1 : 1, true)); }
+        live.slice(live.length - need).forEach(t => (t.crossed = true));
+        said.push((add ? `added ${pl(add, 'zero pair')}, then ` : '') + (need ? `took away ${need} ${n > 0 ? 'positive' : 'negative'}${need === 1 ? '' : 's'}` : 'took away nothing'));
+      }
+      if (!steps.some(t => t.op === '-')) { pairs = Math.min(pos.length, neg.length); if (steps.length) said.push(pairs ? pl(pairs, 'zero pair') : 'no zero pairs'); }
+      caption = said.join(', then ');
     }
-    const total = groups ? groups.n * groups.size : pos.length + neg.length;
-    if (total > 100) return { error: 'Too many tiles to show (keep it under 100). Try the number line.' };
-    // tiles shrink when there are many, so a row still fits across
-    const across = groups ? groups.size : Math.max(pos.length, neg.length, 1);
-    const T = Math.max(16, Math.min(42, Math.floor((W - 80) / across) - 9)), G = T < 30 ? 5 : 9;
-    const tile = (x, y, t) => {
+    if (pos.length + neg.length > TILE_MAX) return tooMany;
+    const tile = (x, y, t, T) => {
       const fill = t.sign > 0 ? POS : NEG;
       let out = `<rect x="${x}" y="${y}" width="${T}" height="${T}" rx="7" fill="${fill}" stroke="${t.added ? C.ink : 'rgba(0,0,0,.25)'}" stroke-width="${t.added ? 2.5 : 1.5}"${t.added ? ' stroke-dasharray="5 4"' : ''}/>`;
       out += `<text x="${x + T / 2}" y="${y + T / 2 + T * 0.22}" text-anchor="middle" font-size="${Math.round(T * 0.66)}" font-weight="700" fill="${t.sign > 0 ? C.ink : '#fff'}">${t.sign > 0 ? '+' : '−'}</text>`;
@@ -1239,33 +1307,27 @@
     };
     let body = '', H;
     if (groups) {
-      const perRow = Math.max(1, Math.min(groups.n, Math.floor((W - 40) / (groups.size * (T + G) + 34))));
-      const gw = groups.size * (T + G) - G + 20, gh = T + 20;
-      const rowsN = Math.ceil(groups.n / perRow);
-      const totalW = perRow * gw + (perRow - 1) * 14, x0 = (W - totalW) / 2;
-      for (let g = 0; g < groups.n; g++) {
-        const gx = x0 + (g % perRow) * (gw + 14), gy = 24 + Math.floor(g / perRow) * (gh + 16);
-        body += `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="12" fill="none" stroke="${C.fwd}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
-        for (let i = 0; i < groups.size; i++) body += tile(gx + 10 + i * (T + G), gy + 10, { sign: groups.sign });
-      }
-      H = 24 + rowsN * (gh + 16);
+      const n = groups.outer * groups.inner * groups.size, T = Math.min(groups.size, 10) > 6 || n > 100 ? 28 : 38, G = 6;
+      const f = flow(groupBlocks(make(n, groups.sign), groups.outer, groups.inner, groups.size, T, G, (x, y, t) => tile(x, y, t, T)), W - 40, 16);
+      body = f.draw((W - f.w) / 2, 24); H = 24 + f.h + 16;
     } else {
-      // positives on top, negatives below; zero pairs line up in the first columns
-      const live = arr => arr.filter(t => !t.crossed);
-      const pairs = op === '+' || op === 'sum' ? Math.min(pos.length, neg.length) : 0;
-      const cols = Math.max(pos.length, neg.length, 1);
-      const width = cols * (T + G) - G;
-      const x0 = (W - width) / 2 + 20, y1 = 30, y2 = y1 + T + 18;
-      for (let i = 0; i < pairs; i++) {
-        const x = x0 + i * (T + G) - 4;
-        body += `<rect x="${x}" y="${y1 - 6}" width="${T + 8}" height="${2 * T + 30}" rx="12" fill="none" stroke="${C.gap}" stroke-width="3" stroke-dasharray="6 4"/>`;
+      // positives on top, negatives below, up to 20 across; zero pairs line up in the same column
+      const cols = Math.min(20, Math.max(pos.length, neg.length, 1));
+      const T = Math.max(26, Math.min(42, Math.floor((W - 80) / cols) - 9)), G = T < 30 ? 5 : 9;
+      const width = cols * (T + G) - G, x0 = (W - width) / 2 + 20;
+      const bands = Math.max(1, Math.ceil(Math.max(pos.length, neg.length) / cols));
+      let y = 30;
+      for (let r = 0; r < bands; r++) {
+        const P = pos.slice(r * cols, (r + 1) * cols), N = neg.slice(r * cols, (r + 1) * cols), y2 = y + T + 18;
+        const pr = Math.max(0, Math.min(pairs - r * cols, cols));
+        for (let i = 0; i < pr; i++) body += `<rect x="${x0 + i * (T + G) - 4}" y="${y - 6}" width="${T + 8}" height="${2 * T + 30}" rx="12" fill="none" stroke="${C.gap}" stroke-width="3" stroke-dasharray="6 4"/>`;
+        P.forEach((t, i) => (body += tile(x0 + i * (T + G), y, t, T)));
+        N.forEach((t, i) => (body += tile(x0 + i * (T + G), y2, t, T)));
+        if (P.length) body += text(x0 - 18, y + T / 2 + 8, '+', { size: 26, weight: 700, fill: C.soft, anchor: 'end' });
+        if (N.length) body += text(x0 - 18, y2 + T / 2 + 8, '−', { size: 26, weight: 700, fill: C.soft, anchor: 'end' });
+        H = (neg.length ? y2 : y) + T + 14;
+        y = y2 + T + 30;
       }
-      pos.forEach((t, i) => (body += tile(x0 + i * (T + G), y1, t)));
-      neg.forEach((t, i) => (body += tile(x0 + i * (T + G), y2, t)));
-      if (pos.length) body += text(x0 - 18, y1 + T / 2 + 8, '+', { size: 26, weight: 700, fill: C.soft, anchor: 'end' });
-      if (neg.length) body += text(x0 - 18, y2 + T / 2 + 8, '−', { size: 26, weight: 700, fill: C.soft, anchor: 'end' });
-      H = (neg.length ? y2 : y1) + T + 14;
-      void live;
     }
     const l = editable('cap', labels, caption);
     body += text(W / 2, H + 26, l.text, { size: 22, weight: 700, fill: C.soft, edit: 'cap', custom: l.custom });
@@ -2015,13 +2077,16 @@
     const colW = p => { const n = maxN(p); if (!n) return 4; return p === 0 ? Math.ceil(n / 10) * 1.6 : p === 1 ? n * 1.6 : p === 2 ? 10 + (n - 1) * 3 : 13 + (n - 1) * 5; };
     const places = []; for (let p = top; p >= 0; p--) places.push(p);
     const GAPU = 4, needU = places.reduce((a, p) => a + colW(p), 0) + GAPU * (places.length - 1);
-    const u = Math.max(5, Math.min(14, (W - 80) / needU));
-    const totalW = needU * u, x0 = (W - totalW) / 2;
+    // each row's amount sits in a left gutter, apart from the place columns
+    const gut = Math.min(200, Math.max(...rows.map(r => String(editable(r.key, labels, r.label).text).length)) * 12 + 24);
+    const rp = rows.some(r => r.ring[0]) ? 110 : 0; // room for the "10 ones = 1 ten" note
+    const u = Math.max(5, Math.min(14, (W - 80 - gut - rp) / needU));
+    const totalW = needU * u, x0 = gut + 40 + (W - 80 - gut - rp - totalW) / 2;
     const colX = {}; let cx = x0; places.forEach(p => { colX[p] = cx; cx += (colW(p) + GAPU) * u; });
     let body = '', y = 10;
     // place headings
     places.forEach(p => (body += text(colX[p] + Math.max(colW(p), 4) * u / 2 - (p === 0 ? 0 : 0), y + 16, PLACE[p], { size: 16, weight: 700, fill: C.soft })));
-    y += 30;
+    y += 36;
     const X = (x, y2, w, h) => `<path d="M${x + 2} ${y2 + 2} L${x + w - 2} ${y2 + h - 2} M${x + w - 2} ${y2 + 2} L${x + 2} ${y2 + h - 2}" stroke="${C.back}" stroke-width="${Math.max(2.5, u / 3)}" stroke-linecap="round"/>`;
     const sq = (x, yy, fill, dashed) => `<rect x="${x}" y="${yy}" width="${u}" height="${u}" fill="${fill}" stroke="${dashed ? C.ink : 'rgba(0,0,0,.45)'}" stroke-width="${dashed ? 1.6 : 1}"${dashed ? ' stroke-dasharray="3 2"' : ''}/>`;
     const rod = (x, yy, dashed) => {
@@ -2042,8 +2107,8 @@
     };
     rows.forEach(r => {
       const l = editable(r.key, labels, r.label);
-      body += text(x0, y + 18, l.text, { size: 20, weight: 700, anchor: 'start', edit: r.key, custom: l.custom });
-      const by = y + 30, H = 10 * u, base = by + (top === 3 ? 3 * u : 0);
+      const by = y, H = 10 * u, base = by + (top === 3 ? 3 * u : 0);
+      body += text(x0 - 24, base + H / 2 + 7, l.text, { size: 20, weight: 700, anchor: 'end', edit: r.key, custom: l.custom });
       places.forEach(p => {
         const n = r.c[p], x = colX[p], add0 = n - r.added[p], cross0 = n - r.crossed[p];
         for (let i = 0; i < n; i++) {
@@ -2066,10 +2131,12 @@
           // every full column of 10 ones gets a ring; tens and hundreds ring the first 10
           for (let k = 0; k < (p === 0 ? Math.floor(r.c[0] / 10) : 1); k++) body += `<rect x="${x - 5 + k * 1.6 * u}" y="${base - 5}" width="${w + 10}" height="${h + 10}" rx="9" fill="none" stroke="${C.gap}" stroke-width="3" stroke-dasharray="7 4"/>`;
           const key = 'ring' + p, lt = editable(key, labels, `10 ${PLACE[p]} = 1 ${PLACE1[p + 1]}`);
-          body += text(x - 5, base + h + 26, lt.text, { size: 17, weight: 700, fill: C.gap, anchor: 'start', edit: key, custom: lt.custom });
+          body += text(x - 5, base + h + 50, lt.text, { size: 17, weight: 700, fill: C.gap, anchor: 'start', edit: key, custom: lt.custom });
         }
       });
-      y = base + H + (r.ring.some(Boolean) ? 40 : 18);
+      // how many of each block, under its column, so 2 reads as 0 hundreds 0 tens 2 ones
+      places.forEach(p => (body += text(colX[p] + colW(p) * u / 2, base + H + 24, String(r.c[p]), { size: 18, weight: 700, fill: C.soft })));
+      y = base + H + (r.ring.some(Boolean) ? 70 : 46);
     });
     if (caption) {
       const l = editable('cap', labels, caption);
@@ -2086,7 +2153,7 @@
     { id: 'array', name: 'Array', key: '4', letter: 'x', icon: '⁘', render: array, help: '6 x 8  ·  6 x 5+3 (split)  ·  10-1 x 12 (take a row away)  ·  40x20 - 2x20' },
     { id: 'ratio', name: 'Ratio table', short: 'Ratio', key: '5', letter: 'r', icon: '▦', render: ratio, help: '1:7, 10:70, 5:35  ·  3:4 x2 x2 makes 6:8, then 12:16 (also ÷2, x18/4, x110% or +10%)  ·  names first: bags:apples, 1:7  ·  three rows: juice:water:total, 2:5:7' },
     { id: 'bar', name: 'Bar model', short: 'Bar', key: '6', letter: 'b', icon: '▭', render: bar, help: '3/4 of 24  ·  24 = 10 + ?  ·  Ana: 12; Ben: 12 + 5  ·  Juice: 5x2; Water: 5x5 (two boxes of 5, five boxes of 5)' },
-    { id: 'tiles', name: 'Tiles (counting and integer)', short: 'Tiles', key: '7', letter: 'i', icon: '±', render: tiles, help: 'counting: 12  ·  7 + 5 (rows of 10)  ·  12 - 5  ·  3 x 4 (groups)  ·  12 / 3 (groups of 3)  ·  integers: 3 + -5  ·  -2 - 4  ·  3 x -2  ·  +7 - +3 (a sign gives integer tiles)' },
+    { id: 'tiles', name: 'Tiles (counting and integer)', short: 'Tiles', key: '7', letter: 'i', icon: '±', render: tiles, help: 'counting: 12  ·  7 + 5 (rows of 10)  ·  12 - 5  ·  3 x 4 (groups)  ·  2 x 3 x 4  ·  3 x 4 + 2  ·  12 / 3  ·  24 / 2 / 3  ·  integers: 3 + -5  ·  -2 - 4  ·  3 x -2  ·  +7 - +3 (a sign gives integer tiles)' },
     { id: 'column', name: 'Standard algorithm', short: 'Algorithm', key: '8', icon: '▤', render: column, help: '38 + 9  ·  100 - 76  ·  2.5 + 1.9  ·  38 x 7  ·  24 x 13  ·  several side by side: 38 + 9, 48 + 9  ·  click an answer to hide it' },
     { id: 'slide', name: 'Slide (same difference)', short: 'Slide', key: '9', letter: 's', icon: '⇉', render: slide, help: '62 - 49 = 63 - 50  ·  62 - 49 up 1  ·  add more: = 73 - 60' },
     { id: 'vline', name: 'Vertical number line', short: 'Vertical', key: '', letter: 'v', icon: '↕', render: (i, l, m) => numberline(i, l, m, true), help: '-8 +8 +7  ·  like a thermometer: up is more, down is less  ·  same typing as the number line' },
