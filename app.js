@@ -651,7 +651,7 @@ Rules:
 - "a" (answer) and "notes" are for me only; students never see them.
 - Mark skippable problems with "optional": true.`;
 
-  // A printable practice card: likely student responses for each problem, and exactly what to type
+  // Practice: likely student responses for each problem, exactly what to type, and a board beside them
   // Split a problem's notes into its parts: "Context: … Look for: … Ask: "…" Word choice: … Model: …"
   function noteParts(n) {
     const t = String(n || '').split(/\s*Model:/)[0];
@@ -683,7 +683,7 @@ Rules:
         ${backLink()}
         <span style="flex:1"></span>
         <button class="btn" onclick="window.print()">🖨 Print</button>
-        ${s.problems.some(p => p.responses) ? `<a class="btn" href="#/practice/${encodeURIComponent(s.id)}">📝 Practice card</a>` : ''}
+        ${s.problems.some(p => p.responses) ? `<a class="btn" href="#/practice/${encodeURIComponent(s.id)}">📝 Practice</a>` : ''}
         <a class="btn primary" href="#/present/${encodeURIComponent(s.id)}">▶ Present</a>
       </div>
       <div class="tc-top">
@@ -713,7 +713,7 @@ Rules:
     document.title = 'Practice · ' + s.title;
     app.onclick = app.oninput = app.onchange = app.onkeydown = null;
     const toolCell = t => { const x = TOOL[t]; return x ? `<span class="pt-tool">${x.icon} ${esc(x.short || x.name)}</span>` : esc(t || ''); };
-    const split = store.get('practiceSplit', false) && innerWidth >= 1000;
+    const split = innerWidth >= 1000; // the board sits beside the responses; small screens open it in its own tab
     app.innerHTML = `
     <div class="${split ? 'pt-split' : ''}"><div class="guide practice">
       <div class="ed-head no-print">
@@ -721,10 +721,10 @@ Rules:
         <span style="flex:1"></span>
         <button class="btn" onclick="window.print()">🖨 Print</button>
         <a class="btn" href="#/card/${encodeURIComponent(s.id)}" title="One printable page to keep beside you">🗒 Teacher card</a>
-        <button class="btn${split ? ' on' : ''}" id="pt-board" title="Practise beside a board: nothing you do there is saved">🧪 ${split ? 'Hide practice board' : 'Practise here'}</button>
+        ${split ? '' : `<button class="btn" id="pt-board" title="Open a board to practise on: nothing you do there is saved">🧪 Open practice board</button>`}
         <a class="btn primary" href="#/present/${encodeURIComponent(s.id)}">▶ Present this string</a>
       </div>
-      <h1>${s.label ? esc(s.label) + ' · ' : ''}${esc(s.title)} <span class="pt-sub">Practice card</span></h1>
+      <h1>${s.label ? esc(s.label) + ' · ' : ''}${esc(s.title)} <span class="pt-sub">Practice</span></h1>
       ${s.strategy ? `<p class="lead">${esc(s.strategy)}</p>` : ''}
       ${currOf(s).length ? `<p class="pt-curr">Ontario curriculum, Grade ${esc(gradeOf(s) || '')}: ${currOf(s).map(c => `<b>${esc(c)}</b>${expectText(gradeOf(s), c) ? ` ${esc(expectText(gradeOf(s), c))}` : ''}`).join(' · ')}</p>` : ''}
       <div class="pt-how"><b>How to practise in pairs:</b> one person presents the string; the other plays the class and reads a "student says" line. The presenter records the answer (<kbd>A</kbd>), picks the tool, types what's in the last column, and presses <kbd>Enter</kbd>. Swap after a few problems. Press <b>↺</b> in the top bar to start the string fresh.</div>
@@ -735,10 +735,9 @@ Rules:
           ${p.responses ? `<table class="gtable pt-table"><tr><th>Student says</th><th>Tool</th><th>Type this</th></tr>${p.responses.map(r => `<tr class="${r.kind === 'error' ? 'pt-err' : ''}"><td>${r.kind === 'error' ? '<span class="pt-flag">mistake</span> ' : ''}“${esc(r.say)}”</td><td>${toolCell(r.tool)}</td><td>${r.type ? `<code>${esc(r.type)}</code>` : ''}${r.tip ? `<div class="pt-tip">${esc(r.tip)}</div>` : ''}${split ? `<button class="btn small pt-draw" data-draw="${i}:${p.responses.indexOf(r)}" title="Draw this on the board">▶ Draw it</button>` : ''}</td></tr>`).join('')}</table>` : '<p class="hint">No practice responses for this problem yet.</p>'}
         </section>`).join('')}
       ${s.wrapUp ? `<section class="panel"><h2>Wrap-up</h2><p>${esc(s.wrapUp)}</p></section>` : ''}
-    </div>${split ? `<div class="pt-boardpane no-print"><div class="pt-boardhead">🧪 <b>Practice board</b> · nothing here is saved or marked done. Use <b>▶ Draw it</b> on the card, or type your own.</div><iframe id="pt-frame" title="Practice board" src="${esc(location.pathname + '#/present/' + encodeURIComponent(s.id) + '/practice')}"></iframe></div>` : ''}</div>`;
+    </div>${split ? `<div class="pt-boardpane no-print"><div class="pt-boardhead">🧪 <b>Practice board</b> · nothing here is saved or marked done. Use <b>▶ Draw it</b> beside each response, or type your own.</div><iframe id="pt-frame" title="Practice board" src="${esc(location.pathname + '#/present/' + encodeURIComponent(s.id) + '/practice')}"></iframe></div>` : ''}</div>`;
     { const pb = $('#pt-board'); if (pb) pb.onclick = () => {
-      if (innerWidth < 1000) { window.open(location.pathname + '#/present/' + encodeURIComponent(s.id) + '/practice', '_blank'); return; } // small screens: the board opens in its own tab
-      store.set('practiceSplit', !split); practicePage(id);
+      window.open(location.pathname + '#/present/' + encodeURIComponent(s.id) + '/practice', '_blank');
     }; }
     if (split) {
       // the board is drawn at full presenter size and scaled down to fit its half of the screen
@@ -809,7 +808,7 @@ Rules:
     const weeks = grade ? (PD.paths[grade] || []).map(w => w.map(findString).filter(Boolean)) : [];
     const inPath = new Set(weeks.flat().map(s => s.id));
     const row = s => `<div class="pd-day"><span class="pd-dt">${esc(s.title)}${isDone(s.id) ? ' <span class="pd-done" title="You have done this string">✓</span>' : ''}</span>
-      <span class="pd-acts"><a class="btn small primary" href="#/present/${encodeURIComponent(s.id)}">▶ Present</a>${s.problems.some(p => p.responses) ? `<a class="btn small" href="#/practice/${encodeURIComponent(s.id)}">📝 Practice card</a>` : ''}<a class="btn small" href="#/card/${encodeURIComponent(s.id)}" title="One printable page to keep beside you">🗒 Teacher card</a></span></div>`;
+      <span class="pd-acts"><a class="btn small primary" href="#/present/${encodeURIComponent(s.id)}">▶ Present</a>${s.problems.some(p => p.responses) ? `<a class="btn small" href="#/practice/${encodeURIComponent(s.id)}">📝 Practice</a>` : ''}<a class="btn small" href="#/card/${encodeURIComponent(s.id)}" title="One printable page to keep beside you">🗒 Teacher card</a></span></div>`;
     const codes = unitCodes(weeks.flat());
     app.innerHTML = `
     <div class="guide pd">
@@ -992,7 +991,7 @@ Rules:
           <li><b>⏱ Timer:</b> click it (or press <kbd>T</kbd>) to start or pause think time.</li>
           <li><b>✏️ Pen</b> draws on top of anything. <kbd>Esc</kbd> stops.</li>
           <li><kbd>L</kbd> hides the problem list on the left for more room. <kbd>O</kbd> shows the whole string.</li>
-          <li><b>🧪 Practise here</b> on a string's practice card opens a practice board beside the card. Tap <b>▶ Draw it</b> to see each likely response modelled, or type your own. Nothing there is saved or marked done.</li>
+          <li><b>📝 Practice</b> on a string shows likely student responses with a practice board beside them. Tap <b>▶ Draw it</b> to see each likely response modelled, or type your own. Nothing there is saved or marked done.</li>
           <li><b>💡 Try</b> (or <kbd>Y</kbd>) lists likely student responses for the problem. Tap one to draw it: great for rehearsing at home, or as a backup in class.</li>
           <li><b>Keep track:</b> a string is marked <b>✓ done</b> when you press Finish. Pressing Finish also saves the run (every answer and model) in <b>🗂 My runs</b>, where you can look back at it or print it. You can also tap <b>✓</b> on a card yourself, and <b>Filter → Not done yet</b> hides the ones you've done.</li>
           <li>Everything is saved <b>in this browser on this computer</b>. There are no accounts and nothing is uploaded. <b>☰ More → Export</b> takes your progress to another computer.</li>
