@@ -1651,7 +1651,7 @@ Rules:
   }
   function tileHTML(m, i, kind) {
     const r = modelSVG(m), t = TOOL[m.type];
-    return `<div class="tile ${kind}${r.ok ? '' : ' msg'}" data-m="${i}" data-w="${r.w || 940}" data-h="${r.h || 120}" style="--mw:${r.w || 940};--mh:${r.h || 120}">
+    return `<div class="tile ${kind}${r.ok ? '' : ' msg'}" data-m="${i}"${r.ok ? ' data-good="1"' : ''} data-w="${r.w || 940}" data-h="${r.h || 120}" style="--mw:${r.w || 940};--mh:${r.h || 120}">
       <div class="tile-body">${r.html}</div>
       ${kind === 'active' ? `<span class="tile-tag now">${t.icon} Now modeling: ${esc(t.name)}</span>` : ''}
       ${kind === 'grid' ? `<span class="tile-tag">${t.icon}</span><span class="tile-btns"><button data-a="editm" title="Change this model">✎</button><button data-a="rmmodel" title="Remove this model">✕</button></span>` : ''}
@@ -1991,10 +1991,15 @@ Rules:
       const act = $('.tile.active');
       if (act) {
         const r = modelSVG(cur().models[i]);
-        $('.tile-body', act).innerHTML = r.html;
-        act.dataset.w = r.w || 940; act.dataset.h = r.h || 120;
-        act.style.setProperty('--mw', r.w || 940); act.style.setProperty('--mh', r.h || 120);
-        act.classList.toggle('msg', !r.ok);
+        // half-typed (like 1/ before the 2): keep the last drawing up and just show the hint
+        const keep = !r.ok && r.msg && act.dataset.good;
+        if (!keep) {
+          $('.tile-body', act).innerHTML = r.html;
+          act.dataset.w = r.w || 940; act.dataset.h = r.h || 120;
+          act.style.setProperty('--mw', r.w || 940); act.style.setProperty('--mh', r.h || 120);
+          act.classList.toggle('msg', !r.ok);
+          if (r.ok) act.dataset.good = '1'; else delete act.dataset.good;
+        }
         const help = $('.typer-help'), t = TOOL[cur().models[i].type];
         if (help && t) { help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg); }
         layoutArea();

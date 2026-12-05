@@ -456,8 +456,12 @@
     const inp = $('#fb-in');
     const help = $('.typer-help', ty);
     inp.oninput = () => {
-      it.input = inp.value; it.labels = {}; it.fit = 1; rerenderItem(it); sizePage();
-      const r = A().modelSVG({ type: it.type, input: it.input }); help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg);
+      it.input = inp.value; it.labels = {}; it.fit = 1;
+      const r = A().modelSVG({ type: it.type, input: it.input });
+      // half-typed (like 1/ before the 2): keep the last drawing up and just show the hint
+      const el = document.querySelector(`.fb-item[data-id="${it.id}"] .model-svg`);
+      if (r.ok || !r.msg || !el) { rerenderItem(it); sizePage(); }
+      help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg);
     };
     inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeTyper(); } };
     inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
