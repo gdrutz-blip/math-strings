@@ -984,6 +984,7 @@ Rules:
           <tr><td><code>100:60, 10:6, 5:3, 15:9</code></td><td>Ratio</td><td>a ratio table; 15% is marked as 10 + 5</td></tr>
           <tr><td><code>-8 +8 +7</code></td><td>Vertical</td><td>a thermometer-style number line</td></tr>
         </table>
+        <p><b>Steps in one box:</b> type <kbd>|</kbd> to write a student's next step under the model: an equation, words, or a tool letter and a space. <code>30 +20 | r 5:3:2 x10 | 50 - 30 = 20</code> draws a number line, a ratio table and the equation in one box. You can also type <kbd>|</kbd> and click a tool.</p>
         <p>Click any label on a drawing (like <b>+10</b>) to replace it with the student's own words. Every tool (ratio table, area model, array, tiles, standard algorithm, and more) shows grey example hints under the typing box.</p>
       </section>
 
@@ -1005,6 +1006,7 @@ Rules:
         <div class="keys">
           <kbd>→</kbd><span>next problem (or Space)</span><kbd>←</kbd><span>back</span><kbd>A</kbd><span>add a student answer</span>
           <kbd>Enter</kbd><span>finish the model you're typing</span>
+          <kbd>|</kbd><span>add a step to the model</span><span class="kc"><kbd>Shift</kbd> + <kbd>Enter</kbd></span><span>new line in Words</span>
           <kbd>T</kbd><span>timer</span><kbd>K</kbd><span>random name</span><kbd>O</kbd><span>whole string</span><kbd>L</kbd><span>problem list</span><kbd>Y</kbd><span>try a likely response</span>
           <kbd>P</kbd><span>pen</span><kbd>E</kbd><span>eraser</span><span class="kc"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>undo (pen, models, answers)</span><kbd>Esc</kbd><span>stop / close</span><kbd>?</kbd><span>all keys</span>
         </div>
