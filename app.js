@@ -984,6 +984,7 @@ Rules:
           <tr><td><code>100:60, 10:6, 5:3, 15:9</code></td><td>Ratio</td><td>a ratio table; 15% is marked as 10 + 5</td></tr>
           <tr><td><code>-8 +8 +7</code></td><td>Vertical</td><td>a thermometer-style number line</td></tr>
         </table>
+        <p><b>Steps in one box:</b> type <kbd>|</kbd> to write a student's next step under the model: an equation, words, or a tool letter and a space. <code>30 +20 | r 5:3:2 x10 | 50 - 30 = 20</code> draws a number line, a ratio table and the equation in one box. You can also type <kbd>|</kbd> and click a tool.</p>
         <p>Click any label on a drawing (like <b>+10</b>) to replace it with the student's own words. Every tool (ratio table, area model, array, tiles, standard algorithm, and more) shows grey example hints under the typing box.</p>
       </section>
 
@@ -1005,6 +1006,7 @@ Rules:
         <div class="keys">
           <kbd>→</kbd><span>next problem (or Space)</span><kbd>←</kbd><span>back</span><kbd>A</kbd><span>add a student answer</span>
           <kbd>Enter</kbd><span>finish the model you're typing</span>
+          <kbd>|</kbd><span>add a step to the model</span><span class="kc"><kbd>Shift</kbd> + <kbd>Enter</kbd></span><span>new line in Words</span>
           <kbd>T</kbd><span>timer</span><kbd>K</kbd><span>random name</span><kbd>O</kbd><span>whole string</span><kbd>L</kbd><span>problem list</span><kbd>Y</kbd><span>try a likely response</span>
           <kbd>P</kbd><span>pen</span><kbd>E</kbd><span>eraser</span><span class="kc"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>undo (pen, models, answers)</span><kbd>Esc</kbd><span>stop / close</span><kbd>?</kbd><span>all keys</span>
         </div>
@@ -1025,6 +1027,7 @@ Rules:
       <div><b>Presenting.</b> Click <b>▶ Present</b> on a string. Problems appear one at a time and earlier ones shrink into the column on the left so the whole string stays visible.</div>
       <div><b>Recording answers.</b> Click <b>＋ answer</b> (or press <kbd>A</kbd>) and type what a student says, even if it is wrong. Click an answer to circle it, click again to cross it out.</div>
       <div><b>Modeling.</b> Pick a tool at the bottom and type in the box there. The drawing appears big while you type; press <kbd>Enter</kbd> and it shrinks into the grid so every student's model fits on one screen. Click a model to spotlight it; ✎ changes it. Click any label on a drawing to use the student's words. ⚙ chooses which tools show. Press <kbd>P</kbd> for the pen.</div>
+      <div><b>Steps in one box.</b> Type <kbd>|</kbd> (or the word <i>then</i>) to add a step under a model: an equation, words, or a tool letter and a space. <code>50:30 | r 5:3:2 x10 | 50 - 30 = 20</code> draws a number line, a ratio table and the equation in one box. Or type <kbd>|</kbd> and click a tool. Up to 4 parts in one box, on the practice board and the free board.</div>
       <div class="keys">
         <kbd>→</kbd><span>Next problem (also Space or Page Down, so a presentation clicker works)</span>
         <kbd>←</kbd><span>Back (also Page Up)</span>
@@ -1037,6 +1040,8 @@ Rules:
         <kbd>L</kbd><span>Show / hide the list of problems on the left</span>
         <kbd>O</kbd><span>Overview of the whole string (for the wrap-up). At the end, Next becomes Wrap-up, then Finish takes you back to the library.</span>
         <kbd>Enter</kbd><span>Finish the model you're typing</span>
+        <span class="kc"><kbd>Shift</kbd> + <kbd>Enter</kbd></span><span>New line in Words</span>
+        <kbd>|</kbd><span>Add a step to the model you're typing</span>
         <kbd>Esc</kbd><span>Stop typing or drawing, or close a panel</span>
         <kbd>?</kbd><span>This help</span>
       </div>
@@ -1678,6 +1683,8 @@ Rules:
     return out.map(x => x.trim());
   }
   // help for the step being typed (so a tool picked after | shows its own examples straight away)
+  // end of the hint under the typing box: every tool but Words says | adds a step
+  const helpTail = type => (type && type !== 'text' ? '  ·  | adds a step' : '') + '  ·  Enter when done';
   function stepHelp(m) { if (m.type === 'text' || !/\||\bthen\b/i.test(m.input || '')) return ''; const r = modelSVG(m); return r.msg || r.help || ''; }
   function modelSVG(m) {
     if (m.type !== 'text' && /\||\bthen\b/i.test(m.input || '')) {
@@ -1872,7 +1879,7 @@ Rules:
     const mainBtn = x => P.moreTools && pinned.includes(x.id) ? `<span class="pinwrap">${btn(x)}<button class="pin" data-a="pin" data-id="${x.id}" title="Take ${esc(x.short || x.name)} off the toolbar">−</button></span>` : btn(x);
     return `<div class="bar-tools">${main.map(mainBtn).join('')}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
       ${am ? `<div class="typer"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="typer" value="${esc(am.input || '')}" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, .*? for a new line, e\.g\. /, ''))}" autocomplete="off" spellcheck="false">${am.type === 'text' && !String(am.input || '').trim() && pq ? `<button class="btn small ghost useq" data-a="useq" title="Start with the problem">＋ ${exprHTML(pq)} =</button>` : ''}<button class="btn primary" data-a="donem" title="Finish (Enter)">Done ✓</button><button class="icon-btn" data-a="rmactive" title="Remove this model">🗑</button></div>
-      <div class="typer-help">${esc(stepHelp(am) || t.help)}  ·  Enter when done</div>` : ''}`;
+      <div class="typer-help">${esc((stepHelp(am) || t.help) + helpTail(am.type))}</div>` : ''}`;
   }
 
   function renderAll() {
@@ -2113,7 +2120,7 @@ Rules:
           if (r.ok) act.dataset.good = '1'; else delete act.dataset.good;
         }
         const help = $('.typer-help'), t = TOOL[cur().models[i].type];
-        if (help && t) { help.textContent = (r.msg || r.help || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg); }
+        if (help && t) { help.textContent = (r.msg || r.help || t.help) + helpTail(cur().models[i].type); help.classList.toggle('warn', !!r.msg); }
         layoutArea();
         return;
       }
@@ -2355,6 +2362,6 @@ Rules:
 
   /* ================= start ================= */
   // free.js (the Free board) uses these
-  window.MSApp = { store, toast, modelSVG, exprHTML, shrinkImage, go, today, parseProblems, pickerOverlay };
+  window.MSApp = { store, toast, modelSVG, stepHelp, stepWord, helpTail, exprHTML, shrinkImage, go, today, parseProblems, pickerOverlay };
   loadLibrary().then(() => { ready = true; route(); });
 })();

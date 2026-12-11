@@ -417,6 +417,14 @@
 
   /* ---------- models ---------- */
   function addModel(type) {
+    // just typed | (or then): the tool becomes the next part of the same box, as on the practice board
+    const typed = S.typing && PG().items.find(x => x.id === S.typing), inp = $('#fb-in');
+    if (typed && inp && typed.type !== 'text' && /(\||\bthen)\s*$/i.test(typed.input || '')) {
+      S.picker = false; $('#fb-picker').hidden = true; renderDock();
+      inp.value = typed.input.replace(/\s*$/, ' ') + A().stepWord(type) + ' ';
+      inp.dispatchEvent(new Event('input')); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+      return;
+    }
     if (S.editing) finishText();
     if (S.typing) closeTyper();
     S.picker = false; $('#fb-picker').hidden = true;
@@ -462,7 +470,7 @@
     S.typing = it.id; S.typingBefore = snapshot(); S.sel = it.id; render();
     const t = TOOL[it.type], ty = $('#fb-typer');
     ty.hidden = false;
-    ty.innerHTML = `<div class="fb-typer-row"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="fb-in" value="${esc(it.input || '')}" autocomplete="off" spellcheck="false"><button class="btn primary" data-c="typer-done">Done ✓</button><button class="icon-btn" data-c="typer-rm" title="Remove this model">🗑</button></div><div class="typer-help">${esc(t.help)}  ·  Enter when done</div>`;
+    ty.innerHTML = `<div class="fb-typer-row"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="fb-in" value="${esc(it.input || '')}" autocomplete="off" spellcheck="false"><button class="btn primary" data-c="typer-done">Done ✓</button><button class="icon-btn" data-c="typer-rm" title="Remove this model">🗑</button></div><div class="typer-help">${esc((A().stepHelp({ type: it.type, input: it.input }) || t.help) + A().helpTail(it.type))}</div>`;
     const inp = $('#fb-in');
     const help = $('.typer-help', ty);
     inp.oninput = () => {
@@ -471,9 +479,20 @@
       // half-typed (like 1/ before the 2): keep the last drawing up and just show the hint
       const el = document.querySelector(`.fb-item[data-id="${it.id}"] .model-svg`);
       if (r.ok || !r.msg || !el) { rerenderItem(it); sizePage(); }
-      help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg);
+      help.textContent = (r.msg || r.help || t.help) + A().helpTail(it.type); help.classList.toggle('warn', !!r.msg);
     };
-    inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeTyper(); } };
+    inp.onkeydown = e => {
+      e.stopPropagation();
+      // Shift+Enter starts a new line (a ;), the same as on the practice board; plain Enter still finishes
+      if (e.key === 'Enter' && e.shiftKey) {
+        e.preventDefault();
+        const a0 = inp.selectionStart, b0 = inp.selectionEnd, v = inp.value;
+        const ins = (/\s$/.test(v.slice(0, a0)) || !a0 ? '' : ' ') + '; ';
+        inp.value = v.slice(0, a0) + ins + v.slice(b0).replace(/^\s+/, ''); inp.setSelectionRange(a0 + ins.length, a0 + ins.length);
+        inp.dispatchEvent(new Event('input')); return;
+      }
+      if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeTyper(); }
+    };
     inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
   }
   function closeTyper(silent) {
