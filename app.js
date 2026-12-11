@@ -1674,6 +1674,8 @@ Rules:
     });
     return out.map(x => x.trim());
   }
+  // help for the step being typed (so a tool picked after | shows its own examples straight away)
+  function stepHelp(m) { if (m.type === 'text' || !/\||\bthen\b/i.test(m.input || '')) return ''; const r = modelSVG(m); return r.msg || r.help || ''; }
   function modelSVG(m) {
     if (m.type !== 'text' && /\||\bthen\b/i.test(m.input || '')) {
       const steps = splitSteps(m.input);
@@ -1871,7 +1873,7 @@ Rules:
       : `<button class="tool-btn fam-btn" data-a="fam" data-fam="${esc(name)}" title="${esc(list.map(x => x.short || x.name).join(', '))}">${esc(name)} ▾</button>`).join('');
     return `<div class="bar-tools">${main.map(btn).join('')}${FAMS.length ? '<span class="more-sep"></span>' : ''}${famHTML}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
       ${am ? `<div class="typer"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="typer" value="${esc(am.input || '')}" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, ; for a new line, e\.g\. /, ''))}" autocomplete="off" spellcheck="false">${am.type === 'text' && !String(am.input || '').trim() && pq ? `<button class="btn small ghost useq" data-a="useq" title="Start with the problem">＋ ${exprHTML(pq)} =</button>` : ''}<button class="btn primary" data-a="donem" title="Finish (Enter)">Done ✓</button><button class="icon-btn" data-a="rmactive" title="Remove this model">🗑</button></div>
-      <div class="typer-help">${esc(t.help)}  ·  Enter when done</div>` : ''}`;
+      <div class="typer-help">${esc(stepHelp(am) || t.help)}  ·  Enter when done</div>` : ''}`;
   }
 
   function renderAll() {
