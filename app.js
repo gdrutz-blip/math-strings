@@ -3,6 +3,9 @@
   'use strict';
   const { TOOLS, esc } = window.MSModels;
   const TOOL = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+  // Estimate was taken out (Dec 2026): a box saved with it still shows, as Words
+  TOOL.estimate = TOOL.text;
+  const PICK = TOOLS.filter(t => !t.retired);
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const app = $('#app');
@@ -493,7 +496,7 @@
           <div class="grid3">
             <label class="field">Title<input data-f="title" value="${esc(s.title)}"></label>
             <label class="field">Label<input data-f="label" value="${esc(s.label)}" placeholder="e.g. Day 3"></label>
-            <label class="field">Starting tool<select data-f="tool">${TOOLS.map(t => `<option value="${t.id}"${t.id === s.tool ? ' selected' : ''}>${t.name}</option>`).join('')}</select></label>
+            <label class="field">Starting tool<select data-f="tool">${TOOLS.filter(t => !t.retired || t.id === s.tool).map(t => `<option value="${t.id}"${t.id === s.tool ? ' selected' : ''}>${t.name}</option>`).join('')}</select></label>
           </div>
           <div class="grid2" style="margin-top:12px">
             <label class="field">Group<input data-f="group" value="${esc(s.group)}" list="groups" placeholder="e.g. Week 2 · Decimals"><datalist id="groups">${groups.map(g => `<option value="${esc(g)}">`).join('')}</datalist></label>
@@ -1015,7 +1018,7 @@ Rules:
     window.scrollTo(0, 0);
   }
 
-  const toolKeysHTML = () => TOOLS.filter(t => t.key || t.letter).sort((a, b) => !a.key - !b.key || (a.key === '0') - (b.key === '0') || (a.key || '').localeCompare(b.key || ''))
+  const toolKeysHTML = () => PICK.filter(t => t.key || t.letter).sort((a, b) => !a.key - !b.key || (a.key === '0') - (b.key === '0') || (a.key || '').localeCompare(b.key || ''))
     .map(t => `<span class="kc">${[t.letter, t.key].filter(Boolean).map(k => `<kbd>${k.toUpperCase()}</kbd>`).join(' / ')}</span><span>${esc(t.name)}</span>`).join('');
   function helpModal() {
     modal('How it works', `
@@ -1618,7 +1621,7 @@ Rules:
   function skipNext() { finishActive(true); const S = P.sess; if (S.cursor < S.problems.length) { S.cursor++; S.active = S.shown.length - 1; revealNext(); renderAll(); toast('Skipped the optional problem'); } }
 
   /* ---- tools shown in the bar (teacher can hide the ones they don't use) ---- */
-  const visibleTools = () => TOOLS.filter(t => !Array.isArray(settings.tools) || settings.tools.includes(t.id) || (P && t.id === P.s.tool));
+  const visibleTools = () => TOOLS.filter(t => (!t.retired || (P && t.id === P.s.tool)) && (!Array.isArray(settings.tools) || settings.tools.includes(t.id) || (P && t.id === P.s.tool)));
   // The tools a string plans to use: its starting tool, then the tools in its practice responses and "Model:" notes (most used first).
   function suggestedTools(s) {
     const count = {};
@@ -1634,20 +1637,104 @@ Rules:
     modal('Choose your tools', `
       <p class="hint" style="margin:0">Only the tools you tick show up under the problem. A string's starting tool always shows.</p>
       <label class="tool-sug"><input type="checkbox" id="tp-sug"${settings.suggestFirst === false ? '' : ' checked'}> Show each string's <b>suggested tools</b> first (the rest go under <b>More tools</b>)</label>
-      <div class="tool-pick">${TOOLS.map(t => `<label><input type="checkbox" value="${t.id}"${on(t.id) ? ' checked' : ''}> <span class="ico">${t.icon}</span> ${esc(t.name)}</label>`).join('')}</div>
+      <div class="tool-pick">${PICK.map(t => `<label><input type="checkbox" value="${t.id}"${on(t.id) ? ' checked' : ''}> <span class="ico">${t.icon}</span> ${esc(t.name)}</label>`).join('')}</div>
       <div style="display:flex;gap:8px"><button class="btn small" id="tp-all">Tick all</button><button class="btn small" id="tp-none">Untick all</button></div>`,
       [{ label: 'Save', primary: true, run: () => {
         const ids = $$('.tool-pick input:checked').map(i => i.value);
-        settings.tools = ids.length === TOOLS.length ? null : ids; settings.suggestFirst = $('#tp-sug').checked; saveSettings(); if (after) after(); toast('Tools updated');
+        settings.tools = ids.length === PICK.length ? null : ids; settings.suggestFirst = $('#tp-sug').checked; saveSettings(); if (after) after(); toast('Tools updated');
       } }]);
     $('#tp-all').onclick = () => $$('.tool-pick input').forEach(i => (i.checked = true));
     $('#tp-none').onclick = () => $$('.tool-pick input').forEach(i => (i.checked = false));
   }
 
   /* ---- drawing one model ---- */
+  // Steps in one box: "50:30, 5:3 | 5 - 3 = 2 | 50 - 30 = 20" draws the model with each step written under it.
+  // A | starts a step; so does the word "then" when an equation or a tool letter follows it (in the number line and
+  // slide tools "then" already means the next jump). A step is an equation or words, or a tool letter and a space
+  // draws it with that tool: "| r 5:3:2 x10". Up to 4 parts in one box.
+  const MAX_STEPS = 4;
+  const STEP_TOOL = Object.fromEntries(TOOLS.filter(t => t.letter && /^[a-z]$/.test(t.letter)).map(t => [t.letter, t.id]));
+  // tools without a letter are named in full: "| split 36 + 47"
+  const STEP_NAME = { algorithm: 'column', solve: 'solve', clock: 'clock', split: 'split', strips: 'strips', blocks: 'blocks' };
+  const stepWord = id => { const t = TOOL[id]; return t.letter && /^[a-z]$/.test(t.letter) ? t.letter : Object.keys(STEP_NAME).find(k => STEP_NAME[k] === id) || 'w'; };
+  const stepTool = s => {
+    const t = String(s).trim().match(/^([a-z]+)\s+(\S.*)$/i); if (!t) return null;
+    const w = t[1].toLowerCase(), id = w.length === 1 ? STEP_TOOL[w] : STEP_NAME[w];
+    return id ? { id, input: t[2] } : null;
+  };
+  // just the tool picked so far ("r", "split"): nothing to draw yet
+  const bareTool = s => { const w = String(s).trim().toLowerCase(); return (w.length === 1 ? STEP_TOOL[w] : /^[a-z]{3,}$/.test(w) && STEP_NAME[w]) || null; };
+  function splitSteps(input) {
+    const out = [];
+    String(input || '').split('|').forEach(piece => {
+      const bits = piece.split(/\s+then\s+/i);
+      let acc = bits[0];
+      for (let i = 1; i < bits.length; i++) {
+        if (acc.trim() && (stepTool(bits[i]) || bareTool(bits[i]) || /^[^=]*[^=\s][^=]*=/.test(bits[i].trim()))) { out.push(acc); acc = bits[i]; }
+        else acc += ' then ' + bits[i];
+      }
+      out.push(acc);
+    });
+    return out.map(x => x.trim());
+  }
+  // help for the step being typed (so a tool picked after | shows its own examples straight away)
+  function stepHelp(m) { if (m.type === 'text' || !/\||\bthen\b/i.test(m.input || '')) return ''; const r = modelSVG(m); return r.msg || r.help || ''; }
   function modelSVG(m) {
-    if (m.type === 'text') {
-      const lines = String(m.input || '').split(';').map(l => l.trim()).filter(Boolean);
+    if (m.type !== 'text' && /\||\bthen\b/i.test(m.input || '')) {
+      const steps = splitSteps(m.input);
+      if (steps.length > 1) return stepsSVG(m, steps);
+    }
+    return oneSVG(m);
+  }
+  function stepsSVG(m, steps) {
+    const first = oneSVG({ type: m.type, input: steps[0], labels: m.labels || {}, hidden: m.hidden || [] });
+    if (!first.ok) return first;
+    const parts = [{ r: first, i: 0 }];
+    let msg = steps.length > MAX_STEPS ? `Up to ${MAX_STEPS} steps in one box` : '', help = '';
+    steps.slice(1, MAX_STEPS).forEach((s, n) => {
+      const i = n + 1;
+      if (!s) { help = 'Next step: type an equation, or a tool letter and a space (r 5:3 is a ratio table)'; return; }
+      const bare = bareTool(s);
+      if (bare) { help = `${TOOL[bare].name}: ${TOOL[bare].help}`; return; }
+      const pre = 's' + i + '.';
+      const labels = Object.fromEntries(Object.entries(m.labels || {}).filter(([k]) => k.startsWith(pre)).map(([k, v]) => [k.slice(pre.length), v]));
+      const hidden = (m.hidden || []).filter(k => k.startsWith(pre)).map(k => k.slice(pre.length));
+      const t = stepTool(s);
+      let r = null;
+      if (t && t.id !== 'text') {
+        r = oneSVG({ type: t.id, input: t.input, labels, hidden });
+        help = TOOL[t.id].help;
+        // can't draw it: a sentence or an equation ("x = 5", "split the 36") shows as typed; a half-typed
+        // step ("r 5:") isn't drawn yet, so the letter never shows on the board
+        if (!r.ok) {
+          r = null; help = '';
+          if (!s.includes('=') && !/[a-z]{3,}/i.test(t.input)) { help = TOOL[t.id].help; msg = msg || 'Keep typing this step'; return; }
+        }
+      } else help = '';
+      if (!r) r = oneSVG({ type: 'text', input: t && t.id === 'text' ? t.input : s });
+      if (r.ok) parts.push({ r, i });
+    });
+    // 1 or 2 parts stack top to bottom; a 3rd and 4th start a second column on the right (top right, then bottom right)
+    const stack = list => {
+      const W = Math.max(...list.map(p => p.r.w));
+      let y = 0, body = '';
+      list.forEach((p, n) => {
+        if (n) { body += `<line x1="${W * 0.08}" y1="${y + 12}" x2="${W * 0.92}" y2="${y + 12}" stroke="#c9d1dd" stroke-width="2" stroke-dasharray="8 8"/>`; y += 24; }
+        let inner = p.r.html.replace(/^\s*<svg\b([^>]*)>/, (all, attrs) => `<svg${attrs.replace(/\s(class|width|height|x|y)="[^"]*"/g, '')} x="${(W - p.r.w) / 2}" y="${y}" width="${p.r.w}" height="${p.r.h}">`);
+        if (p.i) inner = inner.replace(/data-edit="/g, `data-edit="s${p.i}.`).replace(/data-cell="/g, `data-cell="s${p.i}.`);
+        body += inner;
+        y += p.r.h;
+      });
+      return { w: W, h: y, body };
+    };
+    const left = stack(parts.slice(0, 2)), right = parts.length > 2 ? stack(parts.slice(2)) : null;
+    const GAP = 48, W = left.w + (right ? GAP + right.w : 0), y = Math.max(left.h, right ? right.h : 0);
+    const body = left.body + (right ? `<line x1="${left.w + GAP / 2}" y1="${y * 0.04}" x2="${left.w + GAP / 2}" y2="${y * 0.96}" stroke="#c9d1dd" stroke-width="2" stroke-dasharray="8 8"/><g transform="translate(${left.w + GAP} 0)">${right.body}</g>` : '');
+    return { ok: true, w: W, h: y, msg, help, html: `<svg class="model-svg" viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" xmlns="http://www.w3.org/2000/svg">${body}</svg>` };
+  }
+  function oneSVG(m) {
+    if (m.type === 'text' || m.type === 'estimate') {
+      const lines = String(m.input || '').split(/[;|]/).map(l => l.trim()).filter(Boolean);
       if (!lines.length) return { html: `<div class="placeholder">Type the student's words or equations below</div>` };
       // long sentences get smaller type and wrap onto more lines instead of being cut off
       const longest = Math.max(...lines.map(l => l.length));
@@ -1769,19 +1856,23 @@ Rules:
     const pq = P.quick ? '' : ((P.sess.problems[P.sess.shown[P.sess.active]] || {}).q || '');
     const all = visibleTools();
     const t = am && TOOL[am.type];
-    // Show the string's suggested tools first and tuck the rest under "More" (only when the string suggests a few).
-    const sug = P.quick || settings.suggestFirst === false ? [] : suggestedTools(P.s).map(id => TOOL[id]).filter(x => all.includes(x));
-    let main = all, more = [];
-    if (sug.length >= 3) { main = sug; if (t && !main.includes(t)) main = [...main, t]; more = all.filter(x => !main.includes(x)); }
-    // PD strings: these tools always sit in the bar so teachers can practise with them
-    if (!P.quick && isPDString(P.s.id)) { const fixed = PD.barTools.map(id => TOOL[id]).filter(x => x && !main.includes(x)); main = [...main, ...fixed]; more = more.filter(x => !fixed.includes(x)); }
+    // Number line, Algorithm and Words always show, then this string's own tools (its usual tool, its
+    // suggestions, the PD tools, the one being typed) and any the teacher pinned. The rest wait under More tools,
+    // where a small + pins one to the bar. Keyboard letters work for every tool either way.
+    const pinned = Array.isArray(settings.pinned) ? settings.pinned : [];
+    const sug = P.quick ? [] : suggestedTools(P.s);
+    const ids = settings.suggestFirst === false ? all.map(x => x.id) : ['numberline', 'column', 'text', P.quick ? null : P.s.tool, ...sug,
+      ...(!P.quick && isPDString(P.s.id) ? PD.barTools : []), ...pinned, t && t.id];
+    const main = [...new Set([...new Set(ids)].map(id => id && TOOL[id]))].filter(x => x && all.includes(x));
+    const more = all.filter(x => !main.includes(x));
     const btn = x => `<button class="tool-btn${x.id === P.s.tool ? ' default' : ''}${am && am.type === x.id ? ' on' : ''}" data-tool="${x.id}" title="${esc(x.name)}${x.letter || x.key ? ` (${[x.letter, x.key].filter(Boolean).map(k => k.toUpperCase()).join(' or ')})` : ''}"><span class="ico">${x.icon}</span>${esc(x.short || x.name)}${x.letter || x.key ? `<kbd class="tk">${(x.letter || x.key).toUpperCase()}</kbd>` : ''}</button>`;
     const moreHTML = !more.length ? '' : P.moreTools
-      ? `<span class="more-sep" title="Other tools"></span>${more.map(btn).join('')}<button class="tool-btn more" data-a="moretools" title="Show only this string's suggested tools">Fewer ▴</button>`
+      ? `<span class="more-sep" title="Other tools"></span>${more.map(x => `<span class="pinwrap">${btn(x)}<button class="pin" data-a="pin" data-id="${x.id}" title="Keep ${esc(x.short || x.name)} in the toolbar">+</button></span>`).join('')}<button class="tool-btn more" data-a="moretools" title="Show only this string's suggested tools">Fewer ▴</button>`
       : `<button class="tool-btn more" data-a="moretools" title="Show all the other tools: ${esc(more.map(x => x.short || x.name).join(', '))}">More tools ▾</button>`;
-    return `<div class="bar-tools">${main.map(btn).join('')}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
-      ${am ? `<div class="typer"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="typer" value="${esc(am.input || '')}" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, ; for a new line, e\.g\. /, ''))}" autocomplete="off" spellcheck="false">${am.type === 'text' && !String(am.input || '').trim() && pq ? `<button class="btn small ghost useq" data-a="useq" title="Start with the problem">＋ ${exprHTML(pq)} =</button>` : ''}<button class="btn primary" data-a="donem" title="Finish (Enter)">Done ✓</button><button class="icon-btn" data-a="rmactive" title="Remove this model">🗑</button></div>
-      <div class="typer-help">${esc(t.help)}  ·  Enter when done</div>` : ''}`;
+    const mainBtn = x => P.moreTools && pinned.includes(x.id) ? `<span class="pinwrap">${btn(x)}<button class="pin" data-a="pin" data-id="${x.id}" title="Take ${esc(x.short || x.name)} off the toolbar">−</button></span>` : btn(x);
+    return `<div class="bar-tools">${main.map(mainBtn).join('')}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
+      ${am ? `<div class="typer"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="typer" value="${esc(am.input || '')}" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, .*? for a new line, e\.g\. /, ''))}" autocomplete="off" spellcheck="false">${am.type === 'text' && !String(am.input || '').trim() && pq ? `<button class="btn small ghost useq" data-a="useq" title="Start with the problem">＋ ${exprHTML(pq)} =</button>` : ''}<button class="btn primary" data-a="donem" title="Finish (Enter)">Done ✓</button><button class="icon-btn" data-a="rmactive" title="Remove this model">🗑</button></div>
+      <div class="typer-help">${esc(stepHelp(am) || t.help)}  ·  Enter when done</div>` : ''}`;
   }
 
   function renderAll() {
@@ -1910,6 +2001,12 @@ Rules:
   const drawsOK = (type, input) => { try { const r = TOOL[type].render(input, {}, { input }); return !!r && !r.error; } catch (e) { return false; } };
   function addModel(type) {
     if (P.overview) return;
+    // just typed | (or then): the tool becomes the next part of the same box
+    const am = P.activeM != null ? cur().models[P.activeM] : null;
+    if (am && am.type !== 'text' && /(\||\bthen)\s*$/i.test(am.input || '')) {
+      am.input = am.input.replace(/\s*$/, ' ') + stepWord(type) + ' '; am.labels = {}; am.hidden = [];
+      P.focusTyper = true; saveSession(); renderStage(); return;
+    }
     finishActive(true);
     const S = P.sess, idx = S.shown[S.active], d = pdata(idx), q = S.problems[idx].q || '';
     let input = '';
@@ -1927,7 +2024,6 @@ Rules:
     if (type === 'solve' && /=/.test(qx) && /[a-z]/i.test(qx)) input = qx;
     // Split opens with the problem already typed: it is an addition, and the students' thinking is how it is split
     if (type === 'split' && /^[\d.]+(\s*\+\s*[\d.]+)+$/.test(qx)) input = qx;
-    if (type === 'estimate' && /^[\d.]+\s*[+\-]\s*[\d.]+/.test(qx)) input = qx;
     // tiles only when negatives are involved; 47 positive tiles for 38 + 9 is no help
     if (type === 'tiles' && /^-?\d+\s*[+\-x]\s*\(?-?\d+\)?$/.test(qx) && /(^-\d)|([+\-x(]\s*-\d)/.test(qx)) input = qx;
     if (type === 'blocks' && /^\d+(\s*\+\s*\d+){1,3}$|^\d+\s*-\s*\d+$/.test(qx)) input = qx;
@@ -2017,7 +2113,7 @@ Rules:
           if (r.ok) act.dataset.good = '1'; else delete act.dataset.good;
         }
         const help = $('.typer-help'), t = TOOL[cur().models[i].type];
-        if (help && t) { help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg); }
+        if (help && t) { help.textContent = (r.msg || r.help || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg); }
         layoutArea();
         return;
       }
@@ -2040,6 +2136,7 @@ Rules:
         case 'links': { const idx = P.sess.shown[P.sess.active]; P.linkFor = P.linkFor === idx ? null : idx; finishActive(true); return renderStage(); }
         case 'choosetools': return toolsModal(() => renderStage());
         case 'moretools': P.moreTools = !P.moreTools; return renderStage();
+        case 'pin': { const L = Array.isArray(settings.pinned) ? settings.pinned : [], id = a.dataset.id; settings.pinned = L.includes(id) ? L.filter(x => x !== id) : [...L, id]; saveSettings(); return renderStage(); }
         case 'qimg-x': { delete P.sess.problems[P.sess.shown[P.sess.active]].img; saveSession(); renderStage(); renderRail(); return; }
         case 'saverun': { const r = saveRun(false); if (r) { toast('💾 Saved in My runs'); renderStage(); } return; }
         case 'donem': return finishActive();
@@ -2061,7 +2158,7 @@ Rules:
       const mi = +cell.closest('[data-m]').dataset.m, m = d.models[mi];
       m.hidden = m.hidden || []; const k = cell.dataset.cell;
       m.hidden = m.hidden.includes(k) ? m.hidden.filter(x => x !== k) : [...m.hidden, k];
-      if (m.labels) delete m.labels['c' + k];
+      if (m.labels) delete m.labels[k.replace(/^(s\d+\.)?/, '$1c')];
       return redrawModel(mi);
     }
     const ed = e.target.closest('[data-edit]');
@@ -2082,6 +2179,14 @@ Rules:
     if (t.id === 'run-note') { S.note = t.value; saveSession(); }
   }
   function stageKey(e) {
+    // Shift+Enter starts a new line (a ;) in words; plain Enter still finishes
+    if (e.target.id === 'typer' && e.key === 'Enter' && e.shiftKey) {
+      e.preventDefault(); e.stopPropagation();
+      const el = e.target, a0 = el.selectionStart, b0 = el.selectionEnd, v = el.value;
+      const ins = (/\s$/.test(v.slice(0, a0)) || !a0 ? '' : ' ') + '; ';
+      el.value = v.slice(0, a0) + ins + v.slice(b0).replace(/^\s+/, ''); el.setSelectionRange(a0 + ins.length, a0 + ins.length);
+      el.dispatchEvent(new Event('input', { bubbles: true })); return;
+    }
     if (e.target.id === 'typer' && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); e.stopPropagation(); finishActive(); return; }
     if (e.key === 'Escape') { e.target.blur(); e.stopPropagation(); }
     if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'quick-q') { e.preventDefault(); e.target.blur(); }
