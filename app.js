@@ -1645,9 +1645,69 @@ Rules:
   }
 
   /* ---- drawing one model ---- */
+  // Steps in one box: "50:30, 5:3 | 5 - 3 = 2 | 50 - 30 = 20" draws the model with each step written under it.
+  // A | starts a step; so does the word "then" when an equation or a tool letter follows it (in the number line and
+  // slide tools "then" already means the next jump). A step is an equation or words, or a tool letter and a space
+  // draws it with that tool: "| r 5:3:2 x10". Up to 4 parts in one box.
+  const MAX_STEPS = 4;
+  const STEP_TOOL = Object.fromEntries(TOOLS.filter(t => t.letter && /^[a-z]$/.test(t.letter)).map(t => [t.letter, t.id]));
+  const stepTool = s => { const t = String(s).trim().match(/^([a-z])\s+(\S.*)$/i); return t && STEP_TOOL[t[1].toLowerCase()] ? { id: STEP_TOOL[t[1].toLowerCase()], input: t[2] } : null; };
+  function splitSteps(input) {
+    const out = [];
+    String(input || '').split('|').forEach(piece => {
+      const bits = piece.split(/\s+then\s+/i);
+      let acc = bits[0];
+      for (let i = 1; i < bits.length; i++) {
+        if (acc.trim() && (stepTool(bits[i]) || /^[^=]*[^=\s][^=]*=/.test(bits[i].trim()))) { out.push(acc); acc = bits[i]; }
+        else acc += ' then ' + bits[i];
+      }
+      out.push(acc);
+    });
+    return out.map(x => x.trim());
+  }
   function modelSVG(m) {
+    if (m.type !== 'text' && /\||\bthen\b/i.test(m.input || '')) {
+      const steps = splitSteps(m.input);
+      if (steps.length > 1) return stepsSVG(m, steps);
+    }
+    return oneSVG(m);
+  }
+  function stepsSVG(m, steps) {
+    const first = oneSVG({ type: m.type, input: steps[0], labels: m.labels || {}, hidden: m.hidden || [] });
+    if (!first.ok) return first;
+    const parts = [{ r: first, i: 0 }];
+    let msg = steps.length > MAX_STEPS ? `Up to ${MAX_STEPS} steps in one box` : '', help = '';
+    steps.slice(1, MAX_STEPS).forEach((s, n) => {
+      const i = n + 1;
+      if (!s) { help = 'Next step: type an equation, or a tool letter and a space (r 5:3 is a ratio table)'; return; }
+      const pre = 's' + i + '.';
+      const labels = Object.fromEntries(Object.entries(m.labels || {}).filter(([k]) => k.startsWith(pre)).map(([k, v]) => [k.slice(pre.length), v]));
+      const hidden = (m.hidden || []).filter(k => k.startsWith(pre)).map(k => k.slice(pre.length));
+      const t = stepTool(s);
+      let r = null;
+      if (t && t.id !== 'text') {
+        r = oneSVG({ type: t.id, input: t.input, labels, hidden });
+        help = TOOL[t.id].help;
+        // can't draw it (yet): show the step as typed; warn only if it doesn't read as an equation ("x = 5")
+        if (!r.ok) { if (!s.includes('=')) msg = msg || r.msg || 'Could not draw that step yet'; r = null; }
+      } else help = '';
+      if (!r) r = oneSVG({ type: 'text', input: t && t.id === 'text' ? t.input : s });
+      if (r.ok) parts.push({ r, i });
+    });
+    const W = Math.max(...parts.map(p => p.r.w));
+    let y = 0, body = '';
+    parts.forEach((p, n) => {
+      if (n) { body += `<line x1="${W * 0.08}" y1="${y + 12}" x2="${W * 0.92}" y2="${y + 12}" stroke="#c9d1dd" stroke-width="2" stroke-dasharray="8 8"/>`; y += 24; }
+      let inner = p.r.html.replace(/^\s*<svg\b([^>]*)>/, (all, attrs) => `<svg${attrs.replace(/\s(class|width|height|x|y)="[^"]*"/g, '')} x="${(W - p.r.w) / 2}" y="${y}" width="${p.r.w}" height="${p.r.h}">`);
+      if (p.i) inner = inner.replace(/data-edit="/g, `data-edit="s${p.i}.`).replace(/data-cell="/g, `data-cell="s${p.i}.`);
+      body += inner;
+      y += p.r.h;
+    });
+    return { ok: true, w: W, h: y, msg, help, html: `<svg class="model-svg" viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" xmlns="http://www.w3.org/2000/svg">${body}</svg>` };
+  }
+  function oneSVG(m) {
     if (m.type === 'text') {
-      const lines = String(m.input || '').split(';').map(l => l.trim()).filter(Boolean);
+      const lines = String(m.input || '').split(/[;|]/).map(l => l.trim()).filter(Boolean);
       if (!lines.length) return { html: `<div class="placeholder">Type the student's words or equations below</div>` };
       // long sentences get smaller type and wrap onto more lines instead of being cut off
       const longest = Math.max(...lines.map(l => l.length));
@@ -2017,7 +2077,7 @@ Rules:
           if (r.ok) act.dataset.good = '1'; else delete act.dataset.good;
         }
         const help = $('.typer-help'), t = TOOL[cur().models[i].type];
-        if (help && t) { help.textContent = (r.msg || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg); }
+        if (help && t) { help.textContent = (r.msg || r.help || t.help) + '  ·  Enter when done'; help.classList.toggle('warn', !!r.msg); }
         layoutArea();
         return;
       }
@@ -2061,7 +2121,7 @@ Rules:
       const mi = +cell.closest('[data-m]').dataset.m, m = d.models[mi];
       m.hidden = m.hidden || []; const k = cell.dataset.cell;
       m.hidden = m.hidden.includes(k) ? m.hidden.filter(x => x !== k) : [...m.hidden, k];
-      if (m.labels) delete m.labels['c' + k];
+      if (m.labels) delete m.labels[k.replace(/^(s\d+\.)?/, '$1c')];
       return redrawModel(mi);
     }
     const ed = e.target.closest('[data-edit]');

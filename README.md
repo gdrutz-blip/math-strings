@@ -144,6 +144,8 @@ The other tools (vertical number line, give & take, halving, clock, split, estim
 | Base ten blocks | `347` · `38 + 24` · `82 - 37` · `82 = 7 tens 12 ones` | flats, rods and ones in place columns; adding rings 10 ones to trade for a ten, subtracting trades a ten for 10 ones (dashed) and crosses out what is taken away |
 | Bar model | `3/4 of 24` · `24 = 10 + ?` · `Ana: 12; Ben: 12 + 5` · `Juice: 5x2; Water: 5x5` (5x2 is two boxes of 5) | tape diagrams |
 
+**Steps in one box** (trial): type `|` (or the word `then` before an equation) to write a student's next steps under the model, up to 4 parts: `50:30, 5:3 | 5 - 3 = 2 | 50 - 30 = 20`. A tool letter and a space draws a step with that tool: `30 +20 | r 5:3:2 x10`. In the number line and slide tools, `then` before a plain number still means the next jump.
+
 Click any label on a drawing to replace it with the student's words.
 
 Class lists for the random picker are stored only in the browser, never in this repository.
