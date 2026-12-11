@@ -761,3 +761,5 @@ details.menu-wrap .menu > a.menu-tool { font-size: 13.5px; font-weight: 500; col
 .pinwrap .tool-btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .pin { align-self: stretch; padding: 0 7px; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 10px 10px 0; background: #fff; color: var(--soft); font-weight: 800; }
 .pin:hover { background: var(--accent-soft); color: var(--accent); }
+/* trial only: keep the orange TRIAL tag (added when the trial page is published) clear of the tool bar */
+body > div[style*="bottom:8px"][style*="rgb(208,70,26)"] { top: 6px !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%); }
