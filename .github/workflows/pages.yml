@@ -23,13 +23,32 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      # A trial copy for trying changes before colleagues get them: the "trial" branch, published at /trial/.
+      # If there is no trial branch, the site publishes without it.
+      - name: Get the trial copy
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: trial
+          path: trial
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Combine strings/ into strings.json
-        run: node build.js
+        run: |
+          node build.js
+          if [ -f trial/build.js ]; then (cd trial && node build.js); fi
       - name: Stamp this version on the app files, so a normal reload picks up the new version
-        run: sed -i -E 's#(href="styles\.css|src="models\.js|src="app\.js)"#\1?v='"${GITHUB_SHA::8}"'"#' index.html
+        run: |
+          sed -i -E 's#(href="styles\.css|src="models\.js|src="app\.js)"#\1?v='"${GITHUB_SHA::8}"'"#' index.html
+          if [ -f trial/index.html ]; then
+            T=$(git -C trial rev-parse --short=8 HEAD 2>/dev/null || date +%s)
+            sed -i -E 's#(href="styles\.css|src="models\.js|src="app\.js)"#\1?v=t'"$T"'"#' trial/index.html
+            sed -i -E 's@<title>([^<]*)</title>@<title>TRIAL \1</title>@; s@</body>@<div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:rgb(208,70,26);color:#fff;font:700 12px sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none">TRIAL</div></body>@' trial/index.html
+          fi
+          rm -rf trial/.git trial/.github
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
