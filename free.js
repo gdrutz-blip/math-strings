@@ -232,7 +232,16 @@
       let x0, y0, x1, y1;
       try {
         const fo = svg.querySelector('foreignObject');
-        if (fo) {
+        if (svg.querySelector('svg')) {
+          // steps in one box: measure every part that is drawn, the words of any written step included
+          const s = svg.getBoundingClientRect(), k = vw / s.width, rg = document.createRange();
+          x0 = y0 = Infinity; x1 = y1 = -Infinity;
+          const add = c => { if (!c.width && !c.height) return; x0 = Math.min(x0, c.left); x1 = Math.max(x1, c.right); y0 = Math.min(y0, c.top); y1 = Math.max(y1, c.bottom); };
+          svg.querySelectorAll('line, path, rect, circle, ellipse, polygon, polyline, text, image').forEach(n => { if (!n.closest('defs, marker, clipPath, pattern, mask, foreignObject')) add(n.getBoundingClientRect()); });
+          svg.querySelectorAll('foreignObject .wline').forEach(l => { rg.selectNodeContents(l); [...rg.getClientRects()].forEach(add); });
+          if (x1 < x0) return;
+          x0 = (x0 - s.left) * k; x1 = (x1 - s.left) * k; y0 = (y0 - s.top) * k; y1 = (y1 - s.top) * k;
+        } else if (fo) {
           // typed words: measure the words themselves, not the full-width box around them
           const s = svg.getBoundingClientRect(), k = vw / s.width, rg = document.createRange();
           x0 = y0 = Infinity; x1 = y1 = -Infinity;
