@@ -3,6 +3,8 @@
   'use strict';
   const { TOOLS, esc } = window.MSModels;
   const TOOL = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+  // retired tools (Estimate) are off every menu but still draw in strings that already use them
+  const PICK = TOOLS.filter(t => !t.retired);
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const app = $('#app');
@@ -493,7 +495,7 @@
           <div class="grid3">
             <label class="field">Title<input data-f="title" value="${esc(s.title)}"></label>
             <label class="field">Label<input data-f="label" value="${esc(s.label)}" placeholder="e.g. Day 3"></label>
-            <label class="field">Starting tool<select data-f="tool">${TOOLS.map(t => `<option value="${t.id}"${t.id === s.tool ? ' selected' : ''}>${t.name}</option>`).join('')}</select></label>
+            <label class="field">Starting tool<select data-f="tool">${TOOLS.filter(t => !t.retired || t.id === s.tool).map(t => `<option value="${t.id}"${t.id === s.tool ? ' selected' : ''}>${t.name}</option>`).join('')}</select></label>
           </div>
           <div class="grid2" style="margin-top:12px">
             <label class="field">Group<input data-f="group" value="${esc(s.group)}" list="groups" placeholder="e.g. Week 2 · Decimals"><datalist id="groups">${groups.map(g => `<option value="${esc(g)}">`).join('')}</datalist></label>
@@ -1015,7 +1017,7 @@ Rules:
     window.scrollTo(0, 0);
   }
 
-  const toolKeysHTML = () => TOOLS.filter(t => t.key || t.letter).sort((a, b) => !a.key - !b.key || (a.key === '0') - (b.key === '0') || (a.key || '').localeCompare(b.key || ''))
+  const toolKeysHTML = () => PICK.filter(t => t.key || t.letter).sort((a, b) => !a.key - !b.key || (a.key === '0') - (b.key === '0') || (a.key || '').localeCompare(b.key || ''))
     .map(t => `<span class="kc">${[t.letter, t.key].filter(Boolean).map(k => `<kbd>${k.toUpperCase()}</kbd>`).join(' / ')}</span><span>${esc(t.name)}</span>`).join('');
   function helpModal() {
     modal('How it works', `
@@ -1618,7 +1620,7 @@ Rules:
   function skipNext() { finishActive(true); const S = P.sess; if (S.cursor < S.problems.length) { S.cursor++; S.active = S.shown.length - 1; revealNext(); renderAll(); toast('Skipped the optional problem'); } }
 
   /* ---- tools shown in the bar (teacher can hide the ones they don't use) ---- */
-  const visibleTools = () => TOOLS.filter(t => !Array.isArray(settings.tools) || settings.tools.includes(t.id) || (P && t.id === P.s.tool));
+  const visibleTools = () => TOOLS.filter(t => (!t.retired || (P && t.id === P.s.tool)) && (!Array.isArray(settings.tools) || settings.tools.includes(t.id) || (P && t.id === P.s.tool)));
   // The tools a string plans to use: its starting tool, then the tools in its practice responses and "Model:" notes (most used first).
   function suggestedTools(s) {
     const count = {};
@@ -1634,11 +1636,11 @@ Rules:
     modal('Choose your tools', `
       <p class="hint" style="margin:0">Only the tools you tick show up under the problem. A string's starting tool always shows.</p>
       <label class="tool-sug"><input type="checkbox" id="tp-sug"${settings.suggestFirst === false ? '' : ' checked'}> Show each string's <b>suggested tools</b> first (the rest go under <b>More tools</b>)</label>
-      <div class="tool-pick">${TOOLS.map(t => `<label><input type="checkbox" value="${t.id}"${on(t.id) ? ' checked' : ''}> <span class="ico">${t.icon}</span> ${esc(t.name)}</label>`).join('')}</div>
+      <div class="tool-pick">${PICK.map(t => `<label><input type="checkbox" value="${t.id}"${on(t.id) ? ' checked' : ''}> <span class="ico">${t.icon}</span> ${esc(t.name)}</label>`).join('')}</div>
       <div style="display:flex;gap:8px"><button class="btn small" id="tp-all">Tick all</button><button class="btn small" id="tp-none">Untick all</button></div>`,
       [{ label: 'Save', primary: true, run: () => {
         const ids = $$('.tool-pick input:checked').map(i => i.value);
-        settings.tools = ids.length === TOOLS.length ? null : ids; settings.suggestFirst = $('#tp-sug').checked; saveSettings(); if (after) after(); toast('Tools updated');
+        settings.tools = ids.length === PICK.length ? null : ids; settings.suggestFirst = $('#tp-sug').checked; saveSettings(); if (after) after(); toast('Tools updated');
       } }]);
     $('#tp-all').onclick = () => $$('.tool-pick input').forEach(i => (i.checked = true));
     $('#tp-none').onclick = () => $$('.tool-pick input').forEach(i => (i.checked = false));
@@ -1652,7 +1654,7 @@ Rules:
   const MAX_STEPS = 4;
   const STEP_TOOL = Object.fromEntries(TOOLS.filter(t => t.letter && /^[a-z]$/.test(t.letter)).map(t => [t.letter, t.id]));
   // tools without a letter are named in full: "| split 36 + 47"
-  const STEP_NAME = { algorithm: 'column', solve: 'solve', clock: 'clock', split: 'split', estimate: 'estimate', strips: 'strips', blocks: 'blocks' };
+  const STEP_NAME = { algorithm: 'column', solve: 'solve', clock: 'clock', split: 'split', strips: 'strips', blocks: 'blocks' };
   const stepWord = id => { const t = TOOL[id]; return t.letter && /^[a-z]$/.test(t.letter) ? t.letter : Object.keys(STEP_NAME).find(k => STEP_NAME[k] === id) || 'w'; };
   const stepTool = s => {
     const t = String(s).trim().match(/^([a-z]+)\s+(\S.*)$/i); if (!t) return null;
