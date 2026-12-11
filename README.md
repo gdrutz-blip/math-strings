@@ -88,7 +88,7 @@ bottom of the library brings it back.
 ```
 
 - `id` is unique and stays the same when a string is revised.
-- `tool` is one of: `numberline`, `slide`, `givetake`, `halve`, `tiles`, `split`, `estimate`, `column`, `calc`, `solve`, `strips`, `blocks`, `ratio`, `area`, `array`, `doubleline`, `clock`, `bar`, `text`.
+- `tool` is one of: `numberline`, `slide`, `givetake`, `halve`, `tiles`, `split`, `column`, `calc`, `solve`, `strips`, `blocks`, `ratio`, `area`, `array`, `doubleline`, `clock`, `bar`, `text`.
 - Problems are written plainly: `38 + 9`, `100 - 76`, `3/4 + 1/3`, `1 1/2 x 4`, `2^3 × 2^4`.
 - `a` (answer), `notes`, `strategy`, `keywords`, `connection`, `watchFor`, `wrapUp` are for the teacher only.
   Students never see them.
@@ -103,7 +103,7 @@ Tools: `N` number line · `V` vertical number line · `D` double number line · 
 
 Number keys add a model (shown on each tool button): `1` Number line · `2` Double number line · `3` Area model · `4` Array ·
 `5` Ratio table · `6` Bar model · `7` Tiles · `8` Algorithm · `9` Slide · `0` Words (for anything else).
-The other tools (vertical number line, give & take, halving, clock, split, estimate, calculate, solve) show in the tool bar when a string uses them, or under **More tools**.
+The other tools (vertical number line, give & take, halving, clock, split, calculate, solve) show in the tool bar when a string uses them, or under **More tools**.
 
 ## Model input cheat sheet
 
@@ -132,7 +132,6 @@ The other tools (vertical number line, give & take, halving, clock, split, estim
 | Tiles | `12` · `7 + 5` · `12 - 5` · `3 x 4` · `12 / 3` | counting tiles: rows of 10 (each part its own colour), crossed out, or in groups |
 | | `3 + -5` · `-2 - 4` · `3 x -2` · `+7 - +3` | integer tiles (yellow +, red −) with zero pairs; any sign on a number gives integer tiles |
 | Split by place value | `36 + 47` | tens with tens, ones with ones |
-| Estimate | `36 + 47` · `3.99 + 2.45` · `36 + 47 ≈ 35 + 45` | nearest friendly numbers (decimals to the nearest half), then the estimate |
 | Calculate | `100 x 0.75 x 1.13` · `$100 x 0.75` (money stays money: $75) · `2 + 3 x (4 - 1)^2` | one step per line in BEDMAS order, the part done next underlined |
 | | `3 x 4 + 2, 3 x (4 + 2)` | a comma and space puts up to 8 calculations side by side (5 or more go in two rows) (1,000 stays one number) |
 | | `2 + 3 x 4 = 5 x 4 = 20` | a student's own lines; ≠ (in red) marks a line that changes the value |

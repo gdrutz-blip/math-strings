@@ -9892,7 +9892,7 @@
       "title": "Estimate, Then Choose",
       "label": "Day 5",
       "group": "Grade 5 · Decimals to Hundredths",
-      "tool": "estimate",
+      "tool": "text",
       "strategy": "Estimate first with friendly numbers, then choose a strategy that fits the numbers and check the answer against the estimate.",
       "keywords": "estimate, about, friendly number, reasonable, choose a strategy",
       "connection": "Brings together Days 1 to 4. The estimate is a check: is the exact answer reasonable?",
@@ -9910,12 +9910,12 @@
         {
           "q": "2.98 + 4.5",
           "a": "7.48",
-          "notes": "First ask: \"About how much?\" (about 7.5). Look for: 3 + 4.5 = 7.5, back 0.02. Model: estimate 2.98 + 4.5 ≈ 3 + 4.5",
+          "notes": "First ask: \"About how much?\" (about 7.5). Look for: 3 + 4.5 = 7.5, back 0.02. Model: text 2.98 + 4.5 ≈ 3 + 4.5 ; about 7.5",
           "responses": [
             {
               "say": "About 3 + 4.5, so about 7.5.",
-              "tool": "estimate",
-              "type": "2.98 + 4.5 ≈ 3 + 4.5",
+              "tool": "text",
+              "type": "2.98 + 4.5 ≈ 3 + 4.5 ; about 7.5",
               "tip": "Estimate first."
             },
             {
@@ -9940,12 +9940,12 @@
         {
           "q": "6 - 3.97",
           "a": "2.03",
-          "notes": "First ask: \"About how much?\" (about 2). Look for: adding up from 3.97, or sliding to 6.03 − 4. Model: estimate 6 - 3.97 ≈ 6 - 4",
+          "notes": "First ask: \"About how much?\" (about 2). Look for: adding up from 3.97, or sliding to 6.03 − 4. Model: text 6 - 3.97 ≈ 6 - 4 ; about 2",
           "responses": [
             {
               "say": "About 6 − 4, so about 2.",
-              "tool": "estimate",
-              "type": "6 - 3.97 ≈ 6 - 4",
+              "tool": "text",
+              "type": "6 - 3.97 ≈ 6 - 4 ; about 2",
               "tip": "Estimate first."
             },
             {
@@ -9970,12 +9970,12 @@
         {
           "q": "3.75 + 2.6",
           "a": "6.35",
-          "notes": "First ask: \"About how much?\" (about 6.5). Look for: 3.75 + 0.25 = 4, then 2.35 more. Model: estimate 3.75 + 2.6 ≈ 4 + 2.5",
+          "notes": "First ask: \"About how much?\" (about 6.5). Look for: 3.75 + 0.25 = 4, then 2.35 more. Model: text 3.75 + 2.6 ≈ 4 + 2.5 ; about 6.5",
           "responses": [
             {
               "say": "About 4 + 2.5, so about 6.5.",
-              "tool": "estimate",
-              "type": "3.75 + 2.6 ≈ 4 + 2.5",
+              "tool": "text",
+              "type": "3.75 + 2.6 ≈ 4 + 2.5 ; about 6.5",
               "tip": "Estimate first."
             },
             {
@@ -10000,12 +10000,12 @@
         {
           "q": "7.02 - 4.99",
           "a": "2.03",
-          "notes": "First ask: \"About how much?\" (about 2). Look for: slide up 0.01 to get 7.03 − 5. Model: estimate 7.02 - 4.99 ≈ 7 - 5",
+          "notes": "First ask: \"About how much?\" (about 2). Look for: slide up 0.01 to get 7.03 − 5. Model: text 7.02 - 4.99 ≈ 7 - 5 ; about 2",
           "responses": [
             {
               "say": "About 7 − 5, so about 2.",
-              "tool": "estimate",
-              "type": "7.02 - 4.99 ≈ 7 - 5",
+              "tool": "text",
+              "type": "7.02 - 4.99 ≈ 7 - 5 ; about 2",
               "tip": "Estimate first."
             },
             {
@@ -10030,12 +10030,12 @@
         {
           "q": "12.5 - 9.75",
           "a": "2.75",
-          "notes": "First ask: \"About how much?\" (about 3). Look for: adding up 9.75 → 10 → 12.5. Model: estimate 12.5 - 9.75 ≈ 12.5 - 10",
+          "notes": "First ask: \"About how much?\" (about 3). Look for: adding up 9.75 → 10 → 12.5. Model: text 12.5 - 9.75 ≈ 12.5 - 10 ; about 2.5 or 3",
           "responses": [
             {
               "say": "About 12.5 − 10, so about 2.5 or 3.",
-              "tool": "estimate",
-              "type": "12.5 - 9.75 ≈ 12.5 - 10",
+              "tool": "text",
+              "type": "12.5 - 9.75 ≈ 12.5 - 10 ; about 2.5 or 3",
               "tip": "Estimate first."
             },
             {
@@ -10060,13 +10060,13 @@
         {
           "q": "1.99 + 1.99 + 1.99",
           "a": "5.97",
-          "notes": "First ask: \"About how much?\" (about 6). Look for: 2 + 2 + 2 = 6, back 0.03. Model: estimate 1.99 + 1.99 + 1.99 ≈ 2 + 2 + 2",
+          "notes": "First ask: \"About how much?\" (about 6). Look for: 2 + 2 + 2 = 6, back 0.03. Model: text 1.99 + 1.99 + 1.99 ≈ 2 + 2 + 2 ; about 6",
           "optional": true,
           "responses": [
             {
               "say": "About 2 + 2 + 2, so about 6.",
-              "tool": "estimate",
-              "type": "1.99 + 1.99 + 1.99 ≈ 2 + 2 + 2",
+              "tool": "text",
+              "type": "1.99 + 1.99 + 1.99 ≈ 2 + 2 + 2 ; about 6",
               "tip": "Estimate first."
             },
             {
@@ -10086,13 +10086,13 @@
         {
           "q": "8.4 - 0.65",
           "a": "7.75",
-          "notes": "First ask: \"About how much?\" (about 7.75 or 8). Look for: 8.4 − 0.4 = 8, then − 0.25. Model: estimate 8.4 - 0.65 ≈ 8.5 - 0.5",
+          "notes": "First ask: \"About how much?\" (about 7.75 or 8). Look for: 8.4 − 0.4 = 8, then − 0.25. Model: text 8.4 - 0.65 ≈ 8.5 - 0.5 ; about 8",
           "optional": true,
           "responses": [
             {
               "say": "About 8.5 − 0.5, so about 8.",
-              "tool": "estimate",
-              "type": "8.4 - 0.65 ≈ 8.5 - 0.5",
+              "tool": "text",
+              "type": "8.4 - 0.65 ≈ 8.5 - 0.5 ; about 8",
               "tip": "Estimate first."
             },
             {
@@ -13105,7 +13105,7 @@
       "title": "Estimate, Then Calculate",
       "label": "Bank",
       "group": "Grade 6 · Bank · Addition",
-      "tool": "estimate",
+      "tool": "text",
       "strategy": "Estimate with friendly numbers first, so you know about how big the answer should be. Then calculate, and check it's close to the estimate.",
       "topic": "add",
       "keywords": "estimate, about, friendly numbers, benchmark, check, reasonable",
@@ -13123,12 +13123,12 @@
         {
           "q": "3.98 + 5.1",
           "a": "9.08",
-          "notes": "Look for: about 4 + 5 = 9, then 4 + 5.1 − 0.02. Ask: \"About how much?\" Model: estimate 3.98 + 5.1",
+          "notes": "Look for: about 4 + 5 = 9, then 4 + 5.1 − 0.02. Ask: \"About how much?\" Model: text 3.98 + 5.1 ≈ 4 + 5 = 9 ; 4 + 5.1 - 0.02 = 9.08",
           "responses": [
             {
               "say": "About 9. Exactly: 4 + 5.1 − 0.02 = 9.08.",
-              "tool": "estimate",
-              "type": "3.98 + 5.1"
+              "tool": "text",
+              "type": "3.98 + 5.1 ≈ 4 + 5 = 9 ; 4 + 5.1 - 0.02 = 9.08"
             },
             {
               "say": "4.49",
@@ -13142,12 +13142,12 @@
         {
           "q": "12.04 - 7.96",
           "a": "4.08",
-          "notes": "Look for: about 12 − 8 = 4. Then slide: 12.08 − 8. Ask: \"What's your estimate?\" Model: estimate 12.04 - 7.96",
+          "notes": "Look for: about 12 − 8 = 4. Then slide: 12.08 − 8. Ask: \"What's your estimate?\" Model: text 12.04 - 7.96 ≈ 12 - 8 = 4 ; 12.08 - 8 = 4.08",
           "responses": [
             {
               "say": "About 4. Exactly: 12.08 − 8 = 4.08.",
-              "tool": "estimate",
-              "type": "12.04 - 7.96"
+              "tool": "text",
+              "type": "12.04 - 7.96 ≈ 12 - 8 = 4 ; 12.08 - 8 = 4.08"
             },
             {
               "say": "Slide up 0.04: 12.08 − 8 = 4.08.",

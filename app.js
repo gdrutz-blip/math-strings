@@ -3,7 +3,8 @@
   'use strict';
   const { TOOLS, esc } = window.MSModels;
   const TOOL = Object.fromEntries(TOOLS.map(t => [t.id, t]));
-  // retired tools (Estimate) are off every menu but still draw in strings that already use them
+  // Estimate was taken out (Dec 2026): a box saved with it still shows, as Words
+  TOOL.estimate = TOOL.text;
   const PICK = TOOLS.filter(t => !t.retired);
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -1732,7 +1733,7 @@ Rules:
     return { ok: true, w: W, h: y, msg, help, html: `<svg class="model-svg" viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" xmlns="http://www.w3.org/2000/svg">${body}</svg>` };
   }
   function oneSVG(m) {
-    if (m.type === 'text') {
+    if (m.type === 'text' || m.type === 'estimate') {
       const lines = String(m.input || '').split(/[;|]/).map(l => l.trim()).filter(Boolean);
       if (!lines.length) return { html: `<div class="placeholder">Type the student's words or equations below</div>` };
       // long sentences get smaller type and wrap onto more lines instead of being cut off
@@ -1862,7 +1863,7 @@ Rules:
     const sug = P.quick ? [] : suggestedTools(P.s);
     const ids = settings.suggestFirst === false ? all.map(x => x.id) : ['numberline', 'column', 'text', P.quick ? null : P.s.tool, ...sug,
       ...(!P.quick && isPDString(P.s.id) ? PD.barTools : []), ...pinned, t && t.id];
-    const main = [...new Set(ids)].map(id => id && TOOL[id]).filter(x => x && all.includes(x));
+    const main = [...new Set([...new Set(ids)].map(id => id && TOOL[id]))].filter(x => x && all.includes(x));
     const more = all.filter(x => !main.includes(x));
     const btn = x => `<button class="tool-btn${x.id === P.s.tool ? ' default' : ''}${am && am.type === x.id ? ' on' : ''}" data-tool="${x.id}" title="${esc(x.name)}${x.letter || x.key ? ` (${[x.letter, x.key].filter(Boolean).map(k => k.toUpperCase()).join(' or ')})` : ''}"><span class="ico">${x.icon}</span>${esc(x.short || x.name)}${x.letter || x.key ? `<kbd class="tk">${(x.letter || x.key).toUpperCase()}</kbd>` : ''}</button>`;
     const moreHTML = !more.length ? '' : P.moreTools
@@ -2023,7 +2024,6 @@ Rules:
     if (type === 'solve' && /=/.test(qx) && /[a-z]/i.test(qx)) input = qx;
     // Split opens with the problem already typed: it is an addition, and the students' thinking is how it is split
     if (type === 'split' && /^[\d.]+(\s*\+\s*[\d.]+)+$/.test(qx)) input = qx;
-    if (type === 'estimate' && /^[\d.]+\s*[+\-]\s*[\d.]+/.test(qx)) input = qx;
     // tiles only when negatives are involved; 47 positive tiles for 38 + 9 is no help
     if (type === 'tiles' && /^-?\d+\s*[+\-x]\s*\(?-?\d+\)?$/.test(qx) && /(^-\d)|([+\-x(]\s*-\d)/.test(qx)) input = qx;
     if (type === 'blocks' && /^\d+(\s*\+\s*\d+){1,3}$|^\d+\s*-\s*\d+$/.test(qx)) input = qx;

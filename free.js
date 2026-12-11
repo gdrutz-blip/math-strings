@@ -5,6 +5,7 @@
   'use strict';
   const { TOOLS, esc } = window.MSModels;
   const TOOL = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+  TOOL.estimate = TOOL.text; // Estimate was taken out: old boxes show as Words
   const A = () => window.MSApp;
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = document.getElementById('app');

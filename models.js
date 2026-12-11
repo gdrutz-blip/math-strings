@@ -1467,68 +1467,6 @@
     return { svg: svg(y + 38, body) };
   }
 
-  /* ---------- Estimate ----------  36 + 47  ·  368 + 457  ·  82 - 37  ·  36 + 47 ≈ 35 + 45 (students' own friendly numbers) */
-  function estimate(input, labels, model) {
-    let s = norm(input).replace(/≈|~|about/gi, '=').trim();
-    if (!s) return { empty: true };
-    const sides = s.split('=').map(t => t.replace(/\s+/g, '')).filter(Boolean);
-    // any number of terms joined by + or -: 36 + 47 + 22 - 18
-    const termsOf = str => {
-      if (!/^\d+(?:\.\d+)?(?:[+-]\d+(?:\.\d+)?)+$/.test(str)) return null;
-      const out = []; const re = /([+-]?)(\d+(?:\.\d+)?)/g; let m;
-      while ((m = re.exec(str))) out.push({ sign: m[1] === '-' ? -1 : 1, v: +m[2] });
-      return out;
-    };
-    const terms = termsOf(sides[0]);
-    if (!terms) return { error: 'Type a problem like 36 + 47, 368 + 457, 82 - 37, or 36 + 47 + 22' };
-    if (terms.length > 8) return { error: 'Up to 8 numbers at a time' };
-    const decimals = terms.some(t => !Number.isInteger(t.v));
-    const stepOf = v => (decimals ? (v < 100 ? 0.5 : 10) : v < 10 ? 5 : v < 100 ? 10 : 100); // 3.99 -> 4, 2.45 -> 2.5
-    // each number rounds by its own size (47 -> 50, 198 -> 200), unless the student chose their own friendly numbers
-    const mine = sides[1] && termsOf(sides[1]);
-    const useMine = mine && mine.length === terms.length;
-    terms.forEach((t, i) => {
-      t.step = useMine ? null : stepOf(t.v);
-      t.r = useMine ? mine[i].v : Math.round(t.v / t.step) * t.step;
-    });
-    const est = terms.reduce((a, t) => a + t.sign * t.r, 0);
-    const hidden = new Set((model && model.hidden) || []);
-    let body = '';
-    // a small number line for each number, showing the friendly number it is close to
-    const n = terms.length, cols = n <= 2 ? n : 3, rowsN = Math.ceil(n / cols);
-    const cellW = (W - 40) / cols, rowH = 150;
-    terms.forEach((t, i) => {
-      const v = t.v, r = t.r, own = t.step;
-      const col = i % cols, row = Math.floor(i / cols);
-      const x0 = 20 + col * cellW + 40, x1 = x0 + cellW - 80, y = 92 + row * rowH;
-      const st = own || Math.max(10, Math.pow(10, Math.floor(Math.log10(Math.max(Math.abs(v - r), 1))) + 1));
-      let lo = Math.min(Math.floor(v / st) * st, r), hi = Math.max(lo + st, r, Math.ceil(v / st) * st);
-      if (hi === lo) hi = lo + st;
-      const X = q => x0 + ((q - lo) / (hi - lo)) * (x1 - x0);
-      const fs = cols === 3 ? 19 : 22;
-      body += `<line x1="${x0 - 14}" y1="${y}" x2="${x1 + 14}" y2="${y}" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>`;
-      [lo, hi].forEach(q => { body += `<line x1="${X(q)}" y1="${y - 10}" x2="${X(q)}" y2="${y + 10}" stroke="${C.ink}" stroke-width="3"/>` + text(X(q), y + 34, fmt(q), { size: fs, weight: q === r ? 700 : 500, fill: q === r ? C.gap : C.ink }); });
-      if (own && (hi - lo) === own && r !== lo + own / 2) { const mid = lo + own / 2; body += `<line x1="${X(mid)}" y1="${y - 6}" x2="${X(mid)}" y2="${y + 6}" stroke="${C.soft}" stroke-width="2"/>` + text(X(mid), y + 30, fmt(mid), { size: 14, fill: C.soft }); }
-      if (r !== lo && r !== hi) body += `<line x1="${X(r)}" y1="${y - 10}" x2="${X(r)}" y2="${y + 10}" stroke="${C.gap}" stroke-width="3"/>` + text(X(r), y + 34, fmt(r), { size: fs, weight: 700, fill: C.gap });
-      body += `<circle cx="${X(v)}" cy="${y}" r="9" fill="${C.fwd}"/>` + text(X(v), y - 22, (t.sign < 0 ? '−' : '') + fmt(v), { size: fs + 4, weight: 700, fill: C.fwd });
-      if (v !== r) {
-        const mx = (X(v) + X(r)) / 2;
-        body += `<path d="M${X(v)} ${y - 14} Q ${mx} ${y - 54} ${X(r)} ${y - 14}" fill="none" stroke="${C.gap}" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah-fwd)"/>`;
-      }
-      const key = 'n' + i, l = editable(key, labels, `${fmt(v)} is close to ${fmt(r)}`);
-      body += text((x0 + x1) / 2, y + 68, l.text, { size: cols === 3 ? 17 : 21, weight: 600, fill: C.soft, edit: key, custom: l.custom });
-    });
-    const join = (arr, key) => arr.map((t, i) => (i ? (t.sign < 0 ? ' − ' : ' + ') : '') + fmt(t[key])).join('');
-    const yEq = 92 + (rowsN - 1) * rowH + 150;
-    const eqText = `${join(terms, 'v')}  ≈  ${join(terms, 'r')}  =  ${hidden.has('ans') ? '?' : fmt(est)}`;
-    const eqSize = eqText.length > 52 ? 26 : eqText.length > 40 ? 30 : 34;
-    body += `<rect class="cell-toggle" data-cell="ans" x="40" y="${yEq - 40}" width="${W - 80}" height="56" fill="transparent"/>`;
-    body += text(W / 2, yEq, eqText, { size: eqSize, weight: 700 });
-    const l = editable('note', labels, 'about ' + fmt(est));
-    if (!hidden.has('ans')) body += text(W / 2, yEq + 38, l.text, { size: 22, weight: 600, fill: C.gap, edit: 'note', custom: l.custom });
-    return { svg: svg(yEq + 58, body) };
-  }
-
   /* ---------- Calculate (order of operations) and Solve (equations) ----------
      Calculate:  100 x 0.75 x 1.13         one step per line, in BEDMAS order; the part done next is underlined
                  2 + 3 x 4 = 5 x 4 = 20     a student's own lines: a line that changes the value gets ≠
@@ -2161,7 +2099,6 @@
     { id: 'halve', name: 'Doubling & halving', short: 'Halving', key: '', letter: 'f', icon: '◫', render: halve, help: '16 x 25 = 8 x 50 = 4 x 100  ·  also ×3 ÷3: 12 x 15 = 4 x 45' },
     { id: 'clock', name: 'Clock', key: '', icon: '◷', render: clock, help: '1/4 + 1/3  ·  3/4 - 1/6  ·  1 1/2 - 1/4  (minutes of an hour)' },
     { id: 'split', name: 'Split by place value', short: 'Split', key: '', icon: '⋔', render: split, help: '36 + 47  ·  368 + 457  ·  2.7 + 0.5  ·  82 - 37 (82 splits into 70 + 12, or click ↻ other way)  ·  25 + 36 + 14 + 48 (up to 8 numbers)  ·  click the total to hide it' },
-    { id: 'estimate', name: 'Estimate', short: 'Estimate', key: '', retired: true, icon: '≈', render: estimate, help: '36 + 47  ·  368 + 457  ·  82 - 37  ·  3.99 + 2.45  ·  36 + 47 + 22 (up to 8)  ·  their own friendly numbers: 36 + 47 ≈ 35 + 45' },
     { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', letter: 'c', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  several side by side: 3 x 4 + 2, 3 x (4 + 2)  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
     { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'strips', name: 'Strips (fraction tiles and rods)', short: 'Strips', key: '', icon: '▬', render: strips, help: 'fractions: 3/4  ·  1/2 + 1/4  ·  1/2 = 2/4 = 4/8  ·  3/4 - 1/3  ·  1 = 1/3 + ?  ·  rods: 10 = 7 + 3  ·  10 = 6 + ?  ·  3x4 (four rods of 3)  ·  = or ; starts a new row' },
