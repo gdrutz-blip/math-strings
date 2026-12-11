@@ -2166,7 +2166,7 @@
     { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'strips', name: 'Strips (fraction tiles and rods)', short: 'Strips', key: '', icon: '▬', render: strips, help: 'fractions: 3/4  ·  1/2 + 1/4  ·  1/2 = 2/4 = 4/8  ·  3/4 - 1/3  ·  1 = 1/3 + ?  ·  rods: 10 = 7 + 3  ·  10 = 6 + ?  ·  3x4 (four rods of 3)  ·  = or ; starts a new row' },
     { id: 'blocks', name: 'Base ten blocks', short: 'Base ten', key: '', icon: '▥', render: blocks, help: '347  ·  38 + 24 (10 ones ringed to trade for a ten)  ·  82 - 37 (a ten traded for 10 ones)  ·  82 = 7 tens 12 ones  ·  click a label to reword it' },
-    { id: 'text', name: 'Words & equations', short: 'Words', key: '0', letter: 'w', icon: '✎', render: null, help: 'Words or math, ; for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
+    { id: 'text', name: 'Words & equations', short: 'Words', key: '0', letter: 'w', icon: '✎', render: null, help: 'Words or math, Shift+Enter (or ;) for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
   ];
 
 

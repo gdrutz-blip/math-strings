@@ -146,7 +146,7 @@ The other tools (vertical number line, give & take, halving, clock, split, estim
 
 **Steps in one box** (trial): type `|` (or the word `then` before an equation) to write a student's next steps under the model, up to 4 parts: `50:30, 5:3 | 5 - 3 = 2 | 50 - 30 = 20`. A tool letter and a space draws a step with that tool: `30 +20 | r 5:3:2 x10`. In the number line and slide tools, `then` before a plain number still means the next jump. Right after `|`, clicking a tool button (or pressing its letter) adds that tool as the next part. Tools without a letter are typed by name: `| split 36 + 47`, `| algorithm 50 - 30`.
 
-**Tool families** (trial): Number line, Algorithm and Words always show in the bar, with the string's own tools. The rest sit in six families (Lines, Rectangles, Tables & bars, Counting, Moves, Written) that open with a tap. Keyboard letters work for every tool.
+**Tool bar** (trial): Number line, Algorithm and Words always show, with the string's suggested tools. The rest are under More tools ▾, where the small + beside a tool keeps it in the bar (− takes it off). Keyboard letters work for every tool. In Words, Shift+Enter (or `;`) starts a new line.
 
 Click any label on a drawing to replace it with the student's words.
 

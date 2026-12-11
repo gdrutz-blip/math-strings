@@ -1854,25 +1854,21 @@ Rules:
     const all = visibleTools();
     const t = am && TOOL[am.type];
     // Trial: Number line, Algorithm and Words always show, then this string's own tools (its usual tool, its
-    // suggestions, the PD tools, the one being typed). Every other tool sits in a family that opens with a tap.
-    // Keyboard letters work for every tool either way.
-    const sug = P.quick || settings.suggestFirst === false ? [] : suggestedTools(P.s);
-    const ids = ['numberline', 'column', 'text', P.quick ? null : P.s.tool, ...(sug.length >= 3 ? sug : []),
-      ...(!P.quick && isPDString(P.s.id) ? PD.barTools : []), t && t.id];
+    // suggestions, the PD tools, the one being typed) and any the teacher pinned. The rest wait under More tools,
+    // where a small + pins one to the bar. Keyboard letters work for every tool either way.
+    const pinned = Array.isArray(settings.pinned) ? settings.pinned : [];
+    const sug = P.quick ? [] : suggestedTools(P.s);
+    const ids = settings.suggestFirst === false ? all.map(x => x.id) : ['numberline', 'column', 'text', P.quick ? null : P.s.tool, ...sug,
+      ...(!P.quick && isPDString(P.s.id) ? PD.barTools : []), ...pinned, t && t.id];
     const main = [...new Set(ids)].map(id => id && TOOL[id]).filter(x => x && all.includes(x));
-    const FAMS = [['Lines', ['numberline', 'vline', 'doubleline']], ['Rectangles', ['area', 'array', 'halve']], ['Tables & bars', ['ratio', 'bar', 'strips']],
-      ['Counting', ['tiles', 'blocks', 'clock']], ['Moves', ['slide', 'givetake', 'split', 'estimate']], ['Written', ['column', 'calc', 'solve', 'text']]]
-      .map(([name, list]) => [name, list.map(id => TOOL[id]).filter(x => x && all.includes(x) && !main.includes(x))]).filter(f => f[1].length);
-    const more = all.filter(x => !main.includes(x) && !FAMS.some(f => f[1].includes(x)));
+    const more = all.filter(x => !main.includes(x));
     const btn = x => `<button class="tool-btn${x.id === P.s.tool ? ' default' : ''}${am && am.type === x.id ? ' on' : ''}" data-tool="${x.id}" title="${esc(x.name)}${x.letter || x.key ? ` (${[x.letter, x.key].filter(Boolean).map(k => k.toUpperCase()).join(' or ')})` : ''}"><span class="ico">${x.icon}</span>${esc(x.short || x.name)}${x.letter || x.key ? `<kbd class="tk">${(x.letter || x.key).toUpperCase()}</kbd>` : ''}</button>`;
     const moreHTML = !more.length ? '' : P.moreTools
-      ? `<span class="more-sep" title="Other tools"></span>${more.map(btn).join('')}<button class="tool-btn more" data-a="moretools" title="Show only this string's suggested tools">Fewer ▴</button>`
+      ? `<span class="more-sep" title="Other tools"></span>${more.map(x => `<span class="pinwrap">${btn(x)}<button class="pin" data-a="pin" data-id="${x.id}" title="Keep ${esc(x.short || x.name)} in the toolbar">+</button></span>`).join('')}<button class="tool-btn more" data-a="moretools" title="Show only this string's suggested tools">Fewer ▴</button>`
       : `<button class="tool-btn more" data-a="moretools" title="Show all the other tools: ${esc(more.map(x => x.short || x.name).join(', '))}">More tools ▾</button>`;
-    const famHTML = FAMS.map(([name, list]) => P.fam === name
-      ? `<span class="fam open"><button class="tool-btn fam-btn on" data-a="fam" data-fam="${esc(name)}" title="Close">${esc(name)} ▴</button>${list.map(btn).join('')}</span>`
-      : `<button class="tool-btn fam-btn" data-a="fam" data-fam="${esc(name)}" title="${esc(list.map(x => x.short || x.name).join(', '))}">${esc(name)} ▾</button>`).join('');
-    return `<div class="bar-tools">${main.map(btn).join('')}${FAMS.length ? '<span class="more-sep"></span>' : ''}${famHTML}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
-      ${am ? `<div class="typer"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="typer" value="${esc(am.input || '')}" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, ; for a new line, e\.g\. /, ''))}" autocomplete="off" spellcheck="false">${am.type === 'text' && !String(am.input || '').trim() && pq ? `<button class="btn small ghost useq" data-a="useq" title="Start with the problem">＋ ${exprHTML(pq)} =</button>` : ''}<button class="btn primary" data-a="donem" title="Finish (Enter)">Done ✓</button><button class="icon-btn" data-a="rmactive" title="Remove this model">🗑</button></div>
+    const mainBtn = x => P.moreTools && pinned.includes(x.id) ? `<span class="pinwrap">${btn(x)}<button class="pin" data-a="pin" data-id="${x.id}" title="Take ${esc(x.short || x.name)} off the toolbar">−</button></span>` : btn(x);
+    return `<div class="bar-tools">${main.map(mainBtn).join('')}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
+      ${am ? `<div class="typer"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="typer" value="${esc(am.input || '')}" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, .*? for a new line, e\.g\. /, ''))}" autocomplete="off" spellcheck="false">${am.type === 'text' && !String(am.input || '').trim() && pq ? `<button class="btn small ghost useq" data-a="useq" title="Start with the problem">＋ ${exprHTML(pq)} =</button>` : ''}<button class="btn primary" data-a="donem" title="Finish (Enter)">Done ✓</button><button class="icon-btn" data-a="rmactive" title="Remove this model">🗑</button></div>
       <div class="typer-help">${esc(stepHelp(am) || t.help)}  ·  Enter when done</div>` : ''}`;
   }
 
@@ -2002,7 +1998,6 @@ Rules:
   const drawsOK = (type, input) => { try { const r = TOOL[type].render(input, {}, { input }); return !!r && !r.error; } catch (e) { return false; } };
   function addModel(type) {
     if (P.overview) return;
-    P.fam = null;
     // just typed | (or then): the tool becomes the next part of the same box
     const am = P.activeM != null ? cur().models[P.activeM] : null;
     if (am && am.type !== 'text' && /(\||\bthen)\s*$/i.test(am.input || '')) {
@@ -2139,7 +2134,7 @@ Rules:
         case 'links': { const idx = P.sess.shown[P.sess.active]; P.linkFor = P.linkFor === idx ? null : idx; finishActive(true); return renderStage(); }
         case 'choosetools': return toolsModal(() => renderStage());
         case 'moretools': P.moreTools = !P.moreTools; return renderStage();
-        case 'fam': P.fam = P.fam === a.dataset.fam ? null : a.dataset.fam; return renderStage();
+        case 'pin': { const L = Array.isArray(settings.pinned) ? settings.pinned : [], id = a.dataset.id; settings.pinned = L.includes(id) ? L.filter(x => x !== id) : [...L, id]; saveSettings(); return renderStage(); }
         case 'qimg-x': { delete P.sess.problems[P.sess.shown[P.sess.active]].img; saveSession(); renderStage(); renderRail(); return; }
         case 'saverun': { const r = saveRun(false); if (r) { toast('💾 Saved in My runs'); renderStage(); } return; }
         case 'donem': return finishActive();
@@ -2182,6 +2177,14 @@ Rules:
     if (t.id === 'run-note') { S.note = t.value; saveSession(); }
   }
   function stageKey(e) {
+    // Shift+Enter starts a new line (a ;) in words; plain Enter still finishes
+    if (e.target.id === 'typer' && e.key === 'Enter' && e.shiftKey) {
+      e.preventDefault(); e.stopPropagation();
+      const el = e.target, a0 = el.selectionStart, b0 = el.selectionEnd, v = el.value;
+      const ins = (/\s$/.test(v.slice(0, a0)) || !a0 ? '' : ' ') + '; ';
+      el.value = v.slice(0, a0) + ins + v.slice(b0).replace(/^\s+/, ''); el.setSelectionRange(a0 + ins.length, a0 + ins.length);
+      el.dispatchEvent(new Event('input', { bubbles: true })); return;
+    }
     if (e.target.id === 'typer' && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); e.stopPropagation(); finishActive(); return; }
     if (e.key === 'Escape') { e.target.blur(); e.stopPropagation(); }
     if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'quick-q') { e.preventDefault(); e.target.blur(); }
