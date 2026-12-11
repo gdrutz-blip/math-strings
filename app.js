@@ -1651,14 +1651,23 @@ Rules:
   // draws it with that tool: "| r 5:3:2 x10". Up to 4 parts in one box.
   const MAX_STEPS = 4;
   const STEP_TOOL = Object.fromEntries(TOOLS.filter(t => t.letter && /^[a-z]$/.test(t.letter)).map(t => [t.letter, t.id]));
-  const stepTool = s => { const t = String(s).trim().match(/^([a-z])\s+(\S.*)$/i); return t && STEP_TOOL[t[1].toLowerCase()] ? { id: STEP_TOOL[t[1].toLowerCase()], input: t[2] } : null; };
+  // tools without a letter are named in full: "| split 36 + 47"
+  const STEP_NAME = { algorithm: 'column', solve: 'solve', clock: 'clock', split: 'split', estimate: 'estimate', strips: 'strips', blocks: 'blocks' };
+  const stepWord = id => { const t = TOOL[id]; return t.letter && /^[a-z]$/.test(t.letter) ? t.letter : Object.keys(STEP_NAME).find(k => STEP_NAME[k] === id) || 'w'; };
+  const stepTool = s => {
+    const t = String(s).trim().match(/^([a-z]+)\s+(\S.*)$/i); if (!t) return null;
+    const w = t[1].toLowerCase(), id = w.length === 1 ? STEP_TOOL[w] : STEP_NAME[w];
+    return id ? { id, input: t[2] } : null;
+  };
+  // just the tool picked so far ("r", "split"): nothing to draw yet
+  const bareTool = s => { const w = String(s).trim().toLowerCase(); return (w.length === 1 ? STEP_TOOL[w] : /^[a-z]{3,}$/.test(w) && STEP_NAME[w]) || null; };
   function splitSteps(input) {
     const out = [];
     String(input || '').split('|').forEach(piece => {
       const bits = piece.split(/\s+then\s+/i);
       let acc = bits[0];
       for (let i = 1; i < bits.length; i++) {
-        if (acc.trim() && (stepTool(bits[i]) || /^[^=]*[^=\s][^=]*=/.test(bits[i].trim()))) { out.push(acc); acc = bits[i]; }
+        if (acc.trim() && (stepTool(bits[i]) || bareTool(bits[i]) || /^[^=]*[^=\s][^=]*=/.test(bits[i].trim()))) { out.push(acc); acc = bits[i]; }
         else acc += ' then ' + bits[i];
       }
       out.push(acc);
@@ -1680,6 +1689,8 @@ Rules:
     steps.slice(1, MAX_STEPS).forEach((s, n) => {
       const i = n + 1;
       if (!s) { help = 'Next step: type an equation, or a tool letter and a space (r 5:3 is a ratio table)'; return; }
+      const bare = bareTool(s);
+      if (bare) { help = `${TOOL[bare].name}: ${TOOL[bare].help}`; return; }
       const pre = 's' + i + '.';
       const labels = Object.fromEntries(Object.entries(m.labels || {}).filter(([k]) => k.startsWith(pre)).map(([k, v]) => [k.slice(pre.length), v]));
       const hidden = (m.hidden || []).filter(k => k.startsWith(pre)).map(k => k.slice(pre.length));
@@ -1688,8 +1699,12 @@ Rules:
       if (t && t.id !== 'text') {
         r = oneSVG({ type: t.id, input: t.input, labels, hidden });
         help = TOOL[t.id].help;
-        // can't draw it (yet): show the step as typed; warn only if it doesn't read as an equation ("x = 5")
-        if (!r.ok) { if (!s.includes('=')) msg = msg || r.msg || 'Could not draw that step yet'; r = null; }
+        // can't draw it: a sentence or an equation ("x = 5", "split the 36") shows as typed; a half-typed
+        // step ("r 5:") isn't drawn yet, so the letter never shows on the board
+        if (!r.ok) {
+          r = null; help = '';
+          if (!s.includes('=') && !/[a-z]{3,}/i.test(t.input)) { help = TOOL[t.id].help; msg = msg || 'Keep typing this step'; return; }
+        }
       } else help = '';
       if (!r) r = oneSVG({ type: 'text', input: t && t.id === 'text' ? t.input : s });
       if (r.ok) parts.push({ r, i });
@@ -1836,17 +1851,25 @@ Rules:
     const pq = P.quick ? '' : ((P.sess.problems[P.sess.shown[P.sess.active]] || {}).q || '');
     const all = visibleTools();
     const t = am && TOOL[am.type];
-    // Show the string's suggested tools first and tuck the rest under "More" (only when the string suggests a few).
-    const sug = P.quick || settings.suggestFirst === false ? [] : suggestedTools(P.s).map(id => TOOL[id]).filter(x => all.includes(x));
-    let main = all, more = [];
-    if (sug.length >= 3) { main = sug; if (t && !main.includes(t)) main = [...main, t]; more = all.filter(x => !main.includes(x)); }
-    // PD strings: these tools always sit in the bar so teachers can practise with them
-    if (!P.quick && isPDString(P.s.id)) { const fixed = PD.barTools.map(id => TOOL[id]).filter(x => x && !main.includes(x)); main = [...main, ...fixed]; more = more.filter(x => !fixed.includes(x)); }
+    // Trial: Number line, Algorithm and Words always show, then this string's own tools (its usual tool, its
+    // suggestions, the PD tools, the one being typed). Every other tool sits in a family that opens with a tap.
+    // Keyboard letters work for every tool either way.
+    const sug = P.quick || settings.suggestFirst === false ? [] : suggestedTools(P.s);
+    const ids = ['numberline', 'column', 'text', P.quick ? null : P.s.tool, ...(sug.length >= 3 ? sug : []),
+      ...(!P.quick && isPDString(P.s.id) ? PD.barTools : []), t && t.id];
+    const main = [...new Set(ids)].map(id => id && TOOL[id]).filter(x => x && all.includes(x));
+    const FAMS = [['Lines', ['numberline', 'vline', 'doubleline']], ['Rectangles', ['area', 'array', 'halve']], ['Tables & bars', ['ratio', 'bar', 'strips']],
+      ['Counting', ['tiles', 'blocks', 'clock']], ['Moves', ['slide', 'givetake', 'split', 'estimate']], ['Written', ['column', 'calc', 'solve', 'text']]]
+      .map(([name, list]) => [name, list.map(id => TOOL[id]).filter(x => x && all.includes(x) && !main.includes(x))]).filter(f => f[1].length);
+    const more = all.filter(x => !main.includes(x) && !FAMS.some(f => f[1].includes(x)));
     const btn = x => `<button class="tool-btn${x.id === P.s.tool ? ' default' : ''}${am && am.type === x.id ? ' on' : ''}" data-tool="${x.id}" title="${esc(x.name)}${x.letter || x.key ? ` (${[x.letter, x.key].filter(Boolean).map(k => k.toUpperCase()).join(' or ')})` : ''}"><span class="ico">${x.icon}</span>${esc(x.short || x.name)}${x.letter || x.key ? `<kbd class="tk">${(x.letter || x.key).toUpperCase()}</kbd>` : ''}</button>`;
     const moreHTML = !more.length ? '' : P.moreTools
       ? `<span class="more-sep" title="Other tools"></span>${more.map(btn).join('')}<button class="tool-btn more" data-a="moretools" title="Show only this string's suggested tools">Fewer ▴</button>`
       : `<button class="tool-btn more" data-a="moretools" title="Show all the other tools: ${esc(more.map(x => x.short || x.name).join(', '))}">More tools ▾</button>`;
-    return `<div class="bar-tools">${main.map(btn).join('')}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
+    const famHTML = FAMS.map(([name, list]) => P.fam === name
+      ? `<span class="fam open"><button class="tool-btn fam-btn on" data-a="fam" data-fam="${esc(name)}" title="Close">${esc(name)} ▴</button>${list.map(btn).join('')}</span>`
+      : `<button class="tool-btn fam-btn" data-a="fam" data-fam="${esc(name)}" title="${esc(list.map(x => x.short || x.name).join(', '))}">${esc(name)} ▾</button>`).join('');
+    return `<div class="bar-tools">${main.map(btn).join('')}${FAMS.length ? '<span class="more-sep"></span>' : ''}${famHTML}${moreHTML}<button class="tool-btn gear" data-a="choosetools" title="Choose which tools show here">⚙</button></div>
       ${am ? `<div class="typer"><span class="typer-name">${t.icon} ${esc(t.short || t.name)}</span><input id="typer" value="${esc(am.input || '')}" placeholder="${esc('e.g. ' + t.help.split('  ·  ')[0].replace(/^Words or math, ; for a new line, e\.g\. /, ''))}" autocomplete="off" spellcheck="false">${am.type === 'text' && !String(am.input || '').trim() && pq ? `<button class="btn small ghost useq" data-a="useq" title="Start with the problem">＋ ${exprHTML(pq)} =</button>` : ''}<button class="btn primary" data-a="donem" title="Finish (Enter)">Done ✓</button><button class="icon-btn" data-a="rmactive" title="Remove this model">🗑</button></div>
       <div class="typer-help">${esc(t.help)}  ·  Enter when done</div>` : ''}`;
   }
@@ -1977,6 +2000,13 @@ Rules:
   const drawsOK = (type, input) => { try { const r = TOOL[type].render(input, {}, { input }); return !!r && !r.error; } catch (e) { return false; } };
   function addModel(type) {
     if (P.overview) return;
+    P.fam = null;
+    // just typed | (or then): the tool becomes the next part of the same box
+    const am = P.activeM != null ? cur().models[P.activeM] : null;
+    if (am && am.type !== 'text' && /(\||\bthen)\s*$/i.test(am.input || '')) {
+      am.input = am.input.replace(/\s*$/, ' ') + stepWord(type) + ' '; am.labels = {}; am.hidden = [];
+      P.focusTyper = true; saveSession(); renderStage(); return;
+    }
     finishActive(true);
     const S = P.sess, idx = S.shown[S.active], d = pdata(idx), q = S.problems[idx].q || '';
     let input = '';
@@ -2107,6 +2137,7 @@ Rules:
         case 'links': { const idx = P.sess.shown[P.sess.active]; P.linkFor = P.linkFor === idx ? null : idx; finishActive(true); return renderStage(); }
         case 'choosetools': return toolsModal(() => renderStage());
         case 'moretools': P.moreTools = !P.moreTools; return renderStage();
+        case 'fam': P.fam = P.fam === a.dataset.fam ? null : a.dataset.fam; return renderStage();
         case 'qimg-x': { delete P.sess.problems[P.sess.shown[P.sess.active]].img; saveSession(); renderStage(); renderRail(); return; }
         case 'saverun': { const r = saveRun(false); if (r) { toast('💾 Saved in My runs'); renderStage(); } return; }
         case 'donem': return finishActive();

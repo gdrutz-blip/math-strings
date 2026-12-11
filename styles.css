@@ -755,3 +755,8 @@ details.menu-wrap .menu > a.menu-tool { font-size: 13.5px; font-weight: 500; col
 .fb-cover.open { background: transparent; border: 3px dashed #c9d4e6; pointer-events: none; }
 .fb-cover.open .fb-cv, .fb-cover.open .fb-x, .fb-cover.open .fb-h { pointer-events: auto; }
 .fb-cv { position: absolute; top: -16px; left: -16px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #9fb0cc; background: #fff; color: #6b7d9c; font-size: 14px; cursor: pointer; padding: 0; }
+
+/* tool families (trial) */
+.tool-btn.fam-btn { color: var(--soft); border-style: dashed; }
+.tool-btn.fam-btn.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); border-style: solid; }
+.fam.open { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 3px; border-radius: 12px; background: var(--accent-soft); }
