@@ -1694,15 +1694,22 @@ Rules:
       if (!r) r = oneSVG({ type: 'text', input: t && t.id === 'text' ? t.input : s });
       if (r.ok) parts.push({ r, i });
     });
-    const W = Math.max(...parts.map(p => p.r.w));
-    let y = 0, body = '';
-    parts.forEach((p, n) => {
-      if (n) { body += `<line x1="${W * 0.08}" y1="${y + 12}" x2="${W * 0.92}" y2="${y + 12}" stroke="#c9d1dd" stroke-width="2" stroke-dasharray="8 8"/>`; y += 24; }
-      let inner = p.r.html.replace(/^\s*<svg\b([^>]*)>/, (all, attrs) => `<svg${attrs.replace(/\s(class|width|height|x|y)="[^"]*"/g, '')} x="${(W - p.r.w) / 2}" y="${y}" width="${p.r.w}" height="${p.r.h}">`);
-      if (p.i) inner = inner.replace(/data-edit="/g, `data-edit="s${p.i}.`).replace(/data-cell="/g, `data-cell="s${p.i}.`);
-      body += inner;
-      y += p.r.h;
-    });
+    // 1 or 2 parts stack top to bottom; a 3rd and 4th start a second column on the right (top right, then bottom right)
+    const stack = list => {
+      const W = Math.max(...list.map(p => p.r.w));
+      let y = 0, body = '';
+      list.forEach((p, n) => {
+        if (n) { body += `<line x1="${W * 0.08}" y1="${y + 12}" x2="${W * 0.92}" y2="${y + 12}" stroke="#c9d1dd" stroke-width="2" stroke-dasharray="8 8"/>`; y += 24; }
+        let inner = p.r.html.replace(/^\s*<svg\b([^>]*)>/, (all, attrs) => `<svg${attrs.replace(/\s(class|width|height|x|y)="[^"]*"/g, '')} x="${(W - p.r.w) / 2}" y="${y}" width="${p.r.w}" height="${p.r.h}">`);
+        if (p.i) inner = inner.replace(/data-edit="/g, `data-edit="s${p.i}.`).replace(/data-cell="/g, `data-cell="s${p.i}.`);
+        body += inner;
+        y += p.r.h;
+      });
+      return { w: W, h: y, body };
+    };
+    const left = stack(parts.slice(0, 2)), right = parts.length > 2 ? stack(parts.slice(2)) : null;
+    const GAP = 48, W = left.w + (right ? GAP + right.w : 0), y = Math.max(left.h, right ? right.h : 0);
+    const body = left.body + (right ? `<line x1="${left.w + GAP / 2}" y1="${y * 0.04}" x2="${left.w + GAP / 2}" y2="${y * 0.96}" stroke="#c9d1dd" stroke-width="2" stroke-dasharray="8 8"/><g transform="translate(${left.w + GAP} 0)">${right.body}</g>` : '');
     return { ok: true, w: W, h: y, msg, help, html: `<svg class="model-svg" viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" xmlns="http://www.w3.org/2000/svg">${body}</svg>` };
   }
   function oneSVG(m) {
