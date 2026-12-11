@@ -755,3 +755,9 @@ details.menu-wrap .menu > a.menu-tool { font-size: 13.5px; font-weight: 500; col
 .fb-cover.open { background: transparent; border: 3px dashed #c9d4e6; pointer-events: none; }
 .fb-cover.open .fb-cv, .fb-cover.open .fb-x, .fb-cover.open .fb-h { pointer-events: auto; }
 .fb-cv { position: absolute; top: -16px; left: -16px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #9fb0cc; background: #fff; color: #6b7d9c; font-size: 14px; cursor: pointer; padding: 0; }
+
+/* pin a More tool to the bar */
+.pinwrap { display: inline-flex; align-items: center; }
+.pinwrap .tool-btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.pin { align-self: stretch; padding: 0 7px; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 10px 10px 0; background: #fff; color: var(--soft); font-weight: 800; }
+.pin:hover { background: var(--accent-soft); color: var(--accent); }

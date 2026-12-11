@@ -136,7 +136,7 @@
       "title": "Estimate, Then Calculate",
       "label": "Bank",
       "group": "Grade 6 · Bank · Addition",
-      "tool": "estimate",
+      "tool": "text",
       "strategy": "Estimate with friendly numbers first, so you know about how big the answer should be. Then calculate, and check it's close to the estimate.",
       "topic": "add",
       "keywords": "estimate, about, friendly numbers, benchmark, check, reasonable",
@@ -154,12 +154,12 @@
         {
           "q": "3.98 + 5.1",
           "a": "9.08",
-          "notes": "Look for: about 4 + 5 = 9, then 4 + 5.1 − 0.02. Ask: \"About how much?\" Model: estimate 3.98 + 5.1",
+          "notes": "Look for: about 4 + 5 = 9, then 4 + 5.1 − 0.02. Ask: \"About how much?\" Model: text 3.98 + 5.1 ≈ 4 + 5 = 9 ; 4 + 5.1 - 0.02 = 9.08",
           "responses": [
             {
               "say": "About 9. Exactly: 4 + 5.1 − 0.02 = 9.08.",
-              "tool": "estimate",
-              "type": "3.98 + 5.1"
+              "tool": "text",
+              "type": "3.98 + 5.1 ≈ 4 + 5 = 9 ; 4 + 5.1 - 0.02 = 9.08"
             },
             {
               "say": "4.49",
@@ -173,12 +173,12 @@
         {
           "q": "12.04 - 7.96",
           "a": "4.08",
-          "notes": "Look for: about 12 − 8 = 4. Then slide: 12.08 − 8. Ask: \"What's your estimate?\" Model: estimate 12.04 - 7.96",
+          "notes": "Look for: about 12 − 8 = 4. Then slide: 12.08 − 8. Ask: \"What's your estimate?\" Model: text 12.04 - 7.96 ≈ 12 - 8 = 4 ; 12.08 - 8 = 4.08",
           "responses": [
             {
               "say": "About 4. Exactly: 12.08 − 8 = 4.08.",
-              "tool": "estimate",
-              "type": "12.04 - 7.96"
+              "tool": "text",
+              "type": "12.04 - 7.96 ≈ 12 - 8 = 4 ; 12.08 - 8 = 4.08"
             },
             {
               "say": "Slide up 0.04: 12.08 − 8 = 4.08.",

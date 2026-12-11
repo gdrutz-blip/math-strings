@@ -5,6 +5,7 @@
   'use strict';
   const { TOOLS, esc } = window.MSModels;
   const TOOL = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+  TOOL.estimate = TOOL.text; // Estimate was taken out: old boxes show as Words
   const A = () => window.MSApp;
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = document.getElementById('app');
@@ -117,7 +118,7 @@
           </div>
         </div>
         <div class="fb-typer" id="fb-typer" hidden></div>
-        <div class="fb-picker" id="fb-picker" hidden>${TOOLS.map(t => `<button data-tool="${t.id}"><span class="ico">${t.icon}</span>${esc(t.short || t.name)}${t.letter || t.key ? `<kbd class="tk">${(t.letter || t.key).toUpperCase()}</kbd>` : ''}</button>`).join('')}</div>
+        <div class="fb-picker" id="fb-picker" hidden>${TOOLS.filter(t => !t.retired).map(t => `<button data-tool="${t.id}"><span class="ico">${t.icon}</span>${esc(t.short || t.name)}${t.letter || t.key ? `<kbd class="tk">${(t.letter || t.key).toUpperCase()}</kbd>` : ''}</button>`).join('')}</div>
         <div class="fb-dock" id="fb-dock"></div>
       </div>`;
     S.dockHidden = !!A().store.get('freeDockHidden', false);
