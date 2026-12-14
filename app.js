@@ -14,7 +14,7 @@
   /* ================= storage ================= */
   const store = {
     get(k, d) { try { const v = localStorage.getItem('ms.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('ms.' + k, JSON.stringify(v)); } catch (e) { toast('Could not save in this browser'); } },
+    set(k, v) { try { localStorage.setItem('ms.' + k, JSON.stringify(v)); return true; } catch (e) { toast('Could not save in this browser'); return false; } },
   };
   const settings = Object.assign({ think: 20, talk: 30, autoTimer: true, chime: true }, store.get('settings', {}));
   const saveSettings = () => store.set('settings', settings);
@@ -34,7 +34,15 @@
     'g8-prop-d14-rates-with-parts-of-an-hour': 'g8-bank-rat-04-rates-with-parts-of-an-hour',
     'g8-prop-d15-tax-and-tip': 'g8-prop-d13-tax-and-tip',
   };
-  const saveLibrary = () => { store.set('library', library); store.set('deleted', [...deleted]); };
+  // A website string you haven't edited is kept in this browser as just its id: the whole copy comes back from
+  // strings.json on every visit. Full copies of every string filled most of the browser's storage, which left no room
+  // to save runs. Your own and edited strings are kept whole. Older saves with full copies still load.
+  let siteStubsKept = []; // website strings we couldn't fill in this visit (the site's strings didn't load): kept as they were
+  const saveLibrary = () => {
+    const out = library.map(s => { if (s._edited) return s; const b = siteCopy(s.id); return b && same(s, b) ? { id: s.id, _site: 1 } : s; });
+    siteStubsKept.forEach(id => { if (!library.some(s => s.id === id)) out.push({ id, _site: 1 }); });
+    store.set('library', out); store.set('deleted', [...deleted]);
+  };
 
   const uid = () => Math.random().toString(36).slice(2, 9);
   const slug = s => String(s || 'string').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'string';
@@ -59,11 +67,22 @@
   }
 
   async function loadLibrary() {
-    try {
-      const r = await fetch('strings.json', { cache: 'no-cache' });
-      if (r.ok) bundled = ((await r.json()).strings || []).map(normalizeString);
-    } catch (e) { /* offline or opened as a file */ }
+    // the newest strings.json, or the browser's last copy when offline
+    for (const cache of ['no-cache', 'force-cache']) {
+      try {
+        const r = await fetch('strings.json', { cache });
+        if (r.ok) { bundled = ((await r.json()).strings || []).map(normalizeString); break; }
+      } catch (e) { /* offline or opened as a file */ }
+    }
     if (!Array.isArray(library)) library = [];
+    // website strings saved as just their id get their full copy back
+    siteStubsKept = [];
+    library = library.filter(s => s && s.id).map(s => {
+      if (!s._site) return s;
+      const b = siteCopy(s.id); if (b) return b;
+      if (!bundled.length) siteStubsKept.push(s.id);
+      return null;
+    }).filter(Boolean);
     // Drop unedited copies of strings the site no longer has (renamed or retired). Your own and edited strings stay.
     if (bundled.length) {
       const now = new Set(bundled.map(b => b.id)), seen = new Set(store.get('siteIds', []));
@@ -82,10 +101,10 @@
   const findString = id => (library || []).find(s => s.id === id);
 
   /* ================= small helpers ================= */
-  function toast(msg) {
+  function toast(msg, ms) {
     $$('.toast').forEach(t => t.remove());
     const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-    document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
+    document.body.appendChild(t); setTimeout(() => t.remove(), ms || 2400);
   }
   function h(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
   function download(name, text) {
@@ -1323,9 +1342,13 @@ Rules:
     if (!problems.some(p => p.answers.length || p.models.length)) { if (!quiet) toast('Nothing to save yet. Add an answer or a model first.'); return null; }
     const runs = getRuns();
     let r = S.runId && runs.find(x => x.rid === S.runId);
-    if (!r) { r = { rid: Date.now().toString(36) + uid(), id: P.s.id, at: Date.now(), date: today() }; runs.unshift(r); S.runId = r.rid; saveSession(); }
+    const isNew = !r;
+    if (isNew) r = { rid: Date.now().toString(36) + uid(), id: P.s.id, at: Date.now(), date: today() };
     Object.assign(r, { title: P.s.title, label: P.s.label || '', group: P.s.group || '', cls: S.cls || '', note: S.note || '', of: S.problems.length, problems, updated: Date.now() });
-    setRuns(runs);
+    if (isNew) runs.unshift(r);
+    // the browser's storage is full: say so, rather than saying it was saved
+    if (!setRuns(runs)) { toast('This run couldn\'t be saved: this browser\'s storage is full. In a new tab, delete an old board or run (☰ More), then come back and click 💾 Save run.', 12000); return false; }
+    if (isNew) { S.runId = r.rid; saveSession(); }
     return r;
   }
 
@@ -1622,7 +1645,7 @@ Rules:
   }
   function goPrev() { finishActive(true); P.spot = null; if (P.overview) { P.overview = false; } else if (P.sess.active > 0) P.sess.active--; saveSession(); renderAll(); }
   function goNext() { finishActive(true); P.spot = null; if (P.sandbox && P.overview && P.sess.active >= P.sess.shown.length - 1 && P.sess.cursor >= P.sess.problems.length) { P.sess = newSession(P.s.id, P.s); P.overview = false; revealNext(true); store.set(sessKey(true), P.sess); renderAll(); toast('Practice finished. Nothing was saved, so start again any time.'); return; }
-    if (!P.quick && P.overview && P.sess.active >= P.sess.shown.length - 1 && P.sess.cursor >= P.sess.problems.length) { markDone(P.s.id); const saved = saveRun(true); clearTimeout(sessT); store.set('session', null); P = null; window.onresize = null; go(backHome()); toast(saved ? '✓ Done. This run is saved in 🗂 My runs' : '✓ Nice! Marked as done'); return; } P.overview = false; revealNext(); renderAll(); }
+    if (!P.quick && P.overview && P.sess.active >= P.sess.shown.length - 1 && P.sess.cursor >= P.sess.problems.length) { markDone(P.s.id); const saved = saveRun(true); if (saved === false) { renderAll(); return; } clearTimeout(sessT); store.set('session', null); P = null; window.onresize = null; go(backHome()); toast(saved ? '✓ Done. This run is saved in 🗂 My runs' : '✓ Nice! Marked as done'); return; } P.overview = false; revealNext(); renderAll(); }
   function skipNext() { finishActive(true); const S = P.sess; if (S.cursor < S.problems.length) { S.cursor++; S.active = S.shown.length - 1; revealNext(); renderAll(); toast('Skipped the optional problem'); } }
 
   /* ---- tools shown in the bar (teacher can hide the ones they don't use) ---- */
