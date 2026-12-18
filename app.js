@@ -14,13 +14,24 @@
   /* ================= storage ================= */
   const store = {
     get(k, d) { try { const v = localStorage.getItem('ms.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('ms.' + k, JSON.stringify(v)); return true; } catch (e) { toast('Could not save in this browser'); return false; } },
+    // quiet: the caller says what went wrong itself. replacer: leave some parts out (see saveSession)
+    set(k, v, quiet, replacer) { try { localStorage.setItem('ms.' + k, JSON.stringify(v, replacer)); return true; } catch (e) { if (!quiet) toast('Could not save in this browser'); return false; } },
   };
+  // When the browser's storage is full, boards and drawings can't be saved. Say so once (not on every pen stroke),
+  // and again only after saving has worked in between.
+  let fullWarned = false;
+  function storageFull(full) {
+    if (!full) { fullWarned = false; return; }
+    if (fullWarned) return;
+    fullWarned = true;
+    toast('This browser\'s storage is full, so your latest changes aren\'t being saved. Keep this tab open, and in a new tab delete an old board or run (☰ More) to make room.', 12000);
+  }
   const settings = Object.assign({ think: 20, talk: 30, autoTimer: true, chime: true }, store.get('settings', {}));
   const saveSettings = () => store.set('settings', settings);
 
   let library = store.get('library', null);   // [{...string}]
   let bundled = [];                            // strings.json from the site
+  let bundledCount = null;                     // how many strings strings.json says it holds (newer builds)
   const deleted = new Set(store.get('deleted', []));
   // Site strings that were given new ids (old -> new). Unedited copies of the old ones are removed; progress marks move over.
   const RENAMED = {
@@ -71,21 +82,25 @@
     for (const cache of ['no-cache', 'force-cache']) {
       try {
         const r = await fetch('strings.json', { cache });
-        if (r.ok) { bundled = ((await r.json()).strings || []).map(normalizeString); break; }
+        if (r.ok) { const j = await r.json(); bundled = (j.strings || []).map(normalizeString); bundledCount = j.count; break; }
       } catch (e) { /* offline or opened as a file */ }
     }
+    // Only drop strings when the site's list looks whole. If strings.json came back cut short (a bad network day),
+    // keep everything as it was and try again next visit, rather than removing strings that are just missing today.
+    const before = store.get('siteIds', []);
+    const whole = bundled.length > 0 && (bundledCount == null ? bundled.length >= 0.8 * before.length : bundled.length === bundledCount);
     if (!Array.isArray(library)) library = [];
     // website strings saved as just their id get their full copy back
     siteStubsKept = [];
     library = library.filter(s => s && s.id).map(s => {
       if (!s._site) return s;
       const b = siteCopy(s.id); if (b) return b;
-      if (!bundled.length) siteStubsKept.push(s.id);
+      if (!whole) siteStubsKept.push(s.id);
       return null;
     }).filter(Boolean);
     // Drop unedited copies of strings the site no longer has (renamed or retired). Your own and edited strings stay.
-    if (bundled.length) {
-      const now = new Set(bundled.map(b => b.id)), seen = new Set(store.get('siteIds', []));
+    if (whole) {
+      const now = new Set(bundled.map(b => b.id)), seen = new Set(before);
       library = library.filter(s => s._edited || now.has(s.id) || !(seen.has(s.id) || s.id in RENAMED));
       store.set('siteIds', [...now]);
     }
@@ -1326,7 +1341,15 @@ Rules:
     if (!(typing && P.lastTyping)) { h.push(P.lastJ); if (h.length > 50) h.shift(); }
     P.lastTyping = typing; P.lastJ = j;
   }
-  const saveSession = () => { trackUndo(); clearTimeout(sessT); sessT = setTimeout(() => { if (P) { P.sess.at = Date.now(); if (P.board) saveBoard(); else store.set(sessKey(P.sandbox), P.sess); } }, 250); };
+  const saveSession = () => { trackUndo(); clearTimeout(sessT); sessT = setTimeout(() => { if (P) { P.sess.at = Date.now(); if (P.board) saveBoard(); else saveSessNow(); } }, 250); };
+  // A pen picture (snap) is a copy of the drawing and the models under it. It is made again from the pen strokes
+  // whenever the problem is shown, so when space runs out the session is saved without them.
+  function saveSessNow() {
+    const k = sessKey(P.sandbox);
+    const ok = store.set(k, P.sess, true) || store.set(k, P.sess, true, (key, v) => key === 'snap' ? undefined : v);
+    storageFull(!ok);
+    return ok;
+  }
   const pdata = idx => (P.sess.data[idx] = P.sess.data[idx] || { answers: [], models: [], strokes: [] });
   // Keep a dated copy of this run (answers and models; pen drawings aren't kept). Saving again updates the same run.
   function saveRun(quiet) {
@@ -1392,7 +1415,7 @@ Rules:
     const all = getBoards(), b = all.find(x => x.id === P.board.id); if (!b) return;
     const data = {}; Object.keys(P.sess.data).forEach(k => { const d = Object.assign({}, P.sess.data[k]); delete d.snap; data[k] = d; });
     b.problems = P.sess.problems.map(p => keepImg({ q: p.q || '' }, p)); b.data = data; b.active = P.sess.active; b.updated = Date.now();
-    setBoards(all); boardSpaceCheck();
+    storageFull(!store.set('boards', all, true)); boardSpaceCheck();
   }
   function boardsPage(editId) {
     if (P && P.board) { clearTimeout(sessT); saveBoard(); }
@@ -1825,7 +1848,7 @@ Rules:
   }
   function addQuickImage(file) {
     if (!P || !P.quick || !file || !/^image\//.test(file.type)) return;
-    shrinkImage(file).then(url => { P.sess.problems[P.sess.shown[P.sess.active]].img = url; saveSession(); renderStage(); renderRail(); toast('Picture added'); })
+    shrinkImage(file).then(url => { P.sess.problems[P.sess.shown[P.sess.active]].img = url; saveSession(); renderStage(); renderRail(); toast('Picture added. It\'s saved in this browser, so delete photos of student work when you\'re done.', 4500); })
       .catch(() => toast('That picture could not be opened'));
   }
   document.addEventListener('paste', e => {
@@ -2385,6 +2408,6 @@ Rules:
 
   /* ================= start ================= */
   // free.js (the Free board) uses these
-  window.MSApp = { store, toast, modelSVG, stepHelp, stepWord, helpTail, exprHTML, shrinkImage, go, today, parseProblems, pickerOverlay };
+  window.MSApp = { store, storageFull, toast, modelSVG, stepHelp, stepWord, helpTail, exprHTML, shrinkImage, go, today, parseProblems, pickerOverlay };
   loadLibrary().then(() => { ready = true; route(); });
 })();
