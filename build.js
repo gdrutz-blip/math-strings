@@ -28,6 +28,6 @@ for (const file of files) {
 }
 
 const strings = [...byId.values()].map(x => x.s);
-fs.writeFileSync(path.join(__dirname, 'strings.json'), JSON.stringify({ version: 1, strings }, null, 2) + '\n');
+fs.writeFileSync(path.join(__dirname, 'strings.json'), JSON.stringify({ version: 1, count: strings.length, strings }, null, 2) + '\n');
 console.log(`Math Strings: ${strings.length} strings from ${files.length} file(s): ${files.join(', ')}`);
 problems.forEach(p => console.log('  ' + p));

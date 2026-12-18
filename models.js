@@ -137,7 +137,9 @@
     toks.forEach((raw, i) => {
       const t = raw.replace(/\s+/g, '');
       const op = /^[>@~+-]/.test(t) ? t[0] : '';
-      if (i === 0) { const pv = parseVal(t); if (pv) { cur = pv.v; addPt(pv.v, fracMode ? ptLabel(pv.v) : pv.label, true); } return; }
+      // the first number is where the line starts, even when it is typed as a point (@3/4 @4/5 @1 marks all three)
+      // or a jump (>5 +3). Before, a first @ point was left off the line.
+      if (i === 0) { const pv = parseVal(t.replace(/^[>@~]/, '')); if (pv) { cur = pv.v; addPt(pv.v, fracMode ? ptLabel(pv.v) : pv.label, op !== '@'); } return; }
       if (op === '+' || op === '-') {
         const [amt, times] = t.slice(1).split('x');
         const pv = parseVal(amt); if (!pv || cur == null) return;
@@ -1743,7 +1745,7 @@
     return a ? round(c / a) : c ? null : 'all';
   }
 
-  function solve(input, labels, model) {
+  function solveEq(input, labels, model) {
     const s = String(input || '').replace(/\$/g, '').trim(); // money signs don't change the solving
     if (!s) return { empty: true };
     const HELP = 'Type an equation like 3x + 5 = 20 or 2(x + 3) = 14';
@@ -2100,7 +2102,7 @@
     { id: 'clock', name: 'Clock', key: '', icon: '◷', render: clock, help: '1/4 + 1/3  ·  3/4 - 1/6  ·  1 1/2 - 1/4  (minutes of an hour)' },
     { id: 'split', name: 'Split by place value', short: 'Split', key: '', icon: '⋔', render: split, help: '36 + 47  ·  368 + 457  ·  2.7 + 0.5  ·  82 - 37 (82 splits into 70 + 12, or click ↻ other way)  ·  25 + 36 + 14 + 48 (up to 8 numbers)  ·  click the total to hide it' },
     { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', letter: 'c', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  several side by side: 3 x 4 + 2, 3 x (4 + 2)  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
-    { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solve, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
+    { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solveEq, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'strips', name: 'Strips (fraction tiles and rods)', short: 'Strips', key: '', icon: '▬', render: strips, help: 'fractions: 3/4  ·  1/2 + 1/4  ·  1/2 = 2/4 = 4/8  ·  3/4 - 1/3  ·  1 = 1/3 + ?  ·  rods: 10 = 7 + 3  ·  10 = 6 + ?  ·  3x4 (four rods of 3)  ·  = or ; starts a new row' },
     { id: 'blocks', name: 'Base ten blocks', short: 'Base ten', key: '', icon: '▥', render: blocks, help: '347  ·  38 + 24 (10 ones ringed to trade for a ten)  ·  82 - 37 (a ten traded for 10 ones)  ·  82 = 7 tens 12 ones  ·  click a label to reword it' },
     { id: 'text', name: 'Words & equations', short: 'Words', key: '0', letter: 'w', icon: '✎', render: null, help: 'Words or math, Shift+Enter (or ;) for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
