@@ -16,6 +16,8 @@
 
   const all = () => { const b = A().store.get('free', []); return Array.isArray(b) ? b : []; };
   const setAll = b => A().store.set('free', b);
+  // while drawing, a full browser gets one warning, not one on every stroke
+  const setAllQuiet = b => A().storageFull(!A().store.set('free', b, true));
   const newId = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 
   let B = null;   // the board that is open
@@ -26,7 +28,7 @@
   /* ---------- saving and undo ---------- */
   function save(now) {
     clearTimeout(saveT);
-    const run = () => { if (!B) return; B.updated = Date.now(); const list = all(), i = list.findIndex(x => x.id === B.id); if (i >= 0) list[i] = B; else list.push(B); setAll(list); };
+    const run = () => { if (!B) return; B.updated = Date.now(); const list = all(), i = list.findIndex(x => x.id === B.id); if (i >= 0) list[i] = B; else list.push(B); setAllQuiet(list); };
     if (now) run(); else saveT = setTimeout(run, 300);
   }
   const snapshot = () => JSON.stringify({ items: PG().items, strokes: PG().strokes });
@@ -555,6 +557,7 @@
       remember();
       const sp = freeSpot(700), it = { id: newId(), k: 'img', src, x: sp.x, y: sp.y, w: sp.w };
       PG().items.push(it); S.mode = 'move'; S.sel = it.id; renderDock(); render(); save();
+      A().toast('Picture added. It\'s saved in this browser, so delete photos of student work when you\'re done.', 4500);
     }).catch(() => A().toast('That picture could not be opened'));
   });
 
