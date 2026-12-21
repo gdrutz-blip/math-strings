@@ -1,0 +1,1982 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-geo-d01-angles-on-a-line",
+      "title": "Angles on a Line",
+      "label": "Day 1",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "numberline",
+      "strategy": "Angles on a straight line add to 180°, so the missing angle is how far it is from the known angle up to 180.",
+      "topic": "add",
+      "keywords": "supplementary, straight angle, add up, 180°",
+      "curriculum": [
+        "E2.2"
+      ],
+      "connection": "Unit 5 Lesson 1 (Day 1: Angles and Parallel Lines). Rio's Skate Park ramps.",
+      "watchFor": [
+        "Using 90° instead of 180°: ask \"Is a straight line a quarter turn or a half turn?\"",
+        "Subtracting digit by digit with errors (180 − 73 = 117): add up instead."
+      ],
+      "wrapUp": "Ask \"How did adding up to 180 help?\" Land: angles on a straight line are supplementary, they add to 180°. Add up to the next ten, then to 180.",
+      "problems": [
+        {
+          "q": "100 + ? = 180",
+          "a": "80",
+          "notes": "Look for: a friendly start. Ask: \"How far from 100 to 180?\" Model: numberline 100 >180",
+          "responses": [
+            {
+              "say": "80 more.",
+              "tool": "numberline",
+              "type": "100 >180"
+            }
+          ]
+        },
+        {
+          "q": "73 + ? = 180",
+          "a": "107",
+          "notes": "Look for: up 7 to 80, 100 to 180. Ask: \"Can you add up?\" Model: numberline 73 >80 >180",
+          "responses": [
+            {
+              "say": "7 to 80, then 100 to 180.",
+              "tool": "numberline",
+              "type": "73 >80 >180"
+            },
+            {
+              "say": "117",
+              "tool": "column",
+              "type": "180 - 73",
+              "tip": "Regrouping slip. Ask: does 73 + 117 make 180?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "128 + ? = 180",
+          "a": "52",
+          "notes": "Look for: up 2 to 130, 50 to 180. Ask: \"Where is the next ten?\" Model: numberline 128 >130 >180",
+          "responses": [
+            {
+              "say": "2 to 130, then 50.",
+              "tool": "numberline",
+              "type": "128 >130 >180"
+            }
+          ]
+        },
+        {
+          "q": "180 - 46",
+          "a": "134",
+          "notes": "Look for: up from 46: 4 to 50, 130 to 180. Ask: \"Take away or add up?\" Model: numberline 46 >50 >180",
+          "responses": [
+            {
+              "say": "4 to 50, then 130 more.",
+              "tool": "numberline",
+              "type": "46 >50 >180"
+            },
+            {
+              "say": "Take 50, give back 4.",
+              "tool": "numberline",
+              "type": "180 -50 +4"
+            }
+          ]
+        },
+        {
+          "q": "180 - 91.5",
+          "a": "88.5",
+          "notes": "Look for: up 8.5 to 100, 80 to 180. Ask: \"Does a decimal change the plan?\" Model: numberline 91.5 >100 >180",
+          "responses": [
+            {
+              "say": "8.5 to 100, then 80.",
+              "tool": "numberline",
+              "type": "91.5 >100 >180"
+            }
+          ]
+        },
+        {
+          "q": "35 + 62 + ? = 180",
+          "a": "83",
+          "notes": "Look for: 35 + 62 = 97, up 3 to 100, 80 more. Ask: \"Three angles on a line?\" Word choice: \"angles on a straight line\". Model: numberline 97 >100 >180",
+          "responses": [
+            {
+              "say": "97, then 83 more.",
+              "tool": "numberline",
+              "type": "97 >100 >180"
+            }
+          ]
+        },
+        {
+          "q": "2 x ? = 180",
+          "a": "90",
+          "notes": "Look for: two equal angles on a line. Ask: \"What if the two angles are equal?\" Model: text 180 / 2 = 90",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Half of 180.",
+              "tool": "text",
+              "type": "180 / 2 = 90"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d02-angles-around-a-point",
+      "title": "Angles Around a Point",
+      "label": "Day 2",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "numberline",
+      "strategy": "Angles around a point add to 360°; a parallel-line angle is either the same as the one you know or makes 180° with it.",
+      "topic": "add",
+      "keywords": "angles at a point, 360°, corresponding, co-interior",
+      "curriculum": [
+        "E2.2"
+      ],
+      "connection": "Unit 5 Lesson 1 (Day 2: Angles and Parallel Lines). Builds on Angles on a Line.",
+      "watchFor": [
+        "Using 180° for a full turn: ask \"How many straight lines make a full turn?\""
+      ],
+      "wrapUp": "Ask \"When was the total 180 and when was it 360?\" Land: a straight line is 180°, a full turn is 360°. With parallel lines every angle is one of two sizes that add to 180°.",
+      "problems": [
+        {
+          "q": "360 - 180",
+          "a": "180",
+          "notes": "Look for: half a turn left. Ask: \"What is a full turn?\" Model: numberline 180 >360",
+          "responses": [
+            {
+              "say": "Two straight lines make a full turn.",
+              "tool": "numberline",
+              "type": "180 >360"
+            }
+          ]
+        },
+        {
+          "q": "360 - 90",
+          "a": "270",
+          "notes": "Look for: three quarter turns. Ask: \"How many right angles in a full turn?\" Model: numberline 90 +90x3",
+          "responses": [
+            {
+              "say": "Three right angles left.",
+              "tool": "numberline",
+              "type": "90 +90x3"
+            }
+          ]
+        },
+        {
+          "q": "120 + 150 + ? = 360",
+          "a": "90",
+          "notes": "Look for: 270, then 90 more. Ask: \"What do the two known angles add to?\" Model: numberline 270 >360",
+          "responses": [
+            {
+              "say": "270, up 90.",
+              "tool": "numberline",
+              "type": "270 >360"
+            }
+          ]
+        },
+        {
+          "q": "360 - 137",
+          "a": "223",
+          "notes": "Look for: up 3 to 140, 220 more. Ask: \"Add up?\" Model: numberline 137 >140 >360",
+          "responses": [
+            {
+              "say": "3 to 140, then 220.",
+              "tool": "numberline",
+              "type": "137 >140 >360"
+            },
+            {
+              "say": "233",
+              "tool": "column",
+              "type": "360 - 137",
+              "tip": "Regrouping slip. Ask: does 137 + 233 make 360?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4 x ? = 360",
+          "a": "90",
+          "notes": "Look for: four equal angles at a point. Ask: \"What if all four are equal?\" Model: text 360 / 4 = 90",
+          "responses": [
+            {
+              "say": "A quarter of 360.",
+              "tool": "text",
+              "type": "360 / 4 = 90"
+            }
+          ]
+        },
+        {
+          "q": "65 + ? = 180",
+          "a": "115",
+          "notes": "Look for: co-interior angles on parallel lines. Ask: \"Which pair adds to 180?\" Model: numberline 65 >70 >180",
+          "responses": [
+            {
+              "say": "5 to 70, 110 more.",
+              "tool": "numberline",
+              "type": "65 >70 >180"
+            }
+          ]
+        },
+        {
+          "q": "360 / 5",
+          "a": "72",
+          "notes": "Look for: five equal angles at a point. Ask: \"How could halving help?\" Model: text 360 / 5 = 720 / 10 = 72",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Double both: 720 ÷ 10.",
+              "tool": "text",
+              "type": "360 / 5 = 720 / 10 = 72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d03-polygon-angle-sums",
+      "title": "Polygon Angle Sums",
+      "label": "Day 3",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "ratio",
+      "strategy": "A polygon with n sides splits into n − 2 triangles from one corner, so its angles add to (n − 2) × 180°.",
+      "topic": "mult",
+      "keywords": "interior angle, polygon, triangle, angle sum",
+      "curriculum": [
+        "E2.2"
+      ],
+      "connection": "Unit 5 Lesson 2 (Day 1: Angle Properties of Polygons).",
+      "watchFor": [
+        "Using n × 180: ask \"How many triangles did you draw from one corner?\"",
+        "Multiplying 180 × 6 slowly: use 180 × 5 + 180, or 200 × 6 − 20 × 6."
+      ],
+      "wrapUp": "Ask \"How did the table help?\" Land: each extra side adds one triangle, 180°. The sum is (n − 2) × 180.",
+      "problems": [
+        {
+          "q": "1 x 180",
+          "a": "180",
+          "notes": "Look for: a triangle. Ask: \"What do a triangle's angles add to?\" Model: ratio triangles:degrees, 1:180",
+          "responses": [
+            {
+              "say": "One triangle.",
+              "tool": "ratio",
+              "type": "triangles:degrees, 1:180"
+            }
+          ]
+        },
+        {
+          "q": "2 x 180",
+          "a": "360",
+          "notes": "Look for: a quadrilateral, 2 triangles. Ask: \"How many triangles in a quadrilateral?\" Model: ratio triangles:degrees, 1:180, 2:360",
+          "responses": [
+            {
+              "say": "Double 180.",
+              "tool": "ratio",
+              "type": "triangles:degrees, 1:180, 2:360"
+            }
+          ]
+        },
+        {
+          "q": "3 x 180",
+          "a": "540",
+          "notes": "Look for: a pentagon. Ask: \"One more triangle?\" Model: ratio triangles:degrees, 1:180, 2:360, 3:540",
+          "responses": [
+            {
+              "say": "360 + 180.",
+              "tool": "ratio",
+              "type": "triangles:degrees, 1:180, 2:360, 3:540"
+            }
+          ]
+        },
+        {
+          "q": "4 x 180",
+          "a": "720",
+          "notes": "Look for: a hexagon. Ask: \"Double the quadrilateral?\" Model: ratio triangles:degrees, 2:360, 4:720",
+          "responses": [
+            {
+              "say": "Double 360.",
+              "tool": "ratio",
+              "type": "triangles:degrees, 2:360, 4:720"
+            },
+            {
+              "say": "1080",
+              "tool": "text",
+              "type": "6 x 180 = 1080 ?",
+              "tip": "Used the number of sides. Ask: how many triangles from one corner?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "6 x 180",
+          "a": "1 080",
+          "notes": "Look for: an octagon: 8 − 2 = 6 triangles. Ask: \"How many triangles for 8 sides?\" Model: ratio triangles:degrees, 2:360, 4:720, 6:1080",
+          "responses": [
+            {
+              "say": "720 + 360.",
+              "tool": "ratio",
+              "type": "triangles:degrees, 2:360, 4:720, 6:1080"
+            },
+            {
+              "say": "200 × 6 is 1200, take 20 × 6.",
+              "tool": "area",
+              "type": "200-20 x 6"
+            }
+          ]
+        },
+        {
+          "q": "8 x 180",
+          "a": "1 440",
+          "notes": "Look for: a decagon. Ask: \"Which row could you double?\" Model: ratio triangles:degrees, 4:720, 8:1440",
+          "responses": [
+            {
+              "say": "Double 720.",
+              "tool": "ratio",
+              "type": "triangles:degrees, 4:720, 8:1440"
+            }
+          ]
+        },
+        {
+          "q": "18 x 180",
+          "a": "3 240",
+          "notes": "Look for: a 20-gon. Ask: \"Which rows help?\" Model: ratio triangles:degrees, 10:1800, 8:1440, 18:3240",
+          "optional": true,
+          "responses": [
+            {
+              "say": "10 rows is 1800, 8 rows is 1440.",
+              "tool": "ratio",
+              "type": "triangles:degrees, 10:1800, 8:1440, 18:3240"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d04-each-angle-of-a-regular-polygon",
+      "title": "Each Angle of a Regular Polygon",
+      "label": "Day 4",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "ratio",
+      "strategy": "In a regular polygon every angle is equal, so one angle is the angle sum shared equally among the corners.",
+      "topic": "mult",
+      "keywords": "regular polygon, interior angle, share, divide",
+      "curriculum": [
+        "E2.2"
+      ],
+      "connection": "Unit 5 Lesson 2 (Day 2: Angle Properties of Polygons). Builds on Polygon Angle Sums.",
+      "watchFor": [
+        "Dividing by n − 2 instead of n: ask \"How many corners share the total?\""
+      ],
+      "wrapUp": "Ask \"Why divide by the number of sides?\" Land: one angle of a regular polygon is (n − 2) × 180 ÷ n.",
+      "problems": [
+        {
+          "q": "360 / 4",
+          "a": "90",
+          "notes": "Look for: a square. Ask: \"How many corners share 360?\" Model: text 360 / 4 = 90",
+          "responses": [
+            {
+              "say": "Four equal corners.",
+              "tool": "text",
+              "type": "360 / 4 = 90"
+            }
+          ]
+        },
+        {
+          "q": "540 / 5",
+          "a": "108",
+          "notes": "Look for: a regular pentagon. Ask: \"How could you share 540?\" Model: area 540 / 5 = 500 + 40",
+          "responses": [
+            {
+              "say": "500 ÷ 5 + 40 ÷ 5.",
+              "tool": "area",
+              "type": "540 / 5 = 500 + 40"
+            },
+            {
+              "say": "180",
+              "tool": "text",
+              "type": "540 / 3 = 180 ?",
+              "tip": "Divided by the triangles. Ask: how many corners are there?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "720 / 6",
+          "a": "120",
+          "notes": "Look for: a regular hexagon. Ask: \"Split 720?\" Model: area 720 / 6 = 600 + 120",
+          "responses": [
+            {
+              "say": "600 ÷ 6 and 120 ÷ 6.",
+              "tool": "area",
+              "type": "720 / 6 = 600 + 120"
+            }
+          ]
+        },
+        {
+          "q": "1 080 / 8",
+          "a": "135",
+          "notes": "Look for: a regular octagon. Ask: \"Halve and halve?\" Model: text 1080 / 2 = 540 ; 540 / 2 = 270 ; 270 / 2 = 135",
+          "responses": [
+            {
+              "say": "Halve three times: 540, 270, 135.",
+              "tool": "text",
+              "type": "1080 / 2 = 540 ; 540 / 2 = 270 ; 270 / 2 = 135"
+            }
+          ]
+        },
+        {
+          "q": "1 440 / 10",
+          "a": "144",
+          "notes": "Look for: a regular decagon. Ask: \"Easy one?\" Model: ratio 10:1440, 1:144",
+          "responses": [
+            {
+              "say": "Slide one place.",
+              "tool": "ratio",
+              "type": "10:1440, 1:144"
+            }
+          ]
+        },
+        {
+          "q": "180 - 360 / 6",
+          "a": "120",
+          "notes": "Look for: the exterior angle is 360 ÷ 6 = 60. Ask: \"Another way using a full turn?\" Model: calc 180 - 360 / 6",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Walk around: each turn is 60°, so the inside is 120°.",
+              "tool": "calc",
+              "type": "180 - 360 / 6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d05-do-they-tile",
+      "title": "Do They Tile?",
+      "label": "Day 5",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "text",
+      "strategy": "A shape tiles the plane when copies of its angles fill 360° at a point with no gaps.",
+      "topic": "mult",
+      "keywords": "tessellation, 360°, vertex, regular polygon",
+      "curriculum": [
+        "E1.1",
+        "E2.2"
+      ],
+      "connection": "Unit 5 Lesson 3 (Day 1: Tessellations).",
+      "watchFor": [
+        "Saying a regular pentagon tiles because 360 ÷ 108 is \"about 3\": ask \"Is there a gap?\""
+      ],
+      "wrapUp": "Ask \"Which shapes fit around a point exactly?\" Land: the angles at a vertex must add to exactly 360°. Equilateral triangles, squares and regular hexagons work alone.",
+      "problems": [
+        {
+          "q": "360 / 60",
+          "a": "6",
+          "notes": "Look for: equilateral triangles. Ask: \"How many fit around a point?\" Model: numberline 0 +60x6",
+          "responses": [
+            {
+              "say": "Six 60° angles.",
+              "tool": "numberline",
+              "type": "0 +60x6"
+            }
+          ]
+        },
+        {
+          "q": "360 / 90",
+          "a": "4",
+          "notes": "Look for: squares. Ask: \"How many squares meet?\" Model: numberline 0 +90x4",
+          "responses": [
+            {
+              "say": "Four right angles.",
+              "tool": "numberline",
+              "type": "0 +90x4"
+            }
+          ]
+        },
+        {
+          "q": "360 / 120",
+          "a": "3",
+          "notes": "Look for: regular hexagons. Ask: \"And hexagons?\" Model: numberline 0 +120x3",
+          "responses": [
+            {
+              "say": "Three 120° angles.",
+              "tool": "numberline",
+              "type": "0 +120x3"
+            }
+          ]
+        },
+        {
+          "q": "360 / 108",
+          "a": "about 3.3; no, it leaves a gap",
+          "notes": "Look for: 108 × 3 = 324, 36° left over. Ask: \"Does a regular pentagon tile?\" Model: numberline 0 +108x3 ~360",
+          "responses": [
+            {
+              "say": "Three pentagons make 324°, a 36° gap.",
+              "tool": "numberline",
+              "type": "0 +108x3 ~360"
+            },
+            {
+              "say": "3, it tiles",
+              "tool": "text",
+              "type": "360 / 108 = 3 ?",
+              "tip": "Ask: what is 108 × 3? Is there a gap?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "120 + 120 + 60 + 60",
+          "a": "360",
+          "notes": "Look for: two hexagons and two triangles. Ask: \"Can different shapes share a point?\" Model: numberline 0 +120 +120 +60 +60",
+          "responses": [
+            {
+              "say": "They fill exactly 360°.",
+              "tool": "numberline",
+              "type": "0 +120 +120 +60 +60"
+            }
+          ]
+        },
+        {
+          "q": "135 + 135 + 90",
+          "a": "360",
+          "notes": "Look for: two octagons and a square. Ask: \"Which floor tiles use this?\" Model: numberline 0 +135 +135 +90",
+          "responses": [
+            {
+              "say": "It fills 360°.",
+              "tool": "numberline",
+              "type": "0 +135 +135 +90"
+            }
+          ]
+        },
+        {
+          "q": "360 / 135",
+          "a": "about 2.7; no, alone it leaves a gap",
+          "notes": "Look for: octagons alone leave a 90° gap. Ask: \"Why does a square fill the gap?\" Model: numberline 0 +135x2 ~360",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Two octagons leave 90°, a square.",
+              "tool": "numberline",
+              "type": "0 +135x2 ~360"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d06-exterior-angles",
+      "title": "Exterior Angles",
+      "label": "Day 6",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "numberline",
+      "strategy": "Walking around any polygon you turn once completely, so the exterior angles always add to 360°.",
+      "topic": "mult",
+      "keywords": "exterior angle, turn, 360°, interior angle",
+      "curriculum": [
+        "E2.2"
+      ],
+      "connection": "Unit 5 Lesson 3 (Day 2: Tessellations). Connects to Each Angle of a Regular Polygon.",
+      "watchFor": [
+        "Thinking the exterior sum grows with sides: ask \"How much did you turn in total?\""
+      ],
+      "wrapUp": "Ask \"Why is the total turn always 360°?\" Land: exterior angles add to 360°; an interior angle and its exterior angle add to 180°.",
+      "problems": [
+        {
+          "q": "360 / 3",
+          "a": "120",
+          "notes": "Look for: equilateral triangle exterior angle. Ask: \"How far do you turn at each corner?\" Model: numberline 0 +120x3",
+          "responses": [
+            {
+              "say": "A third of a full turn.",
+              "tool": "numberline",
+              "type": "0 +120x3"
+            }
+          ]
+        },
+        {
+          "q": "180 - 120",
+          "a": "60",
+          "notes": "Look for: the interior angle. Ask: \"How does that give the inside angle?\" Model: numberline 120 >180",
+          "responses": [
+            {
+              "say": "Inside and outside make a straight line.",
+              "tool": "numberline",
+              "type": "120 >180"
+            }
+          ]
+        },
+        {
+          "q": "360 / 8",
+          "a": "45",
+          "notes": "Look for: regular octagon exterior angle. Ask: \"Halve three times?\" Model: text 360 / 2 = 180 ; 180 / 2 = 90 ; 90 / 2 = 45",
+          "responses": [
+            {
+              "say": "180, 90, 45.",
+              "tool": "text",
+              "type": "360 / 2 = 180 ; 180 / 2 = 90 ; 90 / 2 = 45"
+            }
+          ]
+        },
+        {
+          "q": "180 - 45",
+          "a": "135",
+          "notes": "Look for: the octagon's interior angle. Ask: \"Does it match what we found before?\" Model: numberline 45 >50 >180",
+          "responses": [
+            {
+              "say": "Same 135° as 1080 ÷ 8.",
+              "tool": "numberline",
+              "type": "45 >50 >180"
+            }
+          ]
+        },
+        {
+          "q": "360 / 12",
+          "a": "30",
+          "notes": "Look for: regular 12-gon. Ask: \"How many 30° turns make 360?\" Model: numberline 0 +30x12",
+          "responses": [
+            {
+              "say": "Twelve 30° turns.",
+              "tool": "numberline",
+              "type": "0 +30x12"
+            }
+          ]
+        },
+        {
+          "q": "360 / ? = 24",
+          "a": "15",
+          "notes": "Look for: how many sides turn 24° each. Ask: \"How many 24s fit in 360?\" Model: ratio 1:24, 10:240, 5:120, 15:360",
+          "responses": [
+            {
+              "say": "24 × 15 = 360.",
+              "tool": "ratio",
+              "type": "1:24, 10:240, 5:120, 15:360"
+            },
+            {
+              "say": "336",
+              "tool": "text",
+              "type": "360 - 24 = 336 ?",
+              "tip": "Subtracted. Ask: how many turns of 24° make one full turn?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "180 - 360 / 20",
+          "a": "162",
+          "notes": "Look for: interior angle of a regular 20-gon. Ask: \"Exterior first?\" Model: calc 180 - 360 / 20",
+          "optional": true,
+          "responses": [
+            {
+              "say": "18° outside, so 162° inside.",
+              "tool": "calc",
+              "type": "180 - 360 / 20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d07-slide-it",
+      "title": "Slide It",
+      "label": "Day 7",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "numberline",
+      "strategy": "A translation adds the same amount to every x and the same amount to every y.",
+      "topic": "int",
+      "keywords": "translation, coordinate, image, x-coordinate, y-coordinate",
+      "curriculum": [
+        "E1.4"
+      ],
+      "connection": "Unit 5 Lesson 4 (Day 1: Transformations). Integer addition on the coordinate plane.",
+      "watchFor": [
+        "Mixing up x and y (moving left and right with the y): ask \"Which number is across?\"",
+        "Sign errors past zero: use the number line."
+      ],
+      "wrapUp": "Ask \"What happened to every x? Every y?\" Land: a translation adds the same number to each coordinate. Left and down are negative.",
+      "problems": [
+        {
+          "q": "4 + 3",
+          "a": "7",
+          "notes": "Look for: x-coordinate 4, slide right 3. Ask: \"Across first?\" Model: numberline 4 +3",
+          "responses": [
+            {
+              "say": "Right 3 from 4.",
+              "tool": "numberline",
+              "type": "4 +3"
+            }
+          ]
+        },
+        {
+          "q": "-2 + 5",
+          "a": "3",
+          "notes": "Look for: y-coordinate −2, slide up 5. Ask: \"Up 5 from −2?\" Model: vline -2 +2 +3",
+          "responses": [
+            {
+              "say": "2 up to zero, 3 more.",
+              "tool": "vline",
+              "type": "-2 +2 +3"
+            }
+          ]
+        },
+        {
+          "q": "3 - 8",
+          "a": "-5",
+          "notes": "Look for: x = 3, slide left 8. Ask: \"Where do you land?\" Model: numberline 3 -3 -5",
+          "responses": [
+            {
+              "say": "3 to zero, 5 more.",
+              "tool": "numberline",
+              "type": "3 -3 -5"
+            },
+            {
+              "say": "5",
+              "tool": "text",
+              "type": "3 - 8 = 5 ?",
+              "tip": "Ask: which side of zero do you land on?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "-6 - 4",
+          "a": "-10",
+          "notes": "Look for: y = −6, slide down 4. Ask: \"Down from −6?\" Model: vline -6 -4",
+          "responses": [
+            {
+              "say": "Down 4 more.",
+              "tool": "vline",
+              "type": "-6 -4"
+            }
+          ]
+        },
+        {
+          "q": "-7 + 7",
+          "a": "0",
+          "notes": "Look for: lands on an axis. Ask: \"Where is this point now?\" Model: numberline -7 +7",
+          "responses": [
+            {
+              "say": "7 up to zero.",
+              "tool": "numberline",
+              "type": "-7 +7"
+            }
+          ]
+        },
+        {
+          "q": "-1.5 + 4",
+          "a": "2.5",
+          "notes": "Look for: a half-unit grid. Ask: \"Same with halves?\" Model: numberline -1.5 +1.5 +2.5",
+          "responses": [
+            {
+              "say": "1.5 to zero, 2.5 more.",
+              "tool": "numberline",
+              "type": "-1.5 +1.5 +2.5"
+            }
+          ]
+        },
+        {
+          "q": "5 + ? = -2",
+          "a": "-7",
+          "notes": "Look for: what slide moved x from 5 to −2? Ask: \"Which way, how far?\" Model: numberline 5 >0 >-2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "From 5 down to −2 is 7 left.",
+              "tool": "numberline",
+              "type": "5 >0 >-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d08-where-does-it-land",
+      "title": "Where Does It Land?",
+      "label": "Day 8",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "text",
+      "strategy": "Each transformation follows a coordinate rule: a translation adds, a reflection changes a sign, a rotation of 180° changes both signs.",
+      "topic": "int",
+      "keywords": "reflection, rotation, translation, coordinate rule",
+      "curriculum": [
+        "E1.4"
+      ],
+      "connection": "Unit 5 Lesson 4 (Day 2: Transformations). Builds on Slide It.",
+      "watchFor": [
+        "Reflecting in the x-axis by changing the x: ask \"Which axis is the mirror? Which coordinate flips?\""
+      ],
+      "wrapUp": "Ask \"What rule did each move follow?\" Land: translation adds to x and y; reflection in the x-axis changes the sign of y; in the y-axis, of x; a 180° rotation about the origin changes both.",
+      "problems": [
+        {
+          "q": "(4, -2) → (x + 3, y + 5)",
+          "a": "(7, 3)",
+          "notes": "Look for: x + 3 and y + 5. Ask: \"What happens to each coordinate?\" Model: text 4 + 3 = 7 ; -2 + 5 = 3",
+          "responses": [
+            {
+              "say": "4 + 3 and −2 + 5.",
+              "tool": "text",
+              "type": "4 + 3 = 7 ; -2 + 5 = 3"
+            }
+          ]
+        },
+        {
+          "q": "(4, -2) → (x - 6, y - 1)",
+          "a": "(-2, -3)",
+          "notes": "Look for: 4 − 6 and −2 − 1. Ask: \"Left 6 and down 1?\" Model: text 4 - 6 = -2 ; -2 - 1 = -3",
+          "responses": [
+            {
+              "say": "4 − 6 and −2 − 1.",
+              "tool": "text",
+              "type": "4 - 6 = -2 ; -2 - 1 = -3"
+            }
+          ]
+        },
+        {
+          "q": "(4, -2) → (x, -y)",
+          "a": "(4, 2)",
+          "notes": "Look for: reflection in the x-axis. Ask: \"Which coordinate flips?\" Model: text (4, -2) → (4, 2)",
+          "responses": [
+            {
+              "say": "Only y changes sign.",
+              "tool": "text",
+              "type": "(4, -2) → (4, 2)"
+            },
+            {
+              "say": "(-4, -2)",
+              "tool": "text",
+              "type": "(4, -2) → (-4, -2) ?",
+              "tip": "Flipped x. Ask: which axis is the mirror?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(4, -2) → (-x, y)",
+          "a": "(-4, -2)",
+          "notes": "Look for: reflection in the y-axis. Ask: \"Now which flips?\" Model: text (4, -2) → (-4, -2)",
+          "responses": [
+            {
+              "say": "Only x changes sign.",
+              "tool": "text",
+              "type": "(4, -2) → (-4, -2)"
+            }
+          ]
+        },
+        {
+          "q": "(4, -2) → (-x, -y)",
+          "a": "(-4, 2)",
+          "notes": "Look for: rotation of 180° about the origin. Ask: \"Both signs change?\" Model: text (4, -2) → (-4, 2)",
+          "responses": [
+            {
+              "say": "Both flip.",
+              "tool": "text",
+              "type": "(4, -2) → (-4, 2)"
+            }
+          ]
+        },
+        {
+          "q": "(-3, 5) → (x + 4, -y)",
+          "a": "(1, -5)",
+          "notes": "Look for: translate x, reflect y. Ask: \"Two steps at once?\" Model: text -3 + 4 = 1 ; 5 → -5",
+          "responses": [
+            {
+              "say": "−3 + 4 = 1, then flip 5.",
+              "tool": "text",
+              "type": "-3 + 4 = 1 ; 5 → -5"
+            }
+          ]
+        },
+        {
+          "q": "(2, 7) → (?, ?) after (x - 5, y - 10)",
+          "a": "(-3, -3)",
+          "notes": "Look for: both land at −3. Ask: \"Predict first?\" Model: text 2 - 5 = -3 ; 7 - 10 = -3",
+          "optional": true,
+          "responses": [
+            {
+              "say": "2 − 5 and 7 − 10.",
+              "tool": "text",
+              "type": "2 - 5 = -3 ; 7 - 10 = -3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d09-scale-factor-k",
+      "title": "Scale Factor k",
+      "label": "Day 9",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "ratio",
+      "strategy": "A dilation multiplies every length (and every coordinate, from the origin) by the scale factor k; k less than 1 shrinks.",
+      "topic": "rat",
+      "keywords": "dilation, scale factor, enlargement, reduction",
+      "curriculum": [
+        "E1.4",
+        "B2.8"
+      ],
+      "connection": "Unit 5 Lesson 5 (Day 1: Dilations).",
+      "watchFor": [
+        "Adding instead of multiplying (k = 2 adds 2): ask \"Is the new shape the same shape?\"",
+        "k = 1/2 making it bigger: ask \"Is a half of something bigger or smaller?\""
+      ],
+      "wrapUp": "Ask \"What did k do to every length?\" Land: multiply every length by k. k > 1 enlarges, 0 < k < 1 reduces, and angles stay the same.",
+      "problems": [
+        {
+          "q": "2 x 6",
+          "a": "12",
+          "notes": "Look for: a 6 cm side, k = 2. Ask: \"What does k = 2 do?\" Model: ratio old:new, 1:2, 6:12",
+          "responses": [
+            {
+              "say": "Double.",
+              "tool": "ratio",
+              "type": "old:new, 1:2, 6:12"
+            }
+          ]
+        },
+        {
+          "q": "3 x 4.5",
+          "a": "13.5",
+          "notes": "Look for: k = 3. Ask: \"Three times?\" Model: area 4+0.5 x 3",
+          "responses": [
+            {
+              "say": "4.5 three times.",
+              "tool": "area",
+              "type": "4+0.5 x 3"
+            }
+          ]
+        },
+        {
+          "q": "1/2 x 9",
+          "a": "4 1/2",
+          "notes": "Look for: k = 1/2. Ask: \"Bigger or smaller?\" Model: bar 1/2 of 9",
+          "responses": [
+            {
+              "say": "Half of 9.",
+              "tool": "bar",
+              "type": "1/2 of 9"
+            },
+            {
+              "say": "18",
+              "tool": "text",
+              "type": "9 / (1/2) = 18 ?",
+              "tip": "Ask: should a half-size copy be bigger?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1.5 x 8",
+          "a": "12",
+          "notes": "Look for: k = 1.5: 8 + 4. Ask: \"Split 1.5?\" Model: area 1+0.5 x 8",
+          "responses": [
+            {
+              "say": "8 and half of 8.",
+              "tool": "area",
+              "type": "1+0.5 x 8"
+            }
+          ]
+        },
+        {
+          "q": "0.75 x 20",
+          "a": "15",
+          "notes": "Look for: k = 3/4. Ask: \"What is 3/4 of 20?\" Model: bar 3/4 of 20",
+          "responses": [
+            {
+              "say": "A quarter is 5, three quarters 15.",
+              "tool": "bar",
+              "type": "3/4 of 20"
+            }
+          ]
+        },
+        {
+          "q": "6 x ? = 15",
+          "a": "2.5",
+          "notes": "Look for: find k from a 6 cm side that became 15 cm. Ask: \"How many times bigger?\" Model: ratio old:new, 6:15, 2:5, 1:2.5",
+          "responses": [
+            {
+              "say": "6 × 2 = 12, plus half of 6.",
+              "tool": "ratio",
+              "type": "old:new, 6:15, 2:5, 1:2.5"
+            },
+            {
+              "say": "9",
+              "tool": "text",
+              "type": "15 - 6 = 9 ?",
+              "tip": "Subtracted. Ask: what do we multiply 6 by to get 15?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2/3 x 12",
+          "a": "8",
+          "notes": "Look for: k = 2/3. Ask: \"A third first?\" Model: bar 2/3 of 12",
+          "optional": true,
+          "responses": [
+            {
+              "say": "A third is 4, two thirds 8.",
+              "tool": "bar",
+              "type": "2/3 of 12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d10-area-grows-by-k-squared",
+      "title": "Area Grows by k Squared",
+      "label": "Day 10",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "area",
+      "strategy": "When lengths are multiplied by k, area is multiplied by k × k, because both length and width grow.",
+      "topic": "pow",
+      "keywords": "scale factor, area, squared, enlargement",
+      "curriculum": [
+        "E1.3",
+        "E1.4"
+      ],
+      "connection": "Unit 5 Lesson 5 (Day 2: Dilations). Builds on Scale Factor k.",
+      "watchFor": [
+        "Doubling lengths and saying the area doubles: draw the rectangle and its double."
+      ],
+      "wrapUp": "Ask \"Why did the area grow faster than the lengths?\" Land: area is multiplied by k^2 (k = 2 gives 4 times the area; k = 1/2 gives a quarter).",
+      "problems": [
+        {
+          "q": "2 x 3",
+          "a": "6",
+          "notes": "Look for: a 2 by 3 rectangle. Ask: \"What is its area?\" Model: array 2 x 3",
+          "responses": [
+            {
+              "say": "2 rows of 3.",
+              "tool": "array",
+              "type": "2 x 3"
+            }
+          ]
+        },
+        {
+          "q": "4 x 6",
+          "a": "24",
+          "notes": "Look for: the same rectangle with k = 2. Ask: \"How many copies of the small one fit?\" Model: array 4 x 6",
+          "responses": [
+            {
+              "say": "Four copies of 6.",
+              "tool": "array",
+              "type": "4 x 6"
+            },
+            {
+              "say": "12",
+              "tool": "text",
+              "type": "6 x 2 = 12 ?",
+              "tip": "Doubled the area. Ask: draw it. How many small rectangles fit inside?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2^2 x 6",
+          "a": "24",
+          "notes": "Look for: the k^2 rule. Ask: \"Where is the 2^2?\" Model: text 2^2 x 6 = 4 x 6 = 24",
+          "responses": [
+            {
+              "say": "k = 2 gives 4 times the area.",
+              "tool": "text",
+              "type": "2^2 x 6 = 4 x 6 = 24"
+            }
+          ]
+        },
+        {
+          "q": "3^2 x 6",
+          "a": "54",
+          "notes": "Look for: k = 3. Ask: \"Predict?\" Model: text 3^2 x 6 = 9 x 6 = 54",
+          "responses": [
+            {
+              "say": "9 copies of 6.",
+              "tool": "text",
+              "type": "3^2 x 6 = 9 x 6 = 54"
+            }
+          ]
+        },
+        {
+          "q": "(1/2)^2 x 12",
+          "a": "3",
+          "notes": "Look for: k = 1/2: a quarter of the area. Ask: \"Bigger or smaller?\" Model: area 1/2 x 1/2",
+          "responses": [
+            {
+              "say": "A quarter of 12.",
+              "tool": "area",
+              "type": "1/2 x 1/2"
+            },
+            {
+              "say": "6",
+              "tool": "text",
+              "type": "1/2 x 12 = 6 ?",
+              "tip": "Halved the area. Ask: how many small copies fit in the big one?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10^2 x 3",
+          "a": "300",
+          "notes": "Look for: a 3 cm^2 drawing at 10 times. Ask: \"How much more paint?\" Model: text 10^2 x 3 = 100 x 3 = 300",
+          "responses": [
+            {
+              "say": "100 times the area.",
+              "tool": "text",
+              "type": "10^2 x 3 = 100 x 3 = 300"
+            }
+          ]
+        },
+        {
+          "q": "1.5^2 x 8",
+          "a": "18",
+          "notes": "Look for: k = 1.5: 2.25 times. Ask: \"What is 1.5^2?\" Model: area 1+0.5 x 1+0.5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "1.5 × 1.5 is 2.25, times 8.",
+              "tool": "area",
+              "type": "1+0.5 x 1+0.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d11-scale-drawings",
+      "title": "Scale Drawings",
+      "label": "Day 11",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "ratio",
+      "strategy": "A scale is a ratio; use a ratio table to go from drawing to real size and back.",
+      "topic": "rat",
+      "keywords": "scale, ratio, scale drawing, actual length",
+      "curriculum": [
+        "E1.3",
+        "B2.8"
+      ],
+      "connection": "Unit 5 Lesson 6 (Day 1: Scale Drawings). Rio's Skate Park plan.",
+      "watchFor": [
+        "Mixing units (1 cm : 2 m treated as 1 : 2 cm): ask \"What units are on each side?\""
+      ],
+      "wrapUp": "Ask \"How did the ratio table help?\" Land: a scale is a ratio. Build a ratio table, keeping the units on each side.",
+      "problems": [
+        {
+          "q": "1 : 2 = 7 : ?",
+          "a": "14",
+          "notes": "Look for: 1 cm on the plan is 2 m. Ask: \"How long is 7 cm on the plan?\" Model: ratio cm:m, 1:2, 7:14",
+          "responses": [
+            {
+              "say": "Seven times as much.",
+              "tool": "ratio",
+              "type": "cm:m, 1:2, 7:14"
+            }
+          ]
+        },
+        {
+          "q": "1 : 2 = 4.5 : ?",
+          "a": "9",
+          "notes": "Look for: double 4.5. Ask: \"Double?\" Model: ratio cm:m, 1:2, 4.5:9",
+          "responses": [
+            {
+              "say": "Double 4.5.",
+              "tool": "ratio",
+              "type": "cm:m, 1:2, 4.5:9"
+            }
+          ]
+        },
+        {
+          "q": "1 : 2 = ? : 25",
+          "a": "12.5",
+          "notes": "Look for: from real to plan: halve. Ask: \"Which way now?\" Model: ratio cm:m, 1:2, 12.5:25",
+          "responses": [
+            {
+              "say": "Half of 25.",
+              "tool": "ratio",
+              "type": "cm:m, 1:2, 12.5:25"
+            },
+            {
+              "say": "50",
+              "tool": "ratio",
+              "type": "cm:m, 1:2, 25:50",
+              "tip": "Went the wrong way. Ask: is 25 the plan or the real length?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2 : 5 = 6 : ?",
+          "a": "15",
+          "notes": "Look for: scale 2 cm : 5 m. Ask: \"Times 3?\" Model: ratio cm:m, 2:5, 6:15",
+          "responses": [
+            {
+              "say": "Three times 2 is 6, so 15.",
+              "tool": "ratio",
+              "type": "cm:m, 2:5, 6:15"
+            }
+          ]
+        },
+        {
+          "q": "2 : 5 = ? : 12",
+          "a": "4.8",
+          "notes": "Look for: 1 cm : 2.5 m first. Ask: \"Where could a unit rate help?\" Model: ratio cm:m, 2:5, 1:2.5, 4:10, 0.8:2, 4.8:12",
+          "responses": [
+            {
+              "say": "1 cm is 2.5 m, 12 ÷ 2.5.",
+              "tool": "ratio",
+              "type": "cm:m, 2:5, 1:2.5, 4:10, 0.8:2, 4.8:12"
+            }
+          ]
+        },
+        {
+          "q": "1 : 50 = 8 : ?",
+          "a": "400",
+          "notes": "Look for: 8 cm is 400 cm, or 4 m. Ask: \"Same units both sides?\" Model: ratio 1:50, 8:400",
+          "optional": true,
+          "responses": [
+            {
+              "say": "8 times 50.",
+              "tool": "ratio",
+              "type": "1:50, 8:400"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d12-metric-conversions",
+      "title": "Metric Conversions",
+      "label": "Day 12",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "ratio",
+      "strategy": "Neighbouring metric units are related by powers of ten, so converting slides the digits.",
+      "topic": "pow",
+      "keywords": "millimetre, centimetre, metre, kilometre, convert",
+      "curriculum": [
+        "E1.3",
+        "B2.3"
+      ],
+      "connection": "Unit 5 Lesson 6 (Day 2: Scale Drawings). Real lengths on scale drawings need unit changes.",
+      "watchFor": [
+        "Dividing when going to a smaller unit: ask \"Will there be more of the smaller units or fewer?\""
+      ],
+      "wrapUp": "Ask \"Did the number get bigger or smaller, and why?\" Land: a smaller unit means a bigger number. 10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km.",
+      "problems": [
+        {
+          "q": "3.5 x 100",
+          "a": "350",
+          "notes": "Look for: 3.5 m in cm. Ask: \"Will there be more centimetres or fewer?\" Model: ratio m:cm, 1:100, 3.5:350",
+          "responses": [
+            {
+              "say": "100 cm in each metre.",
+              "tool": "ratio",
+              "type": "m:cm, 1:100, 3.5:350"
+            }
+          ]
+        },
+        {
+          "q": "350 / 10",
+          "a": "35",
+          "notes": "Look for: 350 mm in cm. Ask: \"Which way do the digits slide?\" Model: ratio mm:cm, 10:1, 350:35",
+          "responses": [
+            {
+              "say": "10 mm in each cm.",
+              "tool": "ratio",
+              "type": "mm:cm, 10:1, 350:35"
+            }
+          ]
+        },
+        {
+          "q": "2.4 x 1000",
+          "a": "2 400",
+          "notes": "Look for: 2.4 km in m. Ask: \"How many metres in a km?\" Model: ratio km:m, 1:1000, 2.4:2400",
+          "responses": [
+            {
+              "say": "Slide 3 places.",
+              "tool": "ratio",
+              "type": "km:m, 1:1000, 2.4:2400"
+            }
+          ]
+        },
+        {
+          "q": "75 / 100",
+          "a": "0.75",
+          "notes": "Look for: 75 cm in m. Ask: \"More or fewer metres?\" Model: ratio cm:m, 100:1, 75:0.75",
+          "responses": [
+            {
+              "say": "Less than one metre.",
+              "tool": "ratio",
+              "type": "cm:m, 100:1, 75:0.75"
+            },
+            {
+              "say": "7 500",
+              "tool": "text",
+              "type": "75 x 100 = 7500 ?",
+              "tip": "Multiplied. Ask: is 75 cm more or less than a metre?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.6 x 1000",
+          "a": "600",
+          "notes": "Look for: 0.6 m in mm. Ask: \"How many mm in a metre?\" Model: ratio m:mm, 1:1000, 0.6:600",
+          "responses": [
+            {
+              "say": "1000 mm in a metre.",
+              "tool": "ratio",
+              "type": "m:mm, 1:1000, 0.6:600"
+            }
+          ]
+        },
+        {
+          "q": "4 500 / 1000",
+          "a": "4.5",
+          "notes": "Look for: 4500 m in km. Ask: \"Slide which way?\" Model: ratio m:km, 1000:1, 4500:4.5",
+          "responses": [
+            {
+              "say": "Slide 3 places right.",
+              "tool": "ratio",
+              "type": "m:km, 1000:1, 4500:4.5"
+            }
+          ]
+        },
+        {
+          "q": "12.5 x 10",
+          "a": "125",
+          "notes": "Look for: 12.5 cm in mm. Ask: \"Times 10?\" Model: ratio cm:mm, 1:10, 12.5:125",
+          "optional": true,
+          "responses": [
+            {
+              "say": "10 mm in a cm.",
+              "tool": "ratio",
+              "type": "cm:mm, 1:10, 12.5:125"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d13-friendly-order-for-volume",
+      "title": "Friendly Order for Volume",
+      "label": "Day 13",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "text",
+      "strategy": "Multiplication can be done in any order, so pick a friendly pair first when multiplying three lengths.",
+      "topic": "mult",
+      "keywords": "volume, commutative, associative, friendly pair",
+      "curriculum": [
+        "E1.2",
+        "B2.1"
+      ],
+      "connection": "Unit 5 Lesson 7 (Day 1: Views and Models). Volume of the boxes the views describe.",
+      "watchFor": [
+        "Always going left to right: ask \"Which two make a friendly number?\""
+      ],
+      "wrapUp": "Ask \"Which pair did you multiply first, and why?\" Land: we can multiply in any order. Look for pairs that make 10, 100 or 1000.",
+      "problems": [
+        {
+          "q": "5 x 7 x 2",
+          "a": "70",
+          "notes": "Look for: 5 × 2 = 10 first. Ask: \"Which two first?\" Model: text 5 x 2 = 10 ; 10 x 7 = 70",
+          "responses": [
+            {
+              "say": "5 × 2 is 10, then 70.",
+              "tool": "text",
+              "type": "5 x 2 = 10 ; 10 x 7 = 70"
+            }
+          ]
+        },
+        {
+          "q": "25 x 9 x 4",
+          "a": "900",
+          "notes": "Look for: 25 × 4 = 100. Ask: \"Any friendly pair?\" Model: text 25 x 4 = 100 ; 100 x 9 = 900",
+          "responses": [
+            {
+              "say": "25 × 4 is 100.",
+              "tool": "text",
+              "type": "25 x 4 = 100 ; 100 x 9 = 900"
+            },
+            {
+              "say": "940",
+              "tool": "text",
+              "type": "25 x 9 = 225 ; 225 x 4 = 940 ?",
+              "tip": "Arithmetic slip going left to right. Ask: could another pair be easier?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4 x 13 x 5",
+          "a": "260",
+          "notes": "Look for: 4 × 5 = 20. Ask: \"Which pair?\" Model: text 4 x 5 = 20 ; 20 x 13 = 260",
+          "responses": [
+            {
+              "say": "20 × 13.",
+              "tool": "text",
+              "type": "4 x 5 = 20 ; 20 x 13 = 260"
+            }
+          ]
+        },
+        {
+          "q": "2.5 x 6 x 4",
+          "a": "60",
+          "notes": "Look for: 2.5 × 4 = 10. Ask: \"Decimals too?\" Model: text 2.5 x 4 = 10 ; 10 x 6 = 60",
+          "responses": [
+            {
+              "say": "2.5 × 4 is 10.",
+              "tool": "text",
+              "type": "2.5 x 4 = 10 ; 10 x 6 = 60"
+            }
+          ]
+        },
+        {
+          "q": "50 x 3 x 20",
+          "a": "3 000",
+          "notes": "Look for: 50 × 20 = 1000. Ask: \"Which two make 1000?\" Model: text 50 x 20 = 1000 ; 1000 x 3 = 3000",
+          "responses": [
+            {
+              "say": "50 × 20 is 1000, times 3.",
+              "tool": "text",
+              "type": "50 x 20 = 1000 ; 1000 x 3 = 3000"
+            }
+          ]
+        },
+        {
+          "q": "8 x 7 x 125",
+          "a": "7 000",
+          "notes": "Look for: 8 × 125 = 1000. Ask: \"Do you know 8 × 125?\" Model: halve 8 x 125 = 4 x 250 = 2 x 500 = 1 x 1000",
+          "optional": true,
+          "responses": [
+            {
+              "say": "8 × 125 is 1000.",
+              "tool": "halve",
+              "type": "8 x 125 = 4 x 250 = 2 x 500 = 1 x 1000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d14-cubes-and-faces",
+      "title": "Cubes and Faces",
+      "label": "Day 14",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "area",
+      "strategy": "Count faces and squares to find surface area: a cube has 6 equal square faces, and a box has 3 pairs of matching faces.",
+      "topic": "mult",
+      "keywords": "face, surface area, cube, net, rectangular prism",
+      "curriculum": [
+        "E1.2",
+        "E2.3"
+      ],
+      "connection": "Unit 5 Lesson 7 (Day 2: Views and Models).",
+      "watchFor": [
+        "Counting only the faces you can see (3 instead of 6): ask \"What faces are hiding?\""
+      ],
+      "wrapUp": "Ask \"How did pairs of faces help?\" Land: a box has three pairs of matching faces. Find one of each pair, add, then double.",
+      "problems": [
+        {
+          "q": "6 x 4",
+          "a": "24",
+          "notes": "Look for: a cube with 2 cm edges: each face 4 cm^2. Ask: \"How many faces does a cube have?\" Model: array 6 x 4",
+          "responses": [
+            {
+              "say": "Six faces of 4.",
+              "tool": "array",
+              "type": "6 x 4"
+            },
+            {
+              "say": "12",
+              "tool": "text",
+              "type": "3 x 4 = 12 ?",
+              "tip": "Counted the faces you can see. Ask: what is on the back and bottom?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "6 x 3^2",
+          "a": "54",
+          "notes": "Look for: a 3 cm cube. Ask: \"Area of one face first?\" Model: text 3^2 = 9 ; 6 x 9 = 54",
+          "responses": [
+            {
+              "say": "9 per face, six faces.",
+              "tool": "text",
+              "type": "3^2 = 9 ; 6 x 9 = 54"
+            }
+          ]
+        },
+        {
+          "q": "2 x (2 x 3 + 2 x 4 + 3 x 4)",
+          "a": "52",
+          "notes": "Look for: a 2 by 3 by 4 box: 6 + 8 + 12, doubled. Ask: \"Which faces match?\" Model: calc 2 x (2 x 3 + 2 x 4 + 3 x 4)",
+          "responses": [
+            {
+              "say": "One of each pair adds to 26, doubled.",
+              "tool": "calc",
+              "type": "2 x (2 x 3 + 2 x 4 + 3 x 4)"
+            }
+          ]
+        },
+        {
+          "q": "2 x 3 x 4",
+          "a": "24",
+          "notes": "Look for: the same box's volume. Ask: \"What is different about volume?\" Model: array 6 x 4",
+          "responses": [
+            {
+              "say": "Layers of 6 cubes, 4 high.",
+              "tool": "array",
+              "type": "6 x 4"
+            }
+          ]
+        },
+        {
+          "q": "6 x 10^2",
+          "a": "600",
+          "notes": "Look for: a 10 cm cube. Ask: \"Area of one face?\" Model: text 10^2 = 100 ; 6 x 100 = 600",
+          "responses": [
+            {
+              "say": "100 per face.",
+              "tool": "text",
+              "type": "10^2 = 100 ; 6 x 100 = 600"
+            }
+          ]
+        },
+        {
+          "q": "2 x (5 x 5) + 4 x (5 x 10)",
+          "a": "250",
+          "notes": "Look for: a 5 by 5 by 10 box: two squares, four long faces. Ask: \"Which faces match?\" Model: calc 2 x (5 x 5) + 4 x (5 x 10)",
+          "optional": true,
+          "responses": [
+            {
+              "say": "50 for the ends and 200 for the sides.",
+              "tool": "calc",
+              "type": "2 x (5 x 5) + 4 x (5 x 10)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d15-squares-to-hypotenuse",
+      "title": "Squares to Hypotenuse",
+      "label": "Day 15",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "area",
+      "strategy": "In a right triangle the two smaller squares add to the square on the hypotenuse: a^2 + b^2 = c^2.",
+      "topic": "pow",
+      "keywords": "Pythagorean relationship, hypotenuse, leg, square",
+      "curriculum": [
+        "E2.4",
+        "B2.2"
+      ],
+      "connection": "Unit 5 Lesson 8 (Day 1: The Pythagorean Relationship).",
+      "watchFor": [
+        "Adding the legs then squaring (3 + 4 = 7, 7^2 = 49): ask \"Which squares did we add?\"",
+        "Forgetting the square root at the end: ask \"Is 25 a length or an area?\""
+      ],
+      "wrapUp": "Ask \"Where is the square root in each one?\" Land: square the legs, add, then take the square root to get the hypotenuse.",
+      "problems": [
+        {
+          "q": "3^2 + 4^2",
+          "a": "25",
+          "notes": "Look for: 9 + 16. Ask: \"What are the two squares?\" Model: text 3^2 = 9 ; 4^2 = 16 ; 9 + 16 = 25",
+          "responses": [
+            {
+              "say": "9 and 16.",
+              "tool": "text",
+              "type": "3^2 = 9 ; 4^2 = 16 ; 9 + 16 = 25"
+            },
+            {
+              "say": "49",
+              "tool": "text",
+              "type": "(3 + 4)^2 = 49 ?",
+              "tip": "Added first. Ask: which squares are we adding?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√25",
+          "a": "5",
+          "notes": "Look for: the hypotenuse of a 3-4-5. Ask: \"Is 25 a length or an area?\" Model: array 5 x 5",
+          "responses": [
+            {
+              "say": "5 × 5 is 25.",
+              "tool": "array",
+              "type": "5 x 5"
+            }
+          ]
+        },
+        {
+          "q": "6^2 + 8^2",
+          "a": "100",
+          "notes": "Look for: 36 + 64. Ask: \"Do you see a familiar triangle?\" Model: text 6^2 + 8^2 = 36 + 64 = 100",
+          "responses": [
+            {
+              "say": "36 and 64.",
+              "tool": "text",
+              "type": "6^2 + 8^2 = 36 + 64 = 100"
+            }
+          ]
+        },
+        {
+          "q": "√(6^2 + 8^2)",
+          "a": "10",
+          "notes": "Look for: double the 3-4-5. Ask: \"How is this like 3-4-5?\" Model: ratio 3:5, 6:10",
+          "responses": [
+            {
+              "say": "Double 3-4-5.",
+              "tool": "ratio",
+              "type": "3:4:5, 6:8:10"
+            }
+          ]
+        },
+        {
+          "q": "√(5^2 + 12^2)",
+          "a": "13",
+          "notes": "Look for: 25 + 144 = 169. Ask: \"Which square is 169?\" Model: text 5^2 + 12^2 = 25 + 144 = 169 ; √169 = 13",
+          "responses": [
+            {
+              "say": "25 + 144 = 169, 13 × 13.",
+              "tool": "text",
+              "type": "5^2 + 12^2 = 25 + 144 = 169 ; √169 = 13"
+            },
+            {
+              "say": "17",
+              "tool": "text",
+              "type": "5 + 12 = 17 ?",
+              "tip": "Added the legs. Ask: is the long side shorter than the two short sides together?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√(1^2 + 1^2)",
+          "a": "about 1.41; irrational",
+          "notes": "Look for: √2. Ask: \"Is it rational?\" Model: numberline 1 @1.41 @2",
+          "responses": [
+            {
+              "say": "√2, about 1.41.",
+              "tool": "numberline",
+              "type": "1 @1.41 @2"
+            }
+          ]
+        },
+        {
+          "q": "√(8^2 + 15^2)",
+          "a": "17",
+          "notes": "Look for: 64 + 225 = 289. Ask: \"Do you know 17^2?\" Model: text 64 + 225 = 289 ; 17 x 17 = 289",
+          "optional": true,
+          "responses": [
+            {
+              "say": "289 is 17^2.",
+              "tool": "text",
+              "type": "64 + 225 = 289 ; 17 x 17 = 289"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d16-is-it-a-right-triangle",
+      "title": "Is It a Right Triangle?",
+      "label": "Day 16",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "text",
+      "strategy": "A triangle is right-angled only if the squares of the two shorter sides add exactly to the square of the longest side.",
+      "topic": "pow",
+      "keywords": "right triangle, converse, hypotenuse, test",
+      "curriculum": [
+        "E2.4"
+      ],
+      "connection": "Unit 5 Lesson 8 (Day 2: The Pythagorean Relationship).",
+      "watchFor": [
+        "Testing with the longest side as a leg: ask \"Which side would be the hypotenuse?\""
+      ],
+      "wrapUp": "Ask \"How did you decide?\" Land: compare a^2 + b^2 with c^2 for the longest side c. Equal means a right angle; more means acute, less means obtuse.",
+      "problems": [
+        {
+          "q": "6^2 + 7^2 or 9^2",
+          "a": "6^2 + 7^2",
+          "notes": "Look for: 36 + 49 = 85, more than 81, so not a right triangle. Ask: \"Which is bigger?\" Model: text 36 + 49 = 85 ; 9^2 = 81",
+          "responses": [
+            {
+              "say": "85 against 81.",
+              "tool": "text",
+              "type": "36 + 49 = 85 ; 9^2 = 81"
+            },
+            {
+              "say": "equal, it is right",
+              "tool": "text",
+              "type": "6 + 7 = 13 ; 13 > 9 ?",
+              "tip": "Compared sides, not squares. Ask: what are 6^2 + 7^2 and 9^2?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5^2 + 12^2 or 13^2",
+          "a": "equal",
+          "notes": "Look for: 169 and 169. Ask: \"Equal means?\" Model: text 25 + 144 = 169 ; 13^2 = 169",
+          "responses": [
+            {
+              "say": "Both are 169: a right triangle.",
+              "tool": "text",
+              "type": "25 + 144 = 169 ; 13^2 = 169"
+            }
+          ]
+        },
+        {
+          "q": "4^2 + 5^2 or 6^2",
+          "a": "4^2 + 5^2",
+          "notes": "Look for: 41 against 36. Ask: \"Right, acute or obtuse?\" Model: text 16 + 25 = 41 ; 6^2 = 36",
+          "responses": [
+            {
+              "say": "41 is more than 36.",
+              "tool": "text",
+              "type": "16 + 25 = 41 ; 6^2 = 36"
+            }
+          ]
+        },
+        {
+          "q": "5^2 + 6^2 or 8^2",
+          "a": "8^2",
+          "notes": "Look for: 61 against 64. Ask: \"Right or not?\" Model: text 25 + 36 = 61 ; 8^2 = 64",
+          "responses": [
+            {
+              "say": "61 is less than 64.",
+              "tool": "text",
+              "type": "25 + 36 = 61 ; 8^2 = 64"
+            }
+          ]
+        },
+        {
+          "q": "9^2 + 12^2 or 15^2",
+          "a": "equal",
+          "notes": "Look for: 81 + 144 = 225. Ask: \"Which triple is this?\" Model: ratio 3:5, 9:15",
+          "responses": [
+            {
+              "say": "Three times 3-4-5.",
+              "tool": "ratio",
+              "type": "3:5, 9:15"
+            }
+          ]
+        },
+        {
+          "q": "7^2 + 24^2 or 25^2",
+          "a": "equal",
+          "notes": "Look for: 49 + 576 = 625. Ask: \"Do you know 24^2?\" Model: text 7^2 + 24^2 = 49 + 576 = 625 ; 25^2 = 625",
+          "optional": true,
+          "responses": [
+            {
+              "say": "49 + 576 = 625.",
+              "tool": "text",
+              "type": "7^2 + 24^2 = 49 + 576 = 625 ; 25^2 = 625"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d17-find-the-leg",
+      "title": "Find the Leg",
+      "label": "Day 17",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "numberline",
+      "strategy": "To find a missing leg, subtract: the leg squared is the hypotenuse squared minus the other leg squared.",
+      "topic": "pow",
+      "keywords": "leg, hypotenuse, subtract, square root",
+      "curriculum": [
+        "E2.4"
+      ],
+      "connection": "Unit 5 Lesson 9 (Day 1: Applying the Pythagorean Relationship). Ramp heights at the skate park.",
+      "watchFor": [
+        "Adding the squares when the hypotenuse is given: ask \"Which side is the longest?\""
+      ],
+      "wrapUp": "Ask \"When did we subtract instead of add?\" Land: if you know the hypotenuse, subtract to find a leg, then take the square root.",
+      "problems": [
+        {
+          "q": "25 - 9",
+          "a": "16",
+          "notes": "Look for: 5^2 − 3^2. Ask: \"What does this leave?\" Model: numberline 9 >25",
+          "responses": [
+            {
+              "say": "9 up to 25 is 16.",
+              "tool": "numberline",
+              "type": "9 >25"
+            }
+          ]
+        },
+        {
+          "q": "√(10^2 - 6^2)",
+          "a": "8",
+          "notes": "Look for: 100 − 36 = 64. Ask: \"Which side is missing?\" Model: text 100 - 36 = 64 ; √64 = 8",
+          "responses": [
+            {
+              "say": "100 − 36 = 64, root 8.",
+              "tool": "text",
+              "type": "100 - 36 = 64 ; √64 = 8"
+            },
+            {
+              "say": "about 11.7",
+              "tool": "text",
+              "type": "√(100 + 36) ?",
+              "tip": "Added. Ask: is the missing side shorter or longer than 10?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√(13^2 - 12^2)",
+          "a": "5",
+          "notes": "Look for: 169 − 144 = 25. Ask: \"Which squares?\" Model: numberline 144 >169",
+          "responses": [
+            {
+              "say": "25 left, root 5.",
+              "tool": "numberline",
+              "type": "144 >169"
+            }
+          ]
+        },
+        {
+          "q": "√(17^2 - 8^2)",
+          "a": "15",
+          "notes": "Look for: 289 − 64 = 225. Ask: \"Familiar triple?\" Model: text 289 - 64 = 225 ; √225 = 15",
+          "responses": [
+            {
+              "say": "225 is 15^2.",
+              "tool": "text",
+              "type": "289 - 64 = 225 ; √225 = 15"
+            }
+          ]
+        },
+        {
+          "q": "√(26^2 - 10^2)",
+          "a": "24",
+          "notes": "Look for: double 5-12-13. Ask: \"Can you see a triple?\" Model: ratio 13:12, 26:24",
+          "responses": [
+            {
+              "say": "Double 5-12-13.",
+              "tool": "ratio",
+              "type": "5:12:13, 10:24:26"
+            }
+          ]
+        },
+        {
+          "q": "√(5^2 - 4^2)",
+          "a": "3",
+          "notes": "Look for: 25 − 16 = 9. Ask: \"Any shortcut?\" Model: text 25 - 16 = 9 ; √9 = 3",
+          "optional": true,
+          "responses": [
+            {
+              "say": "3-4-5.",
+              "tool": "text",
+              "type": "25 - 16 = 9 ; √9 = 3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-geo-d18-scaling-triples",
+      "title": "Scaling Triples",
+      "label": "Day 18",
+      "group": "Grade 8 · Unit 5 · Geometry and Measurement",
+      "tool": "ratio",
+      "strategy": "Multiplying every side of a right triangle by the same number gives another right triangle, so one triple makes many.",
+      "topic": "rat",
+      "keywords": "Pythagorean triple, scale, ratio, similar",
+      "curriculum": [
+        "E2.4",
+        "B2.8"
+      ],
+      "connection": "Unit 5 Lesson 9 (Day 2: Applying the Pythagorean Relationship). Uses the triples from the Unit 5 toolkit.",
+      "watchFor": [
+        "Adding the same number to every side (3-4-5 to 4-5-6): ask \"Is 4^2 + 5^2 equal to 6^2?\""
+      ],
+      "wrapUp": "Ask \"Which triple did each one come from?\" Land: scale a triple and it stays a right triangle. Spot 3-4-5, 5-12-13 and 8-15-17 in disguise.",
+      "problems": [
+        {
+          "q": "3 : 4 : 5 = 6 : 8 : ?",
+          "a": "10",
+          "notes": "Look for: double. Ask: \"Times what?\" Model: ratio 3:5, 6:10",
+          "responses": [
+            {
+              "say": "Double each side.",
+              "tool": "ratio",
+              "type": "3:5, 6:10"
+            }
+          ]
+        },
+        {
+          "q": "3 : 4 : 5 = 15 : 20 : ?",
+          "a": "25",
+          "notes": "Look for: times 5. Ask: \"What scale factor?\" Model: ratio 3:5, 15:25",
+          "responses": [
+            {
+              "say": "Times 5.",
+              "tool": "ratio",
+              "type": "3:5, 15:25"
+            }
+          ]
+        },
+        {
+          "q": "5 : 12 : 13 = 10 : ? : 26",
+          "a": "24",
+          "notes": "Look for: double. Ask: \"Which triple?\" Model: ratio 5:12, 10:24",
+          "responses": [
+            {
+              "say": "Double 5-12-13.",
+              "tool": "ratio",
+              "type": "5:12, 10:24"
+            }
+          ]
+        },
+        {
+          "q": "3 : 4 : 5 = ? : 2 : 2.5",
+          "a": "1.5",
+          "notes": "Look for: half. Ask: \"Smaller this time?\" Model: ratio 4:3, 2:1.5",
+          "responses": [
+            {
+              "say": "Half of 3.",
+              "tool": "ratio",
+              "type": "4:3, 2:1.5"
+            },
+            {
+              "say": "1",
+              "tool": "text",
+              "type": "3 - 2 = 1 ?",
+              "tip": "Subtracted. Ask: what did we multiply 4 by to get 2?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "8 : 15 : 17 = 16 : 30 : ?",
+          "a": "34",
+          "notes": "Look for: double. Ask: \"Which triple?\" Model: ratio 15:17, 30:34",
+          "responses": [
+            {
+              "say": "Double 8-15-17.",
+              "tool": "ratio",
+              "type": "15:17, 30:34"
+            }
+          ]
+        },
+        {
+          "q": "3 : 4 : 5 = 0.9 : 1.2 : ?",
+          "a": "1.5",
+          "notes": "Look for: times 0.3. Ask: \"Scale factor?\" Model: ratio 3:5, 0.3:0.5, 0.9:1.5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Times 0.3.",
+              "tool": "ratio",
+              "type": "3:5, 0.3:0.5, 0.9:1.5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

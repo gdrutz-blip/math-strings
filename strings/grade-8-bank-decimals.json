@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-bank-dec-01-decimal-times-decimal",
+      "title": "Decimal Times Decimal",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Decimals",
+      "tool": "area",
+      "strategy": "Multiply as whole numbers, then use an estimate (or tenths times tenths make hundredths) to place the point.",
+      "topic": "dec",
+      "keywords": "tenths, hundredths, estimate, product",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "0.3 × 0.4 = 1.2: ask \"Is the answer bigger or smaller than 0.3?\""
+      ],
+      "wrapUp": "Ask \"How did you place the decimal point?\" Land: tenths × tenths = hundredths. Estimate to check.",
+      "problems": [
+        {
+          "q": "3 x 4",
+          "a": "12",
+          "notes": "Look for: whole numbers. Ask: \"Hold on to this.\" Model: array 3 x 4",
+          "responses": [
+            {
+              "say": "3 rows of 4.",
+              "tool": "array",
+              "type": "3 x 4"
+            }
+          ]
+        },
+        {
+          "q": "0.3 x 4",
+          "a": "1.2",
+          "notes": "Look for: tenths. Ask: \"What changed?\" Model: numberline 0 +0.3x4",
+          "responses": [
+            {
+              "say": "12 tenths.",
+              "tool": "numberline",
+              "type": "0 +0.3x4"
+            }
+          ]
+        },
+        {
+          "q": "0.3 x 0.4",
+          "a": "0.12",
+          "notes": "Look for: tenths × tenths. Ask: \"Bigger or smaller than 0.3?\" Model: area 0.3 x 0.4",
+          "responses": [
+            {
+              "say": "12 hundredths.",
+              "tool": "area",
+              "type": "0.3 x 0.4"
+            },
+            {
+              "say": "1.2",
+              "tool": "text",
+              "type": "0.3 x 0.4 = 1.2 ?",
+              "tip": "Ask: is the answer bigger or smaller than 0.3?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1.5 x 0.4",
+          "a": "0.6",
+          "notes": "Look for: less than 1.5. Ask: \"Split 1.5?\" Model: area 1+0.5 x 0.4",
+          "responses": [
+            {
+              "say": "0.4 and 0.2.",
+              "tool": "area",
+              "type": "1+0.5 x 0.4"
+            }
+          ]
+        },
+        {
+          "q": "2.5 x 1.2",
+          "a": "3",
+          "notes": "Look for: 2.5 + 0.5. Ask: \"Split 1.2?\" Model: area 2.5 x 1+0.2",
+          "responses": [
+            {
+              "say": "2.5 and 0.5.",
+              "tool": "area",
+              "type": "2.5 x 1+0.2"
+            }
+          ]
+        },
+        {
+          "q": "0.25 x 0.8",
+          "a": "0.2",
+          "notes": "Look for: a quarter of 0.8. Ask: \"Fraction?\" Model: bar 1/4 of 0.8",
+          "responses": [
+            {
+              "say": "A quarter of 0.8.",
+              "tool": "bar",
+              "type": "1/4 of 0.8"
+            }
+          ]
+        },
+        {
+          "q": "1.1 x 1.1",
+          "a": "1.21",
+          "notes": "Look for: 1 + 0.1 + 0.1 + 0.01. Ask: \"Four pieces?\" Model: area 1+0.1 x 1+0.1",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Four pieces.",
+              "tool": "area",
+              "type": "1+0.1 x 1+0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-dec-02-estimate-first",
+      "title": "Estimate First",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Decimals",
+      "tool": "numberline",
+      "strategy": "Round to friendly numbers to estimate before calculating, then use the estimate to check the decimal point.",
+      "topic": "dec",
+      "keywords": "estimate, round, reasonable, friendly number",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "Rounding too far (3.8 × 6.2 to 0 × 10): ask \"Which friendly numbers are close?\""
+      ],
+      "wrapUp": "Ask \"Was your answer close to the estimate?\" Land: estimate first, then check the exact answer is near it.",
+      "problems": [
+        {
+          "q": "3.8 x 6.2",
+          "a": "about 24",
+          "notes": "Look for: 4 × 6. Ask: \"Friendly numbers?\" Model: text 3.8 x 6.2 ≈ 4 x 6 = 24",
+          "responses": [
+            {
+              "say": "4 × 6.",
+              "tool": "text",
+              "type": "3.8 x 6.2 ≈ 4 x 6 = 24"
+            }
+          ]
+        },
+        {
+          "q": "19.6 / 4.9",
+          "a": "about 4",
+          "notes": "Look for: 20 ÷ 5. Ask: \"Friendly?\" Model: text 19.6 / 4.9 ≈ 20 / 5 = 4",
+          "responses": [
+            {
+              "say": "20 ÷ 5.",
+              "tool": "text",
+              "type": "19.6 / 4.9 ≈ 20 / 5 = 4"
+            }
+          ]
+        },
+        {
+          "q": "0.48 x 21",
+          "a": "about 10",
+          "notes": "Look for: half of 20. Ask: \"Near a half?\" Model: text 0.48 x 21 ≈ 0.5 x 20 = 10",
+          "responses": [
+            {
+              "say": "Half of 20.",
+              "tool": "text",
+              "type": "0.48 x 21 ≈ 0.5 x 20 = 10"
+            }
+          ]
+        },
+        {
+          "q": "7.9 x 0.26",
+          "a": "about 2",
+          "notes": "Look for: a quarter of 8. Ask: \"Near a quarter?\" Model: text 7.9 x 0.26 ≈ 8 x 0.25 = 2",
+          "responses": [
+            {
+              "say": "A quarter of 8.",
+              "tool": "text",
+              "type": "7.9 x 0.26 ≈ 8 x 0.25 = 2"
+            },
+            {
+              "say": "about 20",
+              "tool": "text",
+              "type": "8 x 2.5 = 20 ?",
+              "tip": "Ask: is 0.26 near 2.5 or near 0.25?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "62.4 / 0.98",
+          "a": "about 62",
+          "notes": "Look for: dividing by about 1. Ask: \"What does dividing by nearly 1 do?\" Model: text 62.4 / 0.98 ≈ 62.4 / 1",
+          "responses": [
+            {
+              "say": "About the same.",
+              "tool": "text",
+              "type": "62.4 / 0.98 ≈ 62.4 / 1"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 9.9",
+          "a": "about 31",
+          "notes": "Look for: 3.14 × 10. Ask: \"Times 10?\" Model: text 3.14 x 9.9 ≈ 31.4",
+          "optional": true,
+          "responses": [
+            {
+              "say": "3.14 × 10.",
+              "tool": "text",
+              "type": "3.14 x 9.9 ≈ 31.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-dec-03-which-decimal-is-greater",
+      "title": "Which Decimal Is Greater?",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Decimals",
+      "tool": "numberline",
+      "strategy": "Compare decimals by place value, filling in zeros so they have the same number of places.",
+      "topic": "dec",
+      "keywords": "compare, place value, tenths, hundredths, thousandths",
+      "curriculum": [
+        "B1.2"
+      ],
+      "watchFor": [
+        "0.45 > 0.5 because 45 > 5: ask \"How many hundredths is 0.5?\""
+      ],
+      "wrapUp": "Ask \"How did zeros help?\" Land: write them with the same number of places, then compare.",
+      "problems": [
+        {
+          "q": "0.5 or 0.45",
+          "a": "0.5",
+          "notes": "Look for: 0.50 against 0.45. Ask: \"How many hundredths is 0.5?\" Model: numberline 0.4 @0.45 @0.5",
+          "responses": [
+            {
+              "say": "50 hundredths beats 45.",
+              "tool": "numberline",
+              "type": "0.4 @0.45 @0.5"
+            },
+            {
+              "say": "0.45",
+              "tool": "text",
+              "type": "45 > 5 ?",
+              "tip": "Ask: how many hundredths is 0.5?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.305 or 0.35",
+          "a": "0.35",
+          "notes": "Look for: 0.350 against 0.305. Ask: \"Same places?\" Model: numberline 0.3 @0.305 @0.35",
+          "responses": [
+            {
+              "say": "350 thousandths beats 305.",
+              "tool": "numberline",
+              "type": "0.3 @0.305 @0.35"
+            }
+          ]
+        },
+        {
+          "q": "-0.4 or -0.39",
+          "a": "-0.39",
+          "notes": "Look for: closer to zero. Ask: \"Negatives?\" Model: numberline -0.4 @-0.39 @0",
+          "responses": [
+            {
+              "say": "−0.39 is right of −0.4.",
+              "tool": "numberline",
+              "type": "-0.4 @-0.39 @0"
+            }
+          ]
+        },
+        {
+          "q": "2.09 or 2.1",
+          "a": "2.1",
+          "notes": "Look for: 2.10 against 2.09. Ask: \"Tenths first?\" Model: numberline 2 @2.09 @2.1",
+          "responses": [
+            {
+              "say": "1 tenth beats 0 tenths.",
+              "tool": "numberline",
+              "type": "2 @2.09 @2.1"
+            }
+          ]
+        },
+        {
+          "q": "0.125 or 1/8",
+          "a": "equal",
+          "notes": "Look for: an eighth. Ask: \"Same?\" Model: text 1/8 = 0.125",
+          "responses": [
+            {
+              "say": "1/8 is 0.125.",
+              "tool": "text",
+              "type": "1/8 = 0.125"
+            }
+          ]
+        },
+        {
+          "q": "0.666 or 2/3",
+          "a": "2/3",
+          "notes": "Look for: 2/3 repeats. Ask: \"Does it stop?\" Model: text 2/3 = 0.6666...",
+          "optional": true,
+          "responses": [
+            {
+              "say": "0.6666… is a bit more.",
+              "tool": "text",
+              "type": "2/3 = 0.6666..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-dec-04-sharing-decimals",
+      "title": "Sharing Decimals",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Decimals",
+      "tool": "area",
+      "strategy": "Divide a decimal by a whole number by sharing whole parts first, then tenths, then hundredths.",
+      "topic": "dec",
+      "keywords": "share, divide, tenths, hundredths",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "4.8 ÷ 4 = 1.02 (lost a place): ask \"What is 0.8 ÷ 4?\""
+      ],
+      "wrapUp": "Ask \"How did you split the decimal?\" Land: share the friendly part first, then the rest, keeping place value.",
+      "problems": [
+        {
+          "q": "4.8 / 4",
+          "a": "1.2",
+          "notes": "Look for: 4 ÷ 4 + 0.8 ÷ 4. Ask: \"Split it?\" Model: area 4.8 / 4 = 4 + 0.8",
+          "responses": [
+            {
+              "say": "1 and 0.2.",
+              "tool": "area",
+              "type": "4.8 / 4 = 4 + 0.8"
+            },
+            {
+              "say": "1.02",
+              "tool": "text",
+              "type": "4.8 / 4 = 1.02 ?",
+              "tip": "Ask: what is 0.8 ÷ 4?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "9.6 / 3",
+          "a": "3.2",
+          "notes": "Look for: 9 ÷ 3 + 0.6 ÷ 3. Ask: \"Split?\" Model: area 9.6 / 3 = 9 + 0.6",
+          "responses": [
+            {
+              "say": "3 and 0.2.",
+              "tool": "area",
+              "type": "9.6 / 3 = 9 + 0.6"
+            }
+          ]
+        },
+        {
+          "q": "7.5 / 5",
+          "a": "1.5",
+          "notes": "Look for: 5 ÷ 5 + 2.5 ÷ 5. Ask: \"Friendly chunk?\" Model: area 7.5 / 5 = 5 + 2.5",
+          "responses": [
+            {
+              "say": "1 and 0.5.",
+              "tool": "area",
+              "type": "7.5 / 5 = 5 + 2.5"
+            }
+          ]
+        },
+        {
+          "q": "0.84 / 4",
+          "a": "0.21",
+          "notes": "Look for: 0.8 ÷ 4 + 0.04 ÷ 4. Ask: \"Hundredths?\" Model: area 0.84 / 4 = 0.8 + 0.04",
+          "responses": [
+            {
+              "say": "0.2 and 0.01.",
+              "tool": "area",
+              "type": "0.84 / 4 = 0.8 + 0.04"
+            }
+          ]
+        },
+        {
+          "q": "12.6 / 6",
+          "a": "2.1",
+          "notes": "Look for: 12 ÷ 6 + 0.6 ÷ 6. Ask: \"Split?\" Model: area 12.6 / 6 = 12 + 0.6",
+          "responses": [
+            {
+              "say": "2 and 0.1.",
+              "tool": "area",
+              "type": "12.6 / 6 = 12 + 0.6"
+            }
+          ]
+        },
+        {
+          "q": "5.4 / 9",
+          "a": "0.6",
+          "notes": "Look for: 54 tenths ÷ 9. Ask: \"Less than 1?\" Model: text 54 / 9 = 6 ; 5.4 / 9 = 0.6",
+          "optional": true,
+          "responses": [
+            {
+              "say": "6 tenths.",
+              "tool": "text",
+              "type": "54 / 9 = 6 ; 5.4 / 9 = 0.6"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

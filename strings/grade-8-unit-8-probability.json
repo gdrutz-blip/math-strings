@@ -1,0 +1,820 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-prob-d01-fractions-to-percents",
+      "title": "Fractions to Percents",
+      "label": "Day 1",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "ratio",
+      "strategy": "A probability can be a fraction, a decimal or a percent; scale the fraction to hundredths to compare.",
+      "topic": "pct",
+      "keywords": "probability, fraction, percent, likely",
+      "curriculum": [
+        "D2.1",
+        "B1.4"
+      ],
+      "connection": "Unit 8 Lesson 1 (Day 1: Venn Diagrams).",
+      "watchFor": [
+        "3/5 = 35%: ask \"How many hundredths is one fifth?\""
+      ],
+      "wrapUp": "Ask \"How did you get to hundredths?\" Land: scale the fraction to /100. Probabilities run from 0 (impossible) to 1 (certain).",
+      "problems": [
+        {
+          "q": "1/4",
+          "a": "25%",
+          "notes": "Look for: one of 4. Ask: \"As a percent?\" Model: ratio 4:1, 100:25",
+          "responses": [
+            {
+              "say": "Times 25.",
+              "tool": "ratio",
+              "type": "4:1, 100:25"
+            }
+          ]
+        },
+        {
+          "q": "3/5",
+          "a": "60%",
+          "notes": "Look for: three fifths. Ask: \"How many hundredths in a fifth?\" Model: ratio 5:3, 100:60",
+          "responses": [
+            {
+              "say": "Each fifth is 20%.",
+              "tool": "ratio",
+              "type": "5:3, 100:60"
+            },
+            {
+              "say": "35%",
+              "tool": "text",
+              "type": "3/5 = 35% ?",
+              "tip": "Ask: how many hundredths is one fifth?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "7/20",
+          "a": "35%",
+          "notes": "Look for: times 5. Ask: \"Scale to 100?\" Model: ratio 20:7, 100:35",
+          "responses": [
+            {
+              "say": "Times 5.",
+              "tool": "ratio",
+              "type": "20:7, 100:35"
+            }
+          ]
+        },
+        {
+          "q": "9/25",
+          "a": "36%",
+          "notes": "Look for: times 4. Ask: \"Same move?\" Model: ratio 25:9, 100:36",
+          "responses": [
+            {
+              "say": "Times 4.",
+              "tool": "ratio",
+              "type": "25:9, 100:36"
+            }
+          ]
+        },
+        {
+          "q": "1/8",
+          "a": "12.5%",
+          "notes": "Look for: half of a quarter. Ask: \"Half of 25%?\" Model: ratio 8:1, 100:12.5",
+          "responses": [
+            {
+              "say": "Half of 25%.",
+              "tool": "ratio",
+              "type": "4:1, 100:25, 8:1, 100:12.5"
+            }
+          ]
+        },
+        {
+          "q": "12/30",
+          "a": "40%",
+          "notes": "Look for: two fifths. Ask: \"Simplify first?\" Model: ratio 30:12, 5:2, 100:40",
+          "responses": [
+            {
+              "say": "2 of 5.",
+              "tool": "ratio",
+              "type": "30:12, 5:2, 100:40"
+            }
+          ]
+        },
+        {
+          "q": "1/3",
+          "a": "about 33%",
+          "notes": "Look for: a third. Ask: \"Does it come out evenly?\" Model: ratio 3:1, 100:33.3",
+          "optional": true,
+          "responses": [
+            {
+              "say": "33 and a third percent.",
+              "tool": "ratio",
+              "type": "3:1, 100:33.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-prob-d02-or-without-counting-twice",
+      "title": "Or Without Counting Twice",
+      "label": "Day 2",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "text",
+      "strategy": "For P(A or B), count everything in either circle once: add the two events and take away the overlap.",
+      "topic": "add",
+      "keywords": "Venn diagram, or, overlap, and",
+      "curriculum": [
+        "D2.1"
+      ],
+      "connection": "Unit 8 Lesson 1 (Day 2: Venn Diagrams). Students in two clubs.",
+      "watchFor": [
+        "Adding the two counts and counting the overlap twice: ask \"Is anyone in both?\""
+      ],
+      "wrapUp": "Ask \"Why did we subtract the overlap?\" Land: P(A or B) = P(A) + P(B) − P(A and B), so the overlap is counted once.",
+      "problems": [
+        {
+          "q": "12 + 8 - 0",
+          "a": "20",
+          "notes": "Look for: no overlap. Ask: \"Anyone in both?\" Model: text 12 + 8 = 20",
+          "responses": [
+            {
+              "say": "Separate circles.",
+              "tool": "text",
+              "type": "12 + 8 = 20"
+            }
+          ]
+        },
+        {
+          "q": "12 + 8 - 5",
+          "a": "15",
+          "notes": "Look for: 5 in both. Ask: \"Counted twice?\" Model: text 12 + 8 = 20 ; 20 - 5 = 15",
+          "responses": [
+            {
+              "say": "The 5 were counted in both circles.",
+              "tool": "text",
+              "type": "12 + 8 = 20 ; 20 - 5 = 15"
+            },
+            {
+              "say": "20",
+              "tool": "text",
+              "type": "12 + 8 = 20 ?",
+              "tip": "Ask: did you count the 5 in both clubs twice?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(12 + 8 - 5) / 30",
+          "a": "1/2",
+          "notes": "Look for: 15 of 30 students. Ask: \"Probability of either club?\" Model: calc (12 + 8 - 5) / 30",
+          "responses": [
+            {
+              "say": "15 out of 30.",
+              "tool": "calc",
+              "type": "(12 + 8 - 5) / 30"
+            }
+          ]
+        },
+        {
+          "q": "30 - (12 + 8 - 5)",
+          "a": "15",
+          "notes": "Look for: neither club. Ask: \"How many are outside both circles?\" Model: calc 30 - (12 + 8 - 5)",
+          "responses": [
+            {
+              "say": "30 take 15.",
+              "tool": "calc",
+              "type": "30 - (12 + 8 - 5)"
+            }
+          ]
+        },
+        {
+          "q": "1/2 + 1/3 - 1/6",
+          "a": "2/3",
+          "notes": "Look for: probabilities instead of counts. Ask: \"Same idea?\" Model: clock 1/2 + 1/3",
+          "responses": [
+            {
+              "say": "3/6 + 2/6 − 1/6.",
+              "tool": "clock",
+              "type": "1/2 + 1/3"
+            }
+          ]
+        },
+        {
+          "q": "(13 + 4 - 1) / 52",
+          "a": "4/13",
+          "notes": "Look for: a heart or a king from a deck. Ask: \"Which card is in both?\" Model: calc (13 + 4 - 1) / 52",
+          "optional": true,
+          "responses": [
+            {
+              "say": "16 of 52 cards.",
+              "tool": "calc",
+              "type": "(13 + 4 - 1) / 52"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-prob-d03-counting-outcomes",
+      "title": "Counting Outcomes",
+      "label": "Day 3",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "array",
+      "strategy": "When one choice is followed by another, multiply the number of choices to count all outcomes.",
+      "topic": "mult",
+      "keywords": "tree diagram, outcomes, sample space, multiply",
+      "curriculum": [
+        "D2.1"
+      ],
+      "connection": "Unit 8 Lesson 2 (Day 1: Tree Diagrams and Sample Spaces).",
+      "watchFor": [
+        "Adding the choices: ask \"For each shirt, how many pants?\""
+      ],
+      "wrapUp": "Ask \"Why multiply?\" Land: each branch of the first choice splits into every branch of the second, so multiply the choices.",
+      "problems": [
+        {
+          "q": "2 x 3",
+          "a": "6",
+          "notes": "Look for: a coin then 3 colours. Ask: \"For each side, how many colours?\" Model: array 2 x 3",
+          "responses": [
+            {
+              "say": "2 rows of 3.",
+              "tool": "array",
+              "type": "2 x 3"
+            },
+            {
+              "say": "5",
+              "tool": "text",
+              "type": "2 + 3 = 5 ?",
+              "tip": "Added. Ask: draw the tree. How many ends?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2 x 6",
+          "a": "12",
+          "notes": "Look for: a coin and a number cube. Ask: \"How many outcomes?\" Model: array 2 x 6",
+          "responses": [
+            {
+              "say": "Two branches of 6.",
+              "tool": "array",
+              "type": "2 x 6"
+            }
+          ]
+        },
+        {
+          "q": "6 x 6",
+          "a": "36",
+          "notes": "Look for: two number cubes. Ask: \"How many pairs?\" Model: array 6 x 6",
+          "responses": [
+            {
+              "say": "A 6 by 6 table.",
+              "tool": "array",
+              "type": "6 x 6"
+            }
+          ]
+        },
+        {
+          "q": "2 x 2 x 2",
+          "a": "8",
+          "notes": "Look for: three coins. Ask: \"Branches of branches?\" Model: text 2 x 2 x 2 = 2^3 = 8",
+          "responses": [
+            {
+              "say": "Doubles each time.",
+              "tool": "text",
+              "type": "2 x 2 x 2 = 2^3 = 8"
+            }
+          ]
+        },
+        {
+          "q": "4 x 3 x 2",
+          "a": "24",
+          "notes": "Look for: 4 shirts, 3 pants, 2 shoes. Ask: \"How many outfits?\" Model: array 12 x 2",
+          "responses": [
+            {
+              "say": "12 shirt-pant pairs, each with 2 shoes.",
+              "tool": "array",
+              "type": "12 x 2"
+            }
+          ]
+        },
+        {
+          "q": "10 x 10 x 10 x 10",
+          "a": "10 000",
+          "notes": "Look for: a 4-digit lock code. Ask: \"How many codes?\" Model: text 10^4 = 10000",
+          "optional": true,
+          "responses": [
+            {
+              "say": "10^4.",
+              "tool": "text",
+              "type": "10^4 = 10000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-prob-d04-probability-from-a-tree",
+      "title": "Probability from a Tree",
+      "label": "Day 4",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "area",
+      "strategy": "Along a path in a tree, multiply the probabilities; the area model shows a fraction of a fraction.",
+      "topic": "frac",
+      "keywords": "tree diagram, independent, multiply, and",
+      "curriculum": [
+        "D2.1",
+        "D2.2"
+      ],
+      "connection": "Unit 8 Lesson 2 (Day 2: Tree Diagrams and Sample Spaces). Builds on Halves and Quarters (Unit 2).",
+      "watchFor": [
+        "Adding probabilities for \"and\": ask \"Should both happening be more or less likely than one?\""
+      ],
+      "wrapUp": "Ask \"Why did the answers get smaller?\" Land: P(A and B) for independent events is P(A) × P(B), a fraction of a fraction.",
+      "problems": [
+        {
+          "q": "1/2 x 1/2",
+          "a": "1/4",
+          "notes": "Look for: two heads. Ask: \"Both?\" Model: area 1/2 x 1/2",
+          "responses": [
+            {
+              "say": "Half of a half.",
+              "tool": "area",
+              "type": "1/2 x 1/2"
+            },
+            {
+              "say": "1",
+              "tool": "text",
+              "type": "1/2 + 1/2 = 1 ?",
+              "tip": "Added. Ask: is two heads certain?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1/2 x 1/6",
+          "a": "1/12",
+          "notes": "Look for: heads and a 6. Ask: \"Half of a sixth?\" Model: area 1/2 x 1/6",
+          "responses": [
+            {
+              "say": "One of 12 outcomes.",
+              "tool": "area",
+              "type": "1/2 x 1/6"
+            }
+          ]
+        },
+        {
+          "q": "1/6 x 1/6",
+          "a": "1/36",
+          "notes": "Look for: double 6. Ask: \"One of how many?\" Model: area 1/6 x 1/6",
+          "responses": [
+            {
+              "say": "One of 36.",
+              "tool": "area",
+              "type": "1/6 x 1/6"
+            }
+          ]
+        },
+        {
+          "q": "1/2 x 1/2 x 1/2",
+          "a": "1/8",
+          "notes": "Look for: three heads. Ask: \"One more coin?\" Model: text 1/4 x 1/2 = 1/8",
+          "responses": [
+            {
+              "say": "Halve again.",
+              "tool": "text",
+              "type": "1/4 x 1/2 = 1/8"
+            }
+          ]
+        },
+        {
+          "q": "3/4 x 2/3",
+          "a": "1/2",
+          "notes": "Look for: spinner and bag. Ask: \"Fraction of a fraction?\" Model: area 3/4 x 2/3",
+          "responses": [
+            {
+              "say": "Three quarters of two thirds.",
+              "tool": "area",
+              "type": "3/4 x 2/3"
+            }
+          ]
+        },
+        {
+          "q": "0.9 x 0.8",
+          "a": "0.72",
+          "notes": "Look for: two buses each on time. Ask: \"Decimals?\" Model: area 0.9 x 0.8",
+          "optional": true,
+          "responses": [
+            {
+              "say": "9 × 8 = 72 hundredths.",
+              "tool": "area",
+              "type": "0.9 x 0.8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-prob-d05-expected-counts",
+      "title": "Expected Counts",
+      "label": "Day 5",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "ratio",
+      "strategy": "Expected results = probability × number of trials; experimental results wander around this.",
+      "topic": "rat",
+      "keywords": "theoretical, experimental, expected, trials",
+      "curriculum": [
+        "D2.2"
+      ],
+      "connection": "Unit 8 Lesson 3 (Day 1: Theoretical vs Experimental Probability).",
+      "watchFor": [
+        "Expecting the exact count every time: ask \"Would you be surprised by 48 heads in 100?\""
+      ],
+      "wrapUp": "Ask \"Why don't results match exactly?\" Land: expected = probability × trials. More trials, closer to the theory.",
+      "problems": [
+        {
+          "q": "1/2 of 100",
+          "a": "50",
+          "notes": "Look for: heads in 100 flips. Ask: \"How many expected?\" Model: ratio 2:1, 100:50",
+          "responses": [
+            {
+              "say": "Half.",
+              "tool": "ratio",
+              "type": "2:1, 100:50"
+            }
+          ]
+        },
+        {
+          "q": "1/6 of 60",
+          "a": "10",
+          "notes": "Look for: sixes in 60 rolls. Ask: \"A sixth of 60?\" Model: bar 1/6 of 60",
+          "responses": [
+            {
+              "say": "60 ÷ 6.",
+              "tool": "bar",
+              "type": "1/6 of 60"
+            }
+          ]
+        },
+        {
+          "q": "1/6 of 300",
+          "a": "50",
+          "notes": "Look for: sixes in 300 rolls. Ask: \"From the last one?\" Model: ratio 60:10, 300:50",
+          "responses": [
+            {
+              "say": "Five times 10.",
+              "tool": "ratio",
+              "type": "60:10, 300:50"
+            }
+          ]
+        },
+        {
+          "q": "3/8 of 400",
+          "a": "150",
+          "notes": "Look for: a spinner with 3 of 8 red. Ask: \"One eighth first?\" Model: bar 3/8 of 400",
+          "responses": [
+            {
+              "say": "50 per eighth, three of them.",
+              "tool": "bar",
+              "type": "3/8 of 400"
+            }
+          ]
+        },
+        {
+          "q": "25% of 80",
+          "a": "20",
+          "notes": "Look for: a 25% chance, 80 tries. Ask: \"A quarter of 80?\" Model: ratio 100:25, 80:20",
+          "responses": [
+            {
+              "say": "80 ÷ 4.",
+              "tool": "ratio",
+              "type": "100:25, 80:20"
+            }
+          ]
+        },
+        {
+          "q": "? / 50 = 0.36",
+          "a": "18",
+          "notes": "Look for: 18 of 50 in an experiment. Ask: \"How many times did it happen?\" Model: ratio 100:36, 50:18",
+          "responses": [
+            {
+              "say": "36 of 100 is 18 of 50.",
+              "tool": "ratio",
+              "type": "100:36, 50:18"
+            },
+            {
+              "say": "36",
+              "tool": "text",
+              "type": "36 out of 50 ?",
+              "tip": "Ask: is 36 of 50 the same as 36%?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1/36 of 720",
+          "a": "20",
+          "notes": "Look for: double sixes in 720 rolls. Ask: \"Divide by 36?\" Model: text 36 x 20 = 720",
+          "optional": true,
+          "responses": [
+            {
+              "say": "720 ÷ 36 = 20.",
+              "tool": "text",
+              "type": "36 x 20 = 720"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-prob-d06-not-happening",
+      "title": "Not Happening",
+      "label": "Day 6",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "numberline",
+      "strategy": "The probability something does not happen is 1 minus the probability it does.",
+      "topic": "frac",
+      "keywords": "complement, not, certain, 1",
+      "curriculum": [
+        "D2.1",
+        "D2.2"
+      ],
+      "connection": "Unit 8 Lesson 3 (Day 2: Theoretical vs Experimental Probability).",
+      "watchFor": [
+        "Subtracting from 100 when using fractions: ask \"What does certain look like as a fraction?\""
+      ],
+      "wrapUp": "Ask \"How far from certain?\" Land: P(not A) = 1 − P(A). Add up to 1 (or 100%).",
+      "problems": [
+        {
+          "q": "1 - 1/6",
+          "a": "5/6",
+          "notes": "Look for: not rolling a 6. Ask: \"How far from 1?\" Model: numberline 1/6 >1",
+          "responses": [
+            {
+              "say": "1/6 up to 1.",
+              "tool": "numberline",
+              "type": "1/6 >1"
+            }
+          ]
+        },
+        {
+          "q": "1 - 3/8",
+          "a": "5/8",
+          "notes": "Look for: not landing on red. Ask: \"Add up?\" Model: strips 1 = 3/8 + ?",
+          "responses": [
+            {
+              "say": "3/8 to 8/8.",
+              "tool": "strips",
+              "type": "1 = 3/8 + ?"
+            }
+          ]
+        },
+        {
+          "q": "100% - 35%",
+          "a": "65%",
+          "notes": "Look for: no rain at 35% chance of rain. Ask: \"Percent?\" Model: numberline 35 >40 >100",
+          "responses": [
+            {
+              "say": "5 to 40, 60 more.",
+              "tool": "numberline",
+              "type": "35 >40 >100"
+            }
+          ]
+        },
+        {
+          "q": "1 - 0.72",
+          "a": "0.28",
+          "notes": "Look for: at least one bus late. Ask: \"Decimal?\" Model: numberline 0.72 >0.8 >1",
+          "responses": [
+            {
+              "say": "0.72 up to 1.",
+              "tool": "numberline",
+              "type": "0.72 >0.8 >1"
+            }
+          ]
+        },
+        {
+          "q": "1 - 1/36",
+          "a": "35/36",
+          "notes": "Look for: not double sixes. Ask: \"Not?\" Model: text 36/36 - 1/36 = 35/36",
+          "responses": [
+            {
+              "say": "All but one of 36.",
+              "tool": "text",
+              "type": "36/36 - 1/36 = 35/36"
+            },
+            {
+              "say": "1/35",
+              "tool": "text",
+              "type": "1 - 1/36 = 1/35 ?",
+              "tip": "Ask: how many of the 36 outcomes are not double sixes?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1 - 1/2 x 1/2 x 1/2",
+          "a": "7/8",
+          "notes": "Look for: at least one head in three flips. Ask: \"Easier to find \"not\"?\" Model: calc 1 - 1/2 x 1/2 x 1/2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Only tails, tails, tails has no heads: that is 1/8.",
+              "tool": "calc",
+              "type": "1 - 1/2 x 1/2 x 1/2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-prob-d07-without-putting-it-back",
+      "title": "Without Putting It Back",
+      "label": "Day 7",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "area",
+      "strategy": "If the first item is not replaced, the second choice has one fewer item, so the second probability changes.",
+      "topic": "frac",
+      "keywords": "dependent, independent, replace, without replacement",
+      "curriculum": [
+        "D2.2"
+      ],
+      "connection": "Unit 8 Lesson 4 (Day 1: Independent and Dependent Events).",
+      "watchFor": [
+        "Using the same fraction twice without replacement: ask \"How many are left in the bag?\""
+      ],
+      "wrapUp": "Ask \"What changed for the second pick?\" Land: dependent events change the second fraction. Multiply along the path.",
+      "problems": [
+        {
+          "q": "3/5 x 3/5",
+          "a": "9/25",
+          "notes": "Look for: red twice with replacement: 3 red of 5. Ask: \"Same bag both times?\" Model: area 3/5 x 3/5",
+          "responses": [
+            {
+              "say": "Three fifths of three fifths.",
+              "tool": "area",
+              "type": "3/5 x 3/5"
+            }
+          ]
+        },
+        {
+          "q": "3/5 x 2/4",
+          "a": "3/10",
+          "notes": "Look for: red twice without replacement. Ask: \"What is left?\" Model: area 3/5 x 2/4",
+          "responses": [
+            {
+              "say": "2 red of 4 left.",
+              "tool": "area",
+              "type": "3/5 x 2/4"
+            },
+            {
+              "say": "9/25",
+              "tool": "area",
+              "type": "3/5 x 3/5",
+              "tip": "Ask: how many marbles are in the bag for the second pick?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1/2 x 1/2",
+          "a": "1/4",
+          "notes": "Look for: two red cards with replacement (26 of 52). Ask: \"Put back?\" Model: area 1/2 x 1/2",
+          "responses": [
+            {
+              "say": "Half of a half.",
+              "tool": "area",
+              "type": "1/2 x 1/2"
+            }
+          ]
+        },
+        {
+          "q": "26/52 x 25/51",
+          "a": "25/102",
+          "notes": "Look for: without replacement. Ask: \"One fewer?\" Model: text 1/2 x 25/51 = 25/102",
+          "responses": [
+            {
+              "say": "25 of 51 left.",
+              "tool": "text",
+              "type": "1/2 x 25/51 = 25/102"
+            }
+          ]
+        },
+        {
+          "q": "4/10 x 3/9",
+          "a": "2/15",
+          "notes": "Look for: 4 winners in 10 tickets, two draws. Ask: \"What changes?\" Model: area 4/10 x 3/9",
+          "responses": [
+            {
+              "say": "3 winners of 9 left.",
+              "tool": "area",
+              "type": "4/10 x 3/9"
+            }
+          ]
+        },
+        {
+          "q": "2/6 x 1/5",
+          "a": "1/15",
+          "notes": "Look for: two of the vowels from 6 tiles with 2 vowels. Ask: \"Second pick?\" Model: area 2/6 x 1/5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "1 vowel left of 5.",
+              "tool": "area",
+              "type": "2/6 x 1/5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-prob-d08-unit-review-mix",
+      "title": "Unit Review Mix",
+      "label": "Day 8",
+      "group": "Grade 8 · Unit 8 · Probability",
+      "tool": "text",
+      "strategy": "Choose the tool: scale to percents, add and take the overlap for \"or\", multiply for \"and\", 1 minus for \"not\".",
+      "topic": "frac",
+      "keywords": "or, and, not, expected, dependent",
+      "curriculum": [
+        "D2.1",
+        "D2.2"
+      ],
+      "connection": "Unit 8 review.",
+      "watchFor": [
+        "Adding for \"and\", multiplying for \"or\": ask \"Should the answer be more or less likely?\""
+      ],
+      "wrapUp": "Ask \"Which word told you what to do?\" Land: or adds (less the overlap), and multiplies, not subtracts from 1.",
+      "problems": [
+        {
+          "q": "1/4 + 1/2 - 1/8",
+          "a": "5/8",
+          "notes": "Look for: or, with an overlap. Ask: \"What word?\" Model: text 2/8 + 4/8 - 1/8 = 5/8",
+          "responses": [
+            {
+              "say": "Eighths: 2 + 4 − 1.",
+              "tool": "text",
+              "type": "2/8 + 4/8 - 1/8 = 5/8"
+            }
+          ]
+        },
+        {
+          "q": "1/4 x 1/2",
+          "a": "1/8",
+          "notes": "Look for: and, independent. Ask: \"More or less likely?\" Model: area 1/4 x 1/2",
+          "responses": [
+            {
+              "say": "A quarter of a half.",
+              "tool": "area",
+              "type": "1/4 x 1/2"
+            }
+          ]
+        },
+        {
+          "q": "1 - 5/12",
+          "a": "7/12",
+          "notes": "Look for: not. Ask: \"How far from 1?\" Model: strips 1 = 5/12 + ?",
+          "responses": [
+            {
+              "say": "5/12 up to 12/12.",
+              "tool": "strips",
+              "type": "1 = 5/12 + ?"
+            }
+          ]
+        },
+        {
+          "q": "2/5 of 250",
+          "a": "100",
+          "notes": "Look for: expected count. Ask: \"A fifth first?\" Model: bar 2/5 of 250",
+          "responses": [
+            {
+              "say": "50 per fifth.",
+              "tool": "bar",
+              "type": "2/5 of 250"
+            }
+          ]
+        },
+        {
+          "q": "5/8 x 4/7",
+          "a": "5/14",
+          "notes": "Look for: dependent picks. Ask: \"What changed?\" Model: area 5/8 x 4/7",
+          "responses": [
+            {
+              "say": "One fewer of each.",
+              "tool": "area",
+              "type": "5/8 x 4/7"
+            },
+            {
+              "say": "25/64",
+              "tool": "area",
+              "type": "5/8 x 5/8",
+              "tip": "Ask: was the first item put back?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

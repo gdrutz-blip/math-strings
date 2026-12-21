@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-msr-d01-big-metric-prefixes",
+      "title": "Big Metric Prefixes",
+      "label": "Day 1",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "ratio",
+      "strategy": "Each prefix is a power of ten (kilo 10^3, mega 10^6, giga 10^9, tera 10^12), and neighbouring prefixes are 1000 apart.",
+      "topic": "pow",
+      "keywords": "kilo, mega, giga, tera, power of ten",
+      "curriculum": [
+        "E2.1",
+        "B1.1"
+      ],
+      "connection": "Unit 6 Lesson 1 (Day 1: Metric Prefixes, mega to pico). Phone storage and file sizes.",
+      "watchFor": [
+        "Using 10 or 100 between neighbouring prefixes: ask \"How many megabytes in a gigabyte?\"",
+        "Dividing when changing to a smaller unit: ask \"Will there be more of the smaller unit?\""
+      ],
+      "wrapUp": "Ask \"How far apart are neighbouring prefixes?\" Land: kilo, mega, giga, tera are each 1000 times the last. A smaller unit means a bigger number.",
+      "problems": [
+        {
+          "q": "1 000 x 1 000",
+          "a": "1 000 000",
+          "notes": "Look for: a mega is a thousand kilos. Ask: \"How many zeros?\" Model: text 10^3 x 10^3 = 10^6",
+          "responses": [
+            {
+              "say": "Three zeros and three zeros.",
+              "tool": "text",
+              "type": "10^3 x 10^3 = 10^6"
+            },
+            {
+              "say": "100 000",
+              "tool": "text",
+              "type": "1000 x 1000 = 100000 ?",
+              "tip": "Ask: count the zeros in each factor.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3 x 1 000",
+          "a": "3 000",
+          "notes": "Look for: 3 GB in MB. Ask: \"More megabytes or fewer?\" Model: ratio GB:MB, 1:1000, 3:3000",
+          "responses": [
+            {
+              "say": "1000 MB in each GB.",
+              "tool": "ratio",
+              "type": "GB:MB, 1:1000, 3:3000"
+            }
+          ]
+        },
+        {
+          "q": "2.5 x 1 000",
+          "a": "2 500",
+          "notes": "Look for: 2.5 TB in GB. Ask: \"Slide which way?\" Model: ratio TB:GB, 1:1000, 2.5:2500",
+          "responses": [
+            {
+              "say": "1000 GB in each TB.",
+              "tool": "ratio",
+              "type": "TB:GB, 1:1000, 2.5:2500"
+            }
+          ]
+        },
+        {
+          "q": "4 500 / 1 000",
+          "a": "4.5",
+          "notes": "Look for: 4500 MB in GB. Ask: \"More or fewer gigabytes?\" Model: ratio MB:GB, 1000:1, 4500:4.5",
+          "responses": [
+            {
+              "say": "Slide 3 places right.",
+              "tool": "ratio",
+              "type": "MB:GB, 1000:1, 4500:4.5"
+            },
+            {
+              "say": "4 500 000",
+              "tool": "text",
+              "type": "4500 x 1000 ?",
+              "tip": "Multiplied. Ask: is a gigabyte bigger than a megabyte?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10^9 = 10^6 x 10^?",
+          "a": "3",
+          "notes": "Look for: giga to mega is 10^3. Ask: \"How many tens between them?\" Model: text 10^9 / 10^6 = 10^3",
+          "responses": [
+            {
+              "say": "9 − 6 = 3.",
+              "tool": "text",
+              "type": "10^9 / 10^6 = 10^3"
+            }
+          ]
+        },
+        {
+          "q": "6 x 10^12 = ? x 10^9",
+          "a": "6 000",
+          "notes": "Look for: 6 TB in GB. Ask: \"Same idea with exponents?\" Model: text 6 x 10^12 = 6000 x 10^9",
+          "responses": [
+            {
+              "say": "10^12 is 1000 times 10^9.",
+              "tool": "text",
+              "type": "6 x 10^12 = 6000 x 10^9"
+            }
+          ]
+        },
+        {
+          "q": "1.2 x 10^6",
+          "a": "1 200 000",
+          "notes": "Look for: 1.2 megawatts in watts. Ask: \"How many places?\" Model: ratio 1:1.2, 1000000:1200000",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Six places.",
+              "tool": "ratio",
+              "type": "1:1.2, 1000000:1200000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d02-small-metric-prefixes",
+      "title": "Small Metric Prefixes",
+      "label": "Day 2",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "ratio",
+      "strategy": "Small prefixes are negative powers of ten (milli 10^-3, micro 10^-6, nano 10^-9, pico 10^-12), each 1000 times smaller than the last.",
+      "topic": "pow",
+      "keywords": "milli, micro, nano, pico, negative exponent",
+      "curriculum": [
+        "E2.1",
+        "B1.1"
+      ],
+      "connection": "Unit 6 Lesson 1 (Day 2: Metric Prefixes, mega to pico). Cells, bacteria and computer chips.",
+      "watchFor": [
+        "Thinking micro is smaller than nano: ask \"Which exponent is smaller, −6 or −9?\""
+      ],
+      "wrapUp": "Ask \"Which unit is smaller, and how do you know?\" Land: milli, micro, nano, pico each step 1000 times smaller. To a smaller unit, the number grows.",
+      "problems": [
+        {
+          "q": "1 / 1 000",
+          "a": "0.001",
+          "notes": "Look for: a millimetre in metres. Ask: \"Bigger or smaller than 1?\" Model: ratio mm:m, 1000:1, 1:0.001",
+          "responses": [
+            {
+              "say": "A thousandth.",
+              "tool": "ratio",
+              "type": "mm:m, 1000:1, 1:0.001"
+            }
+          ]
+        },
+        {
+          "q": "0.005 x 1 000",
+          "a": "5",
+          "notes": "Look for: 0.005 m in mm. Ask: \"More millimetres?\" Model: ratio m:mm, 1:1000, 0.005:5",
+          "responses": [
+            {
+              "say": "Slide 3 places left.",
+              "tool": "ratio",
+              "type": "m:mm, 1:1000, 0.005:5"
+            }
+          ]
+        },
+        {
+          "q": "2 x 1 000",
+          "a": "2 000",
+          "notes": "Look for: 2 mm in micrometres. Ask: \"How many micrometres in a mm?\" Model: ratio mm:μm, 1:1000, 2:2000",
+          "responses": [
+            {
+              "say": "1000 μm in each mm.",
+              "tool": "ratio",
+              "type": "mm:μm, 1:1000, 2:2000"
+            }
+          ]
+        },
+        {
+          "q": "7 000 / 1 000",
+          "a": "7",
+          "notes": "Look for: 7000 nm in μm. Ask: \"Bigger unit, smaller number?\" Model: ratio nm:μm, 1000:1, 7000:7",
+          "responses": [
+            {
+              "say": "Slide 3 places right.",
+              "tool": "ratio",
+              "type": "nm:μm, 1000:1, 7000:7"
+            },
+            {
+              "say": "7 000 000",
+              "tool": "text",
+              "type": "7000 x 1000 ?",
+              "tip": "Ask: is a micrometre bigger or smaller than a nanometre?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10^-6 = 10^-9 x 10^?",
+          "a": "3",
+          "notes": "Look for: micro is 1000 times nano. Ask: \"How many tens apart?\" Model: numberline -9 >-6",
+          "responses": [
+            {
+              "say": "−6 is 3 more than −9.",
+              "tool": "numberline",
+              "type": "-9 >-6"
+            }
+          ]
+        },
+        {
+          "q": "3 x 10^-9 = ? x 10^-12",
+          "a": "3 000",
+          "notes": "Look for: 3 nm in pm. Ask: \"More picometres?\" Model: ratio nm:pm, 1:1000, 3:3000",
+          "responses": [
+            {
+              "say": "1000 pm in each nm.",
+              "tool": "ratio",
+              "type": "nm:pm, 1:1000, 3:3000"
+            }
+          ]
+        },
+        {
+          "q": "0.000004 = 4 x 10^?",
+          "a": "-6",
+          "notes": "Look for: four micrometres in metres. Ask: \"How many places?\" Model: text 0.000004 = 4 x 10^-6",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Six places.",
+              "tool": "text",
+              "type": "0.000004 = 4 x 10^-6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d03-times-3-14",
+      "title": "Times 3.14",
+      "label": "Day 3",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "area",
+      "strategy": "Multiply by 3.14 in friendly parts: 3 times the number, plus a tenth, plus four hundredths.",
+      "topic": "dec",
+      "keywords": "circumference, pi, diameter, partial products",
+      "curriculum": [
+        "E2.3",
+        "B2.1"
+      ],
+      "connection": "Unit 6 Lesson 2 (Day 1: Circumference and Area of Circles). C = π × d.",
+      "watchFor": [
+        "Losing the place value of the 0.14 part: ask \"About how big should the answer be?\""
+      ],
+      "wrapUp": "Ask \"How did you split 3.14?\" Land: 3.14 × d is 3d + 0.1d + 0.04d. Estimate with 3 to check.",
+      "problems": [
+        {
+          "q": "3 x 10",
+          "a": "30",
+          "notes": "Look for: about the circumference of a 10 cm circle. Ask: \"Estimate with 3?\" Model: array 3 x 10",
+          "responses": [
+            {
+              "say": "Ten 3s.",
+              "tool": "array",
+              "type": "3 x 10"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 10",
+          "a": "31.4",
+          "notes": "Look for: slide the digits. Ask: \"Times 10?\" Model: ratio 1:3.14, 10:31.4",
+          "responses": [
+            {
+              "say": "Slide one place.",
+              "tool": "ratio",
+              "type": "1:3.14, 10:31.4"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 2",
+          "a": "6.28",
+          "notes": "Look for: double 3.14. Ask: \"Double?\" Model: area 3+0.14 x 2",
+          "responses": [
+            {
+              "say": "Double each part.",
+              "tool": "area",
+              "type": "3+0.14 x 2"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 5",
+          "a": "15.7",
+          "notes": "Look for: half of 31.4. Ask: \"Half of times 10?\" Model: halve 3.14 x 10 = 6.28 x 5",
+          "responses": [
+            {
+              "say": "Half of 31.4.",
+              "tool": "halve",
+              "type": "3.14 x 10 = 6.28 x 5"
+            },
+            {
+              "say": "15 plus 0.7.",
+              "tool": "area",
+              "type": "3+0.14 x 5"
+            },
+            {
+              "say": "15.07",
+              "tool": "text",
+              "type": "15 + 0.07 = 15.07 ?",
+              "tip": "Ask: what is 0.14 × 5? Tenths or hundredths?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 4",
+          "a": "12.56",
+          "notes": "Look for: double double. Ask: \"Which earlier one helps?\" Model: area 3+0.14 x 4",
+          "responses": [
+            {
+              "say": "Double 6.28.",
+              "tool": "area",
+              "type": "3+0.14 x 4"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 20",
+          "a": "62.8",
+          "notes": "Look for: double 31.4. Ask: \"From times 10?\" Model: ratio 10:31.4, 20:62.8",
+          "responses": [
+            {
+              "say": "Double 31.4.",
+              "tool": "ratio",
+              "type": "10:31.4, 20:62.8"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 25",
+          "a": "78.5",
+          "notes": "Look for: a quarter of 314. Ask: \"Times 100, then a quarter?\" Model: ratio 100:314, 25:78.5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "314 ÷ 4.",
+              "tool": "ratio",
+              "type": "100:314, 25:78.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d04-area-of-a-circle",
+      "title": "Area of a Circle",
+      "label": "Day 4",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "calc",
+      "strategy": "The area of a circle is π × r × r; square the radius first, then multiply by 3.14.",
+      "topic": "dec",
+      "keywords": "area, radius, pi, squared",
+      "curriculum": [
+        "E2.3",
+        "B2.1"
+      ],
+      "connection": "Unit 6 Lesson 2 (Day 2: Circumference and Area of Circles). Builds on Times 3.14.",
+      "watchFor": [
+        "Using the diameter instead of the radius: ask \"How far from the centre to the edge?\"",
+        "Doubling the radius instead of squaring: ask \"What does r^2 mean?\""
+      ],
+      "wrapUp": "Ask \"Which part did you work out first?\" Land: A = π × r^2. Square the radius, then multiply by 3.14.",
+      "problems": [
+        {
+          "q": "3.14 x 1^2",
+          "a": "3.14",
+          "notes": "Look for: radius 1. Ask: \"What is 1 squared?\" Model: calc 3.14 x 1^2",
+          "responses": [
+            {
+              "say": "1 × 1, times 3.14.",
+              "tool": "calc",
+              "type": "3.14 x 1^2"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 2^2",
+          "a": "12.56",
+          "notes": "Look for: radius 2. Ask: \"Square first?\" Model: calc 3.14 x 2^2",
+          "responses": [
+            {
+              "say": "4 times 3.14.",
+              "tool": "calc",
+              "type": "3.14 x 2^2"
+            },
+            {
+              "say": "6.28",
+              "tool": "text",
+              "type": "3.14 x 2 = 6.28 ?",
+              "tip": "Did not square. Ask: what does the little 2 on r^2 mean?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 10^2",
+          "a": "314",
+          "notes": "Look for: radius 10. Ask: \"Times 100?\" Model: calc 3.14 x 10^2",
+          "responses": [
+            {
+              "say": "100 times 3.14.",
+              "tool": "calc",
+              "type": "3.14 x 10^2"
+            },
+            {
+              "say": "62.8",
+              "tool": "text",
+              "type": "3.14 x 10 x 2 = 62.8 ?",
+              "tip": "Doubled the radius. Ask: what does r^2 mean?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 5^2",
+          "a": "78.5",
+          "notes": "Look for: radius 5. Ask: \"A quarter of the last one?\" Model: calc 3.14 x 5^2",
+          "responses": [
+            {
+              "say": "25 times 3.14 is a quarter of 314.",
+              "tool": "calc",
+              "type": "3.14 x 5^2"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 3^2",
+          "a": "28.26",
+          "notes": "Look for: radius 3. Ask: \"How could you multiply 3.14 by 9?\" Model: area 10-1 x 3.14",
+          "responses": [
+            {
+              "say": "31.4 take away 3.14.",
+              "tool": "area",
+              "type": "10-1 x 3.14"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x (8 / 2)^2",
+          "a": "50.24",
+          "notes": "Look for: diameter 8, radius 4. Ask: \"Radius or diameter?\" Model: calc 3.14 x (8 / 2)^2",
+          "responses": [
+            {
+              "say": "Radius 4, 16 times 3.14.",
+              "tool": "calc",
+              "type": "3.14 x (8 / 2)^2"
+            },
+            {
+              "say": "200.96",
+              "tool": "calc",
+              "type": "3.14 x 8^2",
+              "tip": "Used the diameter. Ask: how far from the centre to the edge?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 20^2 / 2",
+          "a": "628",
+          "notes": "Look for: a semicircle of radius 20. Ask: \"Half a circle?\" Model: calc 3.14 x 20^2 / 2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "400 × 3.14 is 1256, half is 628.",
+              "tool": "calc",
+              "type": "3.14 x 20^2 / 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d05-composite-areas",
+      "title": "Composite Areas",
+      "label": "Day 5",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "calc",
+      "strategy": "Split a composite shape into rectangles, triangles and circles, then add the pieces or take a piece away.",
+      "topic": "mult",
+      "keywords": "composite shape, decompose, add, subtract",
+      "curriculum": [
+        "E2.3"
+      ],
+      "connection": "Unit 6 Lesson 3 (Day 1: Composite 2D Shapes). Rio's Skate Park floor plan.",
+      "watchFor": [
+        "Counting an overlap twice: ask \"Is any part counted in two pieces?\""
+      ],
+      "wrapUp": "Ask \"Did you add pieces or take one away?\" Land: split into shapes you know. Sometimes a whole rectangle minus a cut-out is quickest.",
+      "problems": [
+        {
+          "q": "8 x 5",
+          "a": "40",
+          "notes": "Look for: a rectangle. Ask: \"Hold on to this.\" Model: area 8 x 5",
+          "responses": [
+            {
+              "say": "8 rows of 5.",
+              "tool": "area",
+              "type": "8 x 5"
+            }
+          ]
+        },
+        {
+          "q": "8 x 5 + 1/2 x 8 x 3",
+          "a": "52",
+          "notes": "Look for: a rectangle with a triangle roof. Ask: \"What does the triangle add?\" Model: calc 8 x 5 + 1/2 x 8 x 3",
+          "responses": [
+            {
+              "say": "40 plus 12.",
+              "tool": "calc",
+              "type": "8 x 5 + 1/2 x 8 x 3"
+            }
+          ]
+        },
+        {
+          "q": "10 x 10 - 4 x 4",
+          "a": "84",
+          "notes": "Look for: a square with a square cut out. Ask: \"Add or take away?\" Model: calc 10 x 10 - 4 x 4",
+          "responses": [
+            {
+              "say": "100 take 16.",
+              "tool": "calc",
+              "type": "10 x 10 - 4 x 4"
+            }
+          ]
+        },
+        {
+          "q": "6 x 4 + 3.14 x 2^2 / 2",
+          "a": "30.28",
+          "notes": "Look for: a rectangle with a semicircle on the end. Ask: \"What is half of a circle with radius 2?\" Model: calc 6 x 4 + 3.14 x 2^2 / 2",
+          "responses": [
+            {
+              "say": "24 plus 6.28.",
+              "tool": "calc",
+              "type": "6 x 4 + 3.14 x 2^2 / 2"
+            },
+            {
+              "say": "36.56",
+              "tool": "calc",
+              "type": "6 x 4 + 3.14 x 2^2",
+              "tip": "Used a whole circle. Ask: is the end a full circle?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "12 x 9 - 3 x 3",
+          "a": "99",
+          "notes": "Look for: an L-shape: rectangle minus a corner. Ask: \"Which way is fewer steps?\" Model: calc 12 x 9 - 3 x 3",
+          "responses": [
+            {
+              "say": "108 take 9.",
+              "tool": "calc",
+              "type": "12 x 9 - 3 x 3"
+            },
+            {
+              "say": "Two rectangles: 12 × 6 + 9 × 3.",
+              "tool": "calc",
+              "type": "12 x 6 + 9 x 3"
+            }
+          ]
+        },
+        {
+          "q": "20 x 20 - 3.14 x 10^2",
+          "a": "86",
+          "notes": "Look for: a square with a circle cut out. Ask: \"What is left?\" Model: calc 20 x 20 - 3.14 x 10^2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "400 take 314.",
+              "tool": "calc",
+              "type": "20 x 20 - 3.14 x 10^2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d06-perimeter-around-the-curve",
+      "title": "Perimeter Around the Curve",
+      "label": "Day 6",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "calc",
+      "strategy": "The perimeter of a composite shape counts only the outside edges; a semicircle adds half of π × d.",
+      "topic": "dec",
+      "keywords": "perimeter, circumference, semicircle, outside edge",
+      "curriculum": [
+        "E2.3"
+      ],
+      "connection": "Unit 6 Lesson 3 (Day 2: Composite 2D Shapes).",
+      "watchFor": [
+        "Including inside edges: ask \"Would you walk along this edge going around the outside?\""
+      ],
+      "wrapUp": "Ask \"Which edges did you count?\" Land: perimeter is the distance around the outside only. A semicircle edge is half of π × d.",
+      "problems": [
+        {
+          "q": "3.14 x 4",
+          "a": "12.56",
+          "notes": "Look for: a circle with diameter 4. Ask: \"All the way around?\" Model: area 3+0.14 x 4",
+          "responses": [
+            {
+              "say": "π × d.",
+              "tool": "area",
+              "type": "3+0.14 x 4"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 4 / 2",
+          "a": "6.28",
+          "notes": "Look for: half the circle. Ask: \"A semicircle?\" Model: calc 3.14 x 4 / 2",
+          "responses": [
+            {
+              "say": "Half of 12.56.",
+              "tool": "calc",
+              "type": "3.14 x 4 / 2"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 4 / 2 + 4",
+          "a": "10.28",
+          "notes": "Look for: a semicircle with its straight edge. Ask: \"What about the flat side?\" Model: calc 3.14 x 4 / 2 + 4",
+          "responses": [
+            {
+              "say": "6.28 plus the diameter 4.",
+              "tool": "calc",
+              "type": "3.14 x 4 / 2 + 4"
+            }
+          ]
+        },
+        {
+          "q": "2 x 10 + 3.14 x 4",
+          "a": "32.56",
+          "notes": "Look for: a running track: two straights and two half circles. Ask: \"Two halves make?\" Model: calc 2 x 10 + 3.14 x 4",
+          "responses": [
+            {
+              "say": "20 plus a whole circle.",
+              "tool": "calc",
+              "type": "2 x 10 + 3.14 x 4"
+            },
+            {
+              "say": "36.56",
+              "tool": "calc",
+              "type": "2 x 10 + 2 x 4 + 3.14 x 4 / 2 x 2",
+              "tip": "Counted the inside edges. Ask: would you walk along the diameters?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "6 + 6 + 6 + 3.14 x 6 / 2",
+          "a": "27.42",
+          "notes": "Look for: a square with a semicircle on one side. Ask: \"How many straight sides are outside?\" Model: calc 6 + 6 + 6 + 3.14 x 6 / 2",
+          "responses": [
+            {
+              "say": "Three sides of 6, plus half of 18.84.",
+              "tool": "calc",
+              "type": "6 + 6 + 6 + 3.14 x 6 / 2"
+            }
+          ]
+        },
+        {
+          "q": "4 x 3.14 x 10 / 4",
+          "a": "31.4",
+          "notes": "Look for: four quarter circles of diameter 10. Ask: \"What do four quarters make?\" Model: calc 4 x 3.14 x 10 / 4",
+          "optional": true,
+          "responses": [
+            {
+              "say": "One whole circle.",
+              "tool": "calc",
+              "type": "4 x 3.14 x 10 / 4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d07-surface-area-of-a-box",
+      "title": "Surface Area of a Box",
+      "label": "Day 7",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "calc",
+      "strategy": "A rectangular prism has three pairs of matching faces: find one of each, add, then double.",
+      "topic": "mult",
+      "keywords": "surface area, net, face, prism",
+      "curriculum": [
+        "E2.3"
+      ],
+      "connection": "Unit 6 Lesson 4 (Day 1: Surface Area of Prisms and Cylinders).",
+      "watchFor": [
+        "Counting only three faces: ask \"What faces are on the back and bottom?\""
+      ],
+      "wrapUp": "Ask \"Which faces match?\" Land: SA = 2 × (lw + lh + wh) for a box. Add the three different faces, then double.",
+      "problems": [
+        {
+          "q": "2 x 3 + 2 x 4 + 3 x 4",
+          "a": "26",
+          "notes": "Look for: the three different faces of a 2 by 3 by 4 box. Ask: \"Which three are different?\" Model: calc 2 x 3 + 2 x 4 + 3 x 4",
+          "responses": [
+            {
+              "say": "6, 8 and 12.",
+              "tool": "calc",
+              "type": "2 x 3 + 2 x 4 + 3 x 4"
+            }
+          ]
+        },
+        {
+          "q": "2 x 26",
+          "a": "52",
+          "notes": "Look for: every face has a twin. Ask: \"What about the matching faces?\" Model: array 2 x 26",
+          "responses": [
+            {
+              "say": "Double 26.",
+              "tool": "array",
+              "type": "2 x 26"
+            },
+            {
+              "say": "26",
+              "tool": "text",
+              "type": "6 + 8 + 12 = 26 ?",
+              "tip": "Ask: how many faces does a box have?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2 x (5 x 4 + 5 x 2 + 4 x 2)",
+          "a": "76",
+          "notes": "Look for: a 5 by 4 by 2 box. Ask: \"Faces first?\" Model: calc 2 x (5 x 4 + 5 x 2 + 4 x 2)",
+          "responses": [
+            {
+              "say": "20, 10 and 8, doubled.",
+              "tool": "calc",
+              "type": "2 x (5 x 4 + 5 x 2 + 4 x 2)"
+            }
+          ]
+        },
+        {
+          "q": "6 x 5^2",
+          "a": "150",
+          "notes": "Look for: a 5 cm cube. Ask: \"Any shortcut for a cube?\" Model: calc 6 x 5^2",
+          "responses": [
+            {
+              "say": "Six faces of 25.",
+              "tool": "calc",
+              "type": "6 x 5^2"
+            }
+          ]
+        },
+        {
+          "q": "2 x (10 x 10) + 4 x (10 x 25)",
+          "a": "1 200",
+          "notes": "Look for: a 10 by 10 by 25 box. Ask: \"Which faces match?\" Model: calc 2 x (10 x 10) + 4 x (10 x 25)",
+          "responses": [
+            {
+              "say": "Two squares of 100, four rectangles of 250.",
+              "tool": "calc",
+              "type": "2 x (10 x 10) + 4 x (10 x 25)"
+            }
+          ]
+        },
+        {
+          "q": "2 x (1/2 x 6 x 8) + (6 + 8 + 10) x 12",
+          "a": "336",
+          "notes": "Look for: a prism with right-triangle ends (6, 8, 10) and length 12. Ask: \"Which faces are triangles?\" Model: calc 2 x (1/2 x 6 x 8) + (6 + 8 + 10) x 12",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Two triangles of 24, and the three rectangles unroll to 24 by 12.",
+              "tool": "calc",
+              "type": "2 x (1/2 x 6 x 8) + (6 + 8 + 10) x 12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d08-surface-area-of-a-cylinder",
+      "title": "Surface Area of a Cylinder",
+      "label": "Day 8",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "calc",
+      "strategy": "A cylinder's net is two circles and one rectangle whose length is the circumference.",
+      "topic": "dec",
+      "keywords": "cylinder, net, circumference, lateral area",
+      "curriculum": [
+        "E2.3"
+      ],
+      "connection": "Unit 6 Lesson 4 (Day 2: Surface Area of Prisms and Cylinders).",
+      "watchFor": [
+        "Using the radius as the length of the rectangle: ask \"How long is the label if you unroll it?\""
+      ],
+      "wrapUp": "Ask \"What is the length of the rectangle in the net?\" Land: SA = 2 × π × r^2 + π × d × h. The label unrolls to the circumference.",
+      "problems": [
+        {
+          "q": "3.14 x 10",
+          "a": "31.4",
+          "notes": "Look for: circumference of a can with diameter 10. Ask: \"How long is the label?\" Model: ratio 1:3.14, 10:31.4",
+          "responses": [
+            {
+              "say": "π × d.",
+              "tool": "ratio",
+              "type": "1:3.14, 10:31.4"
+            }
+          ]
+        },
+        {
+          "q": "31.4 x 12",
+          "a": "376.8",
+          "notes": "Look for: the label, 12 cm tall. Ask: \"Area of the rectangle?\" Model: area 31.4 x 10+2",
+          "responses": [
+            {
+              "say": "31.4 × 10 plus 31.4 × 2.",
+              "tool": "area",
+              "type": "31.4 x 10+2"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 5^2",
+          "a": "78.5",
+          "notes": "Look for: one end, radius 5. Ask: \"Radius or diameter?\" Model: calc 3.14 x 5^2",
+          "responses": [
+            {
+              "say": "25 × 3.14.",
+              "tool": "calc",
+              "type": "3.14 x 5^2"
+            },
+            {
+              "say": "314",
+              "tool": "calc",
+              "type": "3.14 x 10^2",
+              "tip": "Used the diameter. Ask: how far from the centre to the edge?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2 x 78.5 + 376.8",
+          "a": "533.8",
+          "notes": "Look for: two ends plus the label. Ask: \"Total?\" Model: calc 2 x 78.5 + 376.8",
+          "responses": [
+            {
+              "say": "157 plus 376.8.",
+              "tool": "calc",
+              "type": "2 x 78.5 + 376.8"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 2 x 10",
+          "a": "62.8",
+          "notes": "Look for: a tube with diameter 2 and height 10, no ends. Ask: \"Only the label?\" Model: calc 3.14 x 2 x 10",
+          "responses": [
+            {
+              "say": "Circumference 6.28, times 10.",
+              "tool": "calc",
+              "type": "3.14 x 2 x 10"
+            }
+          ]
+        },
+        {
+          "q": "2 x 3.14 x 1^2 + 3.14 x 2 x 10",
+          "a": "69.08",
+          "notes": "Look for: the same tube with ends. Ask: \"What do the ends add?\" Model: calc 2 x 3.14 x 1^2 + 3.14 x 2 x 10",
+          "optional": true,
+          "responses": [
+            {
+              "say": "6.28 plus 62.8.",
+              "tool": "calc",
+              "type": "2 x 3.14 x 1^2 + 3.14 x 2 x 10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d09-volume-base-times-height",
+      "title": "Volume: Base Times Height",
+      "label": "Day 9",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "calc",
+      "strategy": "The volume of any prism or cylinder is the area of the base times the height.",
+      "topic": "mult",
+      "keywords": "volume, base area, height, prism, cylinder",
+      "curriculum": [
+        "E2.3"
+      ],
+      "connection": "Unit 6 Lesson 5 (Day 1: Composite 3D Objects).",
+      "watchFor": [
+        "Using a side length instead of the base area: ask \"How many cubes cover the bottom layer?\""
+      ],
+      "wrapUp": "Ask \"What is the base, and how many layers are there?\" Land: V = base area × height for prisms and cylinders.",
+      "problems": [
+        {
+          "q": "4 x 5 x 3",
+          "a": "60",
+          "notes": "Look for: a box: base 20, 3 layers. Ask: \"How many cubes on the bottom layer?\" Model: array 20 x 3",
+          "responses": [
+            {
+              "say": "20 per layer, 3 layers.",
+              "tool": "array",
+              "type": "20 x 3"
+            }
+          ]
+        },
+        {
+          "q": "1/2 x 6 x 4 x 10",
+          "a": "120",
+          "notes": "Look for: a triangular prism: base 12. Ask: \"What is the base?\" Model: calc 1/2 x 6 x 4 x 10",
+          "responses": [
+            {
+              "say": "Triangle 12, times 10.",
+              "tool": "calc",
+              "type": "1/2 x 6 x 4 x 10"
+            },
+            {
+              "say": "240",
+              "tool": "calc",
+              "type": "6 x 4 x 10",
+              "tip": "Used a rectangle. Ask: is the base a triangle?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 5^2 x 10",
+          "a": "785",
+          "notes": "Look for: a cylinder, radius 5, height 10. Ask: \"Base area first?\" Model: calc 3.14 x 5^2 x 10",
+          "responses": [
+            {
+              "say": "78.5 times 10.",
+              "tool": "calc",
+              "type": "3.14 x 5^2 x 10"
+            }
+          ]
+        },
+        {
+          "q": "3.14 x 2^2 x 25",
+          "a": "314",
+          "notes": "Look for: radius 2, height 25. Ask: \"Friendly order?\" Model: text 2^2 x 25 = 100 ; 100 x 3.14 = 314",
+          "responses": [
+            {
+              "say": "4 × 25 is 100, times 3.14.",
+              "tool": "text",
+              "type": "2^2 x 25 = 100 ; 100 x 3.14 = 314"
+            }
+          ]
+        },
+        {
+          "q": "1 000 / (10 x 10)",
+          "a": "10",
+          "notes": "Look for: a 1 L box with a 10 by 10 base. Ask: \"How tall is it?\" Model: text 1000 / 100 = 10",
+          "responses": [
+            {
+              "say": "100 per layer, 10 layers.",
+              "tool": "text",
+              "type": "1000 / 100 = 10"
+            }
+          ]
+        },
+        {
+          "q": "6 x 6 x 6 - 2 x 2 x 6",
+          "a": "192",
+          "notes": "Look for: a cube with a square hole through it. Ask: \"Take away the hole?\" Model: calc 6 x 6 x 6 - 2 x 2 x 6",
+          "optional": true,
+          "responses": [
+            {
+              "say": "216 take 24.",
+              "tool": "calc",
+              "type": "6 x 6 x 6 - 2 x 2 x 6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-msr-d10-capacity-and-cubic-units",
+      "title": "Capacity and Cubic Units",
+      "label": "Day 10",
+      "group": "Grade 8 · Unit 6 · Circles, Surface Area and Volume",
+      "tool": "ratio",
+      "strategy": "1 cm^3 holds 1 mL and 1000 cm^3 holds 1 L, so volume in cubic centimetres converts straight to millilitres.",
+      "topic": "pow",
+      "keywords": "capacity, millilitre, litre, cubic centimetre",
+      "curriculum": [
+        "E2.1",
+        "E2.3"
+      ],
+      "connection": "Unit 6 Lesson 5 (Day 2: Composite 3D Objects).",
+      "watchFor": [
+        "1 m^3 = 100 cm^3: ask \"How many centimetres along each edge of a metre cube?\""
+      ],
+      "wrapUp": "Ask \"Why is 1 m^3 a million cm^3?\" Land: 1 cm^3 = 1 mL, 1000 cm^3 = 1 L. Cubic units grow by the edge factor three times.",
+      "problems": [
+        {
+          "q": "250 x 1",
+          "a": "250",
+          "notes": "Look for: 250 cm^3 in mL. Ask: \"How many mL fit in 1 cm^3?\" Model: ratio cm3:mL, 1:1, 250:250",
+          "responses": [
+            {
+              "say": "Same number.",
+              "tool": "ratio",
+              "type": "cm3:mL, 1:1, 250:250"
+            }
+          ]
+        },
+        {
+          "q": "1 500 / 1 000",
+          "a": "1.5",
+          "notes": "Look for: 1500 mL in L. Ask: \"More or fewer litres?\" Model: ratio mL:L, 1000:1, 1500:1.5",
+          "responses": [
+            {
+              "say": "1000 mL in a litre.",
+              "tool": "ratio",
+              "type": "mL:L, 1000:1, 1500:1.5"
+            }
+          ]
+        },
+        {
+          "q": "10 x 10 x 10",
+          "a": "1 000",
+          "notes": "Look for: a 10 cm cube: one litre. Ask: \"How many mL?\" Model: text 10 x 10 x 10 = 1000",
+          "responses": [
+            {
+              "say": "1000 cm^3, so 1 L.",
+              "tool": "text",
+              "type": "10 x 10 x 10 = 1000"
+            }
+          ]
+        },
+        {
+          "q": "100 x 100 x 100",
+          "a": "1 000 000",
+          "notes": "Look for: 1 m^3 in cm^3. Ask: \"How many cm along each edge?\" Model: text 100 x 100 x 100 = 10^6",
+          "responses": [
+            {
+              "say": "100 three times.",
+              "tool": "text",
+              "type": "100 x 100 x 100 = 10^6"
+            },
+            {
+              "say": "100",
+              "tool": "text",
+              "type": "1 m^3 = 100 cm^3 ?",
+              "tip": "Ask: how many cm along each edge? How many layers?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1 000 000 / 1 000",
+          "a": "1 000",
+          "notes": "Look for: 1 m^3 in litres. Ask: \"How many litres in a cubic metre?\" Model: ratio cm3:L, 1000:1, 1000000:1000",
+          "responses": [
+            {
+              "say": "1000 L.",
+              "tool": "ratio",
+              "type": "cm3:L, 1000:1, 1000000:1000"
+            }
+          ]
+        },
+        {
+          "q": "20 x 30 x 50 / 1 000",
+          "a": "30",
+          "notes": "Look for: a 20 by 30 by 50 cm tank in litres. Ask: \"Volume first?\" Model: calc 20 x 30 x 50 / 1000",
+          "optional": true,
+          "responses": [
+            {
+              "say": "30 000 cm^3, 30 L.",
+              "tool": "calc",
+              "type": "20 x 30 x 50 / 1000"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
