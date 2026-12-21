@@ -18,16 +18,24 @@ Live at **https://gdrutz-blip.github.io/math-strings/**. Plain HTML, CSS and Jav
 | `build.js` | The publish step runs this to combine the `strings/` files into `strings.json` (generated; don't edit) |
 | `PLANNING-GUIDE.md` | Instructions for a Claude planning chat: the file format and model inputs |
 
-## Free board (Grade 8, link only)
+## Free board
 
-**Free board** is at `#/free` (https://gdrutz-blip.github.io/math-strings/#/free). Nothing in the menus links to it, so PD teachers don't see it.
+**Free board** is at `#/free` (https://gdrutz-blip.github.io/math-strings/#/free), also under **☰ More** and in Settings, marked Beta.
 Each free board is a set of pages, and each page grows as you write. When you make one you can paste problems (like Boards): each
-starts its own page. ← → / Space, a two-finger swipe or the edge arrows turn pages; → on the last page adds one. The ⋯ menu adds or
-deletes a page and hides the toolbar.
+starts its own page. ← → / Space, a two-finger swipe or the edge arrows turn pages; → on the last page adds one. The ⋯ menu adds,
+duplicates or deletes a page (Undo brings a deleted one back), prints every page, and hides the toolbar.
 Tools: **T Text** (click anywhere and type; Esc when done), **＋ Model** (M, or the usual tool keys: N, R, 1–9...), **Move** (Esc; drag
 anything, the blue corner resizes, click a selected thing again to change it, ✕ or Delete removes it), **P** pen, **H** highlight,
-**A** arrow, **E** eraser, Ctrl+Z undo, **K** random name, **L** hide or show the toolbar. Pen marks drawn on top of something move and
-resize with it. Paste a picture with Ctrl+V. Code: `free.js`; saved in localStorage `ms.free` and included in Export.
+**A** arrow, **E** eraser, **O** cover, Ctrl+Z undo, **K** random name, **L** hide or show the toolbar. Pen marks drawn on top of something move and
+resize with it. Paste a picture with Ctrl+V. Once a model is selected, click an answer to hide it or a label to reword it.
+**Y Graph and table** (free board only, `freeOnly` in `models.js`): `y = 2x + 1` · two or three rules `y = 2x + 1 ; y = x + 4` · a range `C = 5g + 20 ; g 0 to 20` ·
+points `(0, 1) (2, 5)` or `A(2, 3)` · a pattern `5, 8, 11, 14` · a blank `grid` or `grid 0 to 10` · `; no table`. A rule in `n` is drawn as dots.
+**A string on a free board** (⋯ → *Add a string*): the string gets its own page. Its problems sit in a column on the left that stays in view while you scroll;
+→ shows the next one and starts the think timer, and once they are all up → goes to the next page. **＋ answer** (or Enter) adds a student answer; tap it to circle it or
+cross it out. A model carries the number of the problem it goes with; tap an earlier problem to add to it. *Skip next* shows when the next problem is optional. The last problem marks
+the string ✓ done. The regular strings screen is separate and unchanged; runs aren't saved from here, since the board itself keeps the work. (`pg.str` in `free.js`; `pickString` in `app.js`.)
+**Save file** on the list of boards backs up one board (**Open a saved file** brings it in, on any computer); Export includes them all.
+Code: `free.js`. Boards and pictures are saved in the browser's IndexedDB (`math-strings-free`); boards from the older localStorage `ms.free` move over by themselves.
 
 ## Quick board
 
@@ -143,9 +151,9 @@ The other tools (vertical number line, give & take, halving, clock, split, calcu
 | Base ten blocks | `347` · `38 + 24` · `82 - 37` · `82 = 7 tens 12 ones` | flats, rods and ones in place columns; adding rings 10 ones to trade for a ten, subtracting trades a ten for 10 ones (dashed) and crosses out what is taken away |
 | Bar model | `3/4 of 24` · `24 = 10 + ?` · `Ana: 12; Ben: 12 + 5` · `Juice: 5x2; Water: 5x5` (5x2 is two boxes of 5) | tape diagrams |
 
-**Steps in one box** (trial): type `|` (or the word `then` before an equation) to write a student's next steps under the model, up to 4 parts: `50:30, 5:3 | 5 - 3 = 2 | 50 - 30 = 20`. A tool letter and a space draws a step with that tool: `30 +20 | r 5:3:2 x10`. In the number line and slide tools, `then` before a plain number still means the next jump. Right after `|`, clicking a tool button (or pressing its letter) adds that tool as the next part. Tools without a letter are typed by name: `| split 36 + 47`, `| algorithm 50 - 30`.
+**Steps in one box**: type `|` (or the word `then` before an equation) to write a student's next steps under the model, up to 4 parts: `50:30, 5:3 | 5 - 3 = 2 | 50 - 30 = 20`. A tool letter and a space draws a step with that tool: `30 +20 | r 5:3:2 x10`. In the number line and slide tools, `then` before a plain number still means the next jump. Right after `|`, clicking a tool button (or pressing its letter) adds that tool as the next part. Tools without a letter are typed by name: `| split 36 + 47`, `| algorithm 50 - 30`. The hint under the typing box says "| adds a step" for every tool but Words, and the help sheet (`?`) explains it. The free board works the same way: right after `|`, a tool picked from ＋ Model joins the same box, and Shift+Enter starts a new line.
 
-**Tool bar** (trial): Number line, Algorithm and Words always show, with the string's suggested tools. The rest are under More tools ▾, where the small + beside a tool keeps it in the bar (− takes it off). Keyboard letters work for every tool. In Words, Shift+Enter (or `;`) starts a new line.
+**Tool bar**: Number line, Algorithm and Words always show, with the string's suggested tools. The rest are under More tools ▾, where the small + beside a tool keeps it in the bar (− takes it off). Keyboard letters work for every tool. In Words, Shift+Enter (or `;`) starts a new line.
 
 Click any label on a drawing to replace it with the student's words.
 
