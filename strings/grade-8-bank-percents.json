@@ -411,6 +411,219 @@
           ]
         }
       ]
+    },
+    {
+      "id": "g8-bank-pct-04-build-from-10-and-1",
+      "title": "Build from 10% and 1%",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Percents",
+      "tool": "ratio",
+      "strategy": "Any percent can be built from 10%, 5% and 1% of the amount.",
+      "topic": "pct",
+      "keywords": "percent, ratio table, build, 10%, 1%",
+      "curriculum": [
+        "B1.4"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "Finding 15% by dividing by 15: ask \"What is 10%?\""
+      ],
+      "wrapUp": "Ask \"Which rows did you build from?\" Land: 10% slides one place, 5% is half of it, 1% slides two places.",
+      "problems": [
+        {
+          "q": "10% of 340",
+          "a": "34",
+          "notes": "Look for: slide one place. Ask: \"A tenth?\" Model: ratio percent:amount, 100:340, 10:34",
+          "responses": [
+            {
+              "say": "A tenth.",
+              "tool": "ratio",
+              "type": "percent:amount, 100:340, 10:34"
+            }
+          ]
+        },
+        {
+          "q": "5% of 340",
+          "a": "17",
+          "notes": "Look for: half of 10%. Ask: \"Half?\" Model: ratio percent:amount, 10:34, 5:17",
+          "responses": [
+            {
+              "say": "Half of 34.",
+              "tool": "ratio",
+              "type": "percent:amount, 10:34, 5:17"
+            }
+          ]
+        },
+        {
+          "q": "15% of 340",
+          "a": "51",
+          "notes": "Look for: 34 + 17. Ask: \"Add rows?\" Model: ratio percent:amount, 10:34, 5:17, 15:51",
+          "responses": [
+            {
+              "say": "34 + 17.",
+              "tool": "ratio",
+              "type": "percent:amount, 10:34, 5:17, 15:51"
+            },
+            {
+              "say": "22.67",
+              "tool": "text",
+              "type": "340 / 15 ?",
+              "tip": "Divided by 15. Ask: what is 10%?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1% of 340",
+          "a": "3.4",
+          "notes": "Look for: slide two places. Ask: \"A hundredth?\" Model: ratio percent:amount, 100:340, 1:3.4",
+          "responses": [
+            {
+              "say": "A hundredth.",
+              "tool": "ratio",
+              "type": "percent:amount, 100:340, 1:3.4"
+            }
+          ]
+        },
+        {
+          "q": "13% of 340",
+          "a": "44.2",
+          "notes": "Look for: 34 + 10.2. Ask: \"Build it?\" Model: ratio percent:amount, 10:34, 1:3.4, 3:10.2, 13:44.2",
+          "responses": [
+            {
+              "say": "10% and three 1%s.",
+              "tool": "ratio",
+              "type": "percent:amount, 10:34, 1:3.4, 3:10.2, 13:44.2"
+            }
+          ]
+        },
+        {
+          "q": "99% of 340",
+          "a": "336.6",
+          "notes": "Look for: 340 − 3.4. Ask: \"Near 100%?\" Model: ratio percent:amount, 100:340, 1:3.4, 99:336.6",
+          "responses": [
+            {
+              "say": "All of it, take 1%.",
+              "tool": "ratio",
+              "type": "percent:amount, 100:340, 1:3.4, 99:336.6"
+            }
+          ]
+        },
+        {
+          "q": "0.5% of 340",
+          "a": "1.7",
+          "notes": "Look for: half of 1%. Ask: \"Less than 1%?\" Model: ratio percent:amount, 1:3.4, 0.5:1.7",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Half of 3.4.",
+              "tool": "ratio",
+              "type": "percent:amount, 1:3.4, 0.5:1.7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-pct-05-find-the-whole",
+      "title": "Find the Whole",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Percents",
+      "tool": "ratio",
+      "strategy": "When you know a percent of an amount, scale the ratio table to find 100%.",
+      "topic": "pct",
+      "keywords": "whole, original, percent, scale up",
+      "curriculum": [
+        "B1.4",
+        "B2.8"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "Taking the percent of the part (20% of 15): ask \"Is 15 the whole or the part?\""
+      ],
+      "wrapUp": "Ask \"How did you get to 100%?\" Land: build from the known percent to 1% or 10%, then to 100%.",
+      "problems": [
+        {
+          "q": "10% of ? = 15",
+          "a": "150",
+          "notes": "Look for: ten times. Ask: \"How many 10%s in 100%?\" Model: ratio percent:amount, 10:15, 100:150",
+          "responses": [
+            {
+              "say": "Times 10.",
+              "tool": "ratio",
+              "type": "percent:amount, 10:15, 100:150"
+            }
+          ]
+        },
+        {
+          "q": "20% of ? = 15",
+          "a": "75",
+          "notes": "Look for: five times. Ask: \"How many 20%s?\" Model: ratio percent:amount, 20:15, 100:75",
+          "responses": [
+            {
+              "say": "Times 5.",
+              "tool": "ratio",
+              "type": "percent:amount, 20:15, 100:75"
+            },
+            {
+              "say": "3",
+              "tool": "text",
+              "type": "20% of 15 = 3 ?",
+              "tip": "Ask: is 15 the whole or the part?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "25% of ? = 40",
+          "a": "160",
+          "notes": "Look for: four times. Ask: \"Quarters?\" Model: ratio percent:amount, 25:40, 100:160",
+          "responses": [
+            {
+              "say": "Times 4.",
+              "tool": "ratio",
+              "type": "percent:amount, 25:40, 100:160"
+            }
+          ]
+        },
+        {
+          "q": "75% of ? = 60",
+          "a": "80",
+          "notes": "Look for: 25% is 20. Ask: \"Down to 25% first?\" Model: ratio percent:amount, 75:60, 25:20, 100:80",
+          "responses": [
+            {
+              "say": "25% is 20, 100% is 80.",
+              "tool": "ratio",
+              "type": "percent:amount, 75:60, 25:20, 100:80"
+            }
+          ]
+        },
+        {
+          "q": "120% of ? = 60",
+          "a": "50",
+          "notes": "Look for: 10% is 5. Ask: \"More than 100%?\" Model: ratio percent:amount, 120:60, 10:5, 100:50",
+          "responses": [
+            {
+              "say": "10% is 5.",
+              "tool": "ratio",
+              "type": "percent:amount, 120:60, 10:5, 100:50"
+            }
+          ]
+        },
+        {
+          "q": "40% of ? = 18",
+          "a": "45",
+          "notes": "Look for: 20% is 9. Ask: \"Halve, then times 5?\" Model: ratio percent:amount, 40:18, 20:9, 100:45",
+          "optional": true,
+          "responses": [
+            {
+              "say": "20% is 9, 100% is 45.",
+              "tool": "ratio",
+              "type": "percent:amount, 40:18, 20:9, 100:45"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

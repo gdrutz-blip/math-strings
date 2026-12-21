@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-bank-int-05-many-integers-at-once",
+      "title": "Many Integers at Once",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Integers",
+      "tool": "tiles",
+      "strategy": "With several integers, group the positives and the negatives, or find opposites that cancel.",
+      "topic": "int",
+      "keywords": "integer, zero pair, opposite, group",
+      "curriculum": [
+        "B2.4"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "Working left to right with a sign slip: ask \"Can you see opposites?\""
+      ],
+      "wrapUp": "Ask \"Which ones cancelled?\" Land: look for opposites first, then group positives and negatives.",
+      "problems": [
+        {
+          "q": "5 + -3 + 3",
+          "a": "5",
+          "notes": "Look for: opposites cancel. Ask: \"Any opposites?\" Model: tiles 5 + -3 + 3",
+          "responses": [
+            {
+              "say": "3 and −3 cancel.",
+              "tool": "tiles",
+              "type": "5 + -3 + 3"
+            }
+          ]
+        },
+        {
+          "q": "-7 + 4 + -3 + 6",
+          "a": "0",
+          "notes": "Look for: positives 10, negatives −10. Ask: \"Group them?\" Model: text 4 + 6 = 10 ; -7 + -3 = -10 ; 0",
+          "responses": [
+            {
+              "say": "10 and −10.",
+              "tool": "text",
+              "type": "4 + 6 = 10 ; -7 + -3 = -10 ; 0"
+            }
+          ]
+        },
+        {
+          "q": "12 + -8 + -12 + 5",
+          "a": "-3",
+          "notes": "Look for: 12 and −12 cancel. Ask: \"Opposites?\" Model: numberline -8 +5",
+          "responses": [
+            {
+              "say": "Left with −8 + 5.",
+              "tool": "numberline",
+              "type": "-8 +5"
+            }
+          ]
+        },
+        {
+          "q": "-25 + 40 + -15 + -10",
+          "a": "-10",
+          "notes": "Look for: positives 40, negatives −50. Ask: \"Group?\" Model: numberline 40 -50",
+          "responses": [
+            {
+              "say": "40 and −50.",
+              "tool": "numberline",
+              "type": "40 -50"
+            },
+            {
+              "say": "-90",
+              "tool": "text",
+              "type": "-25 + -40 + -15 + -10 ?",
+              "tip": "Lost a sign. Ask: is the 40 positive?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "-1.5 + 4 + -2.5 + 1",
+          "a": "1",
+          "notes": "Look for: negatives −4, positives 5. Ask: \"Decimals?\" Model: numberline 5 -4",
+          "responses": [
+            {
+              "say": "5 and −4.",
+              "tool": "numberline",
+              "type": "5 -4"
+            }
+          ]
+        },
+        {
+          "q": "-100 + 37 + 63",
+          "a": "0",
+          "notes": "Look for: 37 + 63 = 100. Ask: \"Friendly pair?\" Model: text 37 + 63 = 100 ; -100 + 100 = 0",
+          "optional": true,
+          "responses": [
+            {
+              "say": "37 and 63 make 100.",
+              "tool": "text",
+              "type": "37 + 63 = 100 ; -100 + 100 = 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-int-06-gaps-on-the-thermometer",
+      "title": "Gaps on the Thermometer",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Integers",
+      "tool": "vline",
+      "strategy": "The change in temperature is the distance between two readings, positive if it warms and negative if it cools.",
+      "topic": "int",
+      "keywords": "change, difference, warmer, colder",
+      "curriculum": [
+        "B2.4"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "Getting the size right but the sign wrong: ask \"Did it get warmer or colder?\""
+      ],
+      "wrapUp": "Ask \"Which way did it change, and how far?\" Land: change = end − start. Warming is positive, cooling is negative.",
+      "problems": [
+        {
+          "q": "8 - -5",
+          "a": "13",
+          "notes": "Look for: from −5 to 8. Ask: \"How far?\" Model: vline -5 >0 >8",
+          "responses": [
+            {
+              "say": "5 to zero, 8 more.",
+              "tool": "vline",
+              "type": "-5 >0 >8"
+            }
+          ]
+        },
+        {
+          "q": "-12 - 4",
+          "a": "-16",
+          "notes": "Look for: from 4 to −12. Ask: \"Warmer or colder?\" Model: vline 4 >0 >-12",
+          "responses": [
+            {
+              "say": "Down 4 to zero, 12 more.",
+              "tool": "vline",
+              "type": "4 >0 >-12"
+            },
+            {
+              "say": "16",
+              "tool": "text",
+              "type": "-12 - 4 = 16 ?",
+              "tip": "Right size, wrong sign. Ask: did it get warmer?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "-3 - -18",
+          "a": "15",
+          "notes": "Look for: from −18 to −3. Ask: \"Up or down?\" Model: vline -18 >-3",
+          "responses": [
+            {
+              "say": "Up 15.",
+              "tool": "vline",
+              "type": "-18 >-3"
+            }
+          ]
+        },
+        {
+          "q": "-20 - -6",
+          "a": "-14",
+          "notes": "Look for: from −6 to −20. Ask: \"Which way?\" Model: vline -6 >-20",
+          "responses": [
+            {
+              "say": "Down 14.",
+              "tool": "vline",
+              "type": "-6 >-20"
+            }
+          ]
+        },
+        {
+          "q": "2.5 - -7.5",
+          "a": "10",
+          "notes": "Look for: from −7.5 to 2.5. Ask: \"Across zero?\" Model: vline -7.5 >0 >2.5",
+          "responses": [
+            {
+              "say": "7.5 to zero, 2.5 more.",
+              "tool": "vline",
+              "type": "-7.5 >0 >2.5"
+            }
+          ]
+        },
+        {
+          "q": "-40 - 15",
+          "a": "-55",
+          "notes": "Look for: from 15 to −40. Ask: \"How far down?\" Model: vline 15 >0 >-40",
+          "optional": true,
+          "responses": [
+            {
+              "say": "15 down to zero, 40 more.",
+              "tool": "vline",
+              "type": "15 >0 >-40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-int-07-decimal-and-fraction-integers",
+      "title": "Decimal and Fraction Integers",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Integers",
+      "tool": "text",
+      "strategy": "The sign rules for integers work the same for negative decimals and fractions: work out the size, then the sign.",
+      "topic": "int",
+      "keywords": "negative decimal, negative fraction, sign, product",
+      "curriculum": [
+        "B2.7",
+        "B2.6"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "Losing the sign on a fraction: ask \"How many negatives?\""
+      ],
+      "wrapUp": "Ask \"Size first, then sign?\" Land: find the size with friendly facts, then count negatives for the sign.",
+      "problems": [
+        {
+          "q": "-0.5 x 12",
+          "a": "-6",
+          "notes": "Look for: half of 12, one negative. Ask: \"Sign?\" Model: text 0.5 x 12 = 6 ; one negative",
+          "responses": [
+            {
+              "say": "Half of 12, negative.",
+              "tool": "text",
+              "type": "0.5 x 12 = 6 ; one negative"
+            }
+          ]
+        },
+        {
+          "q": "-0.5 x -12",
+          "a": "6",
+          "notes": "Look for: two negatives. Ask: \"Now?\" Model: text 0.5 x 12 = 6 ; positive",
+          "responses": [
+            {
+              "say": "Two negatives, positive.",
+              "tool": "text",
+              "type": "0.5 x 12 = 6 ; positive"
+            }
+          ]
+        },
+        {
+          "q": "-3/4 x 8",
+          "a": "-6",
+          "notes": "Look for: three quarters of 8. Ask: \"Size?\" Model: bar 3/4 of 8",
+          "responses": [
+            {
+              "say": "Six, negative.",
+              "tool": "bar",
+              "type": "3/4 of 8"
+            }
+          ]
+        },
+        {
+          "q": "-1/2 x -1/2",
+          "a": "1/4",
+          "notes": "Look for: two negatives. Ask: \"Sign?\" Model: area 1/2 x 1/2",
+          "responses": [
+            {
+              "say": "A quarter, positive.",
+              "tool": "area",
+              "type": "1/2 x 1/2"
+            },
+            {
+              "say": "-1/4",
+              "tool": "text",
+              "type": "-1/2 x -1/2 = -1/4 ?",
+              "tip": "Ask: how many negatives?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "-4.8 / 0.6",
+          "a": "-8",
+          "notes": "Look for: 48 ÷ 6, one negative. Ask: \"Size and sign?\" Model: text 4.8 / 0.6 = 8 ; one negative",
+          "responses": [
+            {
+              "say": "48 ÷ 6, negative.",
+              "tool": "text",
+              "type": "4.8 / 0.6 = 8 ; one negative"
+            }
+          ]
+        },
+        {
+          "q": "-2/3 / -1/6",
+          "a": "4",
+          "notes": "Look for: four sixths, positive. Ask: \"How many sixths fit?\" Model: strips 2/3 = 4/6",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Four, two negatives.",
+              "tool": "strips",
+              "type": "2/3 = 4/6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-int-08-powers-of-negatives",
+      "title": "Powers of Negatives",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Integers",
+      "tool": "text",
+      "strategy": "A negative number to an even power is positive and to an odd power is negative; −3^2 means −(3^2).",
+      "topic": "int",
+      "keywords": "power, exponent, negative base, even, odd",
+      "curriculum": [
+        "B2.7",
+        "B2.1"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "−3^2 = 9: ask \"What is being squared, 3 or −3?\""
+      ],
+      "wrapUp": "Ask \"When was the answer negative?\" Land: (−a)^even is positive, (−a)^odd is negative. Without brackets, only the number is raised.",
+      "problems": [
+        {
+          "q": "(-2)^2",
+          "a": "4",
+          "notes": "Look for: −2 × −2. Ask: \"Two negatives?\" Model: text (-2) x (-2) = 4",
+          "responses": [
+            {
+              "say": "−2 × −2.",
+              "tool": "text",
+              "type": "(-2) x (-2) = 4"
+            }
+          ]
+        },
+        {
+          "q": "(-2)^3",
+          "a": "-8",
+          "notes": "Look for: three negatives. Ask: \"Odd number?\" Model: text (-2)^2 x (-2) = 4 x -2 = -8",
+          "responses": [
+            {
+              "say": "4 × −2.",
+              "tool": "text",
+              "type": "(-2)^2 x (-2) = 4 x -2 = -8"
+            }
+          ]
+        },
+        {
+          "q": "(-2)^4",
+          "a": "16",
+          "notes": "Look for: four negatives. Ask: \"Even?\" Model: text -8 x -2 = 16",
+          "responses": [
+            {
+              "say": "−8 × −2.",
+              "tool": "text",
+              "type": "-8 x -2 = 16"
+            }
+          ]
+        },
+        {
+          "q": "-3^2",
+          "a": "-9",
+          "notes": "Look for: only 3 is squared. Ask: \"What is being squared?\" Model: calc -3^2",
+          "responses": [
+            {
+              "say": "The opposite of 9.",
+              "tool": "calc",
+              "type": "-3^2"
+            },
+            {
+              "say": "9",
+              "tool": "text",
+              "type": "-3^2 = (-3)(-3) = 9 ?",
+              "tip": "Ask: are there brackets around −3?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(-1)^99",
+          "a": "-1",
+          "notes": "Look for: odd power. Ask: \"Even or odd?\" Model: text (-1)^99 = -1",
+          "responses": [
+            {
+              "say": "Odd, so −1.",
+              "tool": "text",
+              "type": "(-1)^99 = -1"
+            }
+          ]
+        },
+        {
+          "q": "(-10)^3",
+          "a": "-1 000",
+          "notes": "Look for: odd: negative thousand. Ask: \"Sign and size?\" Model: text (-10)^3 = -1000",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Three negatives.",
+              "tool": "text",
+              "type": "(-10)^3 = -1000"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

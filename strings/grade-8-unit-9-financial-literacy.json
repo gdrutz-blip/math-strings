@@ -1,0 +1,832 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-fin-d01-exchange-rates",
+      "title": "Exchange Rates",
+      "label": "Day 1",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "ratio",
+      "strategy": "An exchange rate is a ratio; multiply to change into Canadian dollars and divide to change from them.",
+      "topic": "rat",
+      "keywords": "exchange rate, currency, convert, ratio",
+      "curriculum": [
+        "F1.1",
+        "B2.8"
+      ],
+      "connection": "Unit 9 Lesson 1 (Day 1: Payment Methods, Currencies and Exchange Rates). Rates are made up for practice; check a real rate on the day.",
+      "watchFor": [
+        "Multiplying when changing Canadian dollars into the other currency: ask \"Is a euro worth more or less than a dollar here?\""
+      ],
+      "wrapUp": "Ask \"Did the number get bigger or smaller, and why?\" Land: set up a ratio table with the rate. More valuable currency means a smaller number.",
+      "problems": [
+        {
+          "q": "1 : 1.5 = 10 : ?",
+          "a": "15",
+          "notes": "Look for: 1 euro = 1.50 dollars (made-up rate). Ask: \"How many dollars for 10 euros?\" Model: ratio EUR:CAD, 1:1.5, 10:15",
+          "responses": [
+            {
+              "say": "Ten times 1.5.",
+              "tool": "ratio",
+              "type": "EUR:CAD, 1:1.5, 10:15"
+            }
+          ]
+        },
+        {
+          "q": "1 : 1.5 = 40 : ?",
+          "a": "60",
+          "notes": "Look for: 40 euros. Ask: \"Which rows?\" Model: ratio EUR:CAD, 1:1.5, 10:15, 40:60",
+          "responses": [
+            {
+              "say": "4 times the last row.",
+              "tool": "ratio",
+              "type": "EUR:CAD, 1:1.5, 10:15, 40:60"
+            }
+          ]
+        },
+        {
+          "q": "1 : 1.5 = ? : 30",
+          "a": "20",
+          "notes": "Look for: dollars back to euros. Ask: \"Which way now?\" Model: ratio EUR:CAD, 1:1.5, 2:3, 20:30",
+          "responses": [
+            {
+              "say": "30 ÷ 1.5.",
+              "tool": "ratio",
+              "type": "EUR:CAD, 1:1.5, 2:3, 20:30"
+            },
+            {
+              "say": "45",
+              "tool": "ratio",
+              "type": "EUR:CAD, 1:1.5, 30:45",
+              "tip": "Went the wrong way. Ask: are 30 dollars more or fewer euros?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1 : 1.4 = 25 : ?",
+          "a": "35",
+          "notes": "Look for: 1 US dollar = 1.40 dollars (made-up). Ask: \"Quarter of 100?\" Model: ratio USD:CAD, 1:1.4, 100:140, 25:35",
+          "responses": [
+            {
+              "say": "100 is 140, so 25 is 35.",
+              "tool": "ratio",
+              "type": "USD:CAD, 1:1.4, 100:140, 25:35"
+            }
+          ]
+        },
+        {
+          "q": "1 : 0.012 = 5 000 : ?",
+          "a": "60",
+          "notes": "Look for: 1 yen = 0.012 dollars (made-up). Ask: \"How many dollars for 5000 yen?\" Model: ratio JPY:CAD, 1000:12, 5000:60",
+          "responses": [
+            {
+              "say": "1000 yen is 12 dollars.",
+              "tool": "ratio",
+              "type": "JPY:CAD, 1000:12, 5000:60"
+            }
+          ]
+        },
+        {
+          "q": "2.5% of 60",
+          "a": "1.5",
+          "notes": "Look for: a card fee on 60 dollars. Ask: \"What is 1%?\" Model: ratio percent:dollars, 100:60, 1:0.6, 2.5:1.5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "1% is 0.60, 2.5% is 1.50.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:60, 1:0.6, 2.5:1.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-fin-d02-budget-percents",
+      "title": "Budget Percents",
+      "label": "Day 2",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "ratio",
+      "strategy": "Build budget amounts from 10%, 5% and 1% of the income.",
+      "topic": "pct",
+      "keywords": "budget, percent, income, expense",
+      "curriculum": [
+        "F1.3",
+        "B1.4"
+      ],
+      "connection": "Unit 9 Lesson 2 (Day 1: Balanced Budgets and Tracking Spending). A monthly take-home pay of 2400 dollars.",
+      "watchFor": [
+        "Finding 30% by dividing by 30: ask \"What is 10%?\""
+      ],
+      "wrapUp": "Ask \"Which percent did you build from?\" Land: 10% slides one place, 5% is half of that, 1% slides two places.",
+      "problems": [
+        {
+          "q": "10% of 2 400",
+          "a": "240",
+          "notes": "Look for: slide one place. Ask: \"A tenth?\" Model: ratio percent:dollars, 100:2400, 10:240",
+          "responses": [
+            {
+              "say": "A tenth.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:2400, 10:240"
+            }
+          ]
+        },
+        {
+          "q": "30% of 2 400",
+          "a": "720",
+          "notes": "Look for: rent. Ask: \"Three tens?\" Model: ratio percent:dollars, 10:240, 30:720",
+          "responses": [
+            {
+              "say": "Three times 240.",
+              "tool": "ratio",
+              "type": "percent:dollars, 10:240, 30:720"
+            },
+            {
+              "say": "80",
+              "tool": "text",
+              "type": "2400 / 30 = 80 ?",
+              "tip": "Divided by 30. Ask: what is 10%?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5% of 2 400",
+          "a": "120",
+          "notes": "Look for: half of 10%. Ask: \"Half?\" Model: ratio percent:dollars, 10:240, 5:120",
+          "responses": [
+            {
+              "say": "Half of 240.",
+              "tool": "ratio",
+              "type": "percent:dollars, 10:240, 5:120"
+            }
+          ]
+        },
+        {
+          "q": "15% of 2 400",
+          "a": "360",
+          "notes": "Look for: savings. Ask: \"Which rows?\" Model: ratio percent:dollars, 10:240, 5:120, 15:360",
+          "responses": [
+            {
+              "say": "240 + 120.",
+              "tool": "ratio",
+              "type": "percent:dollars, 10:240, 5:120, 15:360"
+            }
+          ]
+        },
+        {
+          "q": "1% of 2 400",
+          "a": "24",
+          "notes": "Look for: slide two places. Ask: \"A hundredth?\" Model: ratio percent:dollars, 100:2400, 1:24",
+          "responses": [
+            {
+              "say": "A hundredth.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:2400, 1:24"
+            }
+          ]
+        },
+        {
+          "q": "12% of 2 400",
+          "a": "288",
+          "notes": "Look for: food. Ask: \"Build it?\" Model: ratio percent:dollars, 10:240, 2:48, 12:288",
+          "responses": [
+            {
+              "say": "240 + 48.",
+              "tool": "ratio",
+              "type": "percent:dollars, 10:240, 2:48, 12:288"
+            }
+          ]
+        },
+        {
+          "q": "2 400 - 720 - 360 - 288",
+          "a": "1 032",
+          "notes": "Look for: what is left. Ask: \"Add the expenses first?\" Model: calc 2400 - (720 + 360 + 288)",
+          "optional": true,
+          "responses": [
+            {
+              "say": "720 + 360 + 288 = 1368, then take it away.",
+              "tool": "calc",
+              "type": "2400 - (720 + 360 + 288)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-fin-d03-balanced-or-not",
+      "title": "Balanced or Not?",
+      "label": "Day 3",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "numberline",
+      "strategy": "A budget balances when income equals expenses plus savings; add up the expenses with friendly numbers.",
+      "topic": "add",
+      "keywords": "balance, income, expense, surplus, deficit",
+      "curriculum": [
+        "F1.3"
+      ],
+      "connection": "Unit 9 Lesson 2 (Day 2: Balanced Budgets and Tracking Spending).",
+      "watchFor": [
+        "Adding money in a long column with slips: use friendly numbers and compensation."
+      ],
+      "wrapUp": "Ask \"Is there money left over, or are we short?\" Land: income − expenses tells surplus (positive) or deficit (negative).",
+      "problems": [
+        {
+          "q": "99 + 49",
+          "a": "148",
+          "notes": "Look for: two expenses. Ask: \"Friendly numbers?\" Model: givetake 99 + 49 > +1",
+          "responses": [
+            {
+              "say": "100 + 50, take 2.",
+              "tool": "givetake",
+              "type": "99 + 49 > +1"
+            }
+          ]
+        },
+        {
+          "q": "398 + 125",
+          "a": "523",
+          "notes": "Look for: rent share and food. Ask: \"Close to a friendly number?\" Model: numberline 398 +2 +123",
+          "responses": [
+            {
+              "say": "400 + 125, take 2.",
+              "tool": "numberline",
+              "type": "398 +2 +123"
+            }
+          ]
+        },
+        {
+          "q": "500 - 523",
+          "a": "-23",
+          "notes": "Look for: income 500. Ask: \"Surplus or deficit?\" Model: numberline 523 >500",
+          "responses": [
+            {
+              "say": "23 short.",
+              "tool": "numberline",
+              "type": "523 >500"
+            },
+            {
+              "say": "23",
+              "tool": "text",
+              "type": "523 - 500 = 23 ?",
+              "tip": "Ask: is there money left over, or are we short?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "35.75 + 14.25",
+          "a": "50",
+          "notes": "Look for: two receipts. Ask: \"Do the cents make a dollar?\" Model: numberline 35.75 +14 +0.25",
+          "responses": [
+            {
+              "say": "0.75 + 0.25 is 1.",
+              "tool": "numberline",
+              "type": "35.75 +14 +0.25"
+            }
+          ]
+        },
+        {
+          "q": "1 200 - 349.99 - 450",
+          "a": "400.01",
+          "notes": "Look for: two bills. Ask: \"Round, then fix?\" Model: numberline 1200 -450 -350 +0.01",
+          "responses": [
+            {
+              "say": "Take 350 and give a cent back.",
+              "tool": "numberline",
+              "type": "1200 -450 -350 +0.01"
+            }
+          ]
+        },
+        {
+          "q": "12 x 45",
+          "a": "540",
+          "notes": "Look for: a 45 dollar phone bill for a year. Ask: \"Times 10 and 2?\" Model: area 45 x 10+2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "450 + 90.",
+              "tool": "area",
+              "type": "45 x 10+2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-fin-d04-simple-and-compound-interest",
+      "title": "Simple and Compound Interest",
+      "label": "Day 4",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "ratio",
+      "strategy": "Simple interest adds the same amount each year; compound interest earns interest on the interest, so it grows faster.",
+      "topic": "pct",
+      "keywords": "simple interest, compound interest, principal, rate",
+      "curriculum": [
+        "F1.4",
+        "B1.4"
+      ],
+      "connection": "Unit 9 Lesson 3 (Day 1: Simple and Compound Interest). Simple interest was in Unit 3, Lesson 7.",
+      "watchFor": [
+        "Treating compound like simple (adding 10% of the original each year): ask \"What is the balance this year?\""
+      ],
+      "wrapUp": "Ask \"Why did compound pull ahead?\" Land: simple interest is the same each year; compound is a percent of the new balance.",
+      "problems": [
+        {
+          "q": "10% of 1 000",
+          "a": "100",
+          "notes": "Look for: one year at 10%. Ask: \"Interest after one year?\" Model: ratio percent:dollars, 100:1000, 10:100",
+          "responses": [
+            {
+              "say": "A tenth.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:1000, 10:100"
+            }
+          ]
+        },
+        {
+          "q": "1 000 + 3 x 100",
+          "a": "1 300",
+          "notes": "Look for: simple interest for 3 years. Ask: \"Same each year?\" Model: numberline 1000 +100x3",
+          "responses": [
+            {
+              "say": "100 each year.",
+              "tool": "numberline",
+              "type": "1000 +100x3"
+            }
+          ]
+        },
+        {
+          "q": "1 100 + 10% of 1 100",
+          "a": "1 210",
+          "notes": "Look for: compound: year 2. Ask: \"Interest on what?\" Model: numberline 1100 +110",
+          "responses": [
+            {
+              "say": "110 interest on 1100.",
+              "tool": "numberline",
+              "type": "1100 +110"
+            },
+            {
+              "say": "1 200",
+              "tool": "numberline",
+              "type": "1100 +100",
+              "tip": "Used simple interest. Ask: what is the balance now?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1 210 + 10% of 1 210",
+          "a": "1 331",
+          "notes": "Look for: compound: year 3. Ask: \"Interest this year?\" Model: numberline 1210 +121",
+          "responses": [
+            {
+              "say": "121 on 1210.",
+              "tool": "numberline",
+              "type": "1210 +121"
+            }
+          ]
+        },
+        {
+          "q": "1 331 - 1 300",
+          "a": "31",
+          "notes": "Look for: compound beats simple. Ask: \"By how much after 3 years?\" Model: numberline 1300 >1331",
+          "responses": [
+            {
+              "say": "31 more.",
+              "tool": "numberline",
+              "type": "1300 >1331"
+            }
+          ]
+        },
+        {
+          "q": "500 x 1.04 x 1.04",
+          "a": "540.8",
+          "notes": "Look for: 4% compound for 2 years. Ask: \"What does × 1.04 do?\" Model: calc 500 x 1.04 x 1.04",
+          "optional": true,
+          "responses": [
+            {
+              "say": "520, then 520.80.",
+              "tool": "calc",
+              "type": "500 x 1.04 x 1.04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-fin-d05-rule-of-72",
+      "title": "Rule of 72",
+      "label": "Day 5",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "text",
+      "strategy": "To estimate how many years it takes money to double, divide 72 by the interest rate.",
+      "topic": "mult",
+      "keywords": "doubling, compound interest, rate, estimate",
+      "curriculum": [
+        "F1.4"
+      ],
+      "connection": "Unit 9 Lesson 3 (Day 2: Simple and Compound Interest).",
+      "watchFor": [
+        "Dividing the rate by 72: ask \"Should a higher rate take more years or fewer?\""
+      ],
+      "wrapUp": "Ask \"Why does a bigger rate double money faster?\" Land: years to double ≈ 72 ÷ rate. It is an estimate for compound interest.",
+      "problems": [
+        {
+          "q": "72 / 8",
+          "a": "9",
+          "notes": "Look for: 8% a year. Ask: \"About how many years to double?\" Model: array 8 x 9",
+          "responses": [
+            {
+              "say": "Nine 8s.",
+              "tool": "array",
+              "type": "8 x 9"
+            }
+          ]
+        },
+        {
+          "q": "72 / 6",
+          "a": "12",
+          "notes": "Look for: 6% a year. Ask: \"Slower or faster?\" Model: array 6 x 12",
+          "responses": [
+            {
+              "say": "Twelve 6s.",
+              "tool": "array",
+              "type": "6 x 12"
+            }
+          ]
+        },
+        {
+          "q": "72 / 12",
+          "a": "6",
+          "notes": "Look for: 12% a year. Ask: \"How does the last one help?\" Model: halve 6 x 12 = 12 x 6",
+          "responses": [
+            {
+              "say": "Twice the rate, half the time.",
+              "tool": "halve",
+              "type": "6 x 12 = 12 x 6"
+            }
+          ]
+        },
+        {
+          "q": "72 / 3",
+          "a": "24",
+          "notes": "Look for: 3% a year. Ask: \"Half of 6%?\" Model: array 3 x 24",
+          "responses": [
+            {
+              "say": "Twice as long as 6%.",
+              "tool": "array",
+              "type": "3 x 24"
+            },
+            {
+              "say": "1/24",
+              "tool": "text",
+              "type": "3 / 72 ?",
+              "tip": "Flipped. Ask: more years or fewer at a low rate?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "72 / 4.5",
+          "a": "16",
+          "notes": "Look for: 4.5% a year. Ask: \"Double both?\" Model: text 72 / 4.5 = 144 / 9 = 16",
+          "responses": [
+            {
+              "say": "144 ÷ 9.",
+              "tool": "text",
+              "type": "72 / 4.5 = 144 / 9 = 16"
+            }
+          ]
+        },
+        {
+          "q": "72 / 24",
+          "a": "3",
+          "notes": "Look for: 24% (a high credit card rate) on money owed. Ask: \"What does this mean for a debt?\" Model: text 72 / 24 = 3",
+          "optional": true,
+          "responses": [
+            {
+              "say": "A debt can double in about 3 years.",
+              "tool": "text",
+              "type": "72 / 24 = 3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-fin-d06-sale-prices",
+      "title": "Sale Prices",
+      "label": "Day 6",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "ratio",
+      "strategy": "A percent off is a percent of the price; the sale price is what is left, so 25% off means paying 75%.",
+      "topic": "pct",
+      "keywords": "discount, sale price, percent off, compare",
+      "curriculum": [
+        "F1.5",
+        "B1.4"
+      ],
+      "connection": "Unit 9 Lesson 4 (Day 1: Getting More Value: Sales, Loyalty and Incentive Programs).",
+      "watchFor": [
+        "Stopping at the discount instead of the price: ask \"How much do you pay?\""
+      ],
+      "wrapUp": "Ask \"How did you find what you pay?\" Land: price × (100% − discount). Compare deals by the final price.",
+      "problems": [
+        {
+          "q": "25% of 80",
+          "a": "20",
+          "notes": "Look for: a 25% discount on 80 dollars. Ask: \"How much off?\" Model: ratio percent:dollars, 100:80, 25:20",
+          "responses": [
+            {
+              "say": "A quarter.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:80, 25:20"
+            }
+          ]
+        },
+        {
+          "q": "80 - 25% of 80",
+          "a": "60",
+          "notes": "Look for: the sale price. Ask: \"How much do you pay?\" Model: ratio percent:dollars, 100:80, 75:60",
+          "responses": [
+            {
+              "say": "75% of 80.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:80, 75:60"
+            },
+            {
+              "say": "20",
+              "tool": "text",
+              "type": "25% of 80 = 20 ?",
+              "tip": "That is the discount. Ask: how much do you pay?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "70% of 45",
+          "a": "31.5",
+          "notes": "Look for: 30% off 45 dollars. Ask: \"Pay what percent?\" Model: ratio percent:dollars, 100:45, 10:4.5, 70:31.5",
+          "responses": [
+            {
+              "say": "7 times 4.50.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:45, 10:4.5, 70:31.5"
+            }
+          ]
+        },
+        {
+          "q": "25% of 60 or 12",
+          "a": "25% of 60",
+          "notes": "Look for: 15 dollars off against 12 off. Ask: \"Which saves more?\" Model: ratio percent:dollars, 100:60, 25:15",
+          "responses": [
+            {
+              "say": "15 beats 12.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:60, 25:15"
+            }
+          ]
+        },
+        {
+          "q": "40% of 35 or 15",
+          "a": "15",
+          "notes": "Look for: 14 off against 15 off. Ask: \"Which saves more?\" Model: ratio percent:dollars, 100:35, 10:3.5, 40:14",
+          "responses": [
+            {
+              "say": "40% of 35 is 14.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:35, 10:3.5, 40:14"
+            }
+          ]
+        },
+        {
+          "q": "90% of 90% of 100",
+          "a": "81",
+          "notes": "Look for: 10% off, then 10% off again. Ask: \"Is it 20% off?\" Model: calc 100 x 0.9 x 0.9",
+          "responses": [
+            {
+              "say": "90, then 81.",
+              "tool": "calc",
+              "type": "100 x 0.9 x 0.9"
+            },
+            {
+              "say": "80",
+              "tool": "text",
+              "type": "10% + 10% = 20% off ?",
+              "tip": "Ask: what is the second 10% taken from?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2 for 7 or 3.75 each",
+          "a": "3.75",
+          "notes": "Look for: 3.50 each in the deal. Ask: \"Which costs more per item?\" Model: ratio 2:7, 1:3.5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "7 ÷ 2 is 3.50.",
+              "tool": "ratio",
+              "type": "2:7, 1:3.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-fin-d07-points-and-credit-card-rates",
+      "title": "Points and Credit Card Rates",
+      "label": "Day 7",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "ratio",
+      "strategy": "Loyalty points and card rewards are rates; turn them into dollars, and turn yearly interest into monthly to compare costs.",
+      "topic": "rat",
+      "keywords": "loyalty points, reward, annual rate, monthly",
+      "curriculum": [
+        "F1.5",
+        "F1.6"
+      ],
+      "connection": "Unit 9 Lesson 4 (Day 2) and Credit Cards and Consumer Contracts. Rates are made up for practice.",
+      "watchFor": [
+        "Treating a yearly rate as monthly: ask \"How many months in a year?\""
+      ],
+      "wrapUp": "Ask \"What is this worth in dollars?\" Land: turn points and rates into dollars before deciding. Divide a yearly rate by 12 for a month.",
+      "problems": [
+        {
+          "q": "1 000 : 10 = 5 000 : ?",
+          "a": "50",
+          "notes": "Look for: 1000 points = 10 dollars (made-up). Ask: \"What are 5000 points worth?\" Model: ratio points:dollars, 1000:10, 5000:50",
+          "responses": [
+            {
+              "say": "Five times 10.",
+              "tool": "ratio",
+              "type": "points:dollars, 1000:10, 5000:50"
+            }
+          ]
+        },
+        {
+          "q": "1% of 2 500",
+          "a": "25",
+          "notes": "Look for: 1% cash back on 2500 dollars of spending. Ask: \"A hundredth?\" Model: ratio percent:dollars, 100:2500, 1:25",
+          "responses": [
+            {
+              "say": "Slide two places.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:2500, 1:25"
+            }
+          ]
+        },
+        {
+          "q": "24 / 12",
+          "a": "2",
+          "notes": "Look for: 24% a year is about 2% a month. Ask: \"Per month?\" Model: text 24 / 12 = 2",
+          "responses": [
+            {
+              "say": "12 months share 24%.",
+              "tool": "text",
+              "type": "24 / 12 = 2"
+            }
+          ]
+        },
+        {
+          "q": "2% of 800",
+          "a": "16",
+          "notes": "Look for: interest on an 800 dollar balance for a month. Ask: \"How much interest?\" Model: ratio percent:dollars, 100:800, 1:8, 2:16",
+          "responses": [
+            {
+              "say": "1% is 8.",
+              "tool": "ratio",
+              "type": "percent:dollars, 100:800, 1:8, 2:16"
+            },
+            {
+              "say": "192",
+              "tool": "text",
+              "type": "24% of 800 = 192 ?",
+              "tip": "Used the yearly rate. Ask: is this for a month or a year?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "25 - 120 / 12",
+          "a": "15",
+          "notes": "Look for: 1% cash back of 25 a month against a 120 dollar yearly fee. Ask: \"Worth it each month?\" Model: calc 25 - 120 / 12",
+          "responses": [
+            {
+              "say": "Fee is 10 a month.",
+              "tool": "calc",
+              "type": "25 - 120 / 12"
+            }
+          ]
+        },
+        {
+          "q": "19.5 / 12",
+          "a": "1.625",
+          "notes": "Look for: 19.5% a year per month. Ask: \"About how much?\" Model: text 18 / 12 = 1.5 ; 1.5 / 12 = 0.125",
+          "optional": true,
+          "responses": [
+            {
+              "say": "A bit over 1.5%.",
+              "tool": "text",
+              "type": "18 / 12 = 1.5 ; 1.5 / 12 = 0.125"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-fin-d08-unit-review-mix",
+      "title": "Unit Review Mix",
+      "label": "Day 8",
+      "group": "Grade 8 · Unit 9 · Financial Literacy",
+      "tool": "text",
+      "strategy": "Turn every money question into a ratio or a percent of an amount, then compare.",
+      "topic": "pct",
+      "keywords": "exchange rate, budget, interest, discount",
+      "curriculum": [
+        "F1.1",
+        "F1.3",
+        "F1.4",
+        "F1.5",
+        "F1.6"
+      ],
+      "connection": "Unit 9 review. Gets ready for the financial plan project.",
+      "watchFor": [
+        "Mixing up which way to convert: ask \"Should the number get bigger or smaller?\""
+      ],
+      "wrapUp": "Ask \"Which tool did each one need?\" Land: money questions are ratios and percents. Check the answer makes sense.",
+      "problems": [
+        {
+          "q": "1 : 1.4 = 50 : ?",
+          "a": "70",
+          "notes": "Look for: exchange. Ask: \"Bigger or smaller?\" Model: ratio USD:CAD, 100:140, 50:70",
+          "responses": [
+            {
+              "say": "Half of 140.",
+              "tool": "ratio",
+              "type": "USD:CAD, 100:140, 50:70"
+            }
+          ]
+        },
+        {
+          "q": "15% of 1 800",
+          "a": "270",
+          "notes": "Look for: savings. Ask: \"Build from 10%?\" Model: ratio percent:dollars, 10:180, 5:90, 15:270",
+          "responses": [
+            {
+              "say": "180 + 90.",
+              "tool": "ratio",
+              "type": "percent:dollars, 10:180, 5:90, 15:270"
+            }
+          ]
+        },
+        {
+          "q": "2 000 x 1.05 x 1.05",
+          "a": "2 205",
+          "notes": "Look for: compound for 2 years. Ask: \"Each year?\" Model: calc 2000 x 1.05 x 1.05",
+          "responses": [
+            {
+              "say": "2100, then 2205.",
+              "tool": "calc",
+              "type": "2000 x 1.05 x 1.05"
+            },
+            {
+              "say": "2 200",
+              "tool": "text",
+              "type": "2000 + 2 x 100 = 2200 ?",
+              "tip": "Used simple interest. Ask: what is the second year's interest taken from?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "72 / 9",
+          "a": "8",
+          "notes": "Look for: rule of 72. Ask: \"Years to double?\" Model: array 9 x 8",
+          "responses": [
+            {
+              "say": "Eight 9s.",
+              "tool": "array",
+              "type": "9 x 8"
+            }
+          ]
+        },
+        {
+          "q": "60% of 55",
+          "a": "33",
+          "notes": "Look for: 40% off 55 dollars. Ask: \"Pay what percent?\" Model: ratio percent:dollars, 10:5.5, 60:33",
+          "responses": [
+            {
+              "say": "6 times 5.50.",
+              "tool": "ratio",
+              "type": "percent:dollars, 10:5.5, 60:33"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

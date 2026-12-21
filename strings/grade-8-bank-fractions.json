@@ -760,6 +760,207 @@
           ]
         }
       ]
+    },
+    {
+      "id": "g8-bank-frac-06-comparing-fractions",
+      "title": "Comparing Fractions",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Fractions",
+      "tool": "strips",
+      "strategy": "Compare fractions with benchmarks (0, 1/2, 1), common numerators, or by how far each is from 1.",
+      "topic": "frac",
+      "keywords": "compare, benchmark, numerator, denominator",
+      "curriculum": [
+        "B1.2",
+        "B2.5"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "3/8 > 3/5 because 8 > 5: ask \"Which piece is bigger, an eighth or a fifth?\""
+      ],
+      "wrapUp": "Ask \"Which trick did you use?\" Land: compare with 1/2, compare same tops, or compare how far each is from 1.",
+      "problems": [
+        {
+          "q": "3/8 or 3/5",
+          "a": "3/5",
+          "notes": "Look for: same tops: fifths are bigger. Ask: \"Which piece is bigger?\" Model: strips 3/8 ; 3/5",
+          "responses": [
+            {
+              "say": "Fifths are bigger than eighths.",
+              "tool": "strips",
+              "type": "3/8 ; 3/5"
+            },
+            {
+              "say": "3/8",
+              "tool": "text",
+              "type": "8 > 5 ?",
+              "tip": "Ask: which piece is bigger, an eighth or a fifth?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4/9 or 5/8",
+          "a": "5/8",
+          "notes": "Look for: 4/9 is under half, 5/8 over. Ask: \"Compare with a half?\" Model: strips 4/9 ; 1/2 ; 5/8",
+          "responses": [
+            {
+              "say": "One under a half, one over.",
+              "tool": "strips",
+              "type": "4/9 ; 1/2 ; 5/8"
+            }
+          ]
+        },
+        {
+          "q": "7/8 or 9/10",
+          "a": "9/10",
+          "notes": "Look for: each is one piece from 1; tenths are smaller. Ask: \"How far from 1?\" Model: strips 7/8 ; 9/10",
+          "responses": [
+            {
+              "say": "Missing 1/10 is less than missing 1/8.",
+              "tool": "strips",
+              "type": "7/8 ; 9/10"
+            }
+          ]
+        },
+        {
+          "q": "5/12 or 1/3",
+          "a": "5/12",
+          "notes": "Look for: 1/3 = 4/12. Ask: \"Same denominator?\" Model: strips 1/3 = 4/12",
+          "responses": [
+            {
+              "say": "4/12 against 5/12.",
+              "tool": "strips",
+              "type": "1/3 = 4/12"
+            }
+          ]
+        },
+        {
+          "q": "11/20 or 0.6",
+          "a": "0.6",
+          "notes": "Look for: 0.55 against 0.6. Ask: \"As decimals?\" Model: numberline 0.5 @0.55 @0.6",
+          "responses": [
+            {
+              "say": "11/20 is 0.55.",
+              "tool": "numberline",
+              "type": "0.5 @0.55 @0.6"
+            }
+          ]
+        },
+        {
+          "q": "-2/3 or -3/4",
+          "a": "-2/3",
+          "notes": "Look for: closer to zero. Ask: \"Negatives?\" Model: numberline -1 @-0.75 @-0.67 @0",
+          "optional": true,
+          "responses": [
+            {
+              "say": "−2/3 is right of −3/4.",
+              "tool": "numberline",
+              "type": "-1 @-0.75 @-0.67 @0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-frac-07-mixed-numbers-by-adding-up",
+      "title": "Mixed Numbers by Adding Up",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Fractions",
+      "tool": "numberline",
+      "strategy": "Subtract mixed numbers by adding up from the smaller to the larger, through the next whole number.",
+      "topic": "frac",
+      "keywords": "mixed number, add up, difference",
+      "curriculum": [
+        "B2.5"
+      ],
+      "connection": "Skill bank: pick it any time to practise this skill.",
+      "watchFor": [
+        "4 1/3 − 1 2/3 = 3 1/3: ask \"Which fraction is bigger?\""
+      ],
+      "wrapUp": "Ask \"Which whole did you jump to?\" Land: add up through the next whole to avoid regrouping.",
+      "problems": [
+        {
+          "q": "3 - 1 1/4",
+          "a": "1 3/4",
+          "notes": "Look for: 1/4 to 2, then 1. Ask: \"Add up?\" Model: numberline 1 1/4 >2 >3",
+          "responses": [
+            {
+              "say": "1/4 to 2, 1 more to 3.",
+              "tool": "numberline",
+              "type": "1 1/4 >2 >3"
+            }
+          ]
+        },
+        {
+          "q": "4 1/3 - 1 2/3",
+          "a": "2 2/3",
+          "notes": "Look for: 1/3 to 2, then 2 1/3. Ask: \"Next whole?\" Model: numberline 1 2/3 >2 >4 1/3",
+          "responses": [
+            {
+              "say": "1/3 to 2, 2 1/3 more.",
+              "tool": "numberline",
+              "type": "1 2/3 >2 >4 1/3"
+            },
+            {
+              "say": "3 1/3",
+              "tool": "text",
+              "type": "4 - 1 = 3 ; 2/3 - 1/3 = 1/3",
+              "tip": "Took the small fraction from the big one. Ask: which number has the 2/3?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5 1/4 - 2 1/2",
+          "a": "2 3/4",
+          "notes": "Look for: 1/2 to 3, then 2 1/4. Ask: \"Through 3?\" Model: numberline 2 1/2 >3 >5 1/4",
+          "responses": [
+            {
+              "say": "1/2 to 3, 2 1/4 more.",
+              "tool": "numberline",
+              "type": "2 1/2 >3 >5 1/4"
+            }
+          ]
+        },
+        {
+          "q": "6 1/6 - 3 5/6",
+          "a": "2 1/3",
+          "notes": "Look for: 1/6 to 4, then 2 1/6. Ask: \"Next whole?\" Model: numberline 3 5/6 >4 >6 1/6",
+          "responses": [
+            {
+              "say": "1/6 to 4, 2 1/6 more.",
+              "tool": "numberline",
+              "type": "3 5/6 >4 >6 1/6"
+            }
+          ]
+        },
+        {
+          "q": "10 - 7 3/8",
+          "a": "2 5/8",
+          "notes": "Look for: 5/8 to 8, then 2. Ask: \"How far?\" Model: numberline 7 3/8 >8 >10",
+          "responses": [
+            {
+              "say": "5/8 to 8, 2 more.",
+              "tool": "numberline",
+              "type": "7 3/8 >8 >10"
+            }
+          ]
+        },
+        {
+          "q": "2 1/5 - 1 3/4",
+          "a": "9/20",
+          "notes": "Look for: 1/4 to 2, then 1/5. Ask: \"Twentieths?\" Model: numberline 1 3/4 >2 >2 1/5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "1/4 + 1/5 = 9/20.",
+              "tool": "numberline",
+              "type": "1 3/4 >2 >2 1/5"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
