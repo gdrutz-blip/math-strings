@@ -31,3 +31,17 @@ const strings = [...byId.values()].map(x => x.s);
 fs.writeFileSync(path.join(__dirname, 'strings.json'), JSON.stringify({ version: 1, count: strings.length, strings }, null, 2) + '\n');
 console.log(`Math Strings: ${strings.length} strings from ${files.length} file(s): ${files.join(', ')}`);
 problems.forEach(p => console.log('  ' + p));
+
+// Unit lessons for the free board: every .json file in lessons/ goes into lessons.json (one unit per file).
+const ldir = path.join(__dirname, 'lessons');
+const lfiles = fs.existsSync(ldir) ? fs.readdirSync(ldir).filter(f => f.toLowerCase().endsWith('.json')).sort() : [];
+const units = [];
+for (const file of lfiles) {
+  try {
+    const u = JSON.parse(fs.readFileSync(path.join(ldir, file), 'utf8').replace(/^\uFEFF/, ''));
+    if (!u.id || !Array.isArray(u.lessons)) { console.log(`  SKIPPED lessons/${file}: needs an id and lessons`); continue; }
+    units.push(u);
+  } catch (e) { console.log(`  SKIPPED lessons/${file}: not valid JSON (${e.message})`); }
+}
+fs.writeFileSync(path.join(__dirname, 'lessons.json'), JSON.stringify({ version: 1, units }) + '\n');
+console.log(`Lessons: ${units.length} unit(s) from lessons/`);

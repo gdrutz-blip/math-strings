@@ -805,3 +805,17 @@ body:has(.fb) .toast { bottom: 96px; }
 .ps-row span { font-size: 14px; color: var(--soft); }
 .ps-row > span > i { font-style: normal; padding-right: 6px; }
 .fb.has-str .edge-prev { top: auto; bottom: 12px; transform: none; height: 54px; }
+
+/* code on a free board: a line typed with ` in front keeps its spaces and isn't turned into math */
+.fb-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600; white-space: pre; font-size: .92em; }
+
+/* unit lessons (free boards) */
+.lesson-strs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+.lesson-plan { padding-left: 1.4em; }
+.lesson-plan li { margin: 0 0 12px; break-inside: avoid; }
+.lesson-plan .lp-say { color: var(--soft); margin-top: 2px; }
+.lesson-plan .lp-build { margin-top: 4px; line-height: 1.8; }
+.lesson-plan .lp-build code { background: #eef3fc; border: 1px solid #c9d4e6; border-radius: 6px; padding: 1px 7px; font-size: 15px; }
+.lesson-plan .lp-tool { font-weight: 700; }
+.lesson-plan .lp-land { color: #0d8a55; margin-top: 2px; }
+.lesson-page h3 { margin: 18px 0 6px; }
