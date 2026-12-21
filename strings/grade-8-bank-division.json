@@ -13,7 +13,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Splitting the divisor instead (84 ÷ 7 = 84 ÷ 4 + 84 ÷ 3): ask \"Does 84 ÷ 4 + 84 ÷ 3 make sense?\""
       ],
@@ -118,7 +117,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Changing only one number: ask \"Did the quotient stay the same?\""
       ],
@@ -218,7 +216,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Halving the wrong number of times: ask \"How many halvings make ÷ 8?\""
       ],
@@ -318,7 +315,6 @@
       "curriculum": [
         "B1.4"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "3/8 = 0.38: ask \"What is 1/8 as a decimal?\""
       ],
@@ -431,7 +427,6 @@
         "B2.1",
         "B1.4"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Writing a remainder of 3 as .3 (27 ÷ 4 = 6.3): ask \"What is 3 ÷ 4?\""
       ],

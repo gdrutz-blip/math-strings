@@ -13,7 +13,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "0.3 × 0.4 = 1.2: ask \"Is the answer bigger or smaller than 0.3?\""
       ],
@@ -125,7 +124,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Rounding too far (3.8 × 6.2 to 0 × 10): ask \"Which friendly numbers are close?\""
       ],
@@ -225,7 +223,6 @@
       "curriculum": [
         "B1.2"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "0.45 > 0.5 because 45 > 5: ask \"How many hundredths is 0.5?\""
       ],
@@ -325,7 +322,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "4.8 ÷ 4 = 1.02 (lost a place): ask \"What is 0.8 ÷ 4?\""
       ],

@@ -424,7 +424,6 @@
       "curriculum": [
         "B1.4"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Finding 15% by dividing by 15: ask \"What is 10%?\""
       ],
@@ -537,7 +536,6 @@
         "B1.4",
         "B2.8"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Taking the percent of the part (20% of 15): ask \"Is 15 the whole or the part?\""
       ],

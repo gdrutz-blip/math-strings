@@ -774,7 +774,6 @@
         "B1.2",
         "B2.5"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "3/8 > 3/5 because 8 > 5: ask \"Which piece is bigger, an eighth or a fifth?\""
       ],
@@ -874,7 +873,6 @@
       "curriculum": [
         "B2.5"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "4 1/3 − 1 2/3 = 3 1/3: ask \"Which fraction is bigger?\""
       ],

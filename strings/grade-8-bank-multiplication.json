@@ -14,7 +14,6 @@
         "B2.1",
         "B2.3"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Losing track of the ÷ 4: ask \"Is 25 a quarter of 100?\""
       ],
@@ -126,7 +125,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Taking away 1 instead of one group: ask \"How many 9s did you add?\""
       ],
@@ -245,7 +243,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Missing the two middle pieces (23 × 14 = 200 + 12): ask \"How many pieces does the rectangle have?\""
       ],
@@ -350,7 +347,6 @@
       "curriculum": [
         "B2.1"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Doubling both factors: ask \"Is the rectangle the same size?\""
       ],
@@ -451,7 +447,6 @@
         "B2.1",
         "B1.4"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "0.75 × 40 = 300: ask \"Is three quarters of 40 more or less than 40?\""
       ],
@@ -564,7 +559,6 @@
         "B2.1",
         "B2.2"
       ],
-      "connection": "Skill bank: pick it any time to practise this skill.",
       "watchFor": [
         "Using the square without adjusting: ask \"Is 29 × 31 exactly 30 × 30?\""
       ],
