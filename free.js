@@ -164,13 +164,14 @@
   function listPage() {
     B = null; S = null;
     document.title = 'Free boards · Math Strings';
-    const boards = all().slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
+    const boards = all().filter(b => !b.lesson).sort((a, b) => (b.updated || 0) - (a.updated || 0));
     const date = b => new Date(b.updated || b.created || Date.now()).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     app.innerHTML = `
     <div class="guide boards-page">
       <div class="ed-head no-print"><a class="btn ghost" href="#/">← Library</a></div>
       <h1>✍️ Free boards <span class="beta" title="Still being worked on">Beta</span></h1>
       <p class="lead">One big page that grows as you write. Type anywhere, put models anywhere, drag them around, and circle, underline or connect ideas with the pen and arrows.</p>
+      <div class="ed-head"><a class="btn" href="#/free/lessons">📚 Unit lessons</a><span class="hint">Ready-made boards for each lesson day, with what to type for each slide.</span></div>
       <div class="panel board-new">
         <h2>New free board</h2>
         <label class="field">Name<input id="nf-name" placeholder="e.g. Worksheet 3.2" maxlength="60"></label>
@@ -202,6 +203,123 @@
       else if (b.dataset.f === 'del' && t && confirm(`Delete the free board “${t.name}”? This can't be undone.`)) { dropBoard(t); listPage(); A().toast('Free board deleted'); }
     };
   }
+  /* ---------- unit lessons: a ready-made board for each lesson day, built from lessons.json ---------- */
+  // lessons.json is made by build.js from the files in lessons/. Each page is described in words
+  // (title, lines, answers to cover...) and laid out here, so a lesson file stays easy to edit.
+  let UNITS = null;
+  const loadUnits = () => UNITS ? Promise.resolve(UNITS) : fetch('lessons.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(j => { UNITS = Array.isArray(j.units) ? j.units : []; A().store.set('lessons', UNITS); return UNITS; })
+    .catch(() => (UNITS = A().store.get('lessons', null) || []));
+  const lessonName = (u, l) => l.n ? `Lesson ${l.n} · ${l.title}` : l.title;
+  const dayId = (u, l, d) => `lesson.${u.id}.${l.id}.d${d + 1}`;
+  const hashOf = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const toolName = (u, t) => { const n = (u.tools || {})[t]; return n ? n[0] + (n[1] ? ` (${n[1]})` : '') : (TOOL[t] ? TOOL[t].name : t); };
+  const GREY = '#5b6475';
+
+  // one lesson page, laid out on the 1600-wide board: covers hide the answers until tapped
+  function lessonLayout(p) {
+    const items = [], X = 70, ch = (s, fs) => (s.startsWith('`') ? 0.6 : 0.56) * fs * s.length;
+    let y = 36;
+    const rows = (s, fs, w) => Math.max(1, Math.ceil(ch(s, fs) / w));
+    const text = (t, fs, c, x = X, w = W - x - 140) => {
+      const h = Math.round(t.split('\n').reduce((n, s) => n + rows(s, fs, w), 0) * fs * 1.3);
+      const it = { id: newId(), k: 'text', x, y, fs, c, t }; items.push(it); return h;
+    };
+    const block = (lines, fs, c, gap = 22) => { if (!lines || !lines.length) return 0; const top = y; y += text(lines.join('\n'), fs, c) + gap; return y - top; };
+    const cover = (top, h) => items.push({ id: newId(), k: 'cover', x: 46, y: Math.round(top - 14), w: W - 92, h: Math.round(h + 6) });
+    if (p.ctx) y += text(p.ctx, 26, GREY) + 14;
+    y += text(p.title, 56, COLORS[1]) + 26;
+    const fs = p.small ? 34 : 40;
+    // lines: "## " starts a small heading (from yesterday's boards on Day 2)
+    let run = [];
+    const flushRun = () => { block(run, fs, COLORS[0], 14); run = []; };
+    (p.lines || []).forEach(l => { if (l.startsWith('## ')) { flushRun(); y += 6; y += text(l.slice(3), 30, GREY) + 6; } else run.push(l); });
+    flushRun();
+    if (p.grid && p.grid.length) {
+      y += 10;
+      for (let i = 0; i < p.grid.length; i += 2) {
+        const pair = p.grid.slice(i, i + 2), gw = 700;
+        const h = Math.max(...pair.map((g, k) => { const it = { id: newId(), k: 'text', x: X + k * 760, y, fs: 44, c: COLORS[0], t: g }; items.push(it); return rows(g, 44, gw) * 44 * 1.3; }));
+        y += Math.round(h) + 30;
+      }
+    }
+    if (p.after) y += text(p.after, 36, COLORS[0]) + 22;
+    if (p.try) y += text(p.try, 40, COLORS[2]) + 18;
+    if (p.hide && p.hide.length) { const top = y; const h = block(p.hide, 40, COLORS[0], 30); cover(top, h - 30); }
+    if (p.land) { y += 6; const top = y; const h = text(p.land, 38, COLORS[3]); y += h + 30; cover(top, h); }
+    (p.models || []).forEach(([type, input], k) => items.push({ id: newId(), k: 'model', type, input, x: X + k * 780, y: y + 10, w: 720, fit: 1 }));
+    return { items, strokes: [] };
+  }
+  function lessonBoard(u, l, d) {
+    const day = l.days[d], v = hashOf(JSON.stringify(day.pages));
+    return { id: dayId(u, l, d), name: `U${u.unit} ${l.n ? 'L' + l.n : l.title} ${day.name}`.slice(0, 60), lesson: { u: u.id, l: l.id, d, v }, created: Date.now(), updated: Date.now(), pages: day.pages.map(lessonLayout), page: 0 };
+  }
+  function openDay(u, l, d, fresh) {
+    const id = dayId(u, l, d), had = all().find(x => x.id === id);
+    if (!had || fresh) { const b = lessonBoard(u, l, d); if (had) { const i = LIST.indexOf(had); if (i >= 0) LIST[i] = b; } putBoard(b); keepSafe(); }
+    A().go('free/' + encodeURIComponent(id));
+  }
+  function findLesson(key) {
+    const [uid, lid] = String(key).split(':'), u = (UNITS || []).find(x => x.id === uid), l = u && u.lessons.find(x => x.id === lid);
+    return u && l ? { u, l } : null;
+  }
+  const strChips = list => `<div class="lesson-strs">${list.map(s => `<a class="btn small" href="#/present/${encodeURIComponent(s.id)}">${esc(s.title)}</a>`).join('')}</div>`;
+
+  function unitsPage() {
+    B = null; S = null;
+    document.title = 'Lessons · Math Strings';
+    if (!UNITS) { app.innerHTML = '<div class="guide"><p class="lead">Opening the lessons…</p></div>'; const h = location.hash; loadUnits().then(() => { if (location.hash === h) unitsPage(); }); return; }
+    app.onclick = null;
+    app.innerHTML = `
+    <div class="guide boards-page">
+      <div class="ed-head no-print"><a class="btn ghost" href="#/free">← Free boards</a></div>
+      <h1>📚 Lessons <span class="beta" title="Still being worked on">Beta</span></h1>
+      ${UNITS.length ? UNITS.map(u => `
+        <h2>Grade ${u.grade} · Unit ${u.unit} · ${esc(u.title)}</h2>
+        <div class="run-list">${u.lessons.map(l => `
+          <div class="run-row"><a class="run-main" href="#/free/lesson:${u.id}:${l.id}"><span class="run-title">${esc(lessonName(u, l))}</span><span class="run-meta">${l.days.map(d => esc(d.name)).join(' · ')}${l.strings.length ? ` · ${l.strings.length} string${l.strings.length === 1 ? '' : 's'}` : ''}</span></a>
+            <span class="run-acts"><a class="btn small primary" href="#/free/lesson:${u.id}:${l.id}">Open</a></span></div>`).join('')}</div>
+        ${u.bank && u.bank.length ? `<h2 class="boards-mine">Unit ${u.unit} strings</h2><p class="hint">Every string for the unit, in the order of the lessons. Use one whenever you have the time; they aren't tied to a day.</p>${strChips(u.bank)}` : ''}`).join('') : '<p class="lead">No lessons yet.</p>'}
+    </div>`;
+    window.scrollTo(0, 0);
+  }
+
+  function lessonPage(key) {
+    B = null; S = null;
+    if (!UNITS) { app.innerHTML = '<div class="guide"><p class="lead">Opening the lesson…</p></div>'; const h = location.hash; loadUnits().then(() => { if (location.hash === h) lessonPage(key); }); return; }
+    const f = findLesson(key); if (!f) return unitsPage();
+    const { u, l } = f, i = u.lessons.indexOf(l), prev = u.lessons[i - 1], next = u.lessons[i + 1];
+    document.title = lessonName(u, l) + ' · Math Strings';
+    const dayRow = (d, k) => {
+      const b = all().find(x => x.id === dayId(u, l, k)), newer = b && b.lesson && b.lesson.v !== hashOf(JSON.stringify(d.pages));
+      const when = b ? new Date(b.updated || b.created).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+      return `<div class="run-row"><a class="run-main" href="#" data-l="day" data-d="${k}"><span class="run-title">${esc(d.name)}</span><span class="run-meta">${d.pages.length} pages${b ? ` · your board, last opened ${when}` : ''}${newer ? ' · <b>a newer version is ready (Start fresh)</b>' : ''}</span></a>
+        <span class="run-acts"><button class="btn small primary" data-l="day" data-d="${k}">▶ ${b ? 'Continue' : 'Open'}</button>${b ? `<button class="btn small" data-l="fresh" data-d="${k}" title="Throw away what you wrote on this board and start from the lesson again">Start fresh</button>` : ''}</span></div>`;
+    };
+    const plan = (d) => `<h3>${esc(d.name)}</h3><ol class="lesson-plan">${d.pages.map(p => `<li><b>${esc(p.title)}</b>${p.plan ? `<div class="lp-say">${esc(p.plan)}</div>` : ''}${(p.build || []).length ? `<div class="lp-build">${p.build.map(([t, inp]) => `<span class="lp-tool">${esc(toolName(u, t))}</span> <code>${esc(inp)}</code>`).join('<br>')}</div>` : ''}${p.land ? `<div class="lp-land">Land: ${esc(p.land.replace(/^Write it down:\s*/, ''))}</div>` : ''}</li>`).join('')}</ol>`;
+    app.innerHTML = `
+    <div class="guide boards-page lesson-page">
+      <div class="ed-head no-print"><a class="btn ghost" href="#/free/lessons">← Unit ${u.unit} lessons</a><span class="spacer"></span>${prev ? `<a class="btn small" href="#/free/lesson:${u.id}:${prev.id}">‹ ${esc(prev.n ? 'Lesson ' + prev.n : prev.title)}</a>` : ''}${next ? `<a class="btn small" href="#/free/lesson:${u.id}:${next.id}">${esc(next.n ? 'Lesson ' + next.n : next.title)} ›</a>` : ''}</div>
+      <p class="print-title">Grade ${u.grade} · Unit ${u.unit} · ${esc(u.title)}</p>
+      <h1>${esc(lessonName(u, l))}</h1>
+      <div class="run-list no-print">${l.days.map(dayRow).join('')}</div>
+      ${l.strings.length ? `<h2 class="no-print">Strings for this lesson</h2><p class="hint no-print">Separate from the days: run one when you have the time.</p><div class="no-print">${strChips(l.strings)}</div>` : ''}
+      <div class="ed-head"><h2>What to type, page by page</h2><span class="spacer"></span><button class="btn small no-print" data-l="print">🖨 Print</button></div>
+      <p class="hint">Each page of the board is one slide. Tap a striped cover to show what is under it. To build an idea live, press M on the board (or ＋ Model), pick the tool and type what is shown here.</p>
+      ${l.days.map(plan).join('')}
+    </div>`;
+    window.scrollTo(0, 0);
+    app.onclick = e => {
+      const b = e.target.closest('[data-l]'); if (!b) return;
+      e.preventDefault();
+      if (b.dataset.l === 'print') return window.print();
+      const k = +b.dataset.d;
+      if (b.dataset.l === 'day') openDay(u, l, k, false);
+      else if (b.dataset.l === 'fresh' && confirm(`Start ${l.days[k].name} fresh? What you wrote on that board is replaced by the lesson as it is now.`)) openDay(u, l, k, true);
+    };
+  }
+
   const fileName = b => 'free-board-' + (b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'board') + '.json';
   // ask the browser not to clear the boards when the disk runs low (Chrome and Edge decide quietly; Firefox would pop up a question)
   const keepSafe = () => { try { if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist(); } catch (e) {} };
@@ -222,6 +340,8 @@
     if (!ready) { app.innerHTML = '<div class="guide"><p class="lead">Opening your boards…</p></div>'; const h = location.hash; start.then(() => { if (location.hash === h) open(id); }); return; }
     if (B) { if (S && S.editing) finishText(); flush(); }
     if (!id) return listPage();
+    if (id === 'lessons') return unitsPage();
+    if (id.startsWith('lesson:')) return lessonPage(id.slice(7));
     B = all().find(x => x.id === id);
     if (!B) return listPage();
     B.page = Math.min(Math.max(+B.page || 0, 0), B.pages.length - 1);
@@ -240,6 +360,7 @@
           <span class="clean-pos" id="fb-pos"></span>
           <button class="fb-cbtn" data-c="menu" title="Menu">⋯</button>
           <div class="fb-menu" id="fb-menu" hidden>
+${B.lesson ? `<a href="#/free/lesson:${esc(B.lesson.u)}:${esc(B.lesson.l)}">📚 Back to the lesson</a>` : ''}
             <a href="#/free">✍️ All my free boards</a>
             <button data-c="new">＋ New free board</button>
             <button data-c="rename">✎ Rename this board</button>
@@ -311,7 +432,8 @@
   function itemHTML(it) {
     const sel = S.sel === it.id;
     let body = '';
-    if (it.k === 'text') body = `<div class="fb-words">${String(it.t || '').split('\n').map(l => `<div>${l.trim() ? A().exprHTML(l) : '&nbsp;'}</div>`).join('')}</div>`;
+    // a line that starts with ` is code: typed as it is, in a typewriter font, with its indents
+    if (it.k === 'text') body = `<div class="fb-words">${String(it.t || '').split('\n').map(l => `<div>${l.startsWith('`') ? `<code class="fb-code">${esc(l.slice(1)) || '&nbsp;'}</code>` : l.trim() ? A().exprHTML(l) : '&nbsp;'}</div>`).join('')}</div>`;
     else if (it.k === 'model' && !String(it.input || '').trim()) body = '<div class="fb-blank"></div>';
     else if (it.k === 'model') body = A().modelSVG({ type: it.type, input: it.input, labels: it.labels || {}, hidden: it.hidden || [] }).html;
     else if (it.k === 'img') body = PICS.has(it.pic) ? `<img src="${PICS.get(it.pic)}" alt="" draggable="false">` : '<div class="fb-blank"></div>';

@@ -1,0 +1,3570 @@
+{
+ "id": "g8u4",
+ "grade": 8,
+ "unit": 4,
+ "title": "Patterns and Algebra",
+ "story": "Pixel Run",
+ "tools": {
+  "graph": [
+   "Graph",
+   "Y"
+  ],
+  "solve": [
+   "Solve",
+   "="
+  ],
+  "calc": [
+   "Calculate",
+   "C"
+  ],
+  "numberline": [
+   "Number line",
+   "N"
+  ],
+  "vline": [
+   "Vertical number line",
+   "V"
+  ],
+  "tiles": [
+   "Tiles",
+   "I"
+  ],
+  "bar": [
+   "Bar model",
+   "B"
+  ],
+  "strips": [
+   "Strips",
+   ""
+  ]
+ },
+ "bank": [
+  {
+   "id": "g8-alg-d11-start-plus-jumps",
+   "title": "Start Plus Jumps"
+  },
+  {
+   "id": "g8-alg-d01-find-the-rule",
+   "title": "Find the Rule"
+  },
+  {
+   "id": "g8-alg-d12-shrinking-patterns",
+   "title": "Shrinking Patterns"
+  },
+  {
+   "id": "g8-alg-d02-any-term",
+   "title": "Use the Rule: Any Term"
+  },
+  {
+   "id": "g8-alg-d07-which-term",
+   "title": "Which Term Is It?"
+  },
+  {
+   "id": "g8-alg-d13-in-the-pattern",
+   "title": "Is It in the Pattern?"
+  },
+  {
+   "id": "g8-alg-d14-decimal-rates",
+   "title": "Decimal Rates"
+  },
+  {
+   "id": "g8-alg-d03-rational-patterns",
+   "title": "Patterns with Decimals and Negatives"
+  },
+  {
+   "id": "g8-alg-d15-brackets-and-negatives",
+   "title": "Brackets and Negatives"
+  },
+  {
+   "id": "g8-alg-d04-evaluating-expressions",
+   "title": "Evaluating Expressions"
+  },
+  {
+   "id": "g8-alg-d16-friendly-multipliers",
+   "title": "Friendly Multipliers"
+  },
+  {
+   "id": "g8-alg-d17-keep-units-apart",
+   "title": "Keep the Units Apart"
+  },
+  {
+   "id": "g8-alg-d05-like-terms",
+   "title": "Adding Like Terms"
+  },
+  {
+   "id": "g8-alg-d18-add-binomials-check",
+   "title": "Add Binomials, Then Check"
+  },
+  {
+   "id": "g8-alg-d19-missing-number",
+   "title": "What's the Missing Number?"
+  },
+  {
+   "id": "g8-alg-d06-undo-it",
+   "title": "Undo It: Two-Step Equations"
+  },
+  {
+   "id": "g8-alg-d09-decimals-in-equations",
+   "title": "Decimals and Fractions in Equations"
+  },
+  {
+   "id": "g8-alg-d08-both-sides",
+   "title": "Variables on Both Sides"
+  },
+  {
+   "id": "g8-alg-d20-equal-plans",
+   "title": "When Are the Plans Equal?"
+  },
+  {
+   "id": "g8-alg-d21-test-a-value",
+   "title": "Test a Value"
+  },
+  {
+   "id": "g8-alg-d10-inequalities",
+   "title": "Solving Inequalities"
+  },
+  {
+   "id": "g8-alg-d22-mean-sum-count",
+   "title": "Mean: Sum ÷ Count"
+  },
+  {
+   "id": "g8-alg-d23-running-totals",
+   "title": "Running Totals: Loops and Patterns"
+  },
+  {
+   "id": "g8-alg-d24-target-mean",
+   "title": "Hit a Target Mean"
+  },
+  {
+   "id": "g8-alg-d25-unit-review-mix",
+   "title": "Unit Review Mix"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "n": 1,
+   "title": "Linear Patterns",
+   "strings": [
+    {
+     "id": "g8-alg-d11-start-plus-jumps",
+     "title": "Start Plus Jumps"
+    },
+    {
+     "id": "g8-alg-d01-find-the-rule",
+     "title": "Find the Rule"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Meet Pixie",
+       "lines": [
+        "Pixie runs a tiny game studio called Pixie’s Pixels.",
+        "Pixie is building a video game: Pixel Run.",
+        "All unit, we do the math behind the game: coins, shields, scores, the shop and the code."
+       ],
+       "plan": "~20 seconds, first day only. Then straight to the coins."
+      },
+      {
+       "title": "Pixel Run: coins",
+       "lines": [
+        "After level:  1  2  3  4",
+        "Coins:  9  14  19  ?",
+        "How many coins after level 4? How do you know?"
+       ],
+       "build": [
+        [
+         "numberline",
+         "9 +5 +5 +5"
+        ]
+       ],
+       "plan": "~90 seconds · Answer: 24, up 5 each level."
+      },
+      {
+       "title": "Who has more coins after level 10?",
+       "lines": [
+        "Coins after levels 1, 2, 3, 4",
+        "Player A",
+        "12, 15, 18, 21",
+        "Player B",
+        "4, 8, 12, 16",
+        "Vote A or B. Tell your neighbour why."
+       ],
+       "ctx": "Pixel Run: coins 9, 14, 19, 24 (levels 1–4). Shield 85, 78, 71, 64 (hits 1–4).",
+       "plan": "~90 seconds · Answer: B has 40, A has 39."
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Repeating, growing or shrinking?",
+        "How does it change each step?",
+        "a) Coins: 9, 14, 19, 24, …",
+        "b) Shield: 85, 78, 71, 64, …",
+        "c) Background: red, blue, gold, red, blue, gold, …"
+       ],
+       "ctx": "Pixel Run: coins 9, 14, 19, 24 (levels 1–4). Shield 85, 78, 71, 64 (hits 1–4).",
+       "plan": "Answer: a) growing, +5 each level. b) shrinking, −7 each hit. c) repeating: red, blue, gold. Watch for students calling c) growing."
+      },
+      {
+       "title": "Task 2 board: linear or not?",
+       "hide": [
+        "Coins: +5, +5, +5 → linear",
+        "Shield: −7, −7, −7 → linear",
+        "Bonus 2, 4, 8, 16: +2, +4, +8 → NOT linear"
+       ],
+       "land": "Linear = the same change every step.",
+       "ctx": "Pixel Run: coins 9, 14, 19, 24 (levels 1–4). Shield 85, 78, 71, 64 (hits 1–4).",
+       "build": [
+        [
+         "numberline",
+         "9 +5 +5 +5"
+        ],
+        [
+         "numberline",
+         "85 -7 -7 -7"
+        ],
+        [
+         "numberline",
+         "2 +2 +4 +8"
+        ]
+       ],
+       "plan": "3 min · Ask: “How did you decide which patterns are linear?”"
+      },
+      {
+       "title": "Task 4 board: back to the start",
+       "hide": [
+        "Coins at level 0: 9 − 5 = 4",
+        "Shield at hit 0: 85 + 7 = 92"
+       ],
+       "land": "Initial value = the value at step 0. Work back one step.",
+       "ctx": "Pixel Run: coins 9, 14, 19, 24 (levels 1–4). Shield 85, 78, 71, 64 (hits 1–4).",
+       "build": [
+        [
+         "numberline",
+         "4 +5 +5 +5 +5"
+        ],
+        [
+         "vline",
+         "92 -7 -7 -7 -7"
+        ]
+       ],
+       "plan": "3 min · Ask: “The coins list starts with 9. Why is the initial value 4?”"
+      },
+      {
+       "title": "Task 5 board: the coin race",
+       "hide": [
+        "A: starts at 9, +3 a level → 9 + 30 = 39",
+        "B: starts at 0, +4 a level → 0 + 40 = 40",
+        "Tie after level 9: 36 = 36"
+       ],
+       "land": "Initial value = where it starts. Rate = how fast. A faster rate passes a bigger start.",
+       "ctx": "Pixel Run: coins 9, 14, 19, 24 (levels 1–4). Shield 85, 78, 71, 64 (hits 1–4).",
+       "build": [
+        [
+         "graph",
+         "A = 9 + 3n ; B = 4n ; n 0 to 10"
+        ]
+       ],
+       "plan": "4 min · Ask: “Player A was ahead after level 1. Why is Player B ahead after level 10?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Rate of change = the change each step. Initial value = step 0. The first number is usually step 1."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. a) Is 3, 7, 11, 15, … repeating, growing or shrinking? Is it linear?",
+        "b) Is 1, 3, 6, 10, … linear? Explain.",
+        "2. A pattern is 40, 34, 28, 22 at steps 1, 2, 3, 4. Find the rate of change. Then find the value at step 6.",
+        "3. Pattern A is 10, 12, 14, 16 and Pattern B is 3, 6, 9, 12 at steps 1, 2, 3, 4.",
+        "a) Find each initial value. b) Which is bigger at step 10?",
+        "4. Someone says: “The initial value of 7, 10, 13, 16 is 7, because it is the first number.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1a. Growing; linear (+4 every step). 1b. Not linear: the changes are +2, +3, +4, not the same each step. 2. Rate of change −6 (it shrinks by 6 each step)."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "lines": [
+        "Look for the odd one out."
+       ],
+       "grid": [
+        "5, 10, 15, 20",
+        "30, 25, 20, 15",
+        "2, 4, 8, 16",
+        "red, blue, red, blue"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · Every one can be the odd one out: 2, 4, 8, 16 is the only growing pattern that is not linear; red, blue is the only repeating one; 30, 25, 20, 15 is the only shrinking one (rate −5); 5, 10, 15, 20 is the only one with initial value 0. Ask: How do you know?"
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "The shield is 85, 78, 71, 64 after hits 1, 2, 3, 4.",
+        "What was the shield at hit 0?"
+       ],
+       "grid": [
+        "A 85",
+        "B 78",
+        "C 92",
+        "D 7"
+       ],
+       "hide": [
+        "Answer: C"
+       ],
+       "ctx": "Pixel Run: coins 9, 14, 19, 24 (levels 1–4). Shield 85, 78, 71, 64 (hits 1–4).",
+       "build": [
+        [
+         "vline",
+         "92 -7 -7 -7 -7"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: C (85 + 7 = 92; going back one hit, the shield goes UP). A is the first number (step 1, not step 0)."
+      },
+      {
+       "title": "1. Kinds of patterns",
+       "lines": [
+        "## Task 1: three kinds",
+        "Coins: growing",
+        "Shield: shrinking",
+        "Background: repeating",
+        "## Task 2: linear?",
+        "Coins +5, +5, +5: linear",
+        "Shield −7, −7, −7: linear",
+        "Bonus +2, +4, +8: NOT"
+       ],
+       "try": "Try it: is 4, 9, 14, 19 linear? Is 1, 2, 4, 7?",
+       "hide": [
+        "Yes: +5 every step. No: +1, +2, +3."
+       ],
+       "land": "Write it down: Repeating, growing, shrinking. Linear = the SAME change every step.",
+       "build": [
+        [
+         "graph",
+         "2, 4, 8, 16"
+        ]
+       ],
+       "plan": "2–3 min · Ask: “Which patterns grow by the same amount every step?”"
+      },
+      {
+       "title": "2. Rate of change",
+       "lines": [
+        "## Task 3 board: shield 85, 78, 71, 64",
+        "85 → 78 → 71 → 64, with −7 on every arrow",
+        "Rate of change: −7 per hit (shrinking)"
+       ],
+       "try": "Try it: 50, 46, 42, 38. Rate of change?",
+       "hide": [
+        "−4 per step (it shrinks)."
+       ],
+       "land": "Write it down: Rate of change = the change each step. Growing: +. Shrinking: −.",
+       "build": [
+        [
+         "numberline",
+         "85 -7 -7 -7"
+        ]
+       ],
+       "plan": "2 min · Ask: “Why is the rate −7 and not 7?”"
+      },
+      {
+       "title": "3. Initial value and comparing",
+       "lines": [
+        "## Task 4: back to step 0",
+        "Coins: 9 − 5 = 4",
+        "Shield: 85 + 7 = 92",
+        "## Task 5: the race",
+        "A: start 9, +3 → 39",
+        "B: start 0, +4 → 40",
+        "B gains 1 every level"
+       ],
+       "try": "Try it: 11, 15, 19, 23 at steps 1 to 4. Initial value?",
+       "hide": [
+        "11 − 4 = 7."
+       ],
+       "land": "Write it down: Initial value = step 0. Compare: start and rate. A faster rate passes a bigger start.",
+       "build": [
+        [
+         "graph",
+         "A = 9 + 3n ; B = 4n ; n 0 to 10"
+        ]
+       ],
+       "plan": "2–3 min · Ask: “Why is the initial value not the first number?”"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board: gems 6, 10, 14, 18",
+        "Initial value 6, because 6 comes first? 6 is level 1!",
+        "Fix: 6 − 4 = 2.",
+        "Trap 2: 85, 78, 71 has rate −7, not 7.",
+        "Trap 3: 2, 4, 8, 16 grows, but it is not linear."
+       ],
+       "land": "Write it down: Check the step number. Check the sign. Check the change is the same.",
+       "build": [
+        [
+         "numberline",
+         "2 +4 +4 +4 +4"
+        ]
+       ],
+       "plan": "2 min · Ask: “Which step is 6 at?”"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Pattern Race. The rules are on page 4."
+       ],
+       "plan": "Students start Mild right after the notes on page 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "n": 2,
+   "title": "Representing Patterns",
+   "strings": [
+    {
+     "id": "g8-alg-d12-shrinking-patterns",
+     "title": "Shrinking Patterns"
+    },
+    {
+     "id": "g8-alg-d02-any-term",
+     "title": "Use the Rule: Any Term"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Pixel Run: XP",
+       "lines": [
+        "A new player starts with 20 XP.",
+        "Each quest earns 5 XP.",
+        "How much XP after 3 quests? After 10 quests?",
+        "How did you get 10 without listing them all?"
+       ],
+       "build": [
+        [
+         "numberline",
+         "20 +5 +5 +5"
+        ]
+       ],
+       "plan": "~90 seconds · Answer: 35; 70. Listen for “5 times 10, plus 20.”"
+      },
+      {
+       "title": "Spot the imposter",
+       "grid": [
+        "A   Table: 0 → 20, 1 → 25, 2 → 30, 3 → 35",
+        "B   The graph below",
+        "C   20n + 5",
+        "D   Start at 20. Add 5 for each quest."
+       ],
+       "after": "Three are the same pattern in costume. Which one is the imposter?",
+       "ctx": "Pixel Run XP: a new player starts with 20 XP and earns 5 XP for each quest.",
+       "models": [
+        [
+         "graph",
+         "(0, 20) (1, 25) (2, 30) (3, 35)"
+        ]
+       ],
+       "plan": "~90 seconds · Answer: C, 20n + 5, is the imposter: it gives 5 XP at quest 0."
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Make a table of Pixie’s XP",
+        "for quests 0 to 5."
+       ],
+       "ctx": "Pixel Run XP: a new player starts with 20 XP and earns 5 XP for each quest.",
+       "plan": "Answer: 20, 25, 30, 35, 40, 45. Watch for tables that start at quest 1."
+      },
+      {
+       "title": "Task 2 board: graph it",
+       "hide": [
+        "Straight line",
+        "Meets the XP axis at 20",
+        "Up 5 for each quest"
+       ],
+       "land": "Initial value = where it meets the axis. Rate = how far up each step.",
+       "ctx": "Pixel Run XP: a new player starts with 20 XP and earns 5 XP for each quest.",
+       "build": [
+        [
+         "graph",
+         "XP = 5n + 20 ; n 0 to 5"
+        ]
+       ],
+       "plan": "3 min · Ask: “Where can you see the 20 and the 5 on the graph?”"
+      },
+      {
+       "title": "Task 3 board: write the rule",
+       "hide": [
+        "XP = 5n + 20",
+        "n = 3: 5 × 3 + 20 = 35",
+        "n = 0: 5 × 0 + 20 = 20"
+       ],
+       "land": "rate × n + initial value. 20n + 5 is the imposter: it gives 5 at quest 0.",
+       "ctx": "Pixel Run XP: a new player starts with 20 XP and earns 5 XP for each quest.",
+       "build": [
+        [
+         "calc",
+         "5 x 3 + 20, 5 x 0 + 20"
+        ],
+        [
+         "graph",
+         "A = 20n + 5 ; B = 5n + 20 ; n 0 to 5"
+        ]
+       ],
+       "plan": "3 min · Ask: “Why is it 5n + 20, and not n + 5 or 20n + 5?”"
+      },
+      {
+       "title": "Task 5 board: shrinking shield",
+       "hide": [
+        "Levels 0 to 4: 60, 56, 52, 48, 44",
+        "s = 60 − 4n",
+        "Level 10: 60 − 40 = 20"
+       ],
+       "land": "Shrinking: subtract the rate. The graph starts at 60 and goes DOWN.",
+       "ctx": "Pixel Run XP: a new player starts with 20 XP and earns 5 XP for each quest.",
+       "build": [
+        [
+         "graph",
+         "s = 60 - 4n ; n 0 to 10"
+        ]
+       ],
+       "plan": "4 min · Ask: “What changes when the pattern shrinks?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "rate × n + initial value. Test n = 0. The rate goes with n."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. A pattern starts at 3 (step 0) and grows by 4 each step.",
+        "a) Make a table for steps 0 to 4. b) Will its graph be a straight line? How do you know?",
+        "2. Write an expression for the pattern in Question 1. Use n for the step number.",
+        "3. A timer starts at 50 seconds and drops 5 seconds each level. Write an equation for the time t after n levels.",
+        "Then find t at level 6.",
+        "4. Someone says: “The pattern 8, 11, 14, 17 at steps 1, 2, 3, 4 has the expression 3n + 8.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1a. 3, 7, 11, 15, 19. 1b. Yes: it grows by the same amount (+4) every step, so the points line up. 2. 4n + 3 3. t = 50 − 5n."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "lines": [
+        "Look for the odd one out."
+       ],
+       "grid": [
+        "2n + 5",
+        "5n + 2",
+        "start at 5, add 2 each step",
+        "5, 7, 9, 11"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · 5n + 2 doesn’t belong: the other three are the same pattern (start 5, +2) in different costumes. Other answers can work too: the table is the only one with numbers only; the words are the only one with no symbols."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Pixie’s XP: x = 5n + 20.",
+        "How much XP after 4 quests?"
+       ],
+       "grid": [
+        "A 74",
+        "B 40",
+        "C 100",
+        "D 29"
+       ],
+       "hide": [
+        "Answer: B"
+       ],
+       "ctx": "Pixel Run XP: a new player starts with 20 XP and earns 5 XP for each quest.",
+       "build": [
+        [
+         "calc",
+         "5 x 4 + 20"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: B (5 × 4 + 20 = 40). A wrote 5n as 54 (54 + 20)."
+      },
+      {
+       "title": "1. Tables and graphs",
+       "lines": [
+        "## Task 1: table",
+        "0 → 20, 1 → 25, 2 → 30",
+        "3 → 35, 4 → 40, 5 → 45",
+        "## Task 2: graph",
+        "Straight line",
+        "Meets the XP axis at 20",
+        "Up 5 for each quest"
+       ],
+       "try": "Try it: points (0, 7), (1, 10), (2, 13). Start? Rate?",
+       "hide": [
+        "Starts at 7, up 3 each step."
+       ],
+       "land": "Write it down: Linear pattern = points in a straight line. Start = where it meets the axis. Rate = up (or down) each step.",
+       "build": [
+        [
+         "graph",
+         "(0, 7) (1, 10) (2, 13)"
+        ]
+       ],
+       "plan": "2–3 min · Ask: “Where do you see the 20 and the 5 on the graph?”"
+      },
+      {
+       "title": "2. Expressions",
+       "lines": [
+        "## Task 3 board: XP rule",
+        "5n + 20",
+        "n → × 5 → + 20 → XP",
+        "3 → 15 → 35"
+       ],
+       "try": "Try it: start at 9, grow by 2 each step. Expression?",
+       "hide": [
+        "2n + 9."
+       ],
+       "land": "Write it down: Expression = rate × n + initial value. Shrinking: initial value − rate × n.",
+       "build": [
+        [
+         "calc",
+         "5 x 3 + 20"
+        ]
+       ],
+       "plan": "2 min · Ask: “Why does the 5 go with n?”"
+      },
+      {
+       "title": "3. Equations",
+       "lines": [
+        "## Task 4: x = 5n + 20",
+        "12 quests: 60 + 20 = 80",
+        "30 quests: 150 + 20 = 170",
+        "## Task 5: s = 60 − 4n",
+        "60, 56, 52, 48, 44",
+        "Level 10: 60 − 40 = 20"
+       ],
+       "try": "Try it: g = 3n + 4. Find g when n = 9.",
+       "hide": [
+        "27 + 4 = 31."
+       ],
+       "land": "Write it down: An equation names the output. Put in n to find any value. Check n = 0.",
+       "build": [
+        [
+         "calc",
+         "3 x 9 + 4"
+        ]
+       ],
+       "plan": "2–3 min · Ask: “Why is the equation faster than the table for 30 quests?”"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board: 20n + 5",
+        "n = 0 gives 5, not 20. The rate and the start are swapped.",
+        "Fix: 5n + 20.",
+        "Trap 2: 8, 11, 14 at steps 1, 2, 3 is 3n + 5, not 3n + 8.",
+        "Trap 3: 5n means 5 × n. n = 3: 15, not 53."
+       ],
+       "land": "Write it down: Test n = 0. The rate goes with n. 5n means 5 × n.",
+       "build": [
+        [
+         "graph",
+         "A = 20n + 5 ; B = 5n + 20 ; n 0 to 5"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Equation Quick Draw. The rules are on page 4."
+       ],
+       "plan": "Students start Mild right after the notes on page 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "n": 3,
+   "title": "Pattern Rules",
+   "strings": [
+    {
+     "id": "g8-alg-d07-which-term",
+     "title": "Which Term Is It?"
+    },
+    {
+     "id": "g8-alg-d13-in-the-pattern",
+     "title": "Is It in the Pattern?"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Pixel Run: gems",
+       "lines": [
+        "Gem rule: g = 4n + 3",
+        "At level n, a player has 4n + 3 gems.",
+        "Pixie gives a trophy at the first level with MORE than 100 gems.",
+        "Which level? Don’t work it out. Predict."
+       ],
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: first level past 100 gems",
+       "grid": [
+        "A   Level 24",
+        "B   Level 25",
+        "C   Level 26",
+        "D   Level 100"
+       ],
+       "after": "By the end of today, you will prove it, without listing 25 levels.",
+       "ctx": "Pixel Run gem rule: g = 4n + 3 (g = gems at level n)",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Use the gem rule g = 4n + 3.",
+        "How many gems at level 10?",
+        "At level 50?"
+       ],
+       "ctx": "Pixel Run gem rule: g = 4n + 3 (g = gems at level n)",
+       "build": [
+        [
+         "calc",
+         "4 x 10 + 3, 4 x 50 + 3"
+        ]
+       ],
+       "plan": "Answer: 43 and 203. Watch for 4n read as 410."
+      },
+      {
+       "title": "Task 2 board: work backwards",
+       "hide": [
+        "63 gems: 63 − 3 = 60, 60 ÷ 4 = 15",
+        "Level 15",
+        "Check: 4 × 15 + 3 = 63"
+       ],
+       "land": "The rule does × 4, then + 3. Undo in reverse order: − 3, then ÷ 4.",
+       "ctx": "Pixel Run gem rule: g = 4n + 3 (g = gems at level n)",
+       "build": [
+        [
+         "solve",
+         "4n + 3 = 63 ; -3 ; /4"
+        ]
+       ],
+       "plan": "4 min · Ask: “63 gems. How did you find the level without guessing?”"
+      },
+      {
+       "title": "Task 3 board: never?",
+       "hide": [
+        "150 gems: 147 ÷ 4 = 36.75",
+        "No level 36.75, so never",
+        "151 gems: 148 ÷ 4 = level 37"
+       ],
+       "land": "Not a whole number means that value is never in the pattern.",
+       "ctx": "Pixel Run gem rule: g = 4n + 3 (g = gems at level n)",
+       "build": [
+        [
+         "solve",
+         "4n + 3 = 150"
+        ],
+        [
+         "solve",
+         "4n + 3 = 151"
+        ]
+       ],
+       "plan": "3 min · Ask: “Why can’t a player ever have exactly 150 gems?”"
+      },
+      {
+       "title": "Task 5 board: past 100",
+       "hide": [
+        "97 ÷ 4 = 24.25 → round UP",
+        "Level 24: 99 gems (not enough)",
+        "Level 25: 103 gems"
+       ],
+       "land": "First step past a value: round up, then check that step and the one before.",
+       "ctx": "Pixel Run gem rule: g = 4n + 3 (g = gems at level n)",
+       "build": [
+        [
+         "graph",
+         "g = 4n + 3 ; g = 100 ; n 0 to 30"
+        ],
+        [
+         "calc",
+         "4 x 24 + 3, 4 x 25 + 3"
+        ]
+       ],
+       "plan": "3 min · Ask: “How do you know level 25 is the FIRST level past 100?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Undo in reverse order: subtract, then divide. Not whole = never. Round up and check."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. A pattern has the rule p = 6n + 5. Find p at step 9.",
+        "2. For the same rule, p = 6n + 5, which step gives 77?",
+        "3. Is 100 in the pattern p = 6n + 5? Explain.",
+        "Then find the first step with more than 100.",
+        "4. Someone says: “The pattern 50, 46, 42, 38, … (step 0 is 50) reaches exactly 0 at step 12.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 6 × 9 + 5 = 54 + 5 = 59 2. Undo: 77 − 5 = 72, 72 ÷ 6 = step 12. Check: 72 + 5 = 77. 3. No."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "lines": [
+        "Rule: g = 4n + 3. Look for the odd one out."
+       ],
+       "grid": [
+        "23",
+        "43",
+        "50",
+        "83"
+       ],
+       "after": "How do you know?",
+       "ctx": "Pixel Run gem rule: g = 4n + 3 (g = gems at level n)",
+       "plan": "~3 minutes · 50 doesn’t belong: 23 (level 5), 43 (level 10) and 83 (level 20) are all in the pattern, but 50 − 3 = 47 and 47 ÷ 4 is not whole. Other answers can work: 50 is the only even number (4n + 3 is always odd); 83 is the only one above 50."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Gem rule g = 4n + 3.",
+        "Which level has 39 gems?"
+       ],
+       "grid": [
+        "A level 9",
+        "B level 6.75",
+        "C level 159",
+        "D level 10.5"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixel Run gem rule: g = 4n + 3 (g = gems at level n)",
+       "build": [
+        [
+         "solve",
+         "4n + 3 = 39"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: A (39 − 3 = 36, 36 ÷ 4 = 9). B divided first: 39 ÷ 4 = 9.75, then − 3."
+      },
+      {
+       "title": "1. Predict a term",
+       "lines": [
+        "## Task 1: g = 4n + 3",
+        "Level 10: 40 + 3 = 43",
+        "Level 50: 200 + 3 = 203"
+       ],
+       "try": "Try it: p = 6n + 1. Find p at step 12.",
+       "hide": [
+        "72 + 1 = 73."
+       ],
+       "land": "Write it down: Put the step number into the rule. No need to list every step.",
+       "build": [
+        [
+         "calc",
+         "6 x 12 + 1"
+        ]
+       ],
+       "plan": "1–2 min · Ask: “Why didn’t you need to list 50 levels?”"
+      },
+      {
+       "title": "2. Work backwards",
+       "lines": [
+        "## Task 2: 63 gems",
+        "63 → − 3 → 60 → ÷ 4 → level 15",
+        "Check: 4 × 15 + 3 = 63",
+        "## Task 4: s = 90 − 7n",
+        "Shield 13: 90 − 13 = 77 lost",
+        "77 ÷ 7 = level 11"
+       ],
+       "try": "Try it: p = 6n + 1. Which step gives 55?",
+       "hide": [
+        "54 ÷ 6 = step 9."
+       ],
+       "land": "Write it down: Undo the rule in reverse order: subtract the start, then divide by the rate.",
+       "build": [
+        [
+         "solve",
+         "6n + 1 = 55"
+        ]
+       ],
+       "plan": "2–3 min · Ask: “Why subtract before you divide?”"
+      },
+      {
+       "title": "3. In the pattern? First past it?",
+       "lines": [
+        "## Task 3: 150 gems",
+        "147 ÷ 4 = 36.75",
+        "Not whole: never",
+        "## Task 5: past 100",
+        "97 ÷ 4 = 24.25: round up",
+        "Level 24: 99. Level 25: 103."
+       ],
+       "try": "Try it: p = 6n + 1. First step past 80?",
+       "hide": [
+        "79 ÷ 6 = 13.2…: step 14 (85). Step 13 is 79."
+       ],
+       "land": "Write it down: Not whole = never in the pattern. First past it: round up, check both steps.",
+       "build": [
+        [
+         "solve",
+         "6n + 1 = 80"
+        ],
+        [
+         "calc",
+         "6 x 13 + 1, 6 x 14 + 1"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board: 51 gems",
+        "51 ÷ 4 − 3 = 9.75. Wrong order!",
+        "Fix: (51 − 3) ÷ 4 = level 12.",
+        "Trap 2: whole answer = EQUAL. 2n + 10 = 50 at n = 20,",
+        "so the first step MORE than 50 is 21."
+       ],
+       "land": "Write it down: Subtract first, then divide. “More than” means the next step if it lands exactly.",
+       "build": [
+        [
+         "calc",
+         "51 / 4 - 3, (51 - 3) / 4"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Rule Breaker. The rules are on page 4."
+       ],
+       "plan": "Students start Mild right after the notes on page 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "n": 4,
+   "title": "Rational Patterns",
+   "strings": [
+    {
+     "id": "g8-alg-d14-decimal-rates",
+     "title": "Decimal Rates"
+    },
+    {
+     "id": "g8-alg-d03-rational-patterns",
+     "title": "Patterns with Decimals and Negatives"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Pixel Run: speed boost",
+       "lines": [
+        "Boost: 0.25 s, 0.75 s, 1.25 s, 1.75 s, …",
+        "Level 0, level 1, level 2, level 3, …",
+        "Pixie wants a boost of exactly 10 seconds.",
+        "Will this pattern ever hit 10? Don’t work it out. Predict."
+       ],
+       "build": [
+        [
+         "numberline",
+         "0.25 +0.5 +0.5 +0.5"
+        ]
+       ],
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: will the boost hit 10 seconds?",
+       "grid": [
+        "A   Yes, level 19",
+        "B   Yes, level 20",
+        "C   No, never",
+        "D   Can’t tell"
+       ],
+       "after": "Task 3 will settle it.",
+       "ctx": "Pixel Run speed boost: 0.25 s, 0.75 s, 1.25 s, 1.75 s, … (level 0 first)",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "What is the rate of change of the boost?",
+        "Find the boost at levels 4, 5 and 6."
+       ],
+       "ctx": "Pixel Run speed boost: 0.25 s, 0.75 s, 1.25 s, 1.75 s, … (level 0 first)",
+       "build": [
+        [
+         "numberline",
+         "0.25 +0.5x6"
+        ]
+       ],
+       "plan": "Answer: +0.5; 2.25, 2.75, 3.25. Watch for +0.25."
+      },
+      {
+       "title": "Task 2 board: write the rule",
+       "hide": [
+        "b = 0.5n + 0.25",
+        "Level 10: 5 + 0.25 = 5.25",
+        "Level 40: 20 + 0.25 = 20.25"
+       ],
+       "land": "Same form as always: rate × n + initial value.",
+       "ctx": "Pixel Run speed boost: 0.25 s, 0.75 s, 1.25 s, 1.75 s, … (level 0 first)",
+       "build": [
+        [
+         "graph",
+         "b = 0.5n + 0.25 ; n 0 to 20"
+        ]
+       ],
+       "plan": "3 min · Ask: “How is this rule like the gem rule from yesterday?”"
+      },
+      {
+       "title": "Task 3 board: will 10 appear?",
+       "hide": [
+        "10 − 0.25 = 9.75",
+        "9.75 ÷ 0.5 = 19.5 → never",
+        "10.25: 10 ÷ 0.5 = level 20"
+       ],
+       "land": "Subtract the start, divide by the rate. ÷ 0.5 = how many halves.",
+       "ctx": "Pixel Run speed boost: 0.25 s, 0.75 s, 1.25 s, 1.75 s, … (level 0 first)",
+       "build": [
+        [
+         "solve",
+         "0.5n + 0.25 = 10"
+        ],
+        [
+         "solve",
+         "0.5n + 0.25 = 10.25"
+        ]
+       ],
+       "plan": "4 min · Ask: “Will 10 ever appear? How do you know without listing?”"
+      },
+      {
+       "title": "Task 5 board: missing thirds",
+       "hide": [
+        "2/3, 1 1/3, 2, 2 2/3, 3 1/3",
+        "Rate 2/3: rule 2/3 n + 2/3",
+        "Step 10: 20/3 + 2/3 = 7 1/3"
+       ],
+       "land": "From 2/3 to 2 is 1 1/3 in 2 steps, so 2/3 a step. Count in thirds.",
+       "ctx": "Pixel Run speed boost: 0.25 s, 0.75 s, 1.25 s, 1.75 s, … (level 0 first)",
+       "build": [
+        [
+         "numberline",
+         "2/3 +2/3x4"
+        ],
+        [
+         "calc",
+         "2/3 x 10 + 2/3"
+        ]
+       ],
+       "plan": "3 min · Ask: “The gap hides a step. How did you find the rate?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "rate × n + initial value works for decimals and fractions. After 0.9 comes 1.0."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. A pattern starts at 1.2 (step 0) and grows by 0.4 each step. Write the next three terms.",
+        "2. Write a rule for the pattern in Question 1. Then find step 10.",
+        "3. A timer starts at 9 seconds and loses 3/4 second each level. Write a rule for the time t after n levels.",
+        "Then find t at level 8.",
+        "4. Someone says: “The pattern 0.5, 1.5, 2.5, 3.5, … (step 0 is 0.5) will hit exactly 20.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. +0.4 each step: 1.6, 2.0, 2.4 2. 0.4n + 1.2. Step 10: 4 + 1.2 = 5.2 3. t = 9 − 3/4 n. Level 8: 3/4 × 8 = 6, so 9 − 6 = 3 s 4. No. Each step adds 1, so every term ends in .5."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "lines": [
+        "Look for the odd one out."
+       ],
+       "grid": [
+        "0.5n + 1",
+        "1/2 n + 1",
+        "1, 1.5, 2, 2.5",
+        "1, 1.5, 2.25, 3"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · 1, 1.5, 2.25, 3 doesn’t belong: it is not linear (+0.5, +0.75, +0.75). The other three are the same pattern (start 1, +0.5) in costume."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Boost rule b = 0.5n + 0.25.",
+        "What is the boost at level 10?"
+       ],
+       "grid": [
+        "A 5.25",
+        "B 50.25",
+        "C 7.5",
+        "D 10.75"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixel Run speed boost: 0.25 s, 0.75 s, 1.25 s, 1.75 s, … (level 0 first)",
+       "build": [
+        [
+         "calc",
+         "0.5 x 10 + 0.25"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: A (0.5 × 10 + 0.25). B used 5 instead of 0.5."
+      },
+      {
+       "title": "1. Decimal and fraction rates",
+       "lines": [
+        "## Task 1: boost",
+        "0.25, 0.75, 1.25, 1.75",
+        "Rate +0.5: 2.25, 2.75, 3.25",
+        "## Task 4: timer",
+        "12, 11 1/2, 11, 10 1/2, 10",
+        "Rate −1/2"
+       ],
+       "try": "Try it: next three terms of 1.7, 1.8, 1.9, …",
+       "hide": [
+        "2.0, 2.1, 2.2."
+       ],
+       "land": "Write it down: The rate can be a decimal or a fraction. After 0.9 comes 1.0.",
+       "build": [
+        [
+         "numberline",
+         "1.7 +0.1x3"
+        ]
+       ],
+       "plan": "2 min · Ask: “How did you find the rate?”"
+      },
+      {
+       "title": "2. Rules",
+       "lines": [
+        "## Task 2: b = 0.5n + 0.25",
+        "Level 10: 5 + 0.25 = 5.25",
+        "Level 40: 20.25",
+        "## Task 5: 2/3 n + 2/3",
+        "Step 10: 20/3 + 2/3",
+        "= 22/3 = 7 1/3"
+       ],
+       "try": "Try it: start 0.6, grow 0.3. Rule? Step 10?",
+       "hide": [
+        "0.3n + 0.6; 3 + 0.6 = 3.6."
+       ],
+       "land": "Write it down: Rule = rate × n + initial value, with any kind of number.",
+       "build": [
+        [
+         "graph",
+         "b = 0.3n + 0.6 ; n 0 to 10"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "3. Is it in the pattern?",
+       "lines": [
+        "## Task 3: will 10 appear?",
+        "10 − 0.25 = 9.75",
+        "9.75 ÷ 0.5 = 19.5: never"
+       ],
+       "try": "Try it: is 4 in 0.5n + 0.25?",
+       "hide": [
+        "3.75 ÷ 0.5 = 7.5. No."
+       ],
+       "land": "Write it down: Subtract the start, divide by the rate. Whole = yes. ÷ 0.5 is × 2.",
+       "build": [
+        [
+         "solve",
+         "0.5n + 0.25 = 4"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board: 0.8, 0.9, 0.10?",
+        "0.10 is less than 0.9.",
+        "Fix: 0.8, 0.9, 1.0, 1.1",
+        "Trap 2: 1/3 + 1/3 = 2/3, not 2/6.",
+        "Add the tops; the bottom stays the same."
+       ],
+       "land": "Write it down: Line up the decimal points. Count fractions in equal parts.",
+       "build": [
+        [
+         "numberline",
+         "0.8 +0.1x3"
+        ],
+        [
+         "strips",
+         "1/3 + 1/3"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Decimal Ladder. The rules are on page 4."
+       ],
+       "plan": "Students start Mild right after the notes on page 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "n": 5,
+   "title": "Evaluating Expressions",
+   "strings": [
+    {
+     "id": "g8-alg-d15-brackets-and-negatives",
+     "title": "Brackets and Negatives"
+    },
+    {
+     "id": "g8-alg-d04-evaluating-expressions",
+     "title": "Evaluating Expressions"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Pixel Run: the scoreboard",
+       "lines": [
+        "Score: S = 3p − 2m + 0.5b",
+        "Player A: 10 points, 4 misses, 6 bonus coins",
+        "Player B: 9 points, 1 miss, 2 bonus coins",
+        "Who wins? Don’t work it out. Predict."
+       ],
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: who wins?",
+       "grid": [
+        "A   A wins",
+        "B   B wins",
+        "C   Tie"
+       ],
+       "after": "Task 2 will settle it. (And there’s a Player C.)",
+       "ctx": "Pixel Run score: S = 3p − 2m + 0.5b (p = points, m = misses, b = bonus coins)",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Player A has p = 10, m = 4 and b = 6.",
+        "Find Player A’s score."
+       ],
+       "ctx": "Pixel Run score: S = 3p − 2m + 0.5b (p = points, m = misses, b = bonus coins)",
+       "build": [
+        [
+         "calc",
+         "3 x 10 - 2 x 4 + 0.5 x 6"
+        ]
+       ],
+       "plan": "Answer: 30 − 8 + 3 = 25. Watch for left-to-right work."
+      },
+      {
+       "title": "Task 2 board: who wins?",
+       "hide": [
+        "A: 3(10) − 2(4) + 0.5(6) = 25",
+        "B: 3(9) − 2(1) + 0.5(2) = 26",
+        "C: 3(12) − 2(7) + 0.5(10) = 27"
+       ],
+       "land": "Values in brackets. Multiply before you add or subtract.",
+       "ctx": "Pixel Run score: S = 3p − 2m + 0.5b (p = points, m = misses, b = bonus coins)",
+       "build": [
+        [
+         "calc",
+         "3 x 10 - 2 x 4 + 0.5 x 6, 3 x 9 - 2 x 1 + 0.5 x 2, 3 x 12 - 2 x 7 + 0.5 x 10"
+        ]
+       ],
+       "plan": "3 min · Ask: “C has the most misses. Why does C still win?”"
+      },
+      {
+       "title": "Task 5 board: health formula",
+       "hide": [
+        "H = 3/4 x − 1/2 y",
+        "x = 8, y = 6: 6 − 3 = 3",
+        "x = 8, y = −6: 6 − (−3) = 9"
+       ],
+       "land": "Brackets keep the signs straight. Subtracting a negative adds.",
+       "ctx": "Pixel Run score: S = 3p − 2m + 0.5b (p = points, m = misses, b = bonus coins)",
+       "build": [
+        [
+         "calc",
+         "3/4 x 8 - 1/2 x 6, 3/4 x 8 - 1/2 x (-6)"
+        ],
+        [
+         "tiles",
+         "6 - -3"
+        ]
+       ],
+       "plan": "4 min · Ask: “Same x. Why is b) bigger than a)?”"
+      },
+      {
+       "title": "Task 4 board: score table",
+       "hide": [
+        "m = 3, b = 10",
+        "p = 0, 1, 2, 3, 4: −1, 2, 5, 8, 11",
+        "S = 3p − 1"
+       ],
+       "land": "A table evaluates the same expression for many values.",
+       "ctx": "Pixel Run score: S = 3p − 2m + 0.5b (p = points, m = misses, b = bonus coins)",
+       "build": [
+        [
+         "graph",
+         "S = 3p - 1 ; p 0 to 4"
+        ]
+       ],
+       "plan": "3 min · Ask: “What do you notice down the table?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Substitute in brackets. Multiply before you add or subtract."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Evaluate 4x − 3y when x = 5 and y = 2.",
+        "2. Evaluate 2a + 0.5b when a = −3 and b = 8.",
+        "3. Make a table for T = 2n − 1.5 for n = 0, 1, 2, 3.",
+        "Then find T when n = −2.",
+        "4. Someone says: “When m = −4, the value of 10 − 2m is 2.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 4(5) − 3(2) = 20 − 6 = 14 2. 2(−3) + 0.5(8) = −6 + 4 = −2 3. n = 0, 1, 2, 3: −1.5, 0.5, 2.5, 4.5. n = −2: 2(−2) − 1.5 = −5.5 4. No. 10 − 2(−4) = 10 + 8 = 18. They subtracted 8 instead of subtracting −8."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "lines": [
+        "Evaluate each one when x = −2."
+       ],
+       "grid": [
+        "3x + 10",
+        "x + 6",
+        "10 − 3x",
+        "−2x"
+       ],
+       "after": "How do you know?",
+       "build": [
+        [
+         "calc",
+         "3 x (-2) + 10, -2 + 6, 10 - 3 x (-2), -2 x (-2)"
+        ]
+       ],
+       "plan": "~3 minutes · At x = −2: 3x + 10 = 4, x + 6 = 4, −2x = 4, but 10 − 3x = 16. So 10 − 3x doesn’t belong."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "S = 3p − 2m + 0.5b",
+        "p = 6, m = 5, b = 8. What is S?"
+       ],
+       "grid": [
+        "A 12",
+        "B 16",
+        "C 84",
+        "D 32"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixel Run score: S = 3p − 2m + 0.5b (p = points, m = misses, b = bonus coins)",
+       "build": [
+        [
+         "calc",
+         "3 x 6 - 2 x 5 + 0.5 x 8"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: A (18 − 10 + 4 = 12). B used b instead of 0.5b: 18 − 10 + 8."
+      },
+      {
+       "title": "1. Substitute",
+       "lines": [
+        "## Task 1: Player A",
+        "3(10) − 2(4) + 0.5(6)",
+        "= 30 − 8 + 3 = 25"
+       ],
+       "try": "Try it: 5x − 2y when x = 3 and y = 4.",
+       "hide": [
+        "15 − 8 = 7."
+       ],
+       "land": "Write it down: Replace each letter with its value, in brackets.",
+       "build": [
+        [
+         "calc",
+         "5 x 3 - 2 x 4"
+        ]
+       ],
+       "plan": "1–2 min · Ask: “Why brackets?”"
+      },
+      {
+       "title": "2. Order of operations",
+       "lines": [
+        "## Task 2: who wins?",
+        "A 25, B 26, C 27",
+        "C wins: each point is worth 3",
+        "## A common board",
+        "30 − 2 = 28, × 4 = 112: wrong",
+        "Fix: 30 − 8 + 3 = 25"
+       ],
+       "try": "Try it: 20 − 4 × 3 + 0.5 × 6",
+       "hide": [
+        "20 − 12 + 3 = 11."
+       ],
+       "land": "Write it down: Multiply before you add or subtract.",
+       "build": [
+        [
+         "calc",
+         "20 - 4 x 3 + 0.5 x 6"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "3. Negatives, decimals, fractions",
+       "lines": [
+        "## Task 5: health",
+        "3/4(8) − 1/2(−6)",
+        "= 6 + 3 = 9",
+        "## Task 4: table",
+        "p = 0 to 4: −1, 2, 5, 8, 11",
+        "S = 3p − 1"
+       ],
+       "try": "Try it: 2a − b when a = −1.5 and b = −4.",
+       "hide": [
+        "−3 + 4 = 1."
+       ],
+       "land": "Write it down: Brackets keep the signs straight. A table is the same expression, many values.",
+       "build": [
+        [
+         "calc",
+         "2 x (-1.5) - (-4)"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## Left to right?",
+        "30 − 2 × 4 is 30 − 8,",
+        "not 28 × 4.",
+        "Trap 2: 10 − 2m when m = −4",
+        "is 10 − 2(−4) = 18, not 2."
+       ],
+       "land": "Write it down: Multiply first. Negatives in brackets.",
+       "build": [
+        [
+         "calc",
+         "30 - 2 x 4, 10 - 2 x (-4)"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Target Score. The rules are on page 4."
+       ],
+       "plan": "Students start Mild right after the notes on page 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mid",
+   "title": "Mid-Unit Review",
+   "strings": [
+    {
+     "id": "g8-alg-d16-friendly-multipliers",
+     "title": "Friendly Multipliers"
+    }
+   ],
+   "days": [
+    {
+     "name": "Review day",
+     "pages": [
+      {
+       "title": "Pixel Run: patch notes",
+       "lines": [
+        "Coins: c = 6n + 4",
+        "Shield: s = 40 − 2.5n",
+        "Score: S = 3p − 2m + 0.5b",
+        "Today you test yourself on Lessons 1 to 5."
+       ],
+       "build": [
+        [
+         "graph",
+         "c = 6n + 4 ; n 0 to 10"
+        ],
+        [
+         "graph",
+         "s = 40 - 2.5n ; n 0 to 16"
+        ]
+       ],
+       "plan": "Show slide 1 (patch notes)."
+      },
+      {
+       "title": "Your path today",
+       "lines": [
+        "1. Review packet: everyone starts at Mild. Check with the key on the wall.",
+        "2. Stuck on a lesson? Take the independent practice sheet for that part.",
+        "3. Want more? Take extra practice.",
+        "4. Finished, or prefer boards? Take a whiteboard card with your trio. Show me, then trade."
+       ],
+       "ctx": "coins c = 6n + 4 · shield s = 40 − 2.5n · score S = 3p − 2m + 0.5b",
+       "plan": "Show slide 2 (your path)."
+      },
+      {
+       "title": "Checkpoints",
+       "lines": [
+        "25 minutes: Mild done and checked. Move to Medium.",
+        "40 minutes: finish the question you’re on.",
+        "45 minutes: exit ticket."
+       ],
+       "ctx": "coins c = 6n + 4 · shield s = 40 − 2.5n · score S = 3p − 2m + 0.5b",
+       "plan": "10 min · Answer: each Mild question is labelled L1 to L5"
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. The pattern 3, 8, 13, 18, … starts at step 0. Write an equation for the value p at step n.",
+        "Then find step 20.",
+        "2. The rule is t = 2.5n + 1. Which step gives 26?",
+        "3. Evaluate 4x − 0.5y when x = −2 and y = 6.",
+        "4. Someone says: “In 4n + 6, the first step with more than 50 is step 11, because 44 ÷ 4 = 11.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Ask: “Which lesson do you feel best about? Which one do you need to look at again?” · Answer: 1. p = 5n + 3. Step 20: 100 + 3 = 103 2. 26 − 1 = 25, 25 ÷ 2.5 = step 10 3. 4(−2) − 0.5(6) = −8 − 3 = −11 4. No. Step 11 gives 4(11) + 6 = 50, which is not MORE than 50."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "n": 6,
+   "title": "Like Terms",
+   "strings": [
+    {
+     "id": "g8-alg-d17-keep-units-apart",
+     "title": "Keep the Units Apart"
+    },
+    {
+     "id": "g8-alg-d05-like-terms",
+     "title": "Adding Like Terms"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Pixie’s bags",
+       "grid": [
+        "A   3c + 2g + 5c",
+        "B   8c + 2g",
+        "C   10cg",
+        "D   2g + 8c",
+        "E   10c"
+       ],
+       "after": "c = one coin, g = one gem. Which bags hold exactly the same items?",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: which bags match?",
+       "grid": [
+        "A   3c + 2g + 5c",
+        "B   8c + 2g",
+        "C   10cg",
+        "D   2g + 8c",
+        "E   10c"
+       ],
+       "after": "Hands up for each bag. Task 2 will settle it.",
+       "ctx": "Pixie’s inventory bag: 3c + 2g + 5c (c = coin, g = gem)",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Show Pixie’s bag with algebra tiles or a sketch.",
+        "Then write it with as few terms as possible."
+       ],
+       "ctx": "Pixie’s inventory bag: 3c + 2g + 5c (c = coin, g = gem)",
+       "plan": "Answer: 8c + 2g. Watch for 10c or 10cg."
+      },
+      {
+       "title": "Task 2 board: same bag?",
+       "hide": [
+        "3c + 2g + 5c = 8c + 2g",
+        "Matches: 2g + 8c, 4c + 2g + 4c",
+        "Not: 10cg, 10c"
+       ],
+       "land": "Like terms have the same variable part. Coins and gems stay separate.",
+       "ctx": "Pixie’s inventory bag: 3c + 2g + 5c (c = coin, g = gem)",
+       "plan": "3 min · Ask: “Why isn’t 10cg the same bag?”"
+      },
+      {
+       "title": "Task 4 board: prove it",
+       "hide": [
+        "c = 2, g = 5",
+        "3c + 2g + 5c = 26  8c + 2g = 26",
+        "10cg = 100"
+       ],
+       "land": "Equal expressions give equal values for the same numbers.",
+       "ctx": "Pixie’s inventory bag: 3c + 2g + 5c (c = coin, g = gem)",
+       "build": [
+        [
+         "calc",
+         "3 x 2 + 2 x 5 + 5 x 2, 8 x 2 + 2 x 5, 10 x 2 x 5"
+        ]
+       ],
+       "plan": "3 min · Ask: “How can numbers prove two bags match?”"
+      },
+      {
+       "title": "Task 5 board: lost items",
+       "hide": [
+        "4c − 7c = −3c",
+        "−2g + 5g − g = 2g",
+        "3c − 2g − 5c + 6g = −2c + 4g"
+       ],
+       "land": "The sign in front belongs to the term. Opposite tiles make zero pairs.",
+       "ctx": "Pixie’s inventory bag: 3c + 2g + 5c (c = coin, g = gem)",
+       "build": [
+        [
+         "tiles",
+         "4 + -7"
+        ]
+       ],
+       "plan": "4 min · Ask: “What changes when a term is negative?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Combine like terms only. The sign belongs to the term. cg means c × g."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Simplify 4x + 3y + 2x.",
+        "2. Simplify 5a − 8a + 2.",
+        "3. Simplify 3m − 2n − m + 6n.",
+        "Then check your answer with m = 1 and n = 2.",
+        "4. Someone says: “7p + 3q simplifies to 10pq.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 6x + 3y 2. −3a + 2 3. 2m + 4n. Check m = 1, n = 2: 3 − 4 − 1 + 12 = 10 and 2 + 8 = 10. 4. No."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "grid": [
+        "4c",
+        "−2c",
+        "c",
+        "4g"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · 4g doesn’t belong: the other three are like terms (coins). Other answers work: −2c is the only negative; c is the only one with no number shown (it means 1c)."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Simplify 5c + 2g − 3c."
+       ],
+       "grid": [
+        "A 2c + 2g",
+        "B 4cg",
+        "C 8c + 2g",
+        "D 4c"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixie’s inventory bag: 3c + 2g + 5c (c = coin, g = gem)",
+       "plan": "~3 minutes · Answer: A. B combined unlike terms (5 + 2 − 3 = 4)."
+      },
+      {
+       "title": "1. Like terms",
+       "lines": [
+        "## Task 2: same bag?",
+        "3c and 5c: like",
+        "3c and 2g: not like"
+       ],
+       "try": "Try it: which are like 4x? 4y, −x, 4, 7x",
+       "hide": [
+        "−x and 7x."
+       ],
+       "land": "Write it down: Like terms have the same variable part.",
+       "plan": "2 min"
+      },
+      {
+       "title": "2. Combine",
+       "lines": [
+        "## Task 1: the bag",
+        "3c + 2g + 5c",
+        "= 8c + 2g",
+        "## Task 3: simplify",
+        "6g + 3c − 2g + c",
+        "= 4g + 4c"
+       ],
+       "try": "Try it: 7x + 3 − 2x + 5",
+       "hide": [
+        "5x + 8."
+       ],
+       "land": "Write it down: Add or subtract the coefficients. A lone c means 1c.",
+       "plan": "2–3 min"
+      },
+      {
+       "title": "3. Negatives and checking",
+       "lines": [
+        "## Task 5: lost items",
+        "3c − 2g − 5c + 6g",
+        "= −2c + 4g",
+        "## Task 4: prove it",
+        "c = 2, g = 5",
+        "both give 26"
+       ],
+       "try": "Try it: −3a + 2b + a − 5b",
+       "hide": [
+        "−2a − 3b."
+       ],
+       "land": "Write it down: The sign belongs to the term. Check by substituting.",
+       "build": [
+        [
+         "calc",
+         "3 x 2 - 2 x 5 - 5 x 2 + 6 x 5, -2 x 2 + 4 x 5"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board",
+        "5c + 3g + c = 9cg?",
+        "Fix: 6c + 3g",
+        "Trap 2: 6c − 2c + c is 5c,",
+        "not 3c: the last c is added."
+       ],
+       "land": "Write it down: Unlike terms stay separate. Watch which sign is in front.",
+       "build": [
+        [
+         "tiles",
+         "6 - 2 + 1"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Tile Match. The rules are on page 4."
+       ],
+       "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Tile Match from the box on page 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "n": 7,
+   "title": "Adding Binomials",
+   "strings": [
+    {
+     "id": "g8-alg-d18-add-binomials-check",
+     "title": "Add Binomials, Then Check"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Pixel Run: joining paths",
+       "lines": [
+        "A: 2x + 3",
+        "B: x − 5",
+        "Pixie joins A and B into one path.",
+        "What is the total length? Don’t work it out. Pick one."
+       ],
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: total length",
+       "grid": [
+        "A   3x − 2",
+        "B   3x + 8",
+        "C   3x − 8",
+        "D   2x − 2"
+       ],
+       "after": "Tasks 1 and 2 will settle it.",
+       "ctx": "Pixel Run path pieces: A = 2x + 3 tiles, B = x − 5 tiles",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Join piece A and piece B.",
+        "Write the total length with as few terms as possible."
+       ],
+       "ctx": "Pixel Run path pieces: A = 2x + 3 tiles, B = x − 5 tiles",
+       "plan": "Answer: 3x − 2. Watch for 3x + 8."
+      },
+      {
+       "title": "Task 2 board: check it",
+       "hide": [
+        "(2x + 3) + (x − 5) = 3x − 2",
+        "x = 10: 23 + 5 = 28",
+        "3(10) − 2 = 28"
+       ],
+       "land": "x-terms together, numbers together. The sign belongs to the term.",
+       "ctx": "Pixel Run path pieces: A = 2x + 3 tiles, B = x − 5 tiles",
+       "build": [
+        [
+         "calc",
+         "2 x 10 + 3 + (10 - 5), 3 x 10 - 2"
+        ]
+       ],
+       "plan": "3 min · Ask: “How do you know the total is 3x − 2 and not 3x + 8?”"
+      },
+      {
+       "title": "Task 3 board: map border",
+       "hide": [
+        "(2x + 3) + (x − 5) + (2x + 3) + (x − 5)",
+        "= 6x − 4",
+        "x = 8: 19 + 3 + 19 + 3 = 44"
+       ],
+       "land": "Perimeter adds ALL the sides.",
+       "ctx": "Pixel Run path pieces: A = 2x + 3 tiles, B = x − 5 tiles",
+       "build": [
+        [
+         "calc",
+         "2 x (2 x 8 + 3) + 2 x (8 - 5), 6 x 8 - 4"
+        ]
+       ],
+       "plan": "4 min · Ask: “How many sides did you add?”"
+      },
+      {
+       "title": "Task 5 board: missing piece",
+       "hide": [
+        "(2x + 3) + ? = 5x + 7",
+        "2x → 5x: add 3x. 3 → 7: add 4",
+        "? = 3x + 4"
+       ],
+       "land": "Ask what to add to each part. Check by adding.",
+       "ctx": "Pixel Run path pieces: A = 2x + 3 tiles, B = x − 5 tiles",
+       "build": [
+        [
+         "bar",
+         "5x + 7 = 2x + 3 + ?"
+        ]
+       ],
+       "plan": "3 min · Ask: “How did you find the missing piece?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "x-terms together, numbers together. Keep each sign. Perimeter = all sides."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Simplify (3x + 4) + (2x + 1).",
+        "2. Simplify (5a − 2) + (−a + 7).",
+        "3. A rectangle is x + 6 long and x − 2 wide. Write its perimeter in simplest form.",
+        "Then find the perimeter when x = 5.",
+        "4. Someone says: “(4m − 3) + (m − 2) = 5m − 1.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 5x + 5 2. 4a + 5 3. 2(x + 6) + 2(x − 2) = 4x + 8. x = 5: 20 + 8 = 28 (11 + 3 + 11 + 3). 4. No. −3 + (−2) = −5, so the sum is 5m − 5."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "grid": [
+        "(x + 4) + (x − 1)",
+        "(2x + 5) + (−2)",
+        "2x + 3",
+        "(x + 3) + (x − 3)"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · (x + 3) + (x − 3) = 2x doesn’t belong: the other three all equal 2x + 3. Other answers work: 2x + 3 is the only one already simplified."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Simplify (3x − 4) + (x − 2)."
+       ],
+       "grid": [
+        "A 4x − 6",
+        "B 4x − 2",
+        "C 3x − 6",
+        "D 4x + 6"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixel Run path pieces: A = 2x + 3 tiles, B = x − 5 tiles",
+       "plan": "~3 minutes · Answer: A. B subtracted 2 from 4 (−4 + 2)."
+      },
+      {
+       "title": "1. Add binomials",
+       "lines": [
+        "## Task 1: A + B",
+        "(2x + 3) + (x − 5)",
+        "= 3x − 2",
+        "## Task 4: three pieces",
+        "(x − 4) + (2x + 1) + (9 − x)",
+        "= 2x + 6"
+       ],
+       "try": "Try it: (5x − 3) + (2x − 4)",
+       "hide": [
+        "7x − 7."
+       ],
+       "land": "Write it down: x-terms together, numbers together. The sign belongs to the term.",
+       "plan": "2–3 min"
+      },
+      {
+       "title": "2. Perimeter",
+       "lines": [
+        "## Task 3: map border",
+        "2(2x + 3) + 2(x − 5)",
+        "= 6x − 4; x = 8: 44"
+       ],
+       "try": "Try it: square, each side 3x − 1",
+       "hide": [
+        "12x − 4."
+       ],
+       "land": "Write it down: Perimeter adds every side.",
+       "build": [
+        [
+         "calc",
+         "6 x 8 - 4"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "3. Missing piece and checking",
+       "lines": [
+        "## Task 5: missing piece",
+        "(2x + 3) + ? = 5x + 7",
+        "? = 3x + 4"
+       ],
+       "try": "Try it: (x − 5) + ? = 4x − 9",
+       "hide": [
+        "3x − 4."
+       ],
+       "land": "Write it down: Ask what to add to each part. Check by adding or substituting.",
+       "build": [
+        [
+         "bar",
+         "4x - 9 = x - 5 + ?"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board",
+        "(2x + 3) + (x − 5) = 3x + 8?",
+        "Fix: 3x − 2",
+        "Trap 2: perimeter means ALL the sides,",
+        "not just one length and one width."
+       ],
+       "land": "Write it down: Keep each sign. Count every side.",
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Binomial Builder. The rules are on page 4."
+       ],
+       "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Binomial Builder from the box on page 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "n": 8,
+   "title": "Solving Equations",
+   "strings": [
+    {
+     "id": "g8-alg-d19-missing-number",
+     "title": "What's the Missing Number?"
+    },
+    {
+     "id": "g8-alg-d06-undo-it",
+     "title": "Undo It: Two-Step Equations"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Balance puzzle",
+       "lines": [
+        "3 bags and 5 cubes balance 26 cubes.",
+        "Every bag holds the same number of cubes. The balance is level.",
+        "How many cubes are in one bag? How do you know?"
+       ],
+       "models": [
+        [
+         "bar",
+         "26 = bag + bag + bag + 5"
+        ]
+       ],
+       "build": [
+        [
+         "bar",
+         "26 = p + p + p + 5"
+        ]
+       ],
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: cubes in one bag",
+       "grid": [
+        "A   7",
+        "B   8.7",
+        "C   10",
+        "D   31"
+       ],
+       "after": "Task 1 will settle it.",
+       "ctx": "Pixel Run shop: 3 potions and a $5 shield cost $26. (p = price of one potion)",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Write an equation for the shop line.",
+        "Then find the price of one potion."
+       ],
+       "ctx": "Pixel Run shop: 3 potions and a $5 shield cost $26. (p = price of one potion)",
+       "build": [
+        [
+         "solve",
+         "3p + 5 = 26"
+        ]
+       ],
+       "plan": "Answer: 3p + 5 = 26, p = 7. Watch for 26 ÷ 3 first."
+      },
+      {
+       "title": "Task 2 board: balance steps",
+       "hide": [
+        "4g + 3 = 31 → 4g = 28 → g = 7",
+        "5s − 8 = 22 → 5s = 30 → s = 6",
+        "2k + 9 = 1 → 2k = −8 → k = −4"
+       ],
+       "land": "Same thing to both sides. Undo in reverse order: subtract before you divide.",
+       "ctx": "Pixel Run shop: 3 potions and a $5 shield cost $26. (p = price of one potion)",
+       "build": [
+        [
+         "solve",
+         "4g + 3 = 31"
+        ],
+        [
+         "solve",
+         "5s - 8 = 22"
+        ],
+        [
+         "solve",
+         "2k + 9 = 1"
+        ]
+       ],
+       "plan": "4 min · Ask: “What did you do first, and why?”"
+      },
+      {
+       "title": "Task 4 board: shop stories",
+       "hide": [
+        "50 − 6g = 8",
+        "6g = 42",
+        "g = $7"
+       ],
+       "land": "Name the unknown, then write what happens to it.",
+       "ctx": "Pixel Run shop: 3 potions and a $5 shield cost $26. (p = price of one potion)",
+       "build": [
+        [
+         "solve",
+         "50 - 6g = 8"
+        ]
+       ],
+       "plan": "3 min · Ask: “How did you turn the story into an equation?”"
+      },
+      {
+       "title": "Task 5 board: check it",
+       "hide": [
+        "x/3 − 1 = 5 → x/3 = 6 → x = 18",
+        "Check: 18 ÷ 3 − 1 = 5",
+        "−2y + 7 = 15 → y = −4"
+       ],
+       "land": "Substitute into the original equation to check.",
+       "ctx": "Pixel Run shop: 3 potions and a $5 shield cost $26. (p = price of one potion)",
+       "build": [
+        [
+         "solve",
+         "x/3 - 1 = 5"
+        ],
+        [
+         "solve",
+         "-2y + 7 = 15"
+        ]
+       ],
+       "plan": "3 min · Ask: “How do you know your answer is right?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Same thing to both sides. Undo in reverse order. Check by substituting."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Solve 4x + 7 = 39.",
+        "2. Solve 3y − 5 = −20.",
+        "3. A player has $60, buys 4 shields and has $12 left. Write an equation.",
+        "Then find the price of one shield.",
+        "4. Someone says: “x/2 + 3 = 10 has the solution x = 3.5.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 4x = 32, x = 8 2. 3y = −15, y = −5 3. 60 − 4s = 12. 4s = 48, s = $12 4. No."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "grid": [
+        "2x + 3 = 11",
+        "x − 1 = 3",
+        "4x = 16",
+        "3x + 2 = 15"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · 3x + 2 = 15 doesn’t belong: the others all have x = 4 (its solution is 13/3). Other answers work: x − 1 = 3 is the only one-step subtraction; 4x = 16 has no constant."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Solve 5x − 4 = 21."
+       ],
+       "grid": [
+        "A x = 5",
+        "B x = 3.4",
+        "C x = 0.2",
+        "D x = 125"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixel Run shop: 3 potions and a $5 shield cost $26. (p = price of one potion)",
+       "build": [
+        [
+         "solve",
+         "5x - 4 = 21"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: A (5x = 25). B subtracted 4 instead of adding it (5x = 17)."
+      },
+      {
+       "title": "1. Keep the balance",
+       "lines": [
+        "## Balance: 3 bags + 5 = 26",
+        "Take 5 off both sides: 3 bags = 21",
+        "One bag: 7"
+       ],
+       "try": "Try it: x + 13 = 40",
+       "hide": [
+        "x = 27."
+       ],
+       "land": "Write it down: Whatever you do to one side, do to the other.",
+       "build": [
+        [
+         "bar",
+         "26 = p + p + p + 5"
+        ],
+        [
+         "solve",
+         "x + 13 = 40"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "2. Undo in reverse order",
+       "lines": [
+        "## Task 2: balance steps",
+        "4g + 3 = 31: 4g = 28, g = 7",
+        "2k + 9 = 1: 2k = −8, k = −4",
+        "## Task 3: one step",
+        "n/4 = 9: n = 36",
+        "6m = 4.2: m = 0.7"
+       ],
+       "try": "Try it: 6x − 5 = 31",
+       "hide": [
+        "6x = 36, x = 6."
+       ],
+       "land": "Write it down: Subtract (or add) first, then divide (or multiply).",
+       "build": [
+        [
+         "solve",
+         "6x - 5 = 31"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "3. Stories and checking",
+       "lines": [
+        "## Task 4: gems",
+        "50 − 6g = 8",
+        "6g = 42, g = $7",
+        "## Task 5: check",
+        "x/3 − 1 = 5: x = 18",
+        "18 ÷ 3 − 1 = 5 (matches)"
+       ],
+       "try": "Try it: 4 hats and a $9 cape cost $29. Hat price?",
+       "hide": [
+        "4h + 9 = 29, h = $5."
+       ],
+       "land": "Write it down: Name the unknown. Check in the original equation.",
+       "build": [
+        [
+         "solve",
+         "4h + 9 = 29"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board",
+        "26 ÷ 3 − 5 = 3.67?",
+        "Fix: (26 − 5) ÷ 3 = 7",
+        "Trap 2: 7 − 3x = 22 gives −3x = 15,",
+        "so x = −5, not 5."
+       ],
+       "land": "Write it down: Subtract before you divide. Keep the sign.",
+       "build": [
+        [
+         "calc",
+         "26 / 3 - 5, (26 - 5) / 3"
+        ],
+        [
+         "solve",
+         "7 - 3x = 22"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Balance It. The rules are on page 4."
+       ],
+       "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Balance It from the box on page 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "n": 9,
+   "title": "Multi-Term Equations",
+   "strings": [
+    {
+     "id": "g8-alg-d08-both-sides",
+     "title": "Variables on Both Sides"
+    },
+    {
+     "id": "g8-alg-d20-equal-plans",
+     "title": "When Are the Plans Equal?"
+    },
+    {
+     "id": "g8-alg-d09-decimals-in-equations",
+     "title": "Decimals and Fractions in Equations"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Pixel Run passes",
+       "lines": [
+        "Basic",
+        "$12 + $3 per pack",
+        "Pro",
+        "$4 + $5 per pack",
+        "For how many packs do they cost the same?",
+        "Don’t work it out. Predict."
+       ],
+       "build": [
+        [
+         "graph",
+         "Basic = 12 + 3n ; Pro = 4 + 5n ; n 0 to 8"
+        ]
+       ],
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: when do they cost the same?",
+       "grid": [
+        "A   2 packs",
+        "B   4 packs",
+        "C   8 packs",
+        "D   Never"
+       ],
+       "after": "Tasks 1 and 2 will settle it.",
+       "ctx": "Pixel Run passes: Basic = $12 + $3 per level pack. Pro = $4 + $5 per level pack.",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Make a table of both passes for 0 to 5 packs.",
+        "For how many packs do they cost the same?"
+       ],
+       "ctx": "Pixel Run passes: Basic = $12 + $3 per level pack. Pro = $4 + $5 per level pack.",
+       "build": [
+        [
+         "graph",
+         "Basic = 12 + 3n ; Pro = 4 + 5n ; n 0 to 8"
+        ]
+       ],
+       "plan": "Answer: 4 packs, $24 each."
+      },
+      {
+       "title": "Task 2 board: equation it",
+       "hide": [
+        "12 + 3n = 4 + 5n",
+        "Take 3n from both: 12 = 4 + 2n",
+        "8 = 2n, n = 4 ($24 each)"
+       ],
+       "land": "Set the costs equal. Do the same thing to both sides.",
+       "ctx": "Pixel Run passes: Basic = $12 + $3 per level pack. Pro = $4 + $5 per level pack.",
+       "build": [
+        [
+         "solve",
+         "12 + 3n = 4 + 5n"
+        ]
+       ],
+       "plan": "4 min · Ask: “The table found 4. How did the equation find it without a table?”"
+      },
+      {
+       "title": "Task 4 board: both sides",
+       "hide": [
+        "6x + 1 = 2x + 17 → 4x = 16 → x = 4",
+        "5k − 3 = 2k + 12 → 3k = 15 → k = 5",
+        "9 − 2m = m + 3 → 6 = 3m → m = 2"
+       ],
+       "land": "Collect the unknowns on one side. Either side works.",
+       "ctx": "Pixel Run passes: Basic = $12 + $3 per level pack. Pro = $4 + $5 per level pack.",
+       "build": [
+        [
+         "solve",
+         "6x + 1 = 2x + 17"
+        ],
+        [
+         "solve",
+         "5k - 3 = 2k + 12"
+        ],
+        [
+         "solve",
+         "9 - 2m = m + 3"
+        ]
+       ],
+       "plan": "3 min · Ask: “Which side did you move the x’s to, and why?”"
+      },
+      {
+       "title": "Task 5 board: Plan C",
+       "hide": [
+        "30 + 1.5n = 12 + 3n",
+        "18 = 1.5n, n = 12 ($48)",
+        "10 packs: Basic 42, Pro 54, C 45"
+       ],
+       "land": "An equation finds the tie. Before and after it, a different plan is cheaper.",
+       "ctx": "Pixel Run passes: Basic = $12 + $3 per level pack. Pro = $4 + $5 per level pack.",
+       "build": [
+        [
+         "solve",
+         "30 + 1.5n = 12 + 3n"
+        ],
+        [
+         "graph",
+         "Basic = 12 + 3n ; Pro = 4 + 5n ; C = 30 + 1.5n ; n 0 to 14"
+        ]
+       ],
+       "plan": "3 min · Ask: “Which pass is cheapest, and does that change?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Combine first. Take the same term from BOTH sides. Check in both expressions."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Solve 4x + 3x − 5 = 30.",
+        "2. Solve 7y + 2 = 3y + 22.",
+        "3. Plan A costs $20 plus $2 per game. Plan B costs $8 plus $5 per game. Write an equation for when they cost the same.",
+        "Then solve it.",
+        "4. Someone says: “To solve 5x − 4 = 2x + 11, I take 2x from the left side and get 3x − 4 = 2x + 11.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 7x − 5 = 30, 7x = 35, x = 5 2. 4y + 2 = 22, 4y = 20, y = 5 3. 20 + 2g = 8 + 5g. 12 = 3g, g = 4 ($28 each) 4. No."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "grid": [
+        "3x + 4 = x + 10",
+        "5x = 2x + 9",
+        "2x + 2x = 12",
+        "x + 7 = x + 3"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · x + 7 = x + 3 doesn’t belong: it has no solution; the other three all have x = 3. Other answers work: 2x + 2x = 12 has x on one side only."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Solve 7x − 2 = 3x + 18."
+       ],
+       "grid": [
+        "A x = 5",
+        "B x = 4",
+        "C x = 2",
+        "D x = 1.6"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixel Run passes: Basic = $12 + $3 per level pack. Pro = $4 + $5 per level pack.",
+       "build": [
+        [
+         "solve",
+         "7x - 2 = 3x + 18"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: A (4x = 20). B subtracted 2 instead of adding it (4x = 16)."
+      },
+      {
+       "title": "1. Combine first",
+       "lines": [
+        "## Task 4: combine first",
+        "4a + 6 − a + 2 = 23",
+        "3a + 8 = 23, a = 5"
+       ],
+       "try": "Try it: 5x − x + 3 = 27",
+       "hide": [
+        "4x = 24, x = 6."
+       ],
+       "land": "Write it down: Combine like terms on each side first.",
+       "build": [
+        [
+         "solve",
+         "5x - x + 3 = 27"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "2. Unknown on both sides",
+       "lines": [
+        "## Task 2: passes",
+        "12 + 3n = 4 + 5n",
+        "12 = 4 + 2n, n = 4",
+        "## Task 4: both sides",
+        "9 − 2m = m + 3",
+        "6 = 3m, m = 2"
+       ],
+       "try": "Try it: 8x + 1 = 5x + 13",
+       "hide": [
+        "3x = 12, x = 4."
+       ],
+       "land": "Write it down: Take the same term from both sides. Then solve.",
+       "build": [
+        [
+         "solve",
+         "8x + 1 = 5x + 13"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "3. Two plans",
+       "lines": [
+        "## Task 5: Plan C",
+        "30 + 1.5n = 12 + 3n",
+        "Tie at 12 packs, $48"
+       ],
+       "try": "Try it: $5 + $4/pack vs $17 + $2/pack",
+       "hide": [
+        "5 + 4n = 17 + 2n, n = 6 ($29)."
+       ],
+       "land": "Write it down: Set the costs equal to find the tie. Check both.",
+       "build": [
+        [
+         "solve",
+         "5 + 4n = 17 + 2n"
+        ],
+        [
+         "graph",
+         "A = 5 + 4n ; B = 17 + 2n ; n 0 to 10"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board",
+        "Took 3n from one side: 12 = 4 + 5n?",
+        "Fix: 12 = 4 + 2n, n = 4",
+        "Trap 2: 4x + 7 = 4x + 9 has no solution.",
+        "3x + 5 = 5 + 3x works for every x."
+       ],
+       "land": "Write it down: BOTH sides, every time.",
+       "build": [
+        [
+         "solve",
+         "4x + 7 = 4x + 9"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Equal Plans. The rules are on page 4."
+       ],
+       "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Equal Plans from the box on page 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "n": 10,
+   "title": "Inequalities",
+   "strings": [
+    {
+     "id": "g8-alg-d21-test-a-value",
+     "title": "Test a Value"
+    },
+    {
+     "id": "g8-alg-d10-inequalities",
+     "title": "Solving Inequalities"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "The castle",
+       "lines": [
+        "Opens with at least 50 coins",
+        "Coins after n levels: 6n + 8",
+        "Which levels open the castle?",
+        "Test level 5 and level 10 in your head."
+       ],
+       "build": [
+        [
+         "calc",
+         "6 x 5 + 8, 6 x 10 + 8"
+        ]
+       ],
+       "plan": "~90 seconds · Answer: 38 no, 68 yes."
+      },
+      {
+       "title": "Vote: which levels open the castle?",
+       "grid": [
+        "A   n = 7",
+        "B   n ≥ 7",
+        "C   n > 7",
+        "D   n ≤ 7"
+       ],
+       "after": "Tasks 1 and 2 will settle it.",
+       "ctx": "Pixel Run unlock: the castle opens with at least 50 coins. Coins after n levels: 6n + 8",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Test levels 5, 6, 7, 8 and 10 in 6n + 8.",
+        "Which ones open the castle?"
+       ],
+       "ctx": "Pixel Run unlock: the castle opens with at least 50 coins. Coins after n levels: 6n + 8",
+       "build": [
+        [
+         "calc",
+         "6 x 5 + 8, 6 x 6 + 8, 6 x 7 + 8, 6 x 8 + 8, 6 x 10 + 8"
+        ],
+        [
+         "graph",
+         "c = 6n + 8 ; c = 50 ; n 0 to 10"
+        ]
+       ],
+       "plan": "Answer: 38, 44, 50, 56, 68. Levels 7, 8 and 10 open it (50 counts)."
+      },
+      {
+       "title": "Task 2 board: write and solve",
+       "hide": [
+        "6n + 8 ≥ 50",
+        "6n ≥ 42, n ≥ 7",
+        "Closed dot at 7, arrow right"
+       ],
+       "land": "Many answers, not one. 7 works (exactly 50), so the dot is closed.",
+       "ctx": "Pixel Run unlock: the castle opens with at least 50 coins. Coins after n levels: 6n + 8",
+       "build": [
+        [
+         "solve",
+         "6n + 8 = 50"
+        ],
+        [
+         "numberline",
+         "7 +1 +1 +1 +1"
+        ]
+       ],
+       "plan": "4 min · Ask: “Why isn’t the answer just n = 7?”"
+      },
+      {
+       "title": "Task 4 board: open or closed?",
+       "hide": [
+        "3x − 5 < 16 → x < 7 (open)",
+        "4y + 2 ≥ 2y + 12 → y ≥ 5 (closed)",
+        "2k + 9 > 1 → k > −4 (open)"
+       ],
+       "land": "Closed for ≤ or ≥. Open for < or >. Test a value to check.",
+       "ctx": "Pixel Run unlock: the castle opens with at least 50 coins. Coins after n levels: 6n + 8",
+       "build": [
+        [
+         "solve",
+         "3x - 5 = 16"
+        ],
+        [
+         "solve",
+         "4y + 2 = 2y + 12"
+        ],
+        [
+         "solve",
+         "2k + 9 = 1"
+        ]
+       ],
+       "plan": "3 min · Ask: “How did you choose open or closed?”"
+      },
+      {
+       "title": "Task 5 board: the flip",
+       "hide": [
+        "−2x > 6: −5 works (10 > 6)",
+        "−3, 0, 4 don’t work",
+        "Divide by −2 and flip: x < −3"
+       ],
+       "land": "Multiply or divide by a negative: flip the sign.",
+       "ctx": "Pixel Run unlock: the castle opens with at least 50 coins. Coins after n levels: 6n + 8",
+       "build": [
+        [
+         "calc",
+         "-2 x (-5), -2 x (-3), -2 x 0, -2 x 4"
+        ]
+       ],
+       "plan": "3 min · Ask: “Which values worked in −2x > 6? What happened to the sign?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Solve like an equation. Choose the dot. Flip for a negative. Test a value."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Solve 5x + 3 > 28. Graph your answer on a number line.",
+        "2. A player needs at least 12 gems. Write an inequality for the gems g.",
+        "3. Solve 4y − 1 ≤ 2y + 9.",
+        "Then graph your answer on a number line.",
+        "4. Someone says: “−3x < 12 means x < −4.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 5x > 25, x > 5. Open dot at 5, arrow right. 2. g ≥ 12 3. 2y ≤ 10, y ≤ 5. Closed dot at 5, arrow left."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "grid": [
+        "x + 2 > 5",
+        "2x > 6",
+        "−x < −3",
+        "x ≥ 3"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · x ≥ 3 doesn’t belong: it includes 3; the other three all mean x > 3 (−x < −3 flips to x > 3). Other answers work: −x < −3 is the only one with a negative."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Solve 8 − 2x > 14."
+       ],
+       "grid": [
+        "A x < −3",
+        "B x > −3",
+        "C x < 3",
+        "D x > −11"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Pixel Run unlock: the castle opens with at least 50 coins. Coins after n levels: 6n + 8",
+       "build": [
+        [
+         "calc",
+         "8 - 2 x (-4), 8 - 2 x (-2)"
+        ]
+       ],
+       "plan": "~3 minutes · Answer: A (−2x > 6, divide by −2 and flip). Test x = −5: 18 > 14, true."
+      },
+      {
+       "title": "1. Symbols",
+       "lines": [
+        "## Task 3: words to symbols",
+        "at most 3 lives: l ≤ 3",
+        "no fewer than 4 gems: g ≥ 4"
+       ],
+       "try": "Try it: more than 20 players",
+       "hide": [
+        "p > 20."
+       ],
+       "land": "Write it down: At least is ≥. At most is ≤.",
+       "plan": "2 min"
+      },
+      {
+       "title": "2. Solve and check",
+       "lines": [
+        "## Task 2: castle",
+        "6n + 8 ≥ 50",
+        "n ≥ 7, closed dot",
+        "## Task 4: both sides",
+        "4y + 2 ≥ 2y + 12",
+        "y ≥ 5, closed dot"
+       ],
+       "try": "Try it: 3x + 1 < 13",
+       "hide": [
+        "3x < 12, x < 4. Open dot."
+       ],
+       "land": "Write it down: Solve like an equation. Choose the dot. Test a value.",
+       "build": [
+        [
+         "solve",
+         "3x + 1 = 13"
+        ]
+       ],
+       "plan": "2–3 min"
+      },
+      {
+       "title": "3. The flip",
+       "lines": [
+        "## Task 5: the flip",
+        "−2x > 6",
+        "x < −3 (test −5: 10 > 6)"
+       ],
+       "try": "Try it: −3x ≤ 12",
+       "hide": [
+        "Flip: x ≥ −4."
+       ],
+       "land": "Write it down: Divide by a negative: flip the sign.",
+       "build": [
+        [
+         "calc",
+         "-2 x (-5)"
+        ],
+        [
+         "solve",
+         "-3x = 12"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board",
+        "n ≥ 7 with an open dot?",
+        "Fix: closed dot, 7 works",
+        "Trap 2: n ≥ 7, not n = 7.",
+        "The answer is a range."
+       ],
+       "land": "Write it down: Check the dot. Check the direction.",
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 1, right below the notes.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Number Line Dash. The rules are on page 4."
+       ],
+       "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Number Line Dash from the box on page 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "n": 11,
+   "title": "Coding With Data",
+   "strings": [
+    {
+     "id": "g8-alg-d22-mean-sum-count",
+     "title": "Mean: Sum ÷ Count"
+    },
+    {
+     "id": "g8-alg-d24-target-mean",
+     "title": "Hit a Target Mean"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Level 1 play-test",
+       "lines": [
+        "`pts = [12, 8, 15, 9, 3, 7]",
+        "Six players. Is level 1 too hard?",
+        "What could code tell Pixie about this list?",
+        "`max(pts)  min(pts)"
+       ],
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Vote: what will this print?",
+       "lines": [
+        "`print(max(pts) - min(pts))"
+       ],
+       "grid": [
+        "A   15",
+        "B   12",
+        "C   3",
+        "D   an error"
+       ],
+       "after": "Task 2 will settle it.",
+       "ctx": "Play-test points: pts = [12, 8, 15, 9, 3, 7]",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1",
+       "lines": [
+        "Predict what this prints. Then run it.",
+        "`pts = [12, 8, 15, 9, 3, 7]",
+        "`print(len(pts))",
+        "`print(sum(pts))"
+       ],
+       "ctx": "Play-test points: pts = [12, 8, 15, 9, 3, 7]",
+       "build": [
+        [
+         "calc",
+         "54 / 6"
+        ]
+       ],
+       "plan": "Answer: 6 and 54."
+      },
+      {
+       "title": "Task 2 board: the ends",
+       "hide": [
+        "`print(max(pts))  → 15",
+        "`print(min(pts))  → 3",
+        "`print(max(pts) - min(pts)) → 12"
+       ],
+       "land": "len counts, sum adds, max and min find the ends. The last line is the range.",
+       "ctx": "Play-test points: pts = [12, 8, 15, 9, 3, 7]",
+       "plan": "3 min · Ask: “What does the last line find, and why is that useful to Pixie?”"
+      },
+      {
+       "title": "Task 3 board: the mean",
+       "hide": [
+        "`print(sum(pts) / len(pts))",
+        "→ 9.0",
+        "9.0 < 10, so make it easier"
+       ],
+       "land": "Mean = sum ÷ how many. Use len, not a typed 6. The output makes the decision.",
+       "ctx": "Play-test points: pts = [12, 8, 15, 9, 3, 7]",
+       "build": [
+        [
+         "calc",
+         "54 / 6"
+        ]
+       ],
+       "plan": "4 min · Ask: “Why sum(pts) / len(pts) and not sum(pts) / 6?”"
+      },
+      {
+       "title": "Task 4 board: count it",
+       "hide": [
+        "`count = 0",
+        "`for p in pts:",
+        "`    if p >= 10:",
+        "`        count = count + 1",
+        "`print(count) → 2"
+       ],
+       "land": "The loop visits every value. The if picks which ones count.",
+       "ctx": "Play-test points: pts = [12, 8, 15, 9, 3, 7]",
+       "plan": "3 min · Ask: “How did you predict 2?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Predict, run, check. Mean = sum / len. print at the far left prints once."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "Hand out the ticket. Work alone, no laptops."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 20 and 7 (9 − 2) 2. print(sum(data) / len(data)) (prints 5.0) 3. 9 and 5 are more than 4: 2 4. 6.666… There are 4 values, not 3. Fix: print(sum(data) / len(data)), which prints 5.0."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "grid": [
+        "`print(len([4, 4, 4]))",
+        "`print(max([1, 3, 2]))",
+        "`print(min([3, 5, 9]))",
+        "`print(sum([1, 1, 1]))"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · All four print 3. Possible reasons: len is the only one that counts instead of using the values; sum is the only one that adds; max and min pick a value already in the list, but len and sum don’t."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "`Pixie wants the mean of pts = [12, 8, 15, 9, 3, 7]"
+       ],
+       "grid": [
+        "`A print(sum(pts) / len(pts))",
+        "`B print(sum(pts) / 5)",
+        "`C print(max(pts) / len(pts))",
+        "`D print(sum(pts) - len(pts))"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Play-test points: pts = [12, 8, 15, 9, 3, 7]",
+       "plan": "~3 minutes · Answer: A (54 / 6 = 9.0). B divides by the wrong count (10.8)."
+      },
+      {
+       "title": "1. List tools",
+       "lines": [
+        "## Task 1",
+        "`len(pts) → 6",
+        "`sum(pts) → 54",
+        "## Task 2",
+        "max → 15, min → 3",
+        "max − min → 12"
+       ],
+       "try": "Try it: x = [3, 8, 5, 4]. len? sum?",
+       "hide": [
+        "4 and 20."
+       ],
+       "land": "Write it down: len counts, sum adds, max and min find the ends.",
+       "plan": "2 min"
+      },
+      {
+       "title": "2. Mean and range",
+       "lines": [
+        "## Task 3: the mean",
+        "`sum(pts) / len(pts) → 9.0",
+        "9.0 < 10: make it easier"
+       ],
+       "try": "Try it: mean of x = [3, 8, 5, 4]?",
+       "hide": [
+        "20 / 4 = 5.0."
+       ],
+       "land": "Write it down: Mean = sum(pts) / len(pts). Range = max − min.",
+       "build": [
+        [
+         "calc",
+         "20 / 4"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "3. Counting loop",
+       "lines": [
+        "## Task 4: count it",
+        "`if p >= 10: → 2",
+        "`if p < 9: → 3"
+       ],
+       "try": "Try it: x = [3, 8, 5, 4], if v > 4:",
+       "hide": [
+        "8 and 5: prints 2."
+       ],
+       "land": "Write it down: The loop visits each value; the if picks which count.",
+       "plan": "2 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## A common board",
+        "print indented in the loop",
+        "prints 1, 1, 2, 2, 2, 2",
+        "`Trap 2: sum(pts) / 5 is wrong for 6 values.",
+        "`Use len(pts)."
+       ],
+       "land": "Write it down: print at the far left prints once.",
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 2. Predict first; run to check if you have a laptop.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Predict Duel. The rules are on page 4."
+       ],
+       "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Predict Duel from the box on page 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "n": 12,
+   "title": "Altering Code",
+   "strings": [
+    {
+     "id": "g8-alg-d23-running-totals",
+     "title": "Running Totals: Loops and Patterns"
+    }
+   ],
+   "days": [
+    {
+     "name": "Day 1",
+     "pages": [
+      {
+       "title": "Two programs, one job",
+       "lines": [
+        "Program A",
+        "`total = 0",
+        "`total = total + 12",
+        "`total = total + 8",
+        "`total = total + 15",
+        "`total = total + 9",
+        "`total = total + 6",
+        "`print(total)",
+        "Program B",
+        "`total = 0",
+        "`for c in coins:",
+        "`    total = total + c",
+        "`print(total)",
+        "Both total this week’s coins. What does each one print?"
+       ],
+       "plan": "~90 seconds · Answer: Both 50."
+      },
+      {
+       "title": "Vote: which program is better?",
+       "grid": [
+        "A   Program A",
+        "B   Program B",
+        "C   They’re the same",
+        "D   It depends"
+       ],
+       "after": "Tasks 1 to 3 will settle it.",
+       "ctx": "Coins each day: coins = [12, 8, 15, 9, 6]",
+       "plan": "~90 seconds"
+      },
+      {
+       "title": "Task 1: run both",
+       "lines": [
+        "Program A",
+        "`total = 0",
+        "`total = total + 12",
+        "`total = total + 8",
+        "`total = total + 15",
+        "`total = total + 9",
+        "`total = total + 6",
+        "`print(total)",
+        "Program B",
+        "`total = 0",
+        "`for c in coins:",
+        "`    total = total + c",
+        "`print(total)",
+        "Start with the coins line from the board. What does each print?"
+       ],
+       "plan": "Answer: 50 and 50."
+      },
+      {
+       "title": "Task 2 board: add a day",
+       "hide": [
+        "`coins = [12, 8, 15, 9, 6, 10]",
+        "Program A → 50 (wrong)",
+        "Program B → 60 (right)"
+       ],
+       "land": "The loop visits every value. A needs another line.",
+       "ctx": "Coins each day: coins = [12, 8, 15, 9, 6]",
+       "build": [
+        [
+         "calc",
+         "12 + 8 + 15 + 9 + 6 + 10"
+        ]
+       ],
+       "plan": "3 min · Ask: “You added a day to the list. Why did only one program change its answer?”"
+      },
+      {
+       "title": "Task 3 board: fewer lines",
+       "hide": [
+        "30 days: A needs 32 lines",
+        "`          B needs 4 lines",
+        "`print(sum(coins)) → 1 line"
+       ],
+       "land": "Efficient code: fewer lines, and it works for any list.",
+       "ctx": "Coins each day: coins = [12, 8, 15, 9, 6]",
+       "plan": "3 min · Ask: “How many lines for 30 days?”"
+      },
+      {
+       "title": "Task 4 board: change the outcome",
+       "hide": [
+        "`total = 0",
+        "`for c in coins:",
+        "`    if c >= 10:",
+        "`        total = total + c",
+        "`print(total)  → 27",
+        "Change line 3 to if c < 10: → 23"
+       ],
+       "land": "The if line picks which values get added.",
+       "ctx": "Coins each day: coins = [12, 8, 15, 9, 6]",
+       "build": [
+        [
+         "calc",
+         "12 + 15, 8 + 9 + 6"
+        ]
+       ],
+       "plan": "4 min · Ask: “You changed one line. What happened to the outcome?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Loop beats repeated lines. sum beats a loop. The if line picks what counts."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "Hand out the ticket. Work alone, no laptops."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. Loop prints 15. 2. print(sum(d)). 3. The repeated program needs a new line; the loop prints 24. 4."
+      }
+     ]
+    },
+    {
+     "name": "Day 2",
+     "pages": [
+      {
+       "title": "Which doesn’t belong?",
+       "grid": [
+        "`print(sum(coins))",
+        "`print(12 + 8 + 15 + 9 + 6)",
+        "`print(max(coins) + 35)",
+        "`print(len(coins) * 10)"
+       ],
+       "after": "How do you know?",
+       "plan": "~3 minutes · All four print 50 for today’s list. Possible reasons: only print(sum(coins)) is still right if the list changes; the second one types the values in by hand; max(coins) + 35 and len(coins) * 10 only match by luck."
+      },
+      {
+       "title": "Does it make sense?",
+       "lines": [
+        "Change the Task 4 program so it adds the days under 10. Which change?"
+       ],
+       "grid": [
+        "A if c < 10:",
+        "B if c > 10:",
+        "C total = c",
+        "D if c <= 10:"
+       ],
+       "hide": [
+        "Answer: A"
+       ],
+       "ctx": "Coins each day: coins = [12, 8, 15, 9, 6]",
+       "plan": "~3 minutes · Answer: A (8 + 9 + 6 = 23). B adds the days over 10 (27)."
+      },
+      {
+       "title": "1. Efficient code",
+       "lines": [
+        "## Task 2",
+        "Add a day: A → 50, B → 60",
+        "Only B is right",
+        "## Task 3",
+        "30 days: 32 lines vs 4",
+        "`print(sum(coins))"
+       ],
+       "try": "Try it: how many lines would A need for 100 days?",
+       "hide": [
+        "102."
+       ],
+       "land": "Write it down: Fewer lines, and it works for any list.",
+       "plan": "2–3 min"
+      },
+      {
+       "title": "2. Change one line",
+       "lines": [
+        "## Task 4",
+        "`if c >= 10: → 27",
+        "`if c < 10: → 23"
+       ],
+       "try": "Try it: if c > 8: adds which days?",
+       "hide": [
+        "12, 15 and 9: 36."
+       ],
+       "land": "Write it down: The if line picks which values count.",
+       "build": [
+        [
+         "calc",
+         "12 + 15 + 9"
+        ]
+       ],
+       "plan": "2 min"
+      },
+      {
+       "title": "3. One loop, two jobs",
+       "lines": [
+        "## BOSS boards",
+        "count and total in one loop",
+        "total / count → 12.0"
+       ],
+       "try": "Try it: days under 10: count? total?",
+       "hide": [
+        "3 and 23."
+       ],
+       "land": "Write it down: Both lines go under the if.",
+       "plan": "2 min"
+      },
+      {
+       "title": "4. Traps",
+       "lines": [
+        "## Task 5",
+        "`total = c → 6",
+        "Fix: total = total + c",
+        "Trap 2: a line under the if only runs when the if is true.",
+        "Indents matter."
+       ],
+       "land": "Write it down: Add to the total; don’t replace it.",
+       "plan": "2 min"
+      },
+      {
+       "title": "Your turn",
+       "lines": [
+        "Start Mild on page 2. Predict first; run to check if you have a laptop.",
+        "Stuck? Look back at the notes and these slides.",
+        "Finished Spicy and the BOSS? Play Fix the Code. The rules are on page 4."
+       ],
+       "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Fix the Code from the box on page 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": "Unit Review",
+   "strings": [
+    {
+     "id": "g8-alg-d25-unit-review-mix",
+     "title": "Unit Review Mix"
+    }
+   ],
+   "days": [
+    {
+     "name": "Review day",
+     "pages": [
+      {
+       "title": "Pixel Run launches tomorrow!",
+       "lines": [
+        "Pixie needs a launch report that uses everything from Unit 4:",
+        "patterns · expressions · equations · inequalities · code",
+        "Name one thing you could teach someone.",
+        "Name one thing you’d like to see again."
+       ],
+       "plan": "Ask: “Name one thing from Unit 4 you could teach someone, and one thing you’d like to see again.” · Answer: Tasks 2–8"
+      },
+      {
+       "title": "Task 1: Pixie’s launch report",
+       "lines": [
+        "a) 7, 11, 15, 19 (step 0 first): rate of change and initial value?",
+        "b) Evaluate 3x − 2y when x = 4 and y = −1.",
+        "c) Solve 2n + 5 = 17."
+       ],
+       "ctx": "Pixel Run launch report: Unit 4 review",
+       "plan": "Answer: a) rate 4, initial value 7 b) 14 c) n = 6. Then hand out cards (Tasks 2–8); groups trade a finished card for a new one."
+      },
+      {
+       "title": "Task 3 board: pattern rules",
+       "hide": [
+        "c = 0.5n + 1.25",
+        "Step 12: 6 + 1.25 = 7.25",
+        "26.25: 25 ÷ 0.5 = step 50",
+        "10: 8.75 ÷ 0.5 = 17.5 → never"
+       ],
+       "land": "Work backwards: subtract the start, then divide by the rate. Not whole = never.",
+       "ctx": "Pixel Run launch report: Unit 4 review",
+       "build": [
+        [
+         "graph",
+         "c = 0.5n + 1.25 ; n 0 to 20"
+        ],
+        [
+         "solve",
+         "0.5n + 1.25 = 26.25"
+        ],
+        [
+         "solve",
+         "0.5n + 1.25 = 10"
+        ]
+       ],
+       "plan": "3 min · Ask: “How do you know 10 is never in the pattern?”"
+      },
+      {
+       "title": "Task 5 board: both sides and the flip",
+       "hide": [
+        "4x − 7 = 21 → x = 7",
+        "3n + 10 = 5n − 6 → 16 = 2n, n = 8",
+        "−2x + 3 > 11 → −2x > 8 → x < −4"
+       ],
+       "land": "Same thing to both sides. Divide by a negative: flip the sign.",
+       "ctx": "Pixel Run launch report: Unit 4 review",
+       "build": [
+        [
+         "solve",
+         "4x - 7 = 21"
+        ],
+        [
+         "solve",
+         "3n + 10 = 5n - 6"
+        ],
+        [
+         "solve",
+         "-2x + 3 = 11"
+        ]
+       ],
+       "plan": "4 min · Ask: “In c), why did the sign flip?”"
+      },
+      {
+       "title": "Task 6 board: fix the code",
+       "hide": [
+        "`total = x  → total = total + x",
+        "`print(total / 4) → print(total / len(d))",
+        "250 / 4 = 62.5"
+       ],
+       "land": "Add to the total. Divide by len so it works for any list.",
+       "ctx": "Pixel Run launch report: Unit 4 review",
+       "build": [
+        [
+         "calc",
+         "250 / 4"
+        ]
+       ],
+       "plan": "3 min · Ask: “The code ran. Why is it still wrong?”"
+      },
+      {
+       "title": "Board polish",
+       "lines": [
+        "Back to your own board. Split it up, one job each:",
+        "A rule",
+        "An example",
+        "A warning",
+        "Pick the Unit 4 idea you most want to remember for the test."
+       ],
+       "plan": "5 minutes."
+      },
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "Hand out the ticket. Work alone."
+       ],
+       "small": 1,
+       "plan": "Answer: 1. 4n + 9; 76 ÷ 4 = step 19 2. 3x = 15, x = 5 3. −3x ≤ 12, flip: x ≥ −4 4. 18 / 3 = 6.0"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
