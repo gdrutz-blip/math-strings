@@ -2086,6 +2086,163 @@
     return { svg: svg(y + 4, body) };
   }
 
+  /* ---------- graph and table of values ----------
+     y = 2x + 1  ·  C = 5g + 20 ; x 0 to 10  ·  (0, 1) (1, 3)  ·  5, 8, 11, 14 (a pattern's terms)  ·  grid */
+  const spaced = v => { // 12500 -> 12 500, -3 -> −3
+    const s = String(parseFloat((Math.round(v * 100) / 100).toFixed(2))), [i, d] = s.replace('-', '').split('.');
+    return (s[0] === '-' ? '−' : '') + (i.length > 4 ? i.replace(/\B(?=(\d{3})+$)/g, ' ') : i) + (d ? '.' + d : '');
+  };
+  // "2(x + 1) - 1/2x" -> { f: x => number, v: 'x' }; null when it isn't an expression in one letter
+  function graphExpr(src) {
+    const s = src.replace(/(\d+)\s+(\d+)\/(\d+)/g, '($1+$2/$3)').replace(/(\d) (?=\d{3}\b)/g, '$1');
+    const tk = s.match(/\d*\.\d+|\d+|[a-zA-Z]|[-+*/^()]|\S/g) || [];
+    let i = 0, v = null, bad = false;
+    const atom = () => {
+      const t = tk[i++];
+      if (t === '(') { const e = sum(); if (tk[i++] !== ')') bad = true; return e; }
+      if (t != null && /^[\d.]+$/.test(t)) { const n = +t; return () => n; }
+      if (t != null && /^[a-zA-Z]$/.test(t)) { if (v && v !== t) bad = true; v = t; return x => x; }
+      bad = true; return () => NaN;
+    };
+    const pow = () => { const a = atom(); if (tk[i] === '^') { i++; const b = unary(); return x => Math.pow(a(x), b(x)); } return a; };
+    const unary = () => { if (tk[i] === '-') { i++; const a = unary(); return x => -a(x); } if (tk[i] === '+') { i++; return unary(); } return pow(); };
+    const prod = () => {
+      let a = unary();
+      while (!bad && i < tk.length && !/^[-+)]$/.test(tk[i])) {
+        const l = a, op = tk[i];
+        if (op === '*' || op === '/') { i++; const r = unary(); a = op === '*' ? x => l(x) * r(x) : x => l(x) / r(x); }
+        else { const r = pow(); a = x => l(x) * r(x); } // 2x, 3(x + 1)
+      }
+      return a;
+    };
+    const sum = () => { let a = prod(); while (!bad && (tk[i] === '+' || tk[i] === '-')) { const l = a, op = tk[i++], r = prod(); a = op === '+' ? x => l(x) + r(x) : x => l(x) - r(x); } return a; };
+    const f = sum();
+    return bad || i < tk.length ? null : { f, v };
+  }
+  function graph(input, labels, model) {
+    const HELP = 'Type a rule like y = 2x + 1, points like (0, 1) (2, 5), or a pattern like 5, 8, 11';
+    const raw = String(input || '').replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅐⅑⅒]/g, c => ' ' + UNI[c]).replace(/[−–—]/g, '-').replace(/[×·•∙]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\$/g, '');
+    if (!raw.trim()) return { empty: true };
+    const N = '-?\\s*(?:\\d*\\.\\d+|\\d+)(?:\\s+\\d+\\/\\d+|\\/\\d+)?', num = t => { const p = parseVal(t.replace(/^-\s+/, '-')); return p ? p.v : NaN; };
+    const items = raw.split(/[;\n]|,(?=\s*[a-zA-Z]+\s*=)/).map(t => t.trim()).filter(Boolean);
+    const rules = [], pts = [], range = {};
+    let table = true, seq = false, grid = false, vx = null, vy = null;
+    const PT = new RegExp(`([A-Za-z]'?)?\\s*\\(\\s*(${N})\\s*,\\s*(${N})\\s*\\)`, 'g');
+    for (const it of items) {
+      let m;
+      if (/^grid$/i.test(it)) { grid = true; continue; }
+      if (/^no table$/i.test(it)) { table = false; continue; }
+      if ((m = it.match(new RegExp(`^(?:grid|([a-zA-Z]))\\s*(?:from|:|=)?\\s*(${N})\\s*to\\s*(${N})$`, 'i')))) {
+        const a = num(m[2]), b = num(m[3]);
+        if (!(b > a)) return { error: 'The range goes from small to big, like x 0 to 10' };
+        if (m[1]) range[m[1]] = [a, b]; else { grid = true; range.x = range.y = [a, b]; }
+        continue;
+      }
+      if (new RegExp(`^${N}(?:\\s*,\\s*${N}){2,}$`).test(it)) { it.split(',').forEach((t, i) => pts.push({ x: i + 1, y: num(t) })); seq = true; continue; }
+      if (it.includes('(') && !it.replace(PT, '').replace(/[,\s]/g, '')) { for (const p of it.matchAll(PT)) pts.push({ x: num(p[2]), y: num(p[3]), n: p[1] || '' }); continue; }
+      const sides = it.split('=');
+      if (sides.length > 2) return { error: HELP };
+      const left = sides.length === 2 ? sides[0].trim() : 'y', e = graphExpr(sides[sides.length - 1]);
+      if (!/^[a-zA-Z]+$/.test(left) || !e || (sides.length === 1 && !e.v)) return { error: HELP };
+      if (e.v === left) return { error: 'Use a different letter on each side, like y = 2x + 1' };
+      const label = (sides.length === 2 ? '' : 'y = ') + it.replace(/\s*([+*=]|(?<=[\w)]\s*)-)\s*/g, ' $1 ').replace(/\*/g, '×').replace(/-/g, '−').replace(/\^2(?!\d)/g, '²').replace(/\^3(?!\d)/g, '³').trim();
+      if (!e.v && left === 'x') { rules.push({ at: e.f(0), label }); continue; }
+      if (e.v) { if (vx && vx !== e.v) return { error: `Use the same letter in every rule (${vx})` }; vx = e.v; }
+      vy = vy == null ? left : vy === left ? vy : 'y';
+      rules.push({ f: e.f, label });
+    }
+    if (rules.length > 3) return { error: 'Up to 3 rules on one graph' };
+    if (!rules.length && !pts.length && !grid) return { error: HELP };
+    if (pts.some(p => !isFinite(p.x) || !isFinite(p.y)) || pts.length > 40) return { error: HELP };
+    const dots = vx === 'n', X = vx || 'x', Y = vy || 'y', C3 = [C.fwd, C.back, C.gap], fs = rules.filter(r => r.f);
+    if (seq && !vx) vx = 'n';
+
+    // the window: 4 quadrants for x, just the top right for other letters, patterns and points with no negatives
+    const nice = (span, n) => { const r = span / n, p = Math.pow(10, Math.floor(Math.log10(r))); return [1, 2, 5, 10].map(k => k * p).find(k => k >= r - 1e-9); };
+    const whole = a => a.every(v => Number.isInteger(v));
+    const px = pts.map(p => p.x), py = pts.map(p => p.y), four = pts.some(p => p.x < 0 || p.y < 0);
+    let [x0, x1] = range[X] || (fs.length ? (X === 'x' ? [-5, 5] : [0, 10]) : grid && !pts.length ? [-10, 10] : [0, Math.max(5, ...px)]);
+    if (!range[X]) { rules.forEach(r => { if (r.at != null) { x0 = Math.min(x0, r.at - 1); x1 = Math.max(x1, r.at + 1); } }); if (pts.length) { x0 = Math.min(x0, ...px); x1 = Math.max(x1, ...px); if (four && !fs.length) { x1 = Math.max(5, ...px.map(Math.abs)); x0 = -x1; } } }
+    const xs = Array.from({ length: 241 }, (_, i) => x0 + (x1 - x0) * i / 240);
+    let [y0, y1] = range[Y] || (grid && !fs.length && !pts.length ? [-10, 10] : [0, 0]);
+    if (!range[Y] && (fs.length || pts.length)) {
+      const all = [0, ...py, ...fs.flatMap(r => xs.map(r.f))].filter(isFinite);
+      y0 = Math.min(...all); y1 = Math.max(...all);
+      if (four && !fs.length) { y1 = Math.max(5, ...py.map(Math.abs)); y0 = -y1; }
+      // whole-number points and flat lines get at least 5 squares, so the grid counts by 1s
+      if (y1 - y0 < 5 && (y1 === y0 || (whole(py) && fs.every(r => r.f(0) === r.f(1) && whole([r.f(0)]))))) { if (y1 > 0 || !y0) y1 = y0 + 5; else y0 = y1 - 5; }
+    } else if (!range[Y] && y0 === y1) { y0 = x0; y1 = x1; }
+    const step = (a, z, list) => { const k = nice(z - a, 10); return k < 1 && z - a >= 4 && whole(list) ? 1 : k; };
+    const sx = step(x0, x1, seq || dots ? [1] : [...px, x0, x1]), sy = step(y0, y1, fs.some(r => r.f(0) !== r.f(1)) ? [0.5] : [...py, ...fs.map(r => r.f(0))]);
+    if (!range[X]) { x0 = Math.floor(x0 / sx + 1e-9) * sx; x1 = Math.ceil(x1 / sx - 1e-9) * sx; }
+    if (!range[Y]) { y0 = Math.floor(y0 / sy + 1e-9) * sy; y1 = Math.ceil(y1 / sy - 1e-9) * sy; }
+
+    // table of values: rows down the left side
+    const hidden = new Set((model && model.hidden) || []);
+    let rows = [], cols = [];
+    if (table && fs.length) {
+      const own = !range[X], step = own ? 1 : nice(x1 - x0, 7), from = own ? (X === 'x' ? -2 : 0) : Math.ceil(x0 / step - 1e-9) * step;
+      for (let i = 0; i < (own ? 6 : 9); i++) { const x = round(from + i * step); if (x > x1 + 1e-9) break; rows.push([x, ...fs.map(r => r.f(x))]); }
+      cols = fs.length === 1 ? [{ t: Y, c: C.ink }] : fs.map(r => ({ t: Y, c: C3[rules.indexOf(r)] }));
+    } else if (table && pts.length) { rows = pts.slice(0, 12).map(p => [p.x, p.y]); cols = [{ t: seq ? 'value' : Y, c: C.ink }]; }
+    const xName = seq ? 'term' : X, cw = Math.max(76, 20 + 12 * Math.max(...rows.flat().map(v => spaced(v).length), 0)), RH = 38;
+    const tw = rows.length ? cw * (cols.length + 1) : 0;
+    const named = rules.length || 0, S = 520, yw = 13 * Math.max(spaced(y0).length, spaced(y1).length), L = (tw || 2) + yw + 34, T = 26 + named * 34, H = T + S + 48;
+    const gx = v => +(L + (v - x0) / (x1 - x0) * S).toFixed(2), gy = v => +(T + S - (v - y0) / (y1 - y0) * S).toFixed(2);
+    const t = (x, y, s, o) => text(x, y, s, o), halo = s => s.replace('<text ', '<text paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" ');
+    let b = `<rect x="${L}" y="${T}" width="${S}" height="${S}" fill="#fff"/>`;
+    const ticks = (a, z, s) => { const o = []; for (let k = Math.ceil(a / s - 1e-9); k * s <= z + s * 1e-6; k++) o.push(round(k * s)); return o; };
+    const tx = ticks(x0, x1, sx), ty = ticks(y0, y1, sy);
+    tx.forEach(v => { b += `<line x1="${gx(v)}" y1="${T}" x2="${gx(v)}" y2="${T + S}" stroke="#d5dbe5" stroke-width="1.5"/>`; });
+    ty.forEach(v => { b += `<line x1="${L}" y1="${gy(v)}" x2="${L + S}" y2="${gy(v)}" stroke="#d5dbe5" stroke-width="1.5"/>`; });
+    const ax = Math.min(Math.max(0, x0), x1), ay = Math.min(Math.max(0, y0), y1), AX = gx(ax), AY = gy(ay);
+    b += `<path d="M${L} ${AY} H${L + S} M${AX} ${T} V${T + S}" stroke="${C.ink}" stroke-width="3" fill="none"/>`;
+    // rules: each piece is cut at the edge of the window
+    rules.forEach((r, i) => {
+      const c = C3[i];
+      if (r.at != null) { if (r.at >= x0 && r.at <= x1) b += `<line x1="${gx(r.at)}" y1="${T}" x2="${gx(r.at)}" y2="${T + S}" stroke="${c}" stroke-width="4"/>`; return; }
+      if (dots) { for (let k = Math.ceil(x0); k <= x1; k += Math.max(1, Math.round(sx / 2))) { const y = r.f(k); if (y >= y0 - 1e-9 && y <= y1 + 1e-9) b += `<circle cx="${gx(k)}" cy="${gy(y)}" r="7" fill="${c}"/>`; } return; }
+      let d = '';
+      for (let k = 1; k < xs.length; k++) {
+        let [a, z] = [xs[k - 1], xs[k]], [ya, yz] = [r.f(a), r.f(z)];
+        if (!isFinite(ya) || !isFinite(yz) || Math.max(ya, yz) < y0 || Math.min(ya, yz) > y1 || Math.abs(yz - ya) > 4 * (y1 - y0)) continue;
+        const cut = (y, a, ya, z, yz) => a + (z - a) * (y - ya) / (yz - ya), [oa, oya, oz, oyz] = [a, ya, z, yz];
+        [y0, y1].forEach((e, n) => { const out = y => n ? y > e : y < e; if (out(ya)) { a = cut(e, oa, oya, oz, oyz); ya = e; } if (out(yz)) { z = cut(e, oa, oya, oz, oyz); yz = e; } });
+        d += `M${gx(a)} ${gy(ya)}L${gx(z)} ${gy(yz)}`;
+      }
+      if (d) b += `<path d="${d}" stroke="${c}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+    });
+    // numbers on the axes; every second one when they'd run into each other
+    const wide = Math.max(...tx.map(v => spaced(v).length)) * 13 + 8 > sx / (x1 - x0) * S ? 2 : 1, both = ax > x0 && ay > y0;
+    tx.forEach(v => { if ((v === 0 && both) || Math.round(v / sx) % wide) return; b += halo(t(gx(v), AY + 26, spaced(v), { size: 22, fill: C.soft })); });
+    ty.forEach(v => { if (v === 0 && both) return; b += halo(t(AX - 9, gy(v) + 8, spaced(v), { size: 22, fill: C.soft, anchor: 'end' })); });
+    if (both) b += halo(t(AX - 9, AY + 25, '0', { size: 22, fill: C.soft, anchor: 'end' }));
+    b += t(L + S + 16, AY + 7, xName, { size: 22, weight: 700, anchor: 'start' }) + t(AX, T - 9, seq ? 'value' : Y, { size: 22, weight: 700 });
+    pts.forEach(p => {
+      if (p.x < x0 || p.x > x1 || p.y < y0 || p.y > y1) return;
+      b += `<circle cx="${gx(p.x)}" cy="${gy(p.y)}" r="8" fill="${rules.length ? C.ink : C.fwd}"/>`;
+      if (p.n) b += halo(t(gx(p.x) + 13, gy(p.y) - 10, esc(p.n), { size: 22, weight: 700, anchor: 'start' }));
+    });
+    const tap = (k, x, y, w, h, tip) => `<rect class="cell-toggle" data-cell="${k}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${tip}</title></rect>`;
+    // each rule in its own colour above the graph; click one to hide it (what's the rule?)
+    rules.forEach((r, i) => { const k = 'e' + i, y = 24 + i * 34; b += t(L + S / 2 + 60, y, hidden.has(k) ? '?' : esc(r.label), { size: 26, weight: 700, fill: C3[i] }) + tap(k, L + S / 2 - 90, y - 24, 300, 32, 'Click to hide or show the rule'); });
+    if (rows.length) {
+      const top = T, h = RH * (rows.length + 1);
+      b += `<rect x="2" y="${top}" width="${tw}" height="${RH}" fill="#eef1f6"/>`;
+      b += t(2 + cw / 2, top + 27, xName, { size: 22, weight: 700 });
+      cols.forEach((c, j) => { b += t(2 + cw * (j + 1.5), top + 27, c.t, { size: 22, weight: 700, fill: c.c }); });
+      rows.forEach((r, i) => r.forEach((v, j) => {
+        const k = `t${i}.${j}`, x = 2 + cw * j, y = top + RH * (i + 1), q = hidden.has(k);
+        b += t(x + cw / 2, y + 27, q ? '?' : isFinite(v) ? spaced(v) : '–', { size: 22, fill: q ? C.back : j ? cols[j - 1].c : C.ink, weight: q ? 700 : 400 }) + tap(k, x, y, cw, RH, 'Click to hide or show this number');
+      }));
+      let g = '';
+      for (let i = 1; i <= rows.length; i++) g += `M2 ${top + RH * i}h${tw}`;
+      for (let j = 1; j <= cols.length; j++) g += `M${2 + cw * j} ${top}v${h}`;
+      b += `<path d="${g}" stroke="#aab3c2" stroke-width="1.5" fill="none" pointer-events="none"/><rect x="2" y="${top}" width="${tw}" height="${h}" fill="none" stroke="${C.ink}" stroke-width="2.5" pointer-events="none"/>`;
+    }
+    return { svg: svg(H, b).replace(`viewBox="0 0 ${W} ${H}" width="${W}"`, `viewBox="0 0 ${Math.max(W, L + S + 60)} ${H}" width="${Math.max(W, L + S + 60)}"`) };
+  }
+
   const TOOLS = [
     { id: 'numberline', name: 'Number line', key: '1', letter: 'n', icon: '⟷', render: numberline, help: '38 +10 -1  ·  38 to 48 to 47  ·  start 38, jump 10, back 1  ·  0 +20x3  ·  89 gap 100' },
     { id: 'doubleline', name: 'Double number line', short: 'Dbl. line', key: '2', letter: 'd', icon: '☰', render: doubleline, help: 'miles:hours, 0:0, 60:1, 30:0.5  ·  x2 or ÷2 makes the next mark from the one before' },
@@ -2105,6 +2262,8 @@
     { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solveEq, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'strips', name: 'Strips (fraction tiles and rods)', short: 'Strips', key: '', icon: '▬', render: strips, help: 'fractions: 3/4  ·  1/2 + 1/4  ·  1/2 = 2/4 = 4/8  ·  3/4 - 1/3  ·  1 = 1/3 + ?  ·  rods: 10 = 7 + 3  ·  10 = 6 + ?  ·  3x4 (four rods of 3)  ·  = or ; starts a new row' },
     { id: 'blocks', name: 'Base ten blocks', short: 'Base ten', key: '', icon: '▥', render: blocks, help: '347  ·  38 + 24 (10 ones ringed to trade for a ten)  ·  82 - 37 (a ten traded for 10 ones)  ·  82 = 7 tens 12 ones  ·  click a label to reword it' },
+    // free board only for now, so the strings' tool bar stays as it is; fkey is its key there
+    { id: 'graph', name: 'Graph and table', short: 'Graph', key: '', fkey: 'y', freeOnly: true, icon: '📈', render: graph, help: 'y = 2x + 1  ·  y = 2x + 1 ; y = x + 4  ·  set the range: C = 5g + 20 ; g 0 to 20  ·  points: (0, 1) (2, 5) or A(2, 3)  ·  a pattern: 5, 8, 11, 14  ·  blank: grid, or grid 0 to 10  ·  no table  ·  click a number or the rule to hide it' },
     { id: 'text', name: 'Words & equations', short: 'Words', key: '0', letter: 'w', icon: '✎', render: null, help: 'Words or math, Shift+Enter (or ;) for a new line, e.g. 38 x 20 = 40 x 20 - 2 x 20 ; = 800 - 40' },
   ];
 

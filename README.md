@@ -18,16 +18,20 @@ Live at **https://gdrutz-blip.github.io/math-strings/**. Plain HTML, CSS and Jav
 | `build.js` | The publish step runs this to combine the `strings/` files into `strings.json` (generated; don't edit) |
 | `PLANNING-GUIDE.md` | Instructions for a Claude planning chat: the file format and model inputs |
 
-## Free board (Grade 8, link only)
+## Free board
 
-**Free board** is at `#/free` (https://gdrutz-blip.github.io/math-strings/#/free). Nothing in the menus links to it, so PD teachers don't see it.
+**Free board** is at `#/free` (https://gdrutz-blip.github.io/math-strings/#/free), also under **☰ More** and in Settings, marked Beta.
 Each free board is a set of pages, and each page grows as you write. When you make one you can paste problems (like Boards): each
-starts its own page. ← → / Space, a two-finger swipe or the edge arrows turn pages; → on the last page adds one. The ⋯ menu adds or
-deletes a page and hides the toolbar.
+starts its own page. ← → / Space, a two-finger swipe or the edge arrows turn pages; → on the last page adds one. The ⋯ menu adds,
+duplicates or deletes a page (Undo brings a deleted one back), prints every page, and hides the toolbar.
 Tools: **T Text** (click anywhere and type; Esc when done), **＋ Model** (M, or the usual tool keys: N, R, 1–9...), **Move** (Esc; drag
 anything, the blue corner resizes, click a selected thing again to change it, ✕ or Delete removes it), **P** pen, **H** highlight,
-**A** arrow, **E** eraser, Ctrl+Z undo, **K** random name, **L** hide or show the toolbar. Pen marks drawn on top of something move and
-resize with it. Paste a picture with Ctrl+V. Code: `free.js`; saved in localStorage `ms.free` and included in Export.
+**A** arrow, **E** eraser, **O** cover, Ctrl+Z undo, **K** random name, **L** hide or show the toolbar. Pen marks drawn on top of something move and
+resize with it. Paste a picture with Ctrl+V. Once a model is selected, click an answer to hide it or a label to reword it.
+**Y Graph and table** (free board only, `freeOnly` in `models.js`): `y = 2x + 1` · two or three rules `y = 2x + 1 ; y = x + 4` · a range `C = 5g + 20 ; g 0 to 20` ·
+points `(0, 1) (2, 5)` or `A(2, 3)` · a pattern `5, 8, 11, 14` · a blank `grid` or `grid 0 to 10` · `; no table`. A rule in `n` is drawn as dots.
+**Save file** on the list of boards backs up one board (**Open a saved file** brings it in, on any computer); Export includes them all.
+Code: `free.js`. Boards and pictures are saved in the browser's IndexedDB (`math-strings-free`); boards from the older localStorage `ms.free` move over by themselves.
 
 ## Quick board
 

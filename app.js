@@ -5,7 +5,7 @@
   const TOOL = Object.fromEntries(TOOLS.map(t => [t.id, t]));
   // Estimate was taken out (Dec 2026): a box saved with it still shows, as Words
   TOOL.estimate = TOOL.text;
-  const PICK = TOOLS.filter(t => !t.retired);
+  const PICK = TOOLS.filter(t => !t.retired && !t.freeOnly);
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const app = $('#app');
@@ -530,7 +530,7 @@
           <div class="grid3">
             <label class="field">Title<input data-f="title" value="${esc(s.title)}"></label>
             <label class="field">Label<input data-f="label" value="${esc(s.label)}" placeholder="e.g. Day 3"></label>
-            <label class="field">Starting tool<select data-f="tool">${TOOLS.filter(t => !t.retired || t.id === s.tool).map(t => `<option value="${t.id}"${t.id === s.tool ? ' selected' : ''}>${t.name}</option>`).join('')}</select></label>
+            <label class="field">Starting tool<select data-f="tool">${TOOLS.filter(t => (!t.retired && !t.freeOnly) || t.id === s.tool).map(t => `<option value="${t.id}"${t.id === s.tool ? ' selected' : ''}>${t.name}</option>`).join('')}</select></label>
           </div>
           <div class="grid2" style="margin-top:12px">
             <label class="field">Group<input data-f="group" value="${esc(s.group)}" list="groups" placeholder="e.g. Week 2 · Decimals"><datalist id="groups">${groups.map(g => `<option value="${esc(g)}">`).join('')}</datalist></label>
@@ -1086,8 +1086,10 @@ Rules:
     $('#copy-fmt').onclick = () => { navigator.clipboard.writeText(CLAUDE_FORMAT).then(() => toast('Copied. Paste it into your planning chat.'), () => toast('Copy failed')); };
   }
 
-  function exportAll() {
-    download(`math-strings-${today()}.json`, JSON.stringify({ version: 1, exported: today(), strings: library.map(clean), track, runs: getRuns(), boards: getBoards(), free: store.get('free', []) }, null, 2));
+  async function exportAll() {
+    let free;
+    try { free = await window.MSFree.exportData(); } catch (e) { toast('Your free boards could not be read, so nothing was exported. Reload the page and try again.', 7000); return; }
+    download(`math-strings-${today()}.json`, JSON.stringify({ version: 1, exported: today(), strings: library.map(clean), track, runs: getRuns(), boards: getBoards(), free }, null, 2));
     toast(`Exported ${library.length} strings`);
   }
 
@@ -1672,7 +1674,7 @@ Rules:
   function skipNext() { finishActive(true); const S = P.sess; if (S.cursor < S.problems.length) { S.cursor++; S.active = S.shown.length - 1; revealNext(); renderAll(); toast('Skipped the optional problem'); } }
 
   /* ---- tools shown in the bar (teacher can hide the ones they don't use) ---- */
-  const visibleTools = () => TOOLS.filter(t => (!t.retired || (P && t.id === P.s.tool)) && (!Array.isArray(settings.tools) || settings.tools.includes(t.id) || (P && t.id === P.s.tool)));
+  const visibleTools = () => TOOLS.filter(t => ((!t.retired && !t.freeOnly) || (P && t.id === P.s.tool)) && (!Array.isArray(settings.tools) || settings.tools.includes(t.id) || (P && t.id === P.s.tool)));
   // The tools a string plans to use: its starting tool, then the tools in its practice responses and "Model:" notes (most used first).
   function suggestedTools(s) {
     const count = {};
@@ -1706,7 +1708,7 @@ Rules:
   const MAX_STEPS = 4;
   const STEP_TOOL = Object.fromEntries(TOOLS.filter(t => t.letter && /^[a-z]$/.test(t.letter)).map(t => [t.letter, t.id]));
   // tools without a letter are named in full: "| split 36 + 47"
-  const STEP_NAME = { algorithm: 'column', solve: 'solve', clock: 'clock', split: 'split', strips: 'strips', blocks: 'blocks' };
+  const STEP_NAME = { algorithm: 'column', solve: 'solve', clock: 'clock', split: 'split', strips: 'strips', blocks: 'blocks', graph: 'graph' };
   const stepWord = id => { const t = TOOL[id]; return t.letter && /^[a-z]$/.test(t.letter) ? t.letter : Object.keys(STEP_NAME).find(k => STEP_NAME[k] === id) || 'w'; };
   const stepTool = s => {
     const t = String(s).trim().match(/^([a-z]+)\s+(\S.*)$/i); if (!t) return null;
@@ -2279,7 +2281,7 @@ Rules:
     const ink = $('#ink'); if (!ink) return;
     ink.classList.toggle('drawing', P.pen === 'draw');
     ink.classList.toggle('erasing', P.pen === 'erase');
-    let curS = null, path = null;
+    let curS = null, path = null, pid = null, ptype = '', seen = 0;
     const pt = e => { const r = ink.getBoundingClientRect(); return [+(((e.clientX - r.left) / r.width) * 1000).toFixed(1), +(((e.clientY - r.top) / r.height) * 1000).toFixed(1)]; };
     const eraseAt = e => {
       const t = document.elementFromPoint(e.clientX, e.clientY);
@@ -2290,7 +2292,14 @@ Rules:
     };
     ink.onpointerdown = e => {
       if (!P.pen) return;
-      e.preventDefault(); ink.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      // a palm (or second finger) landing mid-stroke is ignored; a pen takes over from a palm that landed first
+      if (pid != null && pid !== e.pointerId && Date.now() - seen < 3000) {
+        if (!(e.pointerType === 'pen' && ptype === 'touch')) return;
+        if (path) path.remove(); curS = null; path = null;
+      } else if (pid != null) end();
+      pid = e.pointerId; ptype = e.pointerType; seen = Date.now();
+      ink.setPointerCapture(e.pointerId);
       if (P.pen === 'erase') { ink._erasing = true; return eraseAt(e); }
       curS = { c: P.penColor, w: 5, n: 1, pts: [pt(e)] };
       path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -2298,14 +2307,17 @@ Rules:
       path.setAttribute('d', strokePath(curS.pts));
     };
     ink.onpointermove = e => {
+      if (e.pointerId !== pid) return;
+      seen = Date.now();
       if (P.pen === 'erase' && ink._erasing) return eraseAt(e);
       if (!curS) return;
       const p = pt(e), l = curS.pts[curS.pts.length - 1];
       if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 2) return;
       curS.pts.push(p); path.setAttribute('d', strokePath(curS.pts));
     };
-    ink.onpointerup = ink.onpointercancel = () => {
-      ink._erasing = false;
+    ink.onpointerup = ink.onpointercancel = e => { if (e.pointerId === pid) end(); };
+    const end = () => {
+      pid = null; ink._erasing = false;
       if (!curS) return;
       cur().strokes.push(curS); curS = null; path = null; saveSession(); snapInk();
     };
@@ -2408,6 +2420,6 @@ Rules:
 
   /* ================= start ================= */
   // free.js (the Free board) uses these
-  window.MSApp = { store, storageFull, toast, modelSVG, stepHelp, stepWord, helpTail, exprHTML, shrinkImage, go, today, parseProblems, pickerOverlay };
+  window.MSApp = { store, storageFull, toast, modelSVG, stepHelp, stepWord, helpTail, exprHTML, shrinkImage, download, splitSteps, go, today, parseProblems, pickerOverlay };
   loadLibrary().then(() => { ready = true; route(); });
 })();
