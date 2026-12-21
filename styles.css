@@ -761,3 +761,13 @@ details.menu-wrap .menu > a.menu-tool { font-size: 13.5px; font-weight: 500; col
 .pinwrap .tool-btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .pin { align-self: stretch; padding: 0 7px; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 10px 10px 0; background: #fff; color: var(--soft); font-weight: 800; }
 .pin:hover { background: var(--accent-soft); color: var(--accent); }
+/* messages sit above the free board's toolbar, not on it */
+body:has(.fb) .toast { bottom: 96px; }
+.fb-tool, .fb-colors, .fb-sep { flex-shrink: 0; }
+#fb-print { display: none; }
+@media print {
+  .fb { display: none; }
+  #fb-print { display: block; }
+  .fb-sheet { position: relative; width: 960px; overflow: hidden; break-inside: avoid; break-after: page; }
+  .fb-sheet:last-child { break-after: auto; }
+}
