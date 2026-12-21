@@ -1,0 +1,650 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-bank-mult-01-times-25-and-50",
+      "title": "Times 25 and 50",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Multiplication",
+      "tool": "halve",
+      "strategy": "Times 25 is times 100 then divided by 4; times 50 is times 100 then halved.",
+      "topic": "mult",
+      "keywords": "times 25, quarter, times 100, double and halve",
+      "curriculum": [
+        "B2.1",
+        "B2.3"
+      ],
+      "watchFor": [
+        "Losing track of the ÷ 4: ask \"Is 25 a quarter of 100?\""
+      ],
+      "wrapUp": "Ask \"How did 100 help?\" Land: × 25 = × 100 ÷ 4, × 50 = × 100 ÷ 2.",
+      "problems": [
+        {
+          "q": "4 x 25",
+          "a": "100",
+          "notes": "Look for: a known fact. Ask: \"How many quarters in a dollar?\" Model: array 4 x 25",
+          "responses": [
+            {
+              "say": "Four quarters make a dollar.",
+              "tool": "array",
+              "type": "4 x 25"
+            }
+          ]
+        },
+        {
+          "q": "16 x 25",
+          "a": "400",
+          "notes": "Look for: four groups of 4 × 25. Ask: \"How many hundreds?\" Model: halve 16 x 25 = 8 x 50 = 4 x 100",
+          "responses": [
+            {
+              "say": "Halve and double to 4 × 100.",
+              "tool": "halve",
+              "type": "16 x 25 = 8 x 50 = 4 x 100"
+            }
+          ]
+        },
+        {
+          "q": "36 x 25",
+          "a": "900",
+          "notes": "Look for: 36 ÷ 4 = 9 hundreds. Ask: \"How many fours in 36?\" Model: ratio 1:25, 4:100, 36:900",
+          "responses": [
+            {
+              "say": "3600 ÷ 4.",
+              "tool": "ratio",
+              "type": "1:25, 4:100, 36:900"
+            },
+            {
+              "say": "720",
+              "tool": "text",
+              "type": "36 x 20 = 720 ?",
+              "tip": "Ask: where is the 36 × 5?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "48 x 50",
+          "a": "2 400",
+          "notes": "Look for: half of 4800. Ask: \"Times 100, then halve?\" Model: halve 48 x 50 = 24 x 100",
+          "responses": [
+            {
+              "say": "Halve 48, double 50.",
+              "tool": "halve",
+              "type": "48 x 50 = 24 x 100"
+            }
+          ]
+        },
+        {
+          "q": "25 x 2.4",
+          "a": "60",
+          "notes": "Look for: a quarter of 240. Ask: \"Same with a decimal?\" Model: halve 2.4 x 25 = 1.2 x 50 = 0.6 x 100",
+          "responses": [
+            {
+              "say": "240 ÷ 4.",
+              "tool": "halve",
+              "type": "2.4 x 25 = 1.2 x 50 = 0.6 x 100"
+            }
+          ]
+        },
+        {
+          "q": "25 x 18",
+          "a": "450",
+          "notes": "Look for: 18 ÷ 4 = 4.5 hundreds. Ask: \"What if it doesn't divide evenly by 4?\" Model: ratio 1:25, 4:100, 2:50, 18:450",
+          "responses": [
+            {
+              "say": "1800 ÷ 4.",
+              "tool": "ratio",
+              "type": "1:25, 4:100, 2:50, 18:450"
+            }
+          ]
+        },
+        {
+          "q": "125 x 24",
+          "a": "3 000",
+          "notes": "Look for: 125 is an eighth of 1000. Ask: \"What is 8 × 125?\" Model: halve 24 x 125 = 12 x 250 = 6 x 500 = 3 x 1000",
+          "optional": true,
+          "responses": [
+            {
+              "say": "24 is three 8s: three thousands.",
+              "tool": "halve",
+              "type": "24 x 125 = 12 x 250 = 6 x 500 = 3 x 1000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-mult-02-near-a-friendly-number",
+      "title": "Near a Friendly Number",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Multiplication",
+      "tool": "array",
+      "strategy": "Multiply by a friendly number nearby, then take away or add the extra groups.",
+      "topic": "mult",
+      "keywords": "over and back, compensation, friendly number",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "Taking away 1 instead of one group: ask \"How many 9s did you add?\""
+      ],
+      "wrapUp": "Ask \"How many groups did you add or take back?\" Land: × 9 is × 10 take one group; × 99 is × 100 take one group.",
+      "problems": [
+        {
+          "q": "9 x 14",
+          "a": "126",
+          "notes": "Look for: 10 × 14 − 14. Ask: \"Times 10 first?\" Model: array 10-1 x 14",
+          "responses": [
+            {
+              "say": "140 take one 14.",
+              "tool": "array",
+              "type": "10-1 x 14"
+            },
+            {
+              "say": "139",
+              "tool": "text",
+              "type": "140 - 1 = 139 ?",
+              "tip": "Took back 1. Ask: how many 14s did you add?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "99 x 6",
+          "a": "594",
+          "notes": "Look for: 600 − 6. Ask: \"Times 100?\" Model: area 100-1 x 6",
+          "responses": [
+            {
+              "say": "600 take one 6.",
+              "tool": "area",
+              "type": "100-1 x 6"
+            }
+          ]
+        },
+        {
+          "q": "0.9 x 40",
+          "a": "36",
+          "notes": "Look for: 40 − 4. Ask: \"What is 0.9 near?\" Model: area 1-0.1 x 40",
+          "responses": [
+            {
+              "say": "One 40, take a tenth.",
+              "tool": "area",
+              "type": "1-0.1 x 40"
+            }
+          ]
+        },
+        {
+          "q": "19 x 21",
+          "a": "399",
+          "notes": "Look for: 20 × 21 − 21. Ask: \"Which friendly number?\" Model: area 20-1 x 21",
+          "responses": [
+            {
+              "say": "420 take 21.",
+              "tool": "area",
+              "type": "20-1 x 21"
+            }
+          ]
+        },
+        {
+          "q": "11 x 35",
+          "a": "385",
+          "notes": "Look for: 350 + 35. Ask: \"Times 10, add one group?\" Model: area 10+1 x 35",
+          "responses": [
+            {
+              "say": "350 plus 35.",
+              "tool": "area",
+              "type": "10+1 x 35"
+            }
+          ]
+        },
+        {
+          "q": "4.99 x 8",
+          "a": "39.92",
+          "notes": "Look for: 40 − 0.08. Ask: \"How much did you add?\" Model: area 5-0.01 x 8",
+          "responses": [
+            {
+              "say": "40 take 8 hundredths.",
+              "tool": "area",
+              "type": "5-0.01 x 8"
+            },
+            {
+              "say": "39.2",
+              "tool": "text",
+              "type": "40 - 0.8 = 39.2 ?",
+              "tip": "Ask: what is 0.01 × 8?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "101 x 47",
+          "a": "4 747",
+          "notes": "Look for: 4700 + 47. Ask: \"Times 100 plus one group?\" Model: area 100+1 x 47",
+          "optional": true,
+          "responses": [
+            {
+              "say": "4700 plus 47.",
+              "tool": "area",
+              "type": "100+1 x 47"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-mult-03-two-digit-partial-products",
+      "title": "Two-Digit Partial Products",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Multiplication",
+      "tool": "area",
+      "strategy": "Split both numbers by place value and add the four partial products.",
+      "topic": "mult",
+      "keywords": "partial products, area model, place value",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "Missing the two middle pieces (23 × 14 = 200 + 12): ask \"How many pieces does the rectangle have?\""
+      ],
+      "wrapUp": "Ask \"Which pieces did you need?\" Land: split both numbers; there are four partial products.",
+      "problems": [
+        {
+          "q": "20 x 10",
+          "a": "200",
+          "notes": "Look for: tens by tens. Ask: \"Hold on to this.\" Model: area 20 x 10",
+          "responses": [
+            {
+              "say": "Two tens by one ten.",
+              "tool": "area",
+              "type": "20 x 10"
+            }
+          ]
+        },
+        {
+          "q": "23 x 14",
+          "a": "322",
+          "notes": "Look for: 200 + 80 + 30 + 12. Ask: \"Four pieces?\" Model: area 20+3 x 10+4",
+          "responses": [
+            {
+              "say": "20 + 3 by 10 + 4.",
+              "tool": "area",
+              "type": "20+3 x 10+4"
+            },
+            {
+              "say": "212",
+              "tool": "text",
+              "type": "20 x 10 + 3 x 4 = 212 ?",
+              "tip": "Missing the middle pieces. Ask: draw it. How many rectangles?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "36 x 12",
+          "a": "432",
+          "notes": "Look for: 360 + 72. Ask: \"Split only one number?\" Model: area 36 x 10+2",
+          "responses": [
+            {
+              "say": "36 × 10 and 36 × 2.",
+              "tool": "area",
+              "type": "36 x 10+2"
+            }
+          ]
+        },
+        {
+          "q": "45 x 22",
+          "a": "990",
+          "notes": "Look for: 900 + 90. Ask: \"Which split is quicker?\" Model: area 45 x 20+2",
+          "responses": [
+            {
+              "say": "45 × 20 and 45 × 2.",
+              "tool": "area",
+              "type": "45 x 20+2"
+            },
+            {
+              "say": "Halve and double: 90 × 11.",
+              "tool": "halve",
+              "type": "45 x 22 = 90 x 11"
+            }
+          ]
+        },
+        {
+          "q": "67 x 15",
+          "a": "1 005",
+          "notes": "Look for: 670 + 335. Ask: \"Times 10 and half of that?\" Model: area 67 x 10+5",
+          "responses": [
+            {
+              "say": "670 plus half of 670.",
+              "tool": "area",
+              "type": "67 x 10+5"
+            }
+          ]
+        },
+        {
+          "q": "48 x 52",
+          "a": "2 496",
+          "notes": "Look for: 50 × 50 − 2 × 2. Ask: \"Is there a shortcut?\" Model: area 40+8 x 50+2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Four pieces.",
+              "tool": "area",
+              "type": "40+8 x 50+2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-mult-04-doubling-and-halving",
+      "title": "Doubling and Halving",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Multiplication",
+      "tool": "halve",
+      "strategy": "Halving one factor and doubling the other keeps the product, so you can turn a hard problem into an easy one.",
+      "topic": "mult",
+      "keywords": "double, halve, equivalent, product",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "Doubling both factors: ask \"Is the rectangle the same size?\""
+      ],
+      "wrapUp": "Ask \"Why did the product stay the same?\" Land: half as many groups, twice as big, same total.",
+      "problems": [
+        {
+          "q": "8 x 15",
+          "a": "120",
+          "notes": "Look for: 4 × 30. Ask: \"Halve and double?\" Model: halve 8 x 15 = 4 x 30",
+          "responses": [
+            {
+              "say": "4 × 30.",
+              "tool": "halve",
+              "type": "8 x 15 = 4 x 30"
+            }
+          ]
+        },
+        {
+          "q": "16 x 35",
+          "a": "560",
+          "notes": "Look for: 8 × 70. Ask: \"Which to halve?\" Model: halve 16 x 35 = 8 x 70",
+          "responses": [
+            {
+              "say": "8 × 70.",
+              "tool": "halve",
+              "type": "16 x 35 = 8 x 70"
+            },
+            {
+              "say": "2 240",
+              "tool": "text",
+              "type": "32 x 70 = 2240 ?",
+              "tip": "Doubled both. Ask: is the rectangle the same size?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "14 x 45",
+          "a": "630",
+          "notes": "Look for: 7 × 90. Ask: \"Halve and double?\" Model: halve 14 x 45 = 7 x 90",
+          "responses": [
+            {
+              "say": "7 × 90.",
+              "tool": "halve",
+              "type": "14 x 45 = 7 x 90"
+            }
+          ]
+        },
+        {
+          "q": "3.5 x 12",
+          "a": "42",
+          "notes": "Look for: 7 × 6. Ask: \"Double the decimal?\" Model: halve 3.5 x 12 = 7 x 6",
+          "responses": [
+            {
+              "say": "7 × 6.",
+              "tool": "halve",
+              "type": "3.5 x 12 = 7 x 6"
+            }
+          ]
+        },
+        {
+          "q": "24 x 12.5",
+          "a": "300",
+          "notes": "Look for: 3 × 100. Ask: \"Halve three times?\" Model: halve 24 x 12.5 = 12 x 25 = 6 x 50 = 3 x 100",
+          "responses": [
+            {
+              "say": "Down to 3 × 100.",
+              "tool": "halve",
+              "type": "24 x 12.5 = 12 x 25 = 6 x 50 = 3 x 100"
+            }
+          ]
+        },
+        {
+          "q": "18 x 15",
+          "a": "270",
+          "notes": "Look for: thirds and triples: 6 × 45, or 9 × 30. Ask: \"Halving or thirding?\" Model: halve 18 x 15 = 9 x 30",
+          "optional": true,
+          "responses": [
+            {
+              "say": "9 × 30.",
+              "tool": "halve",
+              "type": "18 x 15 = 9 x 30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-mult-05-times-1-5-0-75-and-1-25",
+      "title": "Times 1.5, 0.75 and 1.25",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Multiplication",
+      "tool": "area",
+      "strategy": "Multiply by a mixed decimal by splitting it into friendly fractions: 1.5 is one and a half, 0.75 is three quarters.",
+      "topic": "mult",
+      "keywords": "decimal, fraction, split, half, quarter",
+      "curriculum": [
+        "B2.1",
+        "B1.4"
+      ],
+      "watchFor": [
+        "0.75 × 40 = 300: ask \"Is three quarters of 40 more or less than 40?\""
+      ],
+      "wrapUp": "Ask \"Which fraction did each decimal remind you of?\" Land: 1.5 = 1 + 1/2, 0.75 = 3/4, 1.25 = 1 + 1/4.",
+      "problems": [
+        {
+          "q": "1.5 x 40",
+          "a": "60",
+          "notes": "Look for: 40 + 20. Ask: \"One and a half 40s?\" Model: area 1+0.5 x 40",
+          "responses": [
+            {
+              "say": "40 plus half of 40.",
+              "tool": "area",
+              "type": "1+0.5 x 40"
+            }
+          ]
+        },
+        {
+          "q": "0.75 x 40",
+          "a": "30",
+          "notes": "Look for: three quarters of 40. Ask: \"A quarter first?\" Model: bar 3/4 of 40",
+          "responses": [
+            {
+              "say": "Quarter is 10, three of them.",
+              "tool": "bar",
+              "type": "3/4 of 40"
+            },
+            {
+              "say": "300",
+              "tool": "text",
+              "type": "0.75 x 40 = 300 ?",
+              "tip": "Ask: is three quarters of 40 more or less than 40?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1.25 x 40",
+          "a": "50",
+          "notes": "Look for: 40 + 10. Ask: \"One and a quarter?\" Model: area 1+0.25 x 40",
+          "responses": [
+            {
+              "say": "40 plus a quarter of 40.",
+              "tool": "area",
+              "type": "1+0.25 x 40"
+            }
+          ]
+        },
+        {
+          "q": "1.5 x 18",
+          "a": "27",
+          "notes": "Look for: 18 + 9. Ask: \"Plus half?\" Model: area 1+0.5 x 18",
+          "responses": [
+            {
+              "say": "18 plus 9.",
+              "tool": "area",
+              "type": "1+0.5 x 18"
+            }
+          ]
+        },
+        {
+          "q": "0.75 x 36",
+          "a": "27",
+          "notes": "Look for: three quarters of 36. Ask: \"Quarter of 36?\" Model: bar 3/4 of 36",
+          "responses": [
+            {
+              "say": "9 three times.",
+              "tool": "bar",
+              "type": "3/4 of 36"
+            }
+          ]
+        },
+        {
+          "q": "2.25 x 12",
+          "a": "27",
+          "notes": "Look for: 24 + 3. Ask: \"Split 2.25?\" Model: area 2+0.25 x 12",
+          "responses": [
+            {
+              "say": "Two 12s and a quarter of 12.",
+              "tool": "area",
+              "type": "2+0.25 x 12"
+            }
+          ]
+        },
+        {
+          "q": "1.5 x 1.5",
+          "a": "2.25",
+          "notes": "Look for: 1.5 + 0.75. Ask: \"Half of 1.5?\" Model: area 1+0.5 x 1+0.5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "1.5 plus half of 1.5.",
+              "tool": "area",
+              "type": "1+0.5 x 1+0.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-mult-06-near-squares",
+      "title": "Near Squares",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Multiplication",
+      "tool": "area",
+      "strategy": "When two factors sit evenly around a friendly number, the product is that number squared minus the gap squared.",
+      "topic": "mult",
+      "keywords": "square, difference of squares, near square",
+      "curriculum": [
+        "B2.1",
+        "B2.2"
+      ],
+      "watchFor": [
+        "Using the square without adjusting: ask \"Is 29 × 31 exactly 30 × 30?\""
+      ],
+      "wrapUp": "Ask \"What was missing from the square?\" Land: (n − a)(n + a) = n^2 − a^2.",
+      "problems": [
+        {
+          "q": "30 x 30",
+          "a": "900",
+          "notes": "Look for: a square. Ask: \"Hold on to this.\" Model: area 30 x 30",
+          "responses": [
+            {
+              "say": "3 × 3 with two zeros.",
+              "tool": "area",
+              "type": "30 x 30"
+            }
+          ]
+        },
+        {
+          "q": "29 x 31",
+          "a": "899",
+          "notes": "Look for: 900 − 1. Ask: \"How is it different from 30 × 30?\" Model: area 30-1 x 30+1",
+          "responses": [
+            {
+              "say": "One less than 900.",
+              "tool": "area",
+              "type": "30-1 x 30+1"
+            },
+            {
+              "say": "900",
+              "tool": "text",
+              "type": "29 x 31 = 30 x 30 ?",
+              "tip": "Ask: draw it. Is it exactly a square?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "28 x 32",
+          "a": "896",
+          "notes": "Look for: 900 − 4. Ask: \"Gap of 2?\" Model: area 30-2 x 30+2",
+          "responses": [
+            {
+              "say": "900 take 2 × 2.",
+              "tool": "area",
+              "type": "30-2 x 30+2"
+            }
+          ]
+        },
+        {
+          "q": "48 x 52",
+          "a": "2 496",
+          "notes": "Look for: 2500 − 4. Ask: \"Which square?\" Model: area 50-2 x 50+2",
+          "responses": [
+            {
+              "say": "50 squared take 4.",
+              "tool": "area",
+              "type": "50-2 x 50+2"
+            }
+          ]
+        },
+        {
+          "q": "95 x 105",
+          "a": "9 975",
+          "notes": "Look for: 10 000 − 25. Ask: \"Gap of 5?\" Model: area 100-5 x 100+5",
+          "responses": [
+            {
+              "say": "100 squared take 25.",
+              "tool": "area",
+              "type": "100-5 x 100+5"
+            }
+          ]
+        },
+        {
+          "q": "7.5 x 8.5",
+          "a": "63.75",
+          "notes": "Look for: 64 − 0.25. Ask: \"With decimals?\" Model: area 8-0.5 x 8+0.5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "8 squared take a quarter.",
+              "tool": "area",
+              "type": "8-0.5 x 8+0.5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

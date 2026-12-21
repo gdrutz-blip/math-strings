@@ -1,0 +1,2106 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-num-d01-square-facts-you-know",
+      "title": "Square Facts You Know",
+      "label": "Day 1",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "array",
+      "strategy": "A square number is a number times itself, so it makes a square array; known squares build bigger ones.",
+      "topic": "pow",
+      "keywords": "square number, perfect square, squared, array",
+      "curriculum": [
+        "B2.2"
+      ],
+      "connection": "Unit 1 Lesson 1 (Day 1: Square Roots). Uses the multiplication facts from the start of the year.",
+      "watchFor": [
+        "Doubling instead of squaring (5^2 = 10): ask \"What does the little 2 tell you to do?\"",
+        "20^2 = 40 or 400 written as 4000: ask \"How many zeros does 20 × 20 have? Why?\""
+      ],
+      "wrapUp": "Ask \"Which squares did you just know, and which did you build?\" Land: n^2 means n × n, a square array. A square of tens has two zeros: 20^2 = 400.",
+      "problems": [
+        {
+          "q": "4 x 4",
+          "a": "16",
+          "notes": "Look for: a known fact. Ask: \"Hold on to this one.\" Model: array 4 x 4",
+          "responses": [
+            {
+              "say": "A 4 by 4 square.",
+              "tool": "array",
+              "type": "4 x 4"
+            }
+          ]
+        },
+        {
+          "q": "4^2",
+          "a": "16",
+          "notes": "Look for: the same problem written as a power. Ask: \"What does the little 2 mean?\" Word choice: \"squared\", \"power\". Model: array 4 x 4",
+          "responses": [
+            {
+              "say": "4 times itself, same as the last one.",
+              "tool": "array",
+              "type": "4 x 4"
+            },
+            {
+              "say": "8",
+              "tool": "text",
+              "type": "4^2 = 4 x 2 = 8 ?",
+              "tip": "Doubled. Ask: what does the little 2 tell you to do?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5^2",
+          "a": "25",
+          "notes": "Look for: 5 × 5. Ask: \"Can you picture the square?\" Model: array 5 x 5",
+          "responses": [
+            {
+              "say": "5 rows of 5.",
+              "tool": "array",
+              "type": "5 x 5"
+            },
+            {
+              "say": "10",
+              "tool": "text",
+              "type": "5^2 = 5 x 2 = 10 ?",
+              "tip": "Doubled. Ask: draw 5^2 as a square array.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10^2",
+          "a": "100",
+          "notes": "Look for: 10 × 10. Ask: \"How many in a 10 by 10 square?\" Model: array 10 x 10",
+          "responses": [
+            {
+              "say": "Ten rows of ten.",
+              "tool": "array",
+              "type": "10 x 10"
+            }
+          ]
+        },
+        {
+          "q": "20^2",
+          "a": "400",
+          "notes": "Look for: 2 × 2 = 4, then two zeros. Ask: \"How does 2^2 help?\" Model: area 20 x 20",
+          "responses": [
+            {
+              "say": "20 × 20 is 2 × 2 tens of tens.",
+              "tool": "area",
+              "type": "20 x 20"
+            },
+            {
+              "say": "2 × 2 = 4, and 10 × 10 = 100, so 400.",
+              "tool": "text",
+              "type": "20 x 20 = 2 x 2 x 10 x 10 = 400"
+            },
+            {
+              "say": "40",
+              "tool": "text",
+              "type": "20^2 = 20 x 2 = 40 ?",
+              "tip": "Doubled. Ask: is 20 rows of 20 only 40?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "30^2",
+          "a": "900",
+          "notes": "Look for: 3 × 3 = 9, then two zeros. Ask: \"Same move as 20^2?\" Model: text 30 x 30 = 3 x 3 x 100 = 900",
+          "responses": [
+            {
+              "say": "9 hundreds.",
+              "tool": "text",
+              "type": "30 x 30 = 3 x 3 x 100 = 900"
+            },
+            {
+              "say": "90",
+              "tool": "text",
+              "type": "30^2 = 3 x 3 x 10 = 90 ?",
+              "tip": "One zero lost. Ask: how many zeros in 10 × 10?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "15^2",
+          "a": "225",
+          "notes": "Look for: 10 + 5 by 10 + 5: 100 + 50 + 50 + 25. Ask: \"How could 10^2 help?\" Model: area 10+5 x 10+5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Split 15 into 10 and 5.",
+              "tool": "area",
+              "type": "10+5 x 10+5"
+            },
+            {
+              "say": "15 × 10 is 150, plus 15 × 5 is 75.",
+              "tool": "text",
+              "type": "15 x 15 = 15 x 10 + 15 x 5 = 150 + 75 = 225"
+            },
+            {
+              "say": "125",
+              "tool": "text",
+              "type": "15^2 = 10^2 + 5^2 = 100 + 25 = 125 ?",
+              "tip": "Squared the parts only. Ask: draw it. Which two pieces are missing?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "25^2",
+          "a": "625",
+          "notes": "Look for: 20 + 5 by 20 + 5: 400 + 100 + 100 + 25. Ask: \"Which pieces does the square split into?\" Model: area 20+5 x 20+5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Split 25 into 20 and 5.",
+              "tool": "area",
+              "type": "20+5 x 20+5"
+            },
+            {
+              "say": "25 × 25 is 25 quarters... 6 dollars and 25 cents.",
+              "tool": "text",
+              "type": "25 x 4 = 100 ; 25 x 24 = 600 ; 25 x 25 = 625"
+            },
+            {
+              "say": "425",
+              "tool": "text",
+              "type": "25^2 = 400 + 25 = 425 ?",
+              "tip": "Squared the parts only. Ask: what about the two 20 × 5 strips?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d02-squares-from-ten",
+      "title": "Squares from Ten",
+      "label": "Day 2",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "area",
+      "strategy": "The next square is the one before plus two numbers, and a square root undoes a square.",
+      "topic": "pow",
+      "keywords": "square, square root, row, column",
+      "curriculum": [
+        "B2.2",
+        "B1.3"
+      ],
+      "connection": "Unit 1 Lesson 1 (Day 2: Square Roots). The string from the Unit 1 string guide.",
+      "watchFor": [
+        "Recomputing every square from scratch: ask \"Which square could you start from?\"",
+        "Adding only one number (10^2 to 11^2 = 111): draw the 10 by 10 square and show the extra row and column."
+      ],
+      "wrapUp": "Ask \"How did one square help with the next?\" Land: the next square is the one before plus two numbers (11^2 = 100 + 10 + 11), and a square root undoes a square.",
+      "problems": [
+        {
+          "q": "10^2",
+          "a": "100",
+          "notes": "Look for: a known fact. Ask: \"Hold on to this one.\" Model: array 10 x 10",
+          "responses": [
+            {
+              "say": "Ten rows of ten.",
+              "tool": "array",
+              "type": "10 x 10"
+            }
+          ]
+        },
+        {
+          "q": "9^2",
+          "a": "81",
+          "notes": "Look for: one row and one column fewer: 100 − 10 − 9. Ask: \"How could 10^2 help?\" Model: array 10-1 x 10-1",
+          "responses": [
+            {
+              "say": "Take a row and a column off the 10 by 10.",
+              "tool": "array",
+              "type": "10-1 x 10-1"
+            },
+            {
+              "say": "I just know 9 × 9.",
+              "tool": "array",
+              "type": "9 x 9"
+            },
+            {
+              "say": "90",
+              "tool": "text",
+              "type": "10^2 - 10 = 90 ?",
+              "tip": "Took away one row only. Ask: is a 9 by 10 rectangle a square?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "11^2",
+          "a": "121",
+          "notes": "Look for: 100 + 10 + 11. Ask: \"What did you add to the 10 by 10?\" Model: area 10+1 x 10+1",
+          "responses": [
+            {
+              "say": "One more row of 10 and one more column of 11.",
+              "tool": "area",
+              "type": "10+1 x 10+1"
+            },
+            {
+              "say": "11 × 10 = 110, plus 11.",
+              "tool": "text",
+              "type": "11 x 11 = 110 + 11 = 121"
+            },
+            {
+              "say": "111",
+              "tool": "text",
+              "type": "100 + 11 = 111 ?",
+              "tip": "Added only one strip. Ask: draw the 11 by 11. Is there one strip or two?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "8^2",
+          "a": "64",
+          "notes": "Look for: from 9^2: 81 − 9 − 8. Ask: \"Which square could you start from?\" Model: numberline 81 -9 -8",
+          "responses": [
+            {
+              "say": "81 take away 9, then take away 8.",
+              "tool": "numberline",
+              "type": "81 -9 -8"
+            },
+            {
+              "say": "I know 8 × 8.",
+              "tool": "array",
+              "type": "8 x 8"
+            }
+          ]
+        },
+        {
+          "q": "12^2",
+          "a": "144",
+          "notes": "Look for: from 11^2: 121 + 11 + 12. Ask: \"Can 11^2 help?\" Model: numberline 121 +11 +12",
+          "responses": [
+            {
+              "say": "121 plus 11, plus 12.",
+              "tool": "numberline",
+              "type": "121 +11 +12"
+            },
+            {
+              "say": "12 × 10 plus 12 × 2.",
+              "tool": "area",
+              "type": "10+2 x 10+2"
+            },
+            {
+              "say": "133",
+              "tool": "numberline",
+              "type": "121 +12",
+              "tip": "Added one strip. Ask: from 11 by 11 to 12 by 12, how many strips grow?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√144",
+          "a": "12",
+          "notes": "Look for: which square we just built: 12^2 = 144. Ask: \"Which problem on the board shows the answer?\" Word choice: \"square root\". Model: array 12 x 12",
+          "responses": [
+            {
+              "say": "12 × 12 = 144, so the root is 12.",
+              "tool": "array",
+              "type": "12 x 12"
+            },
+            {
+              "say": "72",
+              "tool": "text",
+              "type": "144 / 2 = 72 ?",
+              "tip": "Halved. Ask: what number times itself is 144?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d03-undo-a-square",
+      "title": "Undo a Square",
+      "label": "Day 3",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "text",
+      "strategy": "A square root asks what number times itself makes this one; known roots build roots of hundreds and of hundredths.",
+      "topic": "pow",
+      "keywords": "square root, undo, perfect square",
+      "curriculum": [
+        "B1.3",
+        "B2.2"
+      ],
+      "connection": "Unit 1 Lesson 1 (Square Roots). Builds on Day 2: Squares from Ten.",
+      "watchFor": [
+        "√3600 = 600: ask \"What is 600 × 600? Is it near 3600?\"",
+        "√0.36 = 0.06: ask \"What is 0.06 × 0.06?\""
+      ],
+      "wrapUp": "Ask \"How did √36 help with √3600 and √0.36?\" Land: square roots undo squares. Each pair of zeros in the square is one zero in the root.",
+      "problems": [
+        {
+          "q": "√36",
+          "a": "6",
+          "notes": "Look for: 6 × 6 = 36. Ask: \"Hold on to this one.\" Model: array 6 x 6",
+          "responses": [
+            {
+              "say": "6 × 6 is 36.",
+              "tool": "array",
+              "type": "6 x 6"
+            }
+          ]
+        },
+        {
+          "q": "√3600",
+          "a": "60",
+          "notes": "Look for: 60 × 60 = 3600. Ask: \"How did √36 help?\" Model: text 60 x 60 = 3600 ; √3600 = 60",
+          "responses": [
+            {
+              "say": "60 × 60: 6 × 6 and two zeros.",
+              "tool": "text",
+              "type": "60 x 60 = 3600 ; √3600 = 60"
+            },
+            {
+              "say": "600",
+              "tool": "text",
+              "type": "√3600 = 600 ?",
+              "tip": "Ask: what is 600 × 600? Check by squaring.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√400",
+          "a": "20",
+          "notes": "Look for: 20 × 20 = 400. Ask: \"What number times itself is 400?\" Model: text 20 x 20 = 400",
+          "responses": [
+            {
+              "say": "2 × 2 is 4, so 20 × 20 is 400.",
+              "tool": "text",
+              "type": "20 x 20 = 400"
+            },
+            {
+              "say": "200",
+              "tool": "text",
+              "type": "400 / 2 = 200 ?",
+              "tip": "Halved. Ask: is 200 × 200 equal to 400?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√2500",
+          "a": "50",
+          "notes": "Look for: 50 × 50 = 2500. Ask: \"Which known square has 25 in it?\" Model: text 50 x 50 = 2500",
+          "responses": [
+            {
+              "say": "5 × 5 is 25, so 50 × 50.",
+              "tool": "text",
+              "type": "50 x 50 = 2500"
+            }
+          ]
+        },
+        {
+          "q": "√0.36",
+          "a": "0.6",
+          "notes": "Look for: 0.6 × 0.6 = 0.36. Ask: \"Is the root bigger or smaller than 0.36?\" Model: area 0.6 x 0.6",
+          "responses": [
+            {
+              "say": "6 tenths times 6 tenths is 36 hundredths.",
+              "tool": "area",
+              "type": "0.6 x 0.6"
+            },
+            {
+              "say": "0.06",
+              "tool": "text",
+              "type": "0.06 x 0.06 = 0.36 ?",
+              "tip": "Ask: what is 0.06 × 0.06? Count the decimal places.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√0.25",
+          "a": "0.5",
+          "notes": "Look for: 0.5 × 0.5 = 0.25. Ask: \"A half of a half?\" Model: area 1/2 x 1/2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Half times half is a quarter.",
+              "tool": "area",
+              "type": "1/2 x 1/2"
+            }
+          ]
+        },
+        {
+          "q": "√1.44",
+          "a": "1.2",
+          "notes": "Look for: 1.2 × 1.2 = 1.44, from √144 = 12. Ask: \"Which earlier root helps?\" Model: text 12 x 12 = 144 ; 1.2 x 1.2 = 1.44",
+          "responses": [
+            {
+              "say": "12 × 12 = 144, so 1.2 × 1.2 = 1.44.",
+              "tool": "text",
+              "type": "12 x 12 = 144 ; 1.2 x 1.2 = 1.44"
+            },
+            {
+              "say": "0.12",
+              "tool": "text",
+              "type": "√1.44 = 0.12 ?",
+              "tip": "Ask: is 0.12 × 0.12 bigger or smaller than 1?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d04-neighbours-of-perfect-squares",
+      "title": "Neighbours of Perfect Squares",
+      "label": "Day 4",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "numberline",
+      "strategy": "If the number is a perfect square, its root is a whole number (rational); its neighbours are not, so their roots never end (irrational).",
+      "topic": "pow",
+      "keywords": "perfect square, rational, irrational, between",
+      "curriculum": [
+        "B1.2",
+        "B1.3"
+      ],
+      "connection": "Unit 1 Lesson 2 (Day 2: Rational and Irrational Numbers). The string from the Unit 1 string guide.",
+      "watchFor": [
+        "All roots are irrational: ask them to square their answer for √9.",
+        "√5 = 2.5: ask them to square 2.5 and compare it with 5."
+      ],
+      "wrapUp": "Ask \"What do √4, √9 and √100 have in common? What about √5, √10 and √101?\" Land: perfect squares have whole-number roots (rational). Their neighbours have roots that never end or repeat (irrational).",
+      "problems": [
+        {
+          "q": "√4",
+          "a": "2",
+          "notes": "Look for: a known fact. Ask: \"How do you know?\" Model: array 2 x 2",
+          "responses": [
+            {
+              "say": "2 × 2 = 4.",
+              "tool": "array",
+              "type": "2 x 2"
+            }
+          ]
+        },
+        {
+          "q": "√5",
+          "a": "about 2.2; irrational",
+          "notes": "Look for: between 2 and 3, close to 2. Ask: \"Is √5 closer to 2 or to 3?\" Model: numberline 2 @2.2 @3",
+          "responses": [
+            {
+              "say": "Between 2 and 3, just past 2.",
+              "tool": "numberline",
+              "type": "2 @2.2 @3"
+            },
+            {
+              "say": "2.2 × 2.2 is 4.84, close to 5.",
+              "tool": "text",
+              "type": "2.2 x 2.2 = 4.84 ; 2.3 x 2.3 = 5.29"
+            },
+            {
+              "say": "2.5",
+              "tool": "numberline",
+              "type": "2 @2.5 @3",
+              "tip": "Ask: what is 2.5 × 2.5? Is it 5?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√9",
+          "a": "3",
+          "notes": "Look for: a known fact. Ask: \"Rational or not?\" Model: array 3 x 3",
+          "responses": [
+            {
+              "say": "3 × 3 = 9.",
+              "tool": "array",
+              "type": "3 x 3"
+            }
+          ]
+        },
+        {
+          "q": "√10",
+          "a": "about 3.2; irrational",
+          "notes": "Look for: between 3 and 4, just past 3. Ask: \"Which perfect square is it next to?\" Model: numberline 3 @3.2 @4",
+          "responses": [
+            {
+              "say": "Just past 3, because 10 is just past 9.",
+              "tool": "numberline",
+              "type": "3 @3.2 @4"
+            }
+          ]
+        },
+        {
+          "q": "√100",
+          "a": "10",
+          "notes": "Look for: a known fact. Ask: \"What do √4, √9 and √100 share?\" Model: array 10 x 10",
+          "responses": [
+            {
+              "say": "10 × 10 = 100.",
+              "tool": "array",
+              "type": "10 x 10"
+            }
+          ]
+        },
+        {
+          "q": "√101",
+          "a": "just over 10; irrational",
+          "notes": "Look for: not a perfect square, just above 10. Ask: \"Predict: rational or irrational?\" Model: numberline 10 @10.05 @11",
+          "responses": [
+            {
+              "say": "101 is one past 100, so just over 10.",
+              "tool": "numberline",
+              "type": "10 @10.05 @11"
+            },
+            {
+              "say": "rational, 10.1",
+              "tool": "text",
+              "type": "10.1 x 10.1 = 102.01 ?",
+              "tip": "Ask: square 10.1. Is it 101? Can any decimal that stops square to 101?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d05-roots-of-fractions-and-decimals",
+      "title": "Roots of Fractions and Decimals",
+      "label": "Day 5",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "area",
+      "strategy": "A fraction or decimal has a rational root when it is a perfect square made of perfect squares (√9/16 = 3/4, √0.09 = 0.3).",
+      "topic": "pow",
+      "keywords": "perfect square, rational, irrational, numerator, denominator",
+      "curriculum": [
+        "B1.2",
+        "B1.3"
+      ],
+      "connection": "Unit 1 Lesson 2 (Rational and Irrational Numbers). Builds on Day 3: Undo a Square.",
+      "watchFor": [
+        "√0.4 = 0.2: ask \"What is 0.2 × 0.2?\"",
+        "√1/4 = 1/16: ask \"Is the root bigger or smaller than 1/4?\""
+      ],
+      "wrapUp": "Ask \"Which roots stopped, and which never end?\" Land: square roots of fractions and decimals can be rational (√0.09 = 0.3) or irrational (√0.9). Check by squaring.",
+      "problems": [
+        {
+          "q": "√1/4",
+          "a": "1/2",
+          "notes": "Look for: 1/2 × 1/2 = 1/4. Ask: \"What times itself makes a quarter?\" Model: area 1/2 x 1/2",
+          "responses": [
+            {
+              "say": "Half of a half is a quarter.",
+              "tool": "area",
+              "type": "1/2 x 1/2"
+            },
+            {
+              "say": "1/16",
+              "tool": "text",
+              "type": "1/4 x 1/4 = 1/16 ?",
+              "tip": "Squared instead. Ask: is the root bigger or smaller than 1/4?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√9/16",
+          "a": "3/4",
+          "notes": "Look for: 3 × 3 = 9 and 4 × 4 = 16. Ask: \"What happens to the top and the bottom?\" Model: area 3/4 x 3/4",
+          "responses": [
+            {
+              "say": "3/4 × 3/4 = 9/16.",
+              "tool": "area",
+              "type": "3/4 x 3/4"
+            },
+            {
+              "say": "Root of the top over root of the bottom.",
+              "tool": "text",
+              "type": "√9 = 3 ; √16 = 4 ; 3/4"
+            }
+          ]
+        },
+        {
+          "q": "√0.09",
+          "a": "0.3",
+          "notes": "Look for: 0.3 × 0.3 = 0.09. Ask: \"How many decimal places does the square have?\" Model: area 0.3 x 0.3",
+          "responses": [
+            {
+              "say": "3 tenths times 3 tenths is 9 hundredths.",
+              "tool": "area",
+              "type": "0.3 x 0.3"
+            },
+            {
+              "say": "0.03",
+              "tool": "text",
+              "type": "0.03 x 0.03 = 0.09 ?",
+              "tip": "Ask: what is 0.03 × 0.03?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√0.9",
+          "a": "about 0.95; irrational",
+          "notes": "Look for: not a perfect square: between 0.9 and 1. Ask: \"Is 0.9 the same as 0.90? Is 90 a perfect square?\" Model: numberline 0.9 @0.95 @1",
+          "responses": [
+            {
+              "say": "0.9 is 0.90, and 90 hundredths is not a square, so it never ends.",
+              "tool": "numberline",
+              "type": "0.9 @0.95 @1"
+            },
+            {
+              "say": "0.3",
+              "tool": "text",
+              "type": "0.3 x 0.3 = 0.9 ?",
+              "tip": "Ask: 0.3 × 0.3 is 0.09. Check by squaring.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√0.49",
+          "a": "0.7",
+          "notes": "Look for: 0.7 × 0.7. Ask: \"How did √49 help?\" Model: area 0.7 x 0.7",
+          "responses": [
+            {
+              "say": "7 × 7 is 49, so 0.7 × 0.7 is 0.49.",
+              "tool": "area",
+              "type": "0.7 x 0.7"
+            }
+          ]
+        },
+        {
+          "q": "√0.4",
+          "a": "about 0.63; irrational",
+          "notes": "Look for: 0.4 = 0.40, and 40 hundredths is not a perfect square. Ask: \"Rational or irrational? How do you know?\" Model: numberline 0.6 @0.63 @0.7",
+          "responses": [
+            {
+              "say": "0.6 × 0.6 is 0.36 and 0.7 × 0.7 is 0.49, so between.",
+              "tool": "numberline",
+              "type": "0.6 @0.63 @0.7"
+            },
+            {
+              "say": "0.2",
+              "tool": "text",
+              "type": "0.2 x 0.2 = 0.4 ?",
+              "tip": "Ask: what is 0.2 × 0.2? Count the places.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√25/36",
+          "a": "5/6",
+          "notes": "Look for: 5/6 × 5/6. Ask: \"Root of the top, root of the bottom?\" Model: area 5/6 x 5/6",
+          "optional": true,
+          "responses": [
+            {
+              "say": "5 × 5 = 25 and 6 × 6 = 36.",
+              "tool": "area",
+              "type": "5/6 x 5/6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d06-sandwiches",
+      "title": "Sandwiches",
+      "label": "Day 6",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "numberline",
+      "strategy": "A square root sits between the roots of the perfect squares on either side, closer to the nearer one.",
+      "topic": "pow",
+      "keywords": "estimate, between, perfect squares, closer to",
+      "curriculum": [
+        "B1.3",
+        "B2.2"
+      ],
+      "connection": "Unit 1 Lesson 3 (Day 2: Estimating Square Roots). The string from the Unit 1 string guide.",
+      "watchFor": [
+        "Guessing halfway every time: ask \"How far is 50 from 49? From 64?\"",
+        "√90 = 45: ask them to square 45."
+      ],
+      "wrapUp": "Ask \"Which two perfect squares did you use?\" Land: the root is between the roots of the squares on either side, nearer the closer one. Check a guess by squaring it.",
+      "problems": [
+        {
+          "q": "√10",
+          "a": "between 3 and 4",
+          "notes": "Look for: 9 < 10 < 16. Ask: \"Which perfect squares sandwich 10?\" Model: numberline 3 @3.2 @4",
+          "responses": [
+            {
+              "say": "9 and 16, so 3 and 4.",
+              "tool": "numberline",
+              "type": "3 @3.2 @4"
+            }
+          ]
+        },
+        {
+          "q": "√20",
+          "a": "between 4 and 5",
+          "notes": "Look for: 16 < 20 < 25. Ask: \"Which two whole numbers?\" Model: numberline 4 @4.5 @5",
+          "responses": [
+            {
+              "say": "16 and 25, so 4 and 5.",
+              "tool": "numberline",
+              "type": "4 @4.5 @5"
+            }
+          ]
+        },
+        {
+          "q": "√40",
+          "a": "between 6 and 7",
+          "notes": "Look for: 36 < 40 < 49. Ask: \"Closer to 6 or 7?\" Model: numberline 6 @6.3 @7",
+          "responses": [
+            {
+              "say": "36 and 49: closer to 36.",
+              "tool": "numberline",
+              "type": "6 @6.3 @7"
+            },
+            {
+              "say": "20",
+              "tool": "text",
+              "type": "40 / 2 = 20 ?",
+              "tip": "Halved. Ask: what is 20 × 20?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√50",
+          "a": "between 7 and 8; about 7.1",
+          "notes": "Look for: 49 < 50 < 64, very close to 49. Ask: \"How do you know it is close to 7?\" Model: numberline 7 @7.1 @8",
+          "responses": [
+            {
+              "say": "50 is 1 past 49, so just past 7.",
+              "tool": "numberline",
+              "type": "7 @7.1 @8"
+            },
+            {
+              "say": "7.5",
+              "tool": "numberline",
+              "type": "7 @7.5 @8",
+              "tip": "Halfway. Ask: is 50 halfway between 49 and 64?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√65",
+          "a": "between 8 and 9; about 8.1",
+          "notes": "Look for: 64 < 65 < 81, very close to 64. Ask: \"Which square is it hugging?\" Model: numberline 8 @8.1 @9",
+          "responses": [
+            {
+              "say": "Just past 64, so just past 8.",
+              "tool": "numberline",
+              "type": "8 @8.1 @9"
+            }
+          ]
+        },
+        {
+          "q": "√90",
+          "a": "between 9 and 10; about 9.5",
+          "notes": "Look for: 81 < 90 < 100. 9.5^2 = 90.25. Ask: \"How would you check your guess?\" Model: text 9.5 x 9.5 = 90.25",
+          "responses": [
+            {
+              "say": "9.5 × 9.5 is 90.25, so about 9.5.",
+              "tool": "text",
+              "type": "9.5 x 9.5 = 90.25"
+            },
+            {
+              "say": "90 is about halfway from 81 to 100.",
+              "tool": "numberline",
+              "type": "9 @9.5 @10"
+            },
+            {
+              "say": "45",
+              "tool": "text",
+              "type": "90 / 2 = 45 ?",
+              "tip": "Halved. Ask: square 45. Is it near 90?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d07-squaring-tenths",
+      "title": "Squaring Tenths",
+      "label": "Day 7",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "area",
+      "strategy": "Square a guess to the nearest tenth to pin a root down: 7.1^2 = 50.41, so √50 is just under 7.1.",
+      "topic": "pow",
+      "keywords": "estimate, square, tenths, closer, check",
+      "curriculum": [
+        "B1.3"
+      ],
+      "connection": "Unit 1 Lesson 3 (Estimating Square Roots). Goes with the Squaring Tenths slides. Builds on Day 6: Sandwiches.",
+      "watchFor": [
+        "7.5^2 = 49.25 (squared 7 and 0.5 only): ask \"Where are the two strips of 7 × 0.5?\"",
+        "Placing √50 at 7.5 again: ask \"Which square is closest to 50?\""
+      ],
+      "wrapUp": "Ask \"How did squaring tenths help us pin down √50?\" Land: square a guess to check it. 7.1^2 = 50.41 is just over 50, so √50 is just under 7.1.",
+      "problems": [
+        {
+          "q": "7^2",
+          "a": "49",
+          "notes": "Look for: a known fact. Ask: \"Hold on to this one.\" Model: array 7 x 7",
+          "responses": [
+            {
+              "say": "7 × 7.",
+              "tool": "array",
+              "type": "7 x 7"
+            }
+          ]
+        },
+        {
+          "q": "7.5^2",
+          "a": "56.25",
+          "notes": "Look for: 49 + 3.5 + 3.5 + 0.25. Ask: \"How could 7^2 help?\" Model: area 7+0.5 x 7+0.5",
+          "responses": [
+            {
+              "say": "7 + 0.5 by 7 + 0.5.",
+              "tool": "area",
+              "type": "7+0.5 x 7+0.5"
+            },
+            {
+              "say": "7.5 × 7.5 is 7 × 7.5 plus half of 7.5.",
+              "tool": "text",
+              "type": "7 x 7.5 = 52.5 ; 0.5 x 7.5 = 3.75 ; 52.5 + 3.75 = 56.25"
+            },
+            {
+              "say": "49.25",
+              "tool": "text",
+              "type": "7^2 + 0.5^2 = 49 + 0.25 = 49.25 ?",
+              "tip": "Squared the parts only. Ask: draw it. What about the two strips?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "7.1^2",
+          "a": "50.41",
+          "notes": "Look for: 49 + 0.7 + 0.7 + 0.01. Ask: \"What are the two strips worth?\" Model: area 7+0.1 x 7+0.1",
+          "responses": [
+            {
+              "say": "7 + 0.1 by 7 + 0.1.",
+              "tool": "area",
+              "type": "7+0.1 x 7+0.1"
+            },
+            {
+              "say": "49.01",
+              "tool": "text",
+              "type": "49 + 0.01 = 49.01 ?",
+              "tip": "Squared the parts only. Ask: what is 7 × 0.1?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "7.2^2",
+          "a": "51.84",
+          "notes": "Look for: 49 + 1.4 + 1.4 + 0.04. Ask: \"Same pieces as 7.1^2?\" Model: area 7+0.2 x 7+0.2",
+          "responses": [
+            {
+              "say": "7 + 0.2 by 7 + 0.2.",
+              "tool": "area",
+              "type": "7+0.2 x 7+0.2"
+            }
+          ]
+        },
+        {
+          "q": "√50",
+          "a": "about 7.07; between 7 and 7.1",
+          "notes": "Look for: 49 < 50 < 50.41, so between 7 and 7.1. Ask: \"Which of our squares is closest to 50?\" Model: numberline 7 @7.07 @7.1",
+          "responses": [
+            {
+              "say": "50 is between 49 and 50.41, so √50 is between 7 and 7.1.",
+              "tool": "numberline",
+              "type": "7 @7.07 @7.1"
+            }
+          ]
+        },
+        {
+          "q": "√52",
+          "a": "about 7.2; between 7.2 and 7.3",
+          "notes": "Look for: 51.84 < 52, just over 7.2. Ask: \"Which tenth is it just past?\" Model: numberline 7.2 @7.21 @7.3",
+          "responses": [
+            {
+              "say": "7.2^2 is 51.84, just under 52.",
+              "tool": "numberline",
+              "type": "7.2 @7.21 @7.3"
+            }
+          ]
+        },
+        {
+          "q": "√55",
+          "a": "about 7.4",
+          "notes": "Look for: between 7.2^2 = 51.84 and 7.5^2 = 56.25, closer to 56.25. Ask: \"Is 55 closer to 51.84 or 56.25?\" Model: text 7.4 x 7.4 = 54.76",
+          "optional": true,
+          "responses": [
+            {
+              "say": "7.4 × 7.4 is 54.76, so about 7.4.",
+              "tool": "text",
+              "type": "7.4 x 7.4 = 54.76"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d08-sliding-digits",
+      "title": "Sliding Digits",
+      "label": "Day 8",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "ratio",
+      "strategy": "Multiplying by 10, 100 or 1000 slides every digit left; dividing slides every digit right; zeros only fill empty places.",
+      "topic": "pow",
+      "keywords": "place value, slide, power of ten, decimal point",
+      "curriculum": [
+        "B2.3"
+      ],
+      "connection": "Unit 1 Lesson 4 (Day 2: Powers of Ten). The string from the Unit 1 string guide.",
+      "watchFor": [
+        "\"Add a zero\" giving 3.2 × 10 = 3.20: ask \"Which way did the 3 move?\"",
+        "3.2 ÷ 100 = 320: ask \"Can dividing make the number bigger?\""
+      ],
+      "wrapUp": "Ask \"Which way did the digits slide for × 10? For ÷ 10?\" Land: × 10, 100, 1000 slides every digit 1, 2, 3 places left; ÷ slides them right; × 0.01 is the same job as ÷ 100.",
+      "problems": [
+        {
+          "q": "3.2 x 10",
+          "a": "32",
+          "notes": "Look for: the digits slide 1 place left. Ask: \"Which way did the 3 move?\" Model: ratio 1:3.2, 10:32",
+          "responses": [
+            {
+              "say": "3.2 ten times is 32.",
+              "tool": "ratio",
+              "type": "1:3.2, 10:32"
+            },
+            {
+              "say": "3.20",
+              "tool": "text",
+              "type": "3.2 x 10 = 3.20 ?",
+              "tip": "Added a zero. Ask: is 3.20 ten times bigger than 3.2?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3.2 x 100",
+          "a": "320",
+          "notes": "Look for: slide 2 places left; one empty place gets a zero. Ask: \"How many places this time?\" Model: ratio 1:3.2, 10:32, 100:320",
+          "responses": [
+            {
+              "say": "Ten times 32.",
+              "tool": "ratio",
+              "type": "1:3.2, 10:32, 100:320"
+            }
+          ]
+        },
+        {
+          "q": "3.2 x 1000",
+          "a": "3 200",
+          "notes": "Look for: slide 3 places left. Ask: \"Where did the zeros come from?\" Model: ratio 1:3.2, 100:320, 1000:3200",
+          "responses": [
+            {
+              "say": "Ten times 320.",
+              "tool": "ratio",
+              "type": "1:3.2, 100:320, 1000:3200"
+            },
+            {
+              "say": "3.2000",
+              "tool": "text",
+              "type": "3.2 x 1000 = 3.2000 ?",
+              "tip": "Added zeros at the end. Ask: did the 3 move?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3 200 / 10",
+          "a": "320",
+          "notes": "Look for: the undo: slide 1 place right. Ask: \"How is this the undo of the last one?\" Model: ratio 1000:3200, 100:320",
+          "responses": [
+            {
+              "say": "Back down the table.",
+              "tool": "ratio",
+              "type": "1000:3200, 100:320"
+            }
+          ]
+        },
+        {
+          "q": "3.2 / 100",
+          "a": "0.032",
+          "notes": "Look for: slide 2 places right; the point moves in front of the 3. Ask: \"Can dividing make it bigger?\" Model: ratio 100:3.2, 1:0.032",
+          "responses": [
+            {
+              "say": "A hundredth of 3.2.",
+              "tool": "ratio",
+              "type": "100:3.2, 1:0.032"
+            },
+            {
+              "say": "320",
+              "tool": "text",
+              "type": "3.2 / 100 = 320 ?",
+              "tip": "Multiplied. Ask: should the answer be bigger or smaller than 3.2?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3.2 x 0.01",
+          "a": "0.032",
+          "notes": "Look for: same answer as 3.2 ÷ 100. Ask: \"Why the same as the last one?\" Model: text 3.2 x 0.01 = 3.2 / 100 = 0.032",
+          "responses": [
+            {
+              "say": "× 0.01 is a hundredth, same as ÷ 100.",
+              "tool": "text",
+              "type": "3.2 x 0.01 = 3.2 / 100 = 0.032"
+            },
+            {
+              "say": "0.32",
+              "tool": "text",
+              "type": "3.2 x 0.01 = 0.32 ?",
+              "tip": "Slid one place. Ask: how many tenths is 0.01?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.045 x 1000",
+          "a": "45",
+          "notes": "Look for: slide 3 places left. Ask: \"Where does the 4 land?\" Model: ratio 1:0.045, 1000:45",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Three places left.",
+              "tool": "ratio",
+              "type": "1:0.045, 1000:45"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d09-powers-of-ten",
+      "title": "Powers of Ten",
+      "label": "Day 9",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "text",
+      "strategy": "The exponent on 10 counts the tens multiplied together, so it tells how many places the digits slide.",
+      "topic": "pow",
+      "keywords": "power, exponent, base, ten to the power",
+      "curriculum": [
+        "B1.1",
+        "B2.3"
+      ],
+      "connection": "Unit 1 Lesson 4 (Day 1: Powers of Ten).",
+      "watchFor": [
+        "10^3 = 30: ask \"Is the exponent a times sign?\"",
+        "10^0 = 0: ask \"What is 10^1 ÷ 10?\""
+      ],
+      "wrapUp": "Ask \"What does the exponent count?\" Land: 10^n is n tens multiplied, a 1 with n zeros. 10^0 = 1, because each step down divides by 10.",
+      "problems": [
+        {
+          "q": "10^1",
+          "a": "10",
+          "notes": "Look for: one ten. Ask: \"What does the exponent count?\" Model: text 10^1 = 10",
+          "responses": [
+            {
+              "say": "Just one 10.",
+              "tool": "text",
+              "type": "10^1 = 10"
+            }
+          ]
+        },
+        {
+          "q": "10^2",
+          "a": "100",
+          "notes": "Look for: 10 × 10. Ask: \"How many tens are multiplied?\" Model: text 10^2 = 10 x 10 = 100",
+          "responses": [
+            {
+              "say": "Two tens multiplied.",
+              "tool": "text",
+              "type": "10^2 = 10 x 10 = 100"
+            },
+            {
+              "say": "20",
+              "tool": "text",
+              "type": "10^2 = 10 x 2 = 20 ?",
+              "tip": "Multiplied by the exponent. Ask: what does the little 2 mean?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10^3",
+          "a": "1 000",
+          "notes": "Look for: 10 × 10 × 10. Ask: \"How many zeros?\" Model: text 10^3 = 10 x 10 x 10 = 1000",
+          "responses": [
+            {
+              "say": "Three tens.",
+              "tool": "text",
+              "type": "10^3 = 10 x 10 x 10 = 1000"
+            },
+            {
+              "say": "30",
+              "tool": "text",
+              "type": "10^3 = 10 x 3 = 30 ?",
+              "tip": "Ask: is 10 × 10 × 10 the same as 10 × 3?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10^6",
+          "a": "1 000 000",
+          "notes": "Look for: a 1 and six zeros: a million. Ask: \"How would you say this number?\" Model: text 10^6 = 1 000 000",
+          "responses": [
+            {
+              "say": "Six tens: a million.",
+              "tool": "ratio",
+              "type": "1:10, 1000:10^3, 1000000:10^6"
+            }
+          ]
+        },
+        {
+          "q": "10^0",
+          "a": "1",
+          "notes": "Look for: each step down divides by 10: 10^1 ÷ 10 = 1. Ask: \"What comes before 10^1 in the pattern?\" Model: text 10^2 = 100 ; 10^1 = 10 ; 10^0 = 1",
+          "responses": [
+            {
+              "say": "Going down, each one is ÷ 10. 10 ÷ 10 = 1.",
+              "tool": "text",
+              "type": "10^2 = 100 ; 10^1 = 10 ; 10^0 = 1"
+            },
+            {
+              "say": "0",
+              "tool": "text",
+              "type": "10^0 = 0 ?",
+              "tip": "Ask: what is 10^1 ÷ 10?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "10^2 x 10^3",
+          "a": "100 000",
+          "notes": "Look for: 100 × 1000: five tens. Ask: \"How many tens altogether?\" Model: text 10^2 x 10^3 = 10^5 = 100000",
+          "responses": [
+            {
+              "say": "Two tens and three tens make five tens.",
+              "tool": "text",
+              "type": "10^2 x 10^3 = 10^5 = 100000"
+            },
+            {
+              "say": "10^6",
+              "tool": "text",
+              "type": "10^2 x 10^3 = 10^6 ?",
+              "tip": "Multiplied the exponents. Ask: count the tens.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4 x 10^2",
+          "a": "400",
+          "notes": "Look for: four hundreds. Ask: \"How does 10^2 help?\" Model: text 4 x 10^2 = 4 x 100 = 400",
+          "optional": true,
+          "responses": [
+            {
+              "say": "4 hundreds.",
+              "tool": "text",
+              "type": "4 x 10^2 = 4 x 100 = 400"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d10-bigger-exponent-bigger-number",
+      "title": "Bigger Exponent, Bigger Number",
+      "label": "Day 10",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "ratio",
+      "strategy": "Each increase of 1 in the exponent moves the digits one place left, so the number is ten times larger.",
+      "topic": "pow",
+      "keywords": "scientific notation, exponent, ten times, decimal point",
+      "curriculum": [
+        "B1.1"
+      ],
+      "connection": "Unit 1 Lesson 5 (Day 2: Scientific Notation for Large Numbers). The string from the Unit 1 string guide.",
+      "watchFor": [
+        "Adding zeros without counting: ask \"How many places did the decimal move?\"",
+        "4.5 × 10^4 = 4500 or 450 000: move the decimal one place at a time."
+      ],
+      "wrapUp": "Ask \"What changed from 4 × 10^1 to 4 × 10^2?\" Land: a bigger exponent means a bigger number; the exponent tells how many places the decimal point moves right.",
+      "problems": [
+        {
+          "q": "4 x 10^1",
+          "a": "40",
+          "notes": "Look for: 4 tens. Ask: \"What does 10^1 mean?\" Model: ratio 1:4, 10:40",
+          "responses": [
+            {
+              "say": "4 tens.",
+              "tool": "ratio",
+              "type": "1:4, 10:40"
+            }
+          ]
+        },
+        {
+          "q": "4 x 10^2",
+          "a": "400",
+          "notes": "Look for: ten times bigger than the one before. Ask: \"What happened to the answer?\" Model: ratio 1:4, 10:40, 100:400",
+          "responses": [
+            {
+              "say": "Ten times 40.",
+              "tool": "ratio",
+              "type": "1:4, 10:40, 100:400"
+            }
+          ]
+        },
+        {
+          "q": "4 x 10^3",
+          "a": "4 000",
+          "notes": "Look for: ten times bigger again. Ask: \"Where does the decimal point go?\" Model: ratio 1:4, 100:400, 1000:4000",
+          "responses": [
+            {
+              "say": "Ten times 400.",
+              "tool": "ratio",
+              "type": "1:4, 100:400, 1000:4000"
+            }
+          ]
+        },
+        {
+          "q": "4.5 x 10^3",
+          "a": "4 500",
+          "notes": "Look for: half a thousand more than 4000. Ask: \"How does 4 × 10^3 help?\" Model: ratio 1:4.5, 1000:4500",
+          "responses": [
+            {
+              "say": "4.5 thousands.",
+              "tool": "ratio",
+              "type": "1:4.5, 1000:4500"
+            },
+            {
+              "say": "4.5000",
+              "tool": "text",
+              "type": "4.5 x 10^3 = 4.5000 ?",
+              "tip": "Added zeros. Ask: did the 4 move?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4.5 x 10^4",
+          "a": "45 000",
+          "notes": "Look for: ten times 4500. Ask: \"Predict before I reveal it.\" Model: ratio 1000:4500, 10000:45000",
+          "responses": [
+            {
+              "say": "One more place than 4500.",
+              "tool": "ratio",
+              "type": "1000:4500, 10000:45000"
+            },
+            {
+              "say": "450 000",
+              "tool": "text",
+              "type": "4.5 x 10^4 = 450000 ?",
+              "tip": "Counted zeros, not places. Ask: move the point one place at a time.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "6.2 x 10^5",
+          "a": "620 000",
+          "notes": "Look for: 6.2 hundred thousands. Ask: \"How many places right?\" Model: ratio 1:6.2, 100000:620000",
+          "responses": [
+            {
+              "say": "6.2 × 100 000.",
+              "tool": "ratio",
+              "type": "1:6.2, 100000:620000"
+            }
+          ]
+        },
+        {
+          "q": "3.08 x 10^6",
+          "a": "3 080 000",
+          "notes": "Look for: 3.08 million. Ask: \"Where does the 8 land?\" Model: ratio 1:3.08, 1000000:3080000",
+          "optional": true,
+          "responses": [
+            {
+              "say": "3.08 million.",
+              "tool": "ratio",
+              "type": "1:3.08, 1000000:3080000"
+            },
+            {
+              "say": "3 800 000",
+              "tool": "text",
+              "type": "3.08 x 10^6 = 3800000 ?",
+              "tip": "Lost the zero. Ask: how many hundred thousands are in 3.08 million?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d11-what-is-the-exponent",
+      "title": "What Is the Exponent?",
+      "label": "Day 11",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "text",
+      "strategy": "To write a large number in scientific notation, count the places the decimal point slides to leave one digit in front.",
+      "topic": "pow",
+      "keywords": "scientific notation, exponent, coefficient, between 1 and 10",
+      "curriculum": [
+        "B1.1"
+      ],
+      "connection": "Unit 1 Lesson 5 (Day 1: Scientific Notation for Large Numbers). The undo of Day 10.",
+      "watchFor": [
+        "Counting zeros instead of places (35 000 = 3.5 × 10^3): ask \"How many places did the point move?\"",
+        "35 × 10^3: ask \"Is 35 between 1 and 10?\""
+      ],
+      "wrapUp": "Ask \"How did you find the exponent?\" Land: slide the point until one digit is in front; the number of places is the exponent.",
+      "problems": [
+        {
+          "q": "3 000 = 3 x 10^?",
+          "a": "3",
+          "notes": "Look for: three zeros, three places. Ask: \"How many places from 3 to 3000?\" Model: text 3000 = 3 x 1000 = 3 x 10^3",
+          "responses": [
+            {
+              "say": "3 × 1000.",
+              "tool": "text",
+              "type": "3000 = 3 x 1000 = 3 x 10^3"
+            }
+          ]
+        },
+        {
+          "q": "30 000 = 3 x 10^?",
+          "a": "4",
+          "notes": "Look for: ten times more: one more place. Ask: \"How did the last one help?\" Model: text 30000 = 3 x 10^4",
+          "responses": [
+            {
+              "say": "One more place than before.",
+              "tool": "text",
+              "type": "30000 = 3 x 10^4"
+            }
+          ]
+        },
+        {
+          "q": "35 000 = 3.5 x 10^?",
+          "a": "4",
+          "notes": "Look for: the point slides 4 places from 3.5. Ask: \"How many places, not how many zeros?\" Model: ratio 1:3.5, 10000:35000",
+          "responses": [
+            {
+              "say": "3.5 slides 4 places to make 35 000.",
+              "tool": "ratio",
+              "type": "1:3.5, 10000:35000"
+            },
+            {
+              "say": "3",
+              "tool": "text",
+              "type": "35000 = 3.5 x 10^3 ?",
+              "tip": "Counted zeros. Ask: what is 3.5 × 1000?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "350 000 = ? x 10^5",
+          "a": "3.5",
+          "notes": "Look for: one digit in front of the point. Ask: \"Why not 35?\" Model: text 350000 = 3.5 x 10^5",
+          "responses": [
+            {
+              "say": "3.5 × 100 000.",
+              "tool": "text",
+              "type": "350000 = 3.5 x 10^5"
+            },
+            {
+              "say": "35",
+              "tool": "text",
+              "type": "350000 = 35 x 10^4 ?",
+              "tip": "True, but not scientific notation. Ask: is 35 between 1 and 10?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "1 200 000 = 1.2 x 10^?",
+          "a": "6",
+          "notes": "Look for: 1.2 million. Ask: \"How many places?\" Model: text 1200000 = 1.2 x 1000000 = 1.2 x 10^6",
+          "responses": [
+            {
+              "say": "A million is 10^6.",
+              "tool": "text",
+              "type": "1200000 = 1.2 x 1000000 = 1.2 x 10^6"
+            },
+            {
+              "say": "5",
+              "tool": "text",
+              "type": "1200000 = 1.2 x 10^5 ?",
+              "tip": "Ask: what is 1.2 × 100 000?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2 400 000 000 = ? x 10^9",
+          "a": "2.4",
+          "notes": "Look for: 2.4 billion. Ask: \"Where does the point go?\" Model: text 2400000000 = 2.4 x 10^9",
+          "responses": [
+            {
+              "say": "2.4 billion.",
+              "tool": "text",
+              "type": "2400000000 = 2.4 x 10^9"
+            }
+          ]
+        },
+        {
+          "q": "602 000 = ? x 10^5",
+          "a": "6.02",
+          "notes": "Look for: one digit in front, keep the 0. Ask: \"What happens to the zero in the middle?\" Model: text 602000 = 6.02 x 10^5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "6.02 × 100 000.",
+              "tool": "text",
+              "type": "602000 = 6.02 x 10^5"
+            },
+            {
+              "say": "6.2",
+              "tool": "text",
+              "type": "602000 = 6.2 x 10^5 ?",
+              "tip": "Dropped the zero. Ask: what is 6.2 × 100 000?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d12-smaller-exponent-smaller-number",
+      "title": "Smaller Exponent, Smaller Number",
+      "label": "Day 12",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "ratio",
+      "strategy": "Each decrease of 1 in the exponent moves the digits one place right, so the number is ten times smaller; a negative exponent means small, not negative.",
+      "topic": "pow",
+      "keywords": "negative exponent, scientific notation, ten times smaller",
+      "curriculum": [
+        "B1.1"
+      ],
+      "connection": "Unit 1 Lesson 6 (Day 2: Scientific Notation for Small Numbers). The string from the Unit 1 string guide.",
+      "watchFor": [
+        "5 × 10^-2 = −50: ask \"Is it bigger or smaller than 5?\"",
+        "Miscounting zeros: count the places the decimal moved."
+      ],
+      "wrapUp": "Ask \"What happens each time the exponent goes down by one?\" Land: a negative exponent means a small number, not a negative number. Each step down moves the point one place left.",
+      "problems": [
+        {
+          "q": "5 x 10^0",
+          "a": "5",
+          "notes": "Look for: 10^0 is 1. Ask: \"What is 10^0?\" Model: text 5 x 10^0 = 5 x 1 = 5",
+          "responses": [
+            {
+              "say": "5 × 1.",
+              "tool": "text",
+              "type": "5 x 10^0 = 5 x 1 = 5"
+            }
+          ]
+        },
+        {
+          "q": "5 x 10^-1",
+          "a": "0.5",
+          "notes": "Look for: ten times smaller than 5. Ask: \"Bigger or smaller than 5?\" Model: ratio 1:5, 0.1:0.5",
+          "responses": [
+            {
+              "say": "A tenth of 5.",
+              "tool": "ratio",
+              "type": "1:5, 0.1:0.5"
+            },
+            {
+              "say": "-50",
+              "tool": "text",
+              "type": "5 x 10^-1 = 5 x -10 = -50 ?",
+              "tip": "Ask: is a negative exponent a negative number?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5 x 10^-2",
+          "a": "0.05",
+          "notes": "Look for: ten times smaller again. Ask: \"What happens each step down?\" Model: ratio 1:5, 0.1:0.5, 0.01:0.05",
+          "responses": [
+            {
+              "say": "A hundredth of 5.",
+              "tool": "ratio",
+              "type": "1:5, 0.1:0.5, 0.01:0.05"
+            }
+          ]
+        },
+        {
+          "q": "5 x 10^-3",
+          "a": "0.005",
+          "notes": "Look for: ten times smaller again. Ask: \"How many places left?\" Model: ratio 1:5, 0.001:0.005",
+          "responses": [
+            {
+              "say": "A thousandth of 5.",
+              "tool": "ratio",
+              "type": "1:5, 0.001:0.005"
+            }
+          ]
+        },
+        {
+          "q": "2.5 x 10^-3",
+          "a": "0.0025",
+          "notes": "Look for: half of 5 × 10^-3. Ask: \"How does the last one help?\" Model: ratio 1:2.5, 0.001:0.0025",
+          "responses": [
+            {
+              "say": "Half of 0.005.",
+              "tool": "ratio",
+              "type": "1:2.5, 0.001:0.0025"
+            },
+            {
+              "say": "0.025",
+              "tool": "text",
+              "type": "2.5 x 10^-3 = 0.025 ?",
+              "tip": "Moved two places. Ask: count the places the point moved.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "2.5 x 10^-5",
+          "a": "0.000025",
+          "notes": "Look for: two more places left than the one before. Ask: \"Predict before I reveal it.\" Model: ratio 1:2.5, 0.00001:0.000025",
+          "responses": [
+            {
+              "say": "Two more places left.",
+              "tool": "ratio",
+              "type": "1:2.5, 0.00001:0.000025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d13-small-numbers-in-scientific-notation",
+      "title": "Small Numbers in Scientific Notation",
+      "label": "Day 13",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "text",
+      "strategy": "To write a small number in scientific notation, count the places the point slides right to leave one digit in front; the exponent is negative.",
+      "topic": "pow",
+      "keywords": "negative exponent, scientific notation, coefficient",
+      "curriculum": [
+        "B1.1"
+      ],
+      "connection": "Unit 1 Lesson 6 (Day 1: Scientific Notation for Small Numbers). The undo of Day 12.",
+      "watchFor": [
+        "Using a positive exponent for a small number: ask \"Is 0.03 bigger or smaller than 3?\"",
+        "Counting zeros after the point (0.035 = 3.5 × 10^-1): count the places the point slides."
+      ],
+      "wrapUp": "Ask \"How do you know the exponent is negative?\" Land: a number less than 1 has a negative exponent; count the places to the first non-zero digit.",
+      "problems": [
+        {
+          "q": "0.3 = 3 x 10^?",
+          "a": "-1",
+          "notes": "Look for: one place. Ask: \"Bigger or smaller than 3?\" Model: text 0.3 = 3 x 0.1 = 3 x 10^-1",
+          "responses": [
+            {
+              "say": "3 tenths.",
+              "tool": "text",
+              "type": "0.3 = 3 x 0.1 = 3 x 10^-1"
+            },
+            {
+              "say": "1",
+              "tool": "text",
+              "type": "0.3 = 3 x 10^1 ?",
+              "tip": "Ask: is 3 × 10 equal to 0.3?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.03 = 3 x 10^?",
+          "a": "-2",
+          "notes": "Look for: two places. Ask: \"How did the last one help?\" Model: text 0.03 = 3 x 0.01 = 3 x 10^-2",
+          "responses": [
+            {
+              "say": "3 hundredths.",
+              "tool": "text",
+              "type": "0.03 = 3 x 0.01 = 3 x 10^-2"
+            }
+          ]
+        },
+        {
+          "q": "0.035 = 3.5 x 10^?",
+          "a": "-2",
+          "notes": "Look for: the point slides 2 places to make 3.5. Ask: \"How many places to get one digit in front?\" Model: ratio 1:3.5, 0.01:0.035",
+          "responses": [
+            {
+              "say": "3.5 hundredths.",
+              "tool": "ratio",
+              "type": "1:3.5, 0.01:0.035"
+            },
+            {
+              "say": "-3",
+              "tool": "text",
+              "type": "0.035 = 3.5 x 10^-3 ?",
+              "tip": "Counted digits. Ask: what is 3.5 × 0.001?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.0004 = 4 x 10^?",
+          "a": "-4",
+          "notes": "Look for: four places to the 4. Ask: \"How many places?\" Model: text 0.0004 = 4 x 10^-4",
+          "responses": [
+            {
+              "say": "4 ten-thousandths.",
+              "tool": "text",
+              "type": "0.0004 = 4 x 10^-4"
+            },
+            {
+              "say": "-3",
+              "tool": "text",
+              "type": "0.0004 = 4 x 10^-3 ?",
+              "tip": "Counted the zeros after the point. Ask: count the places the point moves.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.00072 = ? x 10^-4",
+          "a": "7.2",
+          "notes": "Look for: one digit in front of the point. Ask: \"Why not 72?\" Model: text 0.00072 = 7.2 x 10^-4",
+          "responses": [
+            {
+              "say": "7.2 ten-thousandths.",
+              "tool": "text",
+              "type": "0.00072 = 7.2 x 10^-4"
+            }
+          ]
+        },
+        {
+          "q": "0.0000056 = 5.6 x 10^?",
+          "a": "-6",
+          "notes": "Look for: six places. Ask: \"Where does the 5 land?\" Model: text 0.0000056 = 5.6 x 10^-6",
+          "responses": [
+            {
+              "say": "Six places right.",
+              "tool": "text",
+              "type": "0.0000056 = 5.6 x 10^-6"
+            }
+          ]
+        },
+        {
+          "q": "0.0909 = ? x 10^-2",
+          "a": "9.09",
+          "notes": "Look for: keep the zero in the middle. Ask: \"What happens to the middle zero?\" Model: text 0.0909 = 9.09 x 10^-2",
+          "optional": true,
+          "responses": [
+            {
+              "say": "9.09 hundredths.",
+              "tool": "text",
+              "type": "0.0909 = 9.09 x 10^-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d14-square-to-compare",
+      "title": "Square to Compare",
+      "label": "Day 14",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "numberline",
+      "strategy": "To compare a root with a number, square the number and compare it with the number under the root.",
+      "topic": "pow",
+      "keywords": "compare, square, square root, number line",
+      "curriculum": [
+        "B1.2",
+        "B1.3"
+      ],
+      "connection": "Unit 1 Lesson 7 (Day 2: The Real Number Line). The string from the Unit 1 string guide.",
+      "watchFor": [
+        "Comparing the number under the root with the other number directly (20 and 4.5): ask \"What does √20 mean?\""
+      ],
+      "wrapUp": "Ask \"What did you do to the number to compare it with the root?\" Land: square the number and compare. Both are positive, so the order stays the same.",
+      "problems": [
+        {
+          "q": "√20 or 4",
+          "a": "√20",
+          "notes": "Look for: 4^2 = 16, and 20 is more than 16. Ask: \"What is 4 squared?\" Model: text 4^2 = 16 ; 16 < 20 ; √20 > 4",
+          "responses": [
+            {
+              "say": "16 is less than 20.",
+              "tool": "text",
+              "type": "4^2 = 16 ; 16 < 20 ; √20 > 4"
+            }
+          ]
+        },
+        {
+          "q": "√20 or 5",
+          "a": "5",
+          "notes": "Look for: 5^2 = 25, and 20 is less than 25. Ask: \"Same move?\" Model: text 5^2 = 25 ; 25 > 20 ; 5 > √20",
+          "responses": [
+            {
+              "say": "25 is more than 20.",
+              "tool": "text",
+              "type": "5^2 = 25 ; 25 > 20 ; 5 > √20"
+            }
+          ]
+        },
+        {
+          "q": "√20 or 4.5",
+          "a": "4.5",
+          "notes": "Look for: 4.5^2 = 20.25, and 20 is less than 20.25. Ask: \"How could you square 4.5?\" Model: area 4+0.5 x 4+0.5",
+          "responses": [
+            {
+              "say": "4.5 × 4.5 is 20.25, just over 20.",
+              "tool": "area",
+              "type": "4+0.5 x 4+0.5"
+            },
+            {
+              "say": "√20 sits just before 4.5.",
+              "tool": "numberline",
+              "type": "4 @4.47 @4.5 @5"
+            },
+            {
+              "say": "√20",
+              "tool": "text",
+              "type": "20 > 4.5 ?",
+              "tip": "Compared 20 with 4.5. Ask: what does √20 mean?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√30 or 5.5",
+          "a": "5.5",
+          "notes": "Look for: 5.5^2 = 30.25. Ask: \"Square 5.5. Over or under 30?\" Model: area 5+0.5 x 5+0.5",
+          "responses": [
+            {
+              "say": "5.5 × 5.5 is 30.25.",
+              "tool": "area",
+              "type": "5+0.5 x 5+0.5"
+            }
+          ]
+        },
+        {
+          "q": "√30 or 5",
+          "a": "√30",
+          "notes": "Look for: 5^2 = 25, less than 30. Ask: \"Which one is easy to check?\" Model: text 5^2 = 25 ; √30 > 5",
+          "responses": [
+            {
+              "say": "25 is less than 30.",
+              "tool": "text",
+              "type": "5^2 = 25 ; √30 > 5"
+            }
+          ]
+        },
+        {
+          "q": "√6 or 2.5",
+          "a": "2.5",
+          "notes": "Look for: 2.5^2 = 6.25. Ask: \"Which comparison was closest?\" Model: text 2.5 x 2.5 = 6.25 ; 6 < 6.25",
+          "responses": [
+            {
+              "say": "6.25 is just over 6.",
+              "tool": "text",
+              "type": "2.5 x 2.5 = 6.25 ; 6 < 6.25"
+            }
+          ]
+        },
+        {
+          "q": "√50 or 7.1",
+          "a": "7.1",
+          "notes": "Look for: 7.1^2 = 50.41. Ask: \"Where have we seen 50.41?\" Model: text 7.1^2 = 50.41 ; 50 < 50.41",
+          "optional": true,
+          "responses": [
+            {
+              "say": "From our squaring tenths string.",
+              "tool": "text",
+              "type": "7.1^2 = 50.41 ; 50 < 50.41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d15-which-is-greater-real-numbers",
+      "title": "Which Is Greater? Real Numbers",
+      "label": "Day 15",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "numberline",
+      "strategy": "To order real numbers, change them to the same form (decimals) and place them on one number line; for negatives, closer to zero is greater.",
+      "topic": "pow",
+      "keywords": "real number, rational, irrational, compare, order, number line",
+      "curriculum": [
+        "B1.2"
+      ],
+      "connection": "Unit 1 Lesson 7 (Day 1: The Real Number Line). Builds on Day 13: Square to Compare.",
+      "watchFor": [
+        "−√16 or −3.9 answered −√16 because 4 > 3.9: ask \"Which is closer to zero on the line?\"",
+        "π = 3.14 exactly: ask \"Does π stop?\""
+      ],
+      "wrapUp": "Ask \"What form did you change them to?\" Land: change to decimals, place on one line. For negatives, the one closer to zero is greater.",
+      "problems": [
+        {
+          "q": "√2 or 1.4",
+          "a": "√2",
+          "notes": "Look for: 1.4^2 = 1.96, less than 2. Ask: \"How can squaring help?\" Model: numberline 1 @1.4 @1.41 @2",
+          "responses": [
+            {
+              "say": "1.4 × 1.4 is 1.96, so √2 is a bit more.",
+              "tool": "numberline",
+              "type": "1 @1.4 @1.41 @2"
+            }
+          ]
+        },
+        {
+          "q": "3/4 or √0.5",
+          "a": "3/4",
+          "notes": "Look for: 0.75^2 = 0.5625, more than 0.5; √0.5 is about 0.71. Ask: \"What is 3/4 as a decimal?\" Model: text 3/4 = 0.75 ; 0.75^2 = 0.5625 ; 0.5625 > 0.5",
+          "responses": [
+            {
+              "say": "3/4 is 0.75, and 0.75 squared is 0.5625.",
+              "tool": "text",
+              "type": "3/4 = 0.75 ; 0.75^2 = 0.5625 ; 0.5625 > 0.5"
+            },
+            {
+              "say": "√0.5 is about 0.71.",
+              "tool": "numberline",
+              "type": "0 @0.71 @0.75 @1"
+            },
+            {
+              "say": "√0.5",
+              "tool": "text",
+              "type": "0.5 x 0.5 = 0.25 ?",
+              "tip": "Ask: is √0.5 bigger or smaller than 0.5? Try squaring 0.7.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "π or √10",
+          "a": "√10",
+          "notes": "Look for: √10 is about 3.16, π about 3.14. Ask: \"Write both as decimals.\" Model: numberline 3 @3.14 @3.16 @4",
+          "responses": [
+            {
+              "say": "3.16 is more than 3.14.",
+              "tool": "numberline",
+              "type": "3 @3.14 @3.16 @4"
+            },
+            {
+              "say": "3.14 squared is about 9.86, less than 10.",
+              "tool": "text",
+              "type": "3.14^2 = 9.8596 ; 9.8596 < 10"
+            }
+          ]
+        },
+        {
+          "q": "2.5 x 10^-1 or 1/5",
+          "a": "2.5 x 10^-1",
+          "notes": "Look for: 0.25 and 0.2. Ask: \"Same form first?\" Model: numberline 0 @0.2 @0.25 @1",
+          "responses": [
+            {
+              "say": "0.25 is more than 0.2.",
+              "tool": "numberline",
+              "type": "0 @0.2 @0.25 @1"
+            },
+            {
+              "say": "1/5",
+              "tool": "text",
+              "type": "2.5 x 10^-1 = -25 ?",
+              "tip": "Ask: is a negative exponent a negative number?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "-√16 or -3.9",
+          "a": "-3.9",
+          "notes": "Look for: −4 and −3.9: −3.9 is closer to zero. Ask: \"Which is closer to zero?\" Model: numberline -4 @-3.9 @0",
+          "responses": [
+            {
+              "say": "−3.9 is to the right of −4.",
+              "tool": "numberline",
+              "type": "-4 @-3.9 @0"
+            },
+            {
+              "say": "-√16",
+              "tool": "text",
+              "type": "4 > 3.9 ?",
+              "tip": "Ignored the signs. Ask: which is warmer, −4° or −3.9°?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "-0.6 or -2/3",
+          "a": "-0.6",
+          "notes": "Look for: −0.6 and about −0.67. Ask: \"Which is further from zero?\" Model: numberline -1 @-0.67 @-0.6 @0",
+          "responses": [
+            {
+              "say": "2/3 is about 0.67, so −2/3 is further left.",
+              "tool": "numberline",
+              "type": "-1 @-0.67 @-0.6 @0"
+            }
+          ]
+        },
+        {
+          "q": "1.3 x 10^2 or √16900",
+          "a": "equal",
+          "notes": "Look for: 130 and √16 900 = 130. Ask: \"Is √16 900 a perfect square?\" Model: text 1.3 x 10^2 = 130 ; 130 x 130 = 16900",
+          "optional": true,
+          "responses": [
+            {
+              "say": "130 × 130 is 16 900.",
+              "tool": "text",
+              "type": "1.3 x 10^2 = 130 ; 130 x 130 = 16900"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-num-d16-unit-review-mix",
+      "title": "Unit Review Mix",
+      "label": "Day 16",
+      "group": "Grade 8 · Unit 1 · Number Systems",
+      "tool": "text",
+      "strategy": "Choose the tool for each kind of number: perfect squares, sandwiches, sliding digits and counting places.",
+      "topic": "pow",
+      "keywords": "perfect square, estimate, power of ten, scientific notation",
+      "curriculum": [
+        "B1.1",
+        "B1.2",
+        "B1.3",
+        "B2.2",
+        "B2.3"
+      ],
+      "connection": "Unit 1 review. Mixes Days 1 to 15.",
+      "watchFor": [
+        "√80 = 40: ask \"What is 40 × 40?\"",
+        "0.00031 = 3.1 × 10^-3: count the places the point slides."
+      ],
+      "wrapUp": "Ask \"Which strategy did each problem call for?\" Land: square to check a root, slide digits for powers of ten, count places for the exponent.",
+      "problems": [
+        {
+          "q": "√81",
+          "a": "9",
+          "notes": "Look for: 9 × 9. Ask: \"Perfect square?\" Model: array 9 x 9",
+          "responses": [
+            {
+              "say": "9 × 9 is 81.",
+              "tool": "array",
+              "type": "9 x 9"
+            }
+          ]
+        },
+        {
+          "q": "√80",
+          "a": "about 8.9; irrational",
+          "notes": "Look for: just under 9, because 80 is just under 81. Ask: \"Which squares sandwich it?\" Model: numberline 8 @8.9 @9",
+          "responses": [
+            {
+              "say": "Just under 81, so just under 9.",
+              "tool": "numberline",
+              "type": "8 @8.9 @9"
+            },
+            {
+              "say": "40",
+              "tool": "text",
+              "type": "80 / 2 = 40 ?",
+              "tip": "Halved. Ask: square 40.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.048 x 1000",
+          "a": "48",
+          "notes": "Look for: slide 3 places left. Ask: \"Which way do the digits slide?\" Model: ratio 1:0.048, 1000:48",
+          "responses": [
+            {
+              "say": "Three places left.",
+              "tool": "ratio",
+              "type": "1:0.048, 1000:48"
+            }
+          ]
+        },
+        {
+          "q": "6.5 x 10^4",
+          "a": "65 000",
+          "notes": "Look for: 6.5 ten-thousands. Ask: \"How many places right?\" Model: ratio 1:6.5, 10000:65000",
+          "responses": [
+            {
+              "say": "6.5 × 10 000.",
+              "tool": "ratio",
+              "type": "1:6.5, 10000:65000"
+            },
+            {
+              "say": "6.50000",
+              "tool": "text",
+              "type": "6.5 x 10^4 = 6.50000 ?",
+              "tip": "Added zeros. Ask: did the 6 move?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "0.00031 = 3.1 x 10^?",
+          "a": "-4",
+          "notes": "Look for: four places right. Ask: \"How many places to one digit in front?\" Model: text 0.00031 = 3.1 x 10^-4",
+          "responses": [
+            {
+              "say": "3.1 ten-thousandths.",
+              "tool": "text",
+              "type": "0.00031 = 3.1 x 10^-4"
+            },
+            {
+              "say": "-3",
+              "tool": "text",
+              "type": "0.00031 = 3.1 x 10^-3 ?",
+              "tip": "Counted zeros. Ask: what is 3.1 × 0.001?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "√50 or 7",
+          "a": "√50",
+          "notes": "Look for: 7^2 = 49. Ask: \"Square the number first?\" Model: text 7^2 = 49 ; √50 > 7",
+          "responses": [
+            {
+              "say": "49 is less than 50.",
+              "tool": "text",
+              "type": "7^2 = 49 ; √50 > 7"
+            }
+          ]
+        },
+        {
+          "q": "√0.64",
+          "a": "0.8",
+          "notes": "Look for: 0.8 × 0.8. Ask: \"How does √64 help?\" Model: area 0.8 x 0.8",
+          "optional": true,
+          "responses": [
+            {
+              "say": "8 tenths times 8 tenths.",
+              "tool": "area",
+              "type": "0.8 x 0.8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

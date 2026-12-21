@@ -1,0 +1,811 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-data-d01-mean-as-fair-share",
+      "title": "Mean as Fair Share",
+      "label": "Day 1",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "numberline",
+      "strategy": "The mean shares the total equally; balance values above and below a guess instead of adding everything.",
+      "topic": "add",
+      "keywords": "mean, average, fair share, balance",
+      "curriculum": [
+        "D1.1",
+        "D1.6"
+      ],
+      "connection": "Unit 7 Lesson 1 (Day 1: One-Variable and Two-Variable Data). Summarizing one-variable data.",
+      "watchFor": [
+        "Dividing by the wrong count: ask \"How many values are there?\""
+      ],
+      "wrapUp": "Ask \"How did a guess and balancing help?\" Land: the mean is the fair share. Guess, then balance the amounts above and below.",
+      "problems": [
+        {
+          "q": "(4 + 6) / 2",
+          "a": "5",
+          "notes": "Look for: halfway. Ask: \"Fair share of 4 and 6?\" Model: numberline 4 @5 @6",
+          "responses": [
+            {
+              "say": "Give 1 from 6 to 4.",
+              "tool": "numberline",
+              "type": "4 @5 @6"
+            }
+          ]
+        },
+        {
+          "q": "(3 + 5 + 10) / 3",
+          "a": "6",
+          "notes": "Look for: total 18 shared by 3. Ask: \"How many values?\" Model: calc (3 + 5 + 10) / 3",
+          "responses": [
+            {
+              "say": "18 shared by 3.",
+              "tool": "calc",
+              "type": "(3 + 5 + 10) / 3"
+            },
+            {
+              "say": "9",
+              "tool": "text",
+              "type": "18 / 2 = 9 ?",
+              "tip": "Divided by the wrong count. Ask: how many values are there?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(48 + 52 + 50 + 46 + 54) / 5",
+          "a": "50",
+          "notes": "Look for: guess 50: −2, +2, 0, −4, +4 balance. Ask: \"Can you guess and balance?\" Model: text 48 + 52 = 100 ; 46 + 54 = 100 ; mean 50",
+          "responses": [
+            {
+              "say": "Above and below 50 cancel.",
+              "tool": "text",
+              "type": "48 + 52 = 100 ; 46 + 54 = 100 ; mean 50"
+            }
+          ]
+        },
+        {
+          "q": "(97 + 99 + 101 + 103) / 4",
+          "a": "100",
+          "notes": "Look for: balanced around 100. Ask: \"Do you need to add?\" Model: numberline 97 @99 @100 @101 @103",
+          "responses": [
+            {
+              "say": "−3, −1, +1, +3 balance.",
+              "tool": "numberline",
+              "type": "97 @99 @100 @101 @103"
+            }
+          ]
+        },
+        {
+          "q": "(12 + 15 + 18 + 15) / 4",
+          "a": "15",
+          "notes": "Look for: guess 15: −3 and +3. Ask: \"Guess first?\" Model: text 12 + 18 = 30 ; 15 + 15 = 30 ; 60 / 4 = 15",
+          "responses": [
+            {
+              "say": "Balance around 15.",
+              "tool": "text",
+              "type": "12 + 18 = 30 ; 15 + 15 = 30 ; 60 / 4 = 15"
+            }
+          ]
+        },
+        {
+          "q": "(70 + 80 + 90 + 100) / 4",
+          "a": "85",
+          "notes": "Look for: halfway between 70 and 100. Ask: \"Evenly spaced values?\" Model: numberline 70 @85 @100",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Halfway between the ends.",
+              "tool": "numberline",
+              "type": "70 @85 @100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-data-d02-what-changes-the-mean",
+      "title": "What Changes the Mean?",
+      "label": "Day 2",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "text",
+      "strategy": "Adding a value above the mean pulls the mean up, below pulls it down; an outlier can move the mean a lot but the median very little.",
+      "topic": "add",
+      "keywords": "mean, median, outlier, change",
+      "curriculum": [
+        "D1.5",
+        "D1.6"
+      ],
+      "connection": "Unit 7 Lesson 1 (Day 2: One-Variable and Two-Variable Data).",
+      "watchFor": [
+        "Thinking the mean always moves by the new value: ask \"How many values share the change?\""
+      ],
+      "wrapUp": "Ask \"Which values moved the mean the most?\" Land: a new value pulls the mean toward itself, shared across all values. Outliers move the mean more than the median.",
+      "problems": [
+        {
+          "q": "(5 + 5 + 5 + 5) / 4",
+          "a": "5",
+          "notes": "Look for: all the same. Ask: \"Mean?\" Model: text 20 / 4 = 5",
+          "responses": [
+            {
+              "say": "All 5.",
+              "tool": "text",
+              "type": "20 / 4 = 5"
+            }
+          ]
+        },
+        {
+          "q": "(5 + 5 + 5 + 5 + 10) / 5",
+          "a": "6",
+          "notes": "Look for: one value 5 above, shared by 5. Ask: \"Up by how much?\" Model: text 25 / 5 = 6",
+          "responses": [
+            {
+              "say": "Extra 5 shared by 5 values.",
+              "tool": "text",
+              "type": "25 / 5 = 6"
+            },
+            {
+              "say": "7.5",
+              "tool": "text",
+              "type": "(5 + 10) / 2 = 7.5 ?",
+              "tip": "Ask: how many values are there now?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(5 + 5 + 5 + 5 + 30) / 5",
+          "a": "10",
+          "notes": "Look for: an outlier. Ask: \"What did the 30 do?\" Model: text 50 / 5 = 10",
+          "responses": [
+            {
+              "say": "Extra 25 shared by 5.",
+              "tool": "text",
+              "type": "50 / 5 = 10"
+            }
+          ]
+        },
+        {
+          "q": "(5 + 5 + 5 + 5 + 0) / 5",
+          "a": "4",
+          "notes": "Look for: a value below. Ask: \"Which way now?\" Model: text 20 / 5 = 4",
+          "responses": [
+            {
+              "say": "5 missing, shared by 5.",
+              "tool": "text",
+              "type": "20 / 5 = 4"
+            }
+          ]
+        },
+        {
+          "q": "(2 + 3 + 3 + 4 + 48) / 5",
+          "a": "12",
+          "notes": "Look for: one outlier; the median is 3. Ask: \"Does 12 describe this data well?\" Model: text 60 / 5 = 12 ; median 3",
+          "responses": [
+            {
+              "say": "The 48 pulls it up; the median 3 is more typical.",
+              "tool": "text",
+              "type": "60 / 5 = 12 ; median 3"
+            }
+          ]
+        },
+        {
+          "q": "(10 + 20 + 30 + ?) / 4 = 25",
+          "a": "40",
+          "notes": "Look for: total must be 100. Ask: \"What total do you need?\" Model: text 4 x 25 = 100 ; 100 - 60 = 40",
+          "optional": true,
+          "responses": [
+            {
+              "say": "4 × 25 is 100, so 100 − 60.",
+              "tool": "text",
+              "type": "4 x 25 = 100 ; 100 - 60 = 40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-data-d03-rate-of-change-between-points",
+      "title": "Rate of Change Between Points",
+      "label": "Day 3",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "doubleline",
+      "strategy": "Between two points of two-variable data, the rate of change is the change in y over the change in x.",
+      "topic": "rat",
+      "keywords": "rate of change, scatter plot, trend, per",
+      "curriculum": [
+        "D1.3",
+        "D1.5"
+      ],
+      "connection": "Unit 7 Lesson 2 (Day 1: Scatter Plots and Choosing Graphs). Plant height against days.",
+      "watchFor": [
+        "Dividing x by y: ask \"How much did the height grow per day?\""
+      ],
+      "wrapUp": "Ask \"What did each rate tell us?\" Land: rate of change = change in y ÷ change in x, a unit rate like cm per day.",
+      "problems": [
+        {
+          "q": "(20 - 5) / (10 - 5)",
+          "a": "3",
+          "notes": "Look for: 15 cm over 5 days. Ask: \"How much per day?\" Model: doubleline cm:days, 0:0, 15:5, 3:1",
+          "responses": [
+            {
+              "say": "15 over 5 days.",
+              "tool": "doubleline",
+              "type": "cm:days, 0:0, 15:5, 3:1"
+            }
+          ]
+        },
+        {
+          "q": "(48 - 30) / (8 - 2)",
+          "a": "3",
+          "notes": "Look for: 18 over 6. Ask: \"Same rate?\" Model: calc (48 - 30) / (8 - 2)",
+          "responses": [
+            {
+              "say": "18 cm in 6 days.",
+              "tool": "calc",
+              "type": "(48 - 30) / (8 - 2)"
+            },
+            {
+              "say": "1/3",
+              "tool": "text",
+              "type": "6 / 18 ?",
+              "tip": "Flipped it. Ask: how many cm per day?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(150 - 90) / (12 - 8)",
+          "a": "15",
+          "notes": "Look for: 60 over 4. Ask: \"Which change first?\" Model: calc (150 - 90) / (12 - 8)",
+          "responses": [
+            {
+              "say": "60 over 4.",
+              "tool": "calc",
+              "type": "(150 - 90) / (12 - 8)"
+            }
+          ]
+        },
+        {
+          "q": "(7.5 - 6) / (5 - 2)",
+          "a": "0.5",
+          "notes": "Look for: 1.5 over 3. Ask: \"Less than 1?\" Model: calc (7.5 - 6) / (5 - 2)",
+          "responses": [
+            {
+              "say": "1.5 over 3 is a half.",
+              "tool": "calc",
+              "type": "(7.5 - 6) / (5 - 2)"
+            }
+          ]
+        },
+        {
+          "q": "(40 - 64) / (6 - 2)",
+          "a": "-6",
+          "notes": "Look for: falling: −24 over 4. Ask: \"What does a negative rate mean?\" Model: calc (40 - 64) / (6 - 2)",
+          "responses": [
+            {
+              "say": "Down 24 over 4: falling 6 each.",
+              "tool": "calc",
+              "type": "(40 - 64) / (6 - 2)"
+            },
+            {
+              "say": "6",
+              "tool": "text",
+              "type": "24 / 4 = 6 ?",
+              "tip": "Lost the sign. Ask: is it going up or down?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(100 - 20) / (2025 - 2005)",
+          "a": "4",
+          "notes": "Look for: 80 over 20 years. Ask: \"Per year?\" Model: calc (100 - 20) / (2025 - 2005)",
+          "optional": true,
+          "responses": [
+            {
+              "say": "80 over 20.",
+              "tool": "calc",
+              "type": "(100 - 20) / (2025 - 2005)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-data-d04-circle-graph-degrees",
+      "title": "Circle Graph Degrees",
+      "label": "Day 4",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "ratio",
+      "strategy": "A circle graph shares 360°, so each part gets its percent of 360; 10% is 36°.",
+      "topic": "pct",
+      "keywords": "circle graph, percent, degrees, sector",
+      "curriculum": [
+        "D1.3",
+        "B1.4"
+      ],
+      "connection": "Unit 7 Lesson 2 (Day 2: Scatter Plots and Choosing Graphs). When one-variable data fits a circle graph.",
+      "watchFor": [
+        "Using 100 degrees for the whole: ask \"How many degrees in a full circle?\""
+      ],
+      "wrapUp": "Ask \"Which percent did you build from?\" Land: 10% of 360 is 36°, 5% is 18°, 1% is 3.6°; build the others from them.",
+      "problems": [
+        {
+          "q": "50% of 360",
+          "a": "180",
+          "notes": "Look for: half the circle. Ask: \"Half of 360?\" Model: ratio percent:degrees, 100:360, 50:180",
+          "responses": [
+            {
+              "say": "Half.",
+              "tool": "ratio",
+              "type": "percent:degrees, 100:360, 50:180"
+            }
+          ]
+        },
+        {
+          "q": "10% of 360",
+          "a": "36",
+          "notes": "Look for: slide one place. Ask: \"A tenth?\" Model: ratio percent:degrees, 100:360, 10:36",
+          "responses": [
+            {
+              "say": "A tenth of 360.",
+              "tool": "ratio",
+              "type": "percent:degrees, 100:360, 10:36"
+            }
+          ]
+        },
+        {
+          "q": "25% of 360",
+          "a": "90",
+          "notes": "Look for: a quarter. Ask: \"A right angle?\" Model: ratio percent:degrees, 100:360, 25:90",
+          "responses": [
+            {
+              "say": "A quarter of 360.",
+              "tool": "ratio",
+              "type": "percent:degrees, 100:360, 25:90"
+            }
+          ]
+        },
+        {
+          "q": "5% of 360",
+          "a": "18",
+          "notes": "Look for: half of 10%. Ask: \"From 10%?\" Model: ratio percent:degrees, 10:36, 5:18",
+          "responses": [
+            {
+              "say": "Half of 36.",
+              "tool": "ratio",
+              "type": "percent:degrees, 10:36, 5:18"
+            }
+          ]
+        },
+        {
+          "q": "35% of 360",
+          "a": "126",
+          "notes": "Look for: 30% + 5% = 108 + 18. Ask: \"Which rows add up?\" Model: ratio percent:degrees, 10:36, 30:108, 5:18, 35:126",
+          "responses": [
+            {
+              "say": "108 and 18.",
+              "tool": "ratio",
+              "type": "percent:degrees, 10:36, 30:108, 5:18, 35:126"
+            },
+            {
+              "say": "35",
+              "tool": "text",
+              "type": "35% = 35° ?",
+              "tip": "Ask: how many degrees is the whole circle?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "12% of 360",
+          "a": "43.2",
+          "notes": "Look for: 10% + 2% = 36 + 7.2. Ask: \"Build it?\" Model: ratio percent:degrees, 10:36, 1:3.6, 2:7.2, 12:43.2",
+          "responses": [
+            {
+              "say": "36 plus 7.2.",
+              "tool": "ratio",
+              "type": "percent:degrees, 10:36, 1:3.6, 2:7.2, 12:43.2"
+            }
+          ]
+        },
+        {
+          "q": "? % of 360 = 72",
+          "a": "20%",
+          "notes": "Look for: 72 is double 36. Ask: \"Which percent?\" Model: ratio percent:degrees, 10:36, 20:72",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Double 10%.",
+              "tool": "ratio",
+              "type": "percent:degrees, 10:36, 20:72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-data-d05-choosing-a-scale",
+      "title": "Choosing a Scale",
+      "label": "Day 5",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "text",
+      "strategy": "Pick a scale interval that is friendly (1, 2, 5, 10, 25, 50 …) and fits the largest value in a sensible number of lines.",
+      "topic": "mult",
+      "keywords": "scale, interval, axis, range",
+      "curriculum": [
+        "D1.3"
+      ],
+      "connection": "Unit 7 Lesson 3 (Day 1: Describing Relationships). Setting up scatter plot axes.",
+      "watchFor": [
+        "Uneven intervals: ask \"Is every gap on the axis the same?\""
+      ],
+      "wrapUp": "Ask \"Why that interval?\" Land: divide the range by about 10 lines, then round up to a friendly interval.",
+      "problems": [
+        {
+          "q": "100 / 10",
+          "a": "10",
+          "notes": "Look for: data up to 100, 10 lines. Ask: \"What interval?\" Model: numberline 0 +10x10",
+          "responses": [
+            {
+              "say": "Lines every 10.",
+              "tool": "numberline",
+              "type": "0 +10x10"
+            }
+          ]
+        },
+        {
+          "q": "240 / 10",
+          "a": "24",
+          "notes": "Look for: data up to 240. Ask: \"Is 24 friendly? What would you use?\" Model: numberline 0 +25x10",
+          "responses": [
+            {
+              "say": "24 per line; round up to 25.",
+              "tool": "numberline",
+              "type": "0 +25x10"
+            }
+          ]
+        },
+        {
+          "q": "48 / 10",
+          "a": "4.8",
+          "notes": "Look for: data up to 48. Ask: \"Round to a friendly interval?\" Model: numberline 0 +5x10",
+          "responses": [
+            {
+              "say": "Use 5, ten lines to 50.",
+              "tool": "numberline",
+              "type": "0 +5x10"
+            }
+          ]
+        },
+        {
+          "q": "1 800 / 10",
+          "a": "180",
+          "notes": "Look for: data up to 1800. Ask: \"Friendly choice?\" Model: numberline 0 +200x9",
+          "responses": [
+            {
+              "say": "Use 200, nine lines.",
+              "tool": "numberline",
+              "type": "0 +200x9"
+            }
+          ]
+        },
+        {
+          "q": "(85 - 40) / 10",
+          "a": "4.5",
+          "notes": "Look for: data from 40 to 85: start the axis at 40 with a break. Ask: \"Does the axis need to start at 0?\" Model: numberline 40 +5x9",
+          "responses": [
+            {
+              "say": "Intervals of 5 from 40 to 85.",
+              "tool": "numberline",
+              "type": "40 +5x9"
+            }
+          ]
+        },
+        {
+          "q": "3.2 / 10",
+          "a": "0.32",
+          "notes": "Look for: data up to 3.2. Ask: \"Decimals?\" Model: numberline 0 +0.5x7",
+          "optional": true,
+          "responses": [
+            {
+              "say": "Use 0.5 or 0.25.",
+              "tool": "numberline",
+              "type": "0 +0.5x7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-data-d06-misleading-bars",
+      "title": "Misleading Bars",
+      "label": "Day 6",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "text",
+      "strategy": "When an axis does not start at 0, bars can look many times larger than they are; compare the real values.",
+      "topic": "rat",
+      "keywords": "misleading graph, truncated axis, compare, times as much",
+      "curriculum": [
+        "D1.6"
+      ],
+      "connection": "Unit 7 Lesson 4 (Day 1: Misleading Graphs and Data Arguments).",
+      "watchFor": [
+        "Reading the bar height instead of the value: ask \"Where does the axis start?\""
+      ],
+      "wrapUp": "Ask \"How much bigger is it really?\" Land: compare the values, not the bar lengths. A cut axis exaggerates differences.",
+      "problems": [
+        {
+          "q": "60 / 50",
+          "a": "1.2",
+          "notes": "Look for: sales of 60 against 50. Ask: \"How many times as much?\" Model: ratio 50:60, 1:1.2",
+          "responses": [
+            {
+              "say": "60 is 1.2 times 50.",
+              "tool": "ratio",
+              "type": "50:60, 1:1.2"
+            }
+          ]
+        },
+        {
+          "q": "(60 - 45) / (50 - 45)",
+          "a": "3",
+          "notes": "Look for: with the axis starting at 45, the bars are 15 and 5 tall. Ask: \"How much taller does it look?\" Model: calc (60 - 45) / (50 - 45)",
+          "responses": [
+            {
+              "say": "Bar heights 15 and 5.",
+              "tool": "calc",
+              "type": "(60 - 45) / (50 - 45)"
+            }
+          ]
+        },
+        {
+          "q": "(60 - 50) / 50",
+          "a": "0.2 (20%)",
+          "notes": "Look for: the real increase is 20%. Ask: \"As a percent?\" Model: ratio 50:10, 100:20",
+          "responses": [
+            {
+              "say": "10 out of 50 is 20%.",
+              "tool": "ratio",
+              "type": "50:10, 100:20"
+            }
+          ]
+        },
+        {
+          "q": "(105 - 100) / 100",
+          "a": "0.05 (5%)",
+          "notes": "Look for: a 5% increase. Ask: \"Real change?\" Model: calc (105 - 100) / 100",
+          "responses": [
+            {
+              "say": "5 out of 100.",
+              "tool": "calc",
+              "type": "(105 - 100) / 100"
+            }
+          ]
+        },
+        {
+          "q": "(105 - 99) / (100 - 99)",
+          "a": "6",
+          "notes": "Look for: axis starting at 99. Ask: \"How tall do the bars look?\" Model: calc (105 - 99) / (100 - 99)",
+          "responses": [
+            {
+              "say": "6 and 1 tall.",
+              "tool": "calc",
+              "type": "(105 - 99) / (100 - 99)"
+            },
+            {
+              "say": "1.06",
+              "tool": "text",
+              "type": "105 / 100 ?",
+              "tip": "That is the real ratio. Ask: what does the graph make it look like?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "(30 - 24) / 24",
+          "a": "0.25 (25%)",
+          "notes": "Look for: from 24 to 30. Ask: \"Percent increase?\" Model: calc (30 - 24) / 24",
+          "optional": true,
+          "responses": [
+            {
+              "say": "6 out of 24 is a quarter.",
+              "tool": "calc",
+              "type": "(30 - 24) / 24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-data-d07-percent-of-a-survey",
+      "title": "Percent of a Survey",
+      "label": "Day 7",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "ratio",
+      "strategy": "To compare groups of different sizes, turn counts into percents of each group.",
+      "topic": "pct",
+      "keywords": "percent, survey, sample, compare",
+      "curriculum": [
+        "D1.6",
+        "B1.4"
+      ],
+      "connection": "Unit 7 Lesson 4 (Day 2: Misleading Graphs and Data Arguments).",
+      "watchFor": [
+        "Comparing raw counts from different sized groups: ask \"Out of how many?\""
+      ],
+      "wrapUp": "Ask \"Which class liked it more, really?\" Land: change counts to percents of each group before comparing.",
+      "problems": [
+        {
+          "q": "15 / 25",
+          "a": "0.6 (60%)",
+          "notes": "Look for: 15 of 25 students. Ask: \"As a percent?\" Model: ratio 25:15, 100:60",
+          "responses": [
+            {
+              "say": "Times 4: 60 of 100.",
+              "tool": "ratio",
+              "type": "25:15, 100:60"
+            }
+          ]
+        },
+        {
+          "q": "18 / 30",
+          "a": "0.6 (60%)",
+          "notes": "Look for: 18 of 30. Ask: \"Same percent?\" Model: ratio 30:18, 10:6, 100:60",
+          "responses": [
+            {
+              "say": "Divide by 3, times 10: 60%.",
+              "tool": "ratio",
+              "type": "30:18, 10:6, 100:60"
+            }
+          ]
+        },
+        {
+          "q": "21 / 28",
+          "a": "0.75 (75%)",
+          "notes": "Look for: 21 of 28. Ask: \"Simplify first?\" Model: ratio 28:21, 4:3, 100:75",
+          "responses": [
+            {
+              "say": "3 of 4.",
+              "tool": "ratio",
+              "type": "28:21, 4:3, 100:75"
+            }
+          ]
+        },
+        {
+          "q": "120 / 600",
+          "a": "0.2 (20%)",
+          "notes": "Look for: 120 of 600 people. Ask: \"Percent?\" Model: ratio 600:120, 100:20",
+          "responses": [
+            {
+              "say": "20 of 100.",
+              "tool": "ratio",
+              "type": "600:120, 100:20"
+            },
+            {
+              "say": "0.5",
+              "tool": "text",
+              "type": "600 / 120 = 5 ?",
+              "tip": "Flipped. Ask: is it more or less than half?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "9 / 12 or 14 / 20",
+          "a": "9 / 12",
+          "notes": "Look for: 75% against 70%. Ask: \"Which group?\" Model: ratio 12:9, 4:3, 100:75",
+          "responses": [
+            {
+              "say": "75% beats 70%.",
+              "tool": "ratio",
+              "type": "12:9, 4:3, 100:75"
+            }
+          ]
+        },
+        {
+          "q": "45 / 150",
+          "a": "0.3 (30%)",
+          "notes": "Look for: 45 of 150. Ask: \"Per hundred?\" Model: ratio 150:45, 50:15, 100:30",
+          "optional": true,
+          "responses": [
+            {
+              "say": "15 of 50, 30 of 100.",
+              "tool": "ratio",
+              "type": "150:45, 50:15, 100:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-data-d08-unit-review-mix",
+      "title": "Unit Review Mix",
+      "label": "Day 8",
+      "group": "Grade 8 · Unit 7 · Data Literacy",
+      "tool": "text",
+      "strategy": "Choose the tool: balance for the mean, change over change for a rate, percents to compare groups.",
+      "topic": "rat",
+      "keywords": "mean, rate of change, percent, scale",
+      "curriculum": [
+        "D1.3",
+        "D1.5",
+        "D1.6"
+      ],
+      "connection": "Unit 7 review. Gets ready for the infographic project.",
+      "watchFor": [
+        "Mixing up which number goes on top: ask \"What are we finding per?\""
+      ],
+      "wrapUp": "Ask \"Which tool did each question need?\" Land: mean as fair share, rate as change over change, percents to compare.",
+      "problems": [
+        {
+          "q": "(18 + 22 + 20) / 3",
+          "a": "20",
+          "notes": "Look for: balance around 20. Ask: \"Guess and balance?\" Model: text 18 + 22 = 40 ; 60 / 3 = 20",
+          "responses": [
+            {
+              "say": "−2 and +2 cancel.",
+              "tool": "text",
+              "type": "18 + 22 = 40 ; 60 / 3 = 20"
+            }
+          ]
+        },
+        {
+          "q": "(90 - 30) / (5 - 1)",
+          "a": "15",
+          "notes": "Look for: 60 over 4. Ask: \"Rate?\" Model: calc (90 - 30) / (5 - 1)",
+          "responses": [
+            {
+              "say": "60 over 4.",
+              "tool": "calc",
+              "type": "(90 - 30) / (5 - 1)"
+            }
+          ]
+        },
+        {
+          "q": "15% of 360",
+          "a": "54",
+          "notes": "Look for: 36 + 18. Ask: \"Degrees?\" Model: ratio percent:degrees, 10:36, 5:18, 15:54",
+          "responses": [
+            {
+              "say": "10% and 5%.",
+              "tool": "ratio",
+              "type": "percent:degrees, 10:36, 5:18, 15:54"
+            }
+          ]
+        },
+        {
+          "q": "12 / 40",
+          "a": "0.3 (30%)",
+          "notes": "Look for: 12 of 40. Ask: \"Percent?\" Model: ratio 40:12, 10:3, 100:30",
+          "responses": [
+            {
+              "say": "3 of 10.",
+              "tool": "ratio",
+              "type": "40:12, 10:3, 100:30"
+            }
+          ]
+        },
+        {
+          "q": "(55 - 50) / 50",
+          "a": "0.1 (10%)",
+          "notes": "Look for: a 10% increase. Ask: \"Real change?\" Model: calc (55 - 50) / 50",
+          "responses": [
+            {
+              "say": "5 of 50.",
+              "tool": "calc",
+              "type": "(55 - 50) / 50"
+            },
+            {
+              "say": "5",
+              "tool": "text",
+              "type": "55 - 50 = 5 ?",
+              "tip": "That is the amount. Ask: what percent of 50 is it?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,518 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-bank-div-01-split-the-dividend",
+      "title": "Split the Dividend",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Division",
+      "tool": "area",
+      "strategy": "Split the dividend into friendly multiples of the divisor, divide each part, then add.",
+      "topic": "mult",
+      "keywords": "dividend, divisor, quotient, partial quotients",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "Splitting the divisor instead (84 ÷ 7 = 84 ÷ 4 + 84 ÷ 3): ask \"Does 84 ÷ 4 + 84 ÷ 3 make sense?\""
+      ],
+      "wrapUp": "Ask \"Which friendly chunk did you take first?\" Land: split the dividend into multiples of the divisor; never split the divisor.",
+      "problems": [
+        {
+          "q": "84 / 7",
+          "a": "12",
+          "notes": "Look for: 70 + 14. Ask: \"Friendly chunk?\" Model: area 84 / 7 = 70 + 14",
+          "responses": [
+            {
+              "say": "70 and 14.",
+              "tool": "area",
+              "type": "84 / 7 = 70 + 14"
+            }
+          ]
+        },
+        {
+          "q": "156 / 12",
+          "a": "13",
+          "notes": "Look for: 120 + 36. Ask: \"Ten 12s first?\" Model: area 156 / 12 = 120 + 36",
+          "responses": [
+            {
+              "say": "120 and 36.",
+              "tool": "area",
+              "type": "156 / 12 = 120 + 36"
+            }
+          ]
+        },
+        {
+          "q": "432 / 4",
+          "a": "108",
+          "notes": "Look for: 400 + 32. Ask: \"Which chunks?\" Model: area 432 / 4 = 400 + 32",
+          "responses": [
+            {
+              "say": "400 and 32.",
+              "tool": "area",
+              "type": "432 / 4 = 400 + 32"
+            },
+            {
+              "say": "18",
+              "tool": "text",
+              "type": "432 / 4 = 1 08 ... 18 ?",
+              "tip": "Lost the zero. Ask: about how big should the answer be?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "595 / 5",
+          "a": "119",
+          "notes": "Look for: 600 − 5, so 120 − 1. Ask: \"Over and back?\" Model: area 595 / 5 = 500 + 95",
+          "responses": [
+            {
+              "say": "500 and 95.",
+              "tool": "area",
+              "type": "595 / 5 = 500 + 95"
+            },
+            {
+              "say": "600 ÷ 5 is 120, take one.",
+              "tool": "text",
+              "type": "600 / 5 = 120 ; 120 - 1 = 119"
+            }
+          ]
+        },
+        {
+          "q": "1 248 / 6",
+          "a": "208",
+          "notes": "Look for: 1200 + 48. Ask: \"Big chunk?\" Model: area 1248 / 6 = 1200 + 48",
+          "responses": [
+            {
+              "say": "1200 and 48.",
+              "tool": "area",
+              "type": "1248 / 6 = 1200 + 48"
+            }
+          ]
+        },
+        {
+          "q": "91 / 7",
+          "a": "13",
+          "notes": "Look for: 70 + 21. Ask: \"Seven 10s, then?\" Model: area 91 / 7 = 70 + 21",
+          "optional": true,
+          "responses": [
+            {
+              "say": "70 and 21.",
+              "tool": "area",
+              "type": "91 / 7 = 70 + 21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-div-02-scale-both-numbers",
+      "title": "Scale Both Numbers",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Division",
+      "tool": "ratio",
+      "strategy": "Multiplying or dividing both numbers in a division by the same amount keeps the quotient.",
+      "topic": "mult",
+      "keywords": "equivalent division, scale, quotient",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "Changing only one number: ask \"Did the quotient stay the same?\""
+      ],
+      "wrapUp": "Ask \"What did you do to both numbers?\" Land: scale both numbers the same way to make a friendlier division.",
+      "problems": [
+        {
+          "q": "360 / 15",
+          "a": "24",
+          "notes": "Look for: double both: 720 ÷ 30. Ask: \"Double both?\" Model: text 360 / 15 = 720 / 30 = 24",
+          "responses": [
+            {
+              "say": "720 ÷ 30.",
+              "tool": "text",
+              "type": "360 / 15 = 720 / 30 = 24"
+            }
+          ]
+        },
+        {
+          "q": "225 / 25",
+          "a": "9",
+          "notes": "Look for: times 4: 900 ÷ 100. Ask: \"Times 4?\" Model: text 225 / 25 = 900 / 100 = 9",
+          "responses": [
+            {
+              "say": "900 ÷ 100.",
+              "tool": "text",
+              "type": "225 / 25 = 900 / 100 = 9"
+            }
+          ]
+        },
+        {
+          "q": "180 / 12",
+          "a": "15",
+          "notes": "Look for: halve both: 90 ÷ 6. Ask: \"Halve both?\" Model: text 180 / 12 = 90 / 6 = 15",
+          "responses": [
+            {
+              "say": "90 ÷ 6.",
+              "tool": "text",
+              "type": "180 / 12 = 90 / 6 = 15"
+            }
+          ]
+        },
+        {
+          "q": "7 / 0.5",
+          "a": "14",
+          "notes": "Look for: double both: 14 ÷ 1. Ask: \"Double both?\" Model: text 7 / 0.5 = 14 / 1",
+          "responses": [
+            {
+              "say": "14 ÷ 1.",
+              "tool": "text",
+              "type": "7 / 0.5 = 14 / 1"
+            },
+            {
+              "say": "3.5",
+              "tool": "text",
+              "type": "7 / 0.5 = 3.5 ?",
+              "tip": "Halved. Ask: how many halves fit in 7?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4.5 / 0.15",
+          "a": "30",
+          "notes": "Look for: times 100: 450 ÷ 15. Ask: \"Make the divisor whole?\" Model: text 4.5 / 0.15 = 450 / 15 = 30",
+          "responses": [
+            {
+              "say": "450 ÷ 15.",
+              "tool": "text",
+              "type": "4.5 / 0.15 = 450 / 15 = 30"
+            }
+          ]
+        },
+        {
+          "q": "750 / 125",
+          "a": "6",
+          "notes": "Look for: times 8: 6000 ÷ 1000. Ask: \"Times 8?\" Model: text 750 / 125 = 6000 / 1000 = 6",
+          "optional": true,
+          "responses": [
+            {
+              "say": "6000 ÷ 1000.",
+              "tool": "text",
+              "type": "750 / 125 = 6000 / 1000 = 6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-div-03-halving-to-divide",
+      "title": "Halving to Divide",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Division",
+      "tool": "ratio",
+      "strategy": "Dividing by 4 is halving twice, by 8 three times, by 16 four times.",
+      "topic": "mult",
+      "keywords": "halve, divide by 4, divide by 8",
+      "curriculum": [
+        "B2.1"
+      ],
+      "watchFor": [
+        "Halving the wrong number of times: ask \"How many halvings make ÷ 8?\""
+      ],
+      "wrapUp": "Ask \"How many times did you halve?\" Land: ÷ 2, ÷ 4, ÷ 8, ÷ 16 are 1, 2, 3, 4 halvings.",
+      "problems": [
+        {
+          "q": "96 / 2",
+          "a": "48",
+          "notes": "Look for: half. Ask: \"Half of 96?\" Model: text 96 / 2 = 48",
+          "responses": [
+            {
+              "say": "Half of 96.",
+              "tool": "text",
+              "type": "96 / 2 = 48"
+            }
+          ]
+        },
+        {
+          "q": "96 / 4",
+          "a": "24",
+          "notes": "Look for: half again. Ask: \"Half of the last?\" Model: text 96 / 2 = 48 ; 48 / 2 = 24",
+          "responses": [
+            {
+              "say": "Halve twice.",
+              "tool": "text",
+              "type": "96 / 2 = 48 ; 48 / 2 = 24"
+            }
+          ]
+        },
+        {
+          "q": "96 / 8",
+          "a": "12",
+          "notes": "Look for: halve three times. Ask: \"Again?\" Model: text 96 ; 48 ; 24 ; 12",
+          "responses": [
+            {
+              "say": "Halve three times.",
+              "tool": "text",
+              "type": "96 ; 48 ; 24 ; 12"
+            }
+          ]
+        },
+        {
+          "q": "96 / 16",
+          "a": "6",
+          "notes": "Look for: four halvings. Ask: \"Predict?\" Model: text 96 ; 48 ; 24 ; 12 ; 6",
+          "responses": [
+            {
+              "say": "Halve four times.",
+              "tool": "text",
+              "type": "96 ; 48 ; 24 ; 12 ; 6"
+            },
+            {
+              "say": "12",
+              "tool": "text",
+              "type": "96 / 16 = 12 ?",
+              "tip": "Ask: how many halvings make ÷ 16?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "560 / 8",
+          "a": "70",
+          "notes": "Look for: 280, 140, 70. Ask: \"Halve three times?\" Model: text 560 ; 280 ; 140 ; 70",
+          "responses": [
+            {
+              "say": "280, 140, 70.",
+              "tool": "text",
+              "type": "560 ; 280 ; 140 ; 70"
+            }
+          ]
+        },
+        {
+          "q": "7.2 / 4",
+          "a": "1.8",
+          "notes": "Look for: 3.6, 1.8. Ask: \"Decimals?\" Model: text 7.2 / 2 = 3.6 ; 3.6 / 2 = 1.8",
+          "optional": true,
+          "responses": [
+            {
+              "say": "3.6, then 1.8.",
+              "tool": "text",
+              "type": "7.2 / 2 = 3.6 ; 3.6 / 2 = 1.8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-div-04-fractions-as-division",
+      "title": "Fractions as Division",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Division",
+      "tool": "ratio",
+      "strategy": "A fraction is a division: 3/8 means 3 ÷ 8, so use known fractions to write decimals.",
+      "topic": "dec",
+      "keywords": "fraction, decimal, divide, equivalent",
+      "curriculum": [
+        "B1.4"
+      ],
+      "watchFor": [
+        "3/8 = 0.38: ask \"What is 1/8 as a decimal?\""
+      ],
+      "wrapUp": "Ask \"Which known fraction did you build from?\" Land: a/b = a ÷ b. Build from 1/2, 1/4, 1/8, 1/5.",
+      "problems": [
+        {
+          "q": "1 / 4",
+          "a": "0.25",
+          "notes": "Look for: a quarter. Ask: \"As a decimal?\" Model: ratio 4:1, 100:25",
+          "responses": [
+            {
+              "say": "A quarter is 25 hundredths.",
+              "tool": "ratio",
+              "type": "4:1, 100:25"
+            }
+          ]
+        },
+        {
+          "q": "1 / 8",
+          "a": "0.125",
+          "notes": "Look for: half of a quarter. Ask: \"Half of 0.25?\" Model: ratio 4:1, 8:0.5, 1:0.125",
+          "responses": [
+            {
+              "say": "Half of 0.25.",
+              "tool": "ratio",
+              "type": "4:1, 8:0.5, 1:0.125"
+            }
+          ]
+        },
+        {
+          "q": "3 / 8",
+          "a": "0.375",
+          "notes": "Look for: three eighths. Ask: \"Three of them?\" Model: ratio 1:0.125, 3:0.375",
+          "responses": [
+            {
+              "say": "3 × 0.125.",
+              "tool": "ratio",
+              "type": "1:0.125, 3:0.375"
+            },
+            {
+              "say": "0.38",
+              "tool": "text",
+              "type": "3/8 = 0.38 ?",
+              "tip": "Ask: what is 1/8 as a decimal?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "7 / 8",
+          "a": "0.875",
+          "notes": "Look for: 1 − 0.125. Ask: \"One eighth less than 1?\" Model: numberline 1 -0.125",
+          "responses": [
+            {
+              "say": "1 take 0.125.",
+              "tool": "numberline",
+              "type": "1 -0.125"
+            }
+          ]
+        },
+        {
+          "q": "3 / 5",
+          "a": "0.6",
+          "notes": "Look for: three fifths. Ask: \"Fifths?\" Model: ratio 5:3, 10:6",
+          "responses": [
+            {
+              "say": "Each fifth is 0.2.",
+              "tool": "ratio",
+              "type": "5:3, 10:6"
+            }
+          ]
+        },
+        {
+          "q": "7 / 4",
+          "a": "1.75",
+          "notes": "Look for: one and three quarters. Ask: \"More than 1?\" Model: ratio 4:7, 100:175",
+          "responses": [
+            {
+              "say": "1 and 0.75.",
+              "tool": "ratio",
+              "type": "4:7, 100:175"
+            }
+          ]
+        },
+        {
+          "q": "2 / 3",
+          "a": "about 0.67",
+          "notes": "Look for: repeating. Ask: \"Does it stop?\" Model: text 2 / 3 = 0.6666...",
+          "optional": true,
+          "responses": [
+            {
+              "say": "0.666… repeats.",
+              "tool": "text",
+              "type": "2 / 3 = 0.6666..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-bank-div-05-remainders-as-decimals",
+      "title": "Remainders as Decimals",
+      "label": "Bank",
+      "group": "Grade 8 · Bank · Division",
+      "tool": "area",
+      "strategy": "Keep dividing the remainder by thinking of it as tenths and hundredths.",
+      "topic": "dec",
+      "keywords": "remainder, decimal, quotient",
+      "curriculum": [
+        "B2.1",
+        "B1.4"
+      ],
+      "watchFor": [
+        "Writing a remainder of 3 as .3 (27 ÷ 4 = 6.3): ask \"What is 3 ÷ 4?\""
+      ],
+      "wrapUp": "Ask \"What did you do with the remainder?\" Land: the remainder is still to be shared: 3 ÷ 4 = 0.75, not 0.3.",
+      "problems": [
+        {
+          "q": "27 / 4",
+          "a": "6.75",
+          "notes": "Look for: 24 ÷ 4 + 3 ÷ 4. Ask: \"What about the 3 left?\" Model: area 27 / 4 = 24 + 3",
+          "responses": [
+            {
+              "say": "6 and three quarters.",
+              "tool": "area",
+              "type": "27 / 4 = 24 + 3"
+            },
+            {
+              "say": "6.3",
+              "tool": "text",
+              "type": "27 / 4 = 6 R3 = 6.3 ?",
+              "tip": "Ask: what is 3 ÷ 4?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "22 / 5",
+          "a": "4.4",
+          "notes": "Look for: 20 ÷ 5 + 2 ÷ 5. Ask: \"Two fifths?\" Model: area 22 / 5 = 20 + 2",
+          "responses": [
+            {
+              "say": "4 and 0.4.",
+              "tool": "area",
+              "type": "22 / 5 = 20 + 2"
+            }
+          ]
+        },
+        {
+          "q": "50 / 8",
+          "a": "6.25",
+          "notes": "Look for: 48 ÷ 8 + 2 ÷ 8. Ask: \"A quarter?\" Model: area 50 / 8 = 48 + 2",
+          "responses": [
+            {
+              "say": "6 and a quarter.",
+              "tool": "area",
+              "type": "50 / 8 = 48 + 2"
+            }
+          ]
+        },
+        {
+          "q": "43 / 2",
+          "a": "21.5",
+          "notes": "Look for: one half left over. Ask: \"Half?\" Model: area 43 / 2 = 40 + 3",
+          "responses": [
+            {
+              "say": "21 and a half.",
+              "tool": "area",
+              "type": "43 / 2 = 40 + 3"
+            }
+          ]
+        },
+        {
+          "q": "100 / 8",
+          "a": "12.5",
+          "notes": "Look for: 96 ÷ 8 + 4 ÷ 8. Ask: \"Half?\" Model: area 100 / 8 = 96 + 4",
+          "responses": [
+            {
+              "say": "12 and a half.",
+              "tool": "area",
+              "type": "100 / 8 = 96 + 4"
+            }
+          ]
+        },
+        {
+          "q": "17 / 20",
+          "a": "0.85",
+          "notes": "Look for: less than 1. Ask: \"Scale to hundredths?\" Model: ratio 20:17, 100:85",
+          "optional": true,
+          "responses": [
+            {
+              "say": "85 of 100.",
+              "tool": "ratio",
+              "type": "20:17, 100:85"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
