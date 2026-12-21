@@ -30,6 +30,10 @@ anything, the blue corner resizes, click a selected thing again to change it, �
 resize with it. Paste a picture with Ctrl+V. Once a model is selected, click an answer to hide it or a label to reword it.
 **Y Graph and table** (free board only, `freeOnly` in `models.js`): `y = 2x + 1` · two or three rules `y = 2x + 1 ; y = x + 4` · a range `C = 5g + 20 ; g 0 to 20` ·
 points `(0, 1) (2, 5)` or `A(2, 3)` · a pattern `5, 8, 11, 14` · a blank `grid` or `grid 0 to 10` · `; no table`. A rule in `n` is drawn as dots.
+**A string on a free board** (⋯ → *Add a string*): the string gets its own page. Its problems sit in a column on the left that stays in view while you scroll;
+→ shows the next one and starts the think timer, and once they are all up → goes to the next page. **＋ answer** (or Enter) adds a student answer; tap it to circle it or
+cross it out. A model carries the number of the problem it goes with; tap an earlier problem to add to it. *Skip next* shows when the next problem is optional. The last problem marks
+the string ✓ done. The regular strings screen is separate and unchanged; runs aren't saved from here, since the board itself keeps the work. (`pg.str` in `free.js`; `pickString` in `app.js`.)
 **Save file** on the list of boards backs up one board (**Open a saved file** brings it in, on any computer); Export includes them all.
 Code: `free.js`. Boards and pictures are saved in the browser's IndexedDB (`math-strings-free`); boards from the older localStorage `ms.free` move over by themselves.
 

@@ -508,6 +508,24 @@
     </div>`;
   }
 
+  /* ================= choose a string (free board) ================= */
+  // Units come first, the newest unit on top, then the weeks and the bank; a search looks through every grade.
+  function pickString(done) {
+    const mine = gradeFilter && gradeFilter !== 'all' && library.some(s => gradeOf(s) === gradeFilter) ? gradeFilter : null;
+    const unit = g => +(String(g).match(/\bUnit (\d+)/i) || [])[1] || 0;
+    const row = s => `<button class="ps-row" data-s="${esc(s.id)}"><b>${esc((s.label ? s.label + ' · ' : '') + s.title)}</b><span>${s.problems.slice(0, 4).map(p => exprHTML(p.q)).join('<i>,</i> ')}</span></button>`;
+    const listHTML = q => {
+      q = q.trim().toLowerCase();
+      const hit = library.filter(s => !q ? !mine || gradeOf(s) === mine : [s.title, s.group, s.label, s.strategy, s.keywords, ...s.problems.map(p => p.q)].join(' ').toLowerCase().includes(q));
+      const groups = [...new Set(hit.map(s => s.group || 'My strings'))].sort((a, b) => unit(b) - unit(a));
+      return groups.map(g => `<div class="ps-group">${esc(g)}</div>${hit.filter(s => (s.group || 'My strings') === g).sort((a, b) => codeSort(a.label || '', b.label || '')).map(row).join('')}`).join('') || '<p class="hint">No strings match that.</p>';
+    };
+    const m = modal('Add a string', `<input id="ps-q" placeholder="Search every grade, e.g. “percent” or “3x +”" autocomplete="off"><div id="ps-list" class="ps-list">${listHTML('')}</div>`, [], { wide: true });
+    $('#ps-q').oninput = e => { $('#ps-list').innerHTML = listHTML(e.target.value); };
+    $('#ps-list').onclick = e => { const b = e.target.closest('[data-s]'), s = b && findString(b.dataset.s); if (s) { m.close(); done(clean(s)); } };
+    $('#ps-q').focus();
+  }
+
   /* ================= editor ================= */
   function editor(id) {
     const s = findString(id);
@@ -1203,6 +1221,8 @@ Rules:
       $('[data-t=skip]', el).classList.toggle('hidden', !(this.phase === 'think' || this.phase === 'talk'));
     },
   };
+  const timerHTML = '<div class="timer idle" id="timer" title="Click to start or pause (T)"><div class="fill"></div><span class="phase"></span><span class="time"></span><button class="tbtn" data-t="play" title="Start / pause">▶</button><button class="tbtn" data-t="skip" title="Skip ahead">⏭</button><button class="tbtn" data-t="reset" title="Reset">↺</button></div>';
+  function timerClick(k) { if (k === 'play') timer.start(); if (k === 'skip') timer.skip(); if (k === 'reset') timer.reset(); }
   function stopTimerUI() { /* timer keeps its state across views */ }
   let audioCtx;
   // The switch beside the timer: on = the think timer starts by itself on each new problem
@@ -1512,7 +1532,7 @@ Rules:
           <div class="title">${s.label ? esc(s.label) + ' · ' : ''}<b>${esc(s.title)}</b></div>
           ${P.quick ? '<button class="btn ghost" data-a="clean" title="Hide this bar and the list: just the problem and your tools">🧼 Clean view</button>' : ''}
           <button class="auto-btn" data-a="auto" id="auto-btn"></button>
-          <div class="timer idle" id="timer" title="Click to start or pause (T)"><div class="fill"></div><span class="phase"></span><span class="time"></span><button class="tbtn" data-t="play" title="Start / pause">▶</button><button class="tbtn" data-t="skip" title="Skip ahead">⏭</button><button class="tbtn" data-t="reset" title="Reset">↺</button></div>
+          ${timerHTML}
           <span class="sep"></span>
           <button class="btn ghost" data-a="pick" title="Random name (K)">🎲 Pick</button>
           ${s.problems && s.problems.some(p => p.responses) ? '<button class="btn ghost" data-a="try" id="try-btn" title="Likely student responses for this problem: tap one to draw it (Y)">💡 Try</button>' : ''}
@@ -2372,7 +2392,7 @@ Rules:
     const sw = e.target.closest('[data-color]');
     if (sw) { P.penColor = sw.dataset.color; P.pen = 'draw'; renderNav(); setupInk(); return; }
     const t = e.target.closest('[data-t]');
-    if (t) { e.stopPropagation(); if (t.dataset.t === 'play') timer.start(); if (t.dataset.t === 'skip') timer.skip(); if (t.dataset.t === 'reset') timer.reset(); return; }
+    if (t) { e.stopPropagation(); timerClick(t.dataset.t); return; }
     if (e.target.closest('#timer')) { timer.start(); return; }
     const a = e.target.closest('[data-a]'); if (!a) return;
     switch (a.dataset.a) {
@@ -2420,6 +2440,6 @@ Rules:
 
   /* ================= start ================= */
   // free.js (the Free board) uses these
-  window.MSApp = { store, storageFull, toast, modelSVG, stepHelp, stepWord, helpTail, exprHTML, shrinkImage, download, splitSteps, go, today, parseProblems, pickerOverlay };
+  window.MSApp = { store, storageFull, toast, modelSVG, stepHelp, stepWord, helpTail, exprHTML, shrinkImage, download, eqSym, timer, timerClick, timerHTML, pickString, markDone, go, today, parseProblems, pickerOverlay };
   loadLibrary().then(() => { ready = true; route(); });
 })();

@@ -771,3 +771,37 @@ body:has(.fb) .toast { bottom: 96px; }
   .fb-sheet { position: relative; width: 960px; overflow: hidden; break-inside: avoid; break-after: page; }
   .fb-sheet:last-child { break-after: auto; }
 }
+
+/* a string on a free board page */
+.fb-col { position: absolute; left: 0; top: 0; box-sizing: border-box; background: #f7f9fc; border-right: 2px solid var(--line); }
+.fb-rows { padding: 22px 14px 0 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.fb-prob { display: flex; gap: 12px; padding: 6px 10px 6px 8px; border-radius: 14px; border: 3px solid transparent; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.fb-prob.on { background: #fff; border-color: var(--accent); }
+.fb.mode-move .fb-prob, .fb.mode-text .fb-prob { cursor: pointer; }
+.fb-pq { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 4px; flex: 1; }
+.fb-pq .expr { font-size: inherit; white-space: nowrap; width: max-content; flex: none; }
+.fb-prob.wrap .fb-pq .expr { display: block; width: auto; flex: 1 1 100%; white-space: normal; }
+.fb-as { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fb-eq { color: var(--soft); font-weight: 400; }
+.fb-prob .ans { font-size: .92em; padding: 0 10px; border-width: 3px; }
+.fb-prob .ans.crossed { text-decoration-thickness: 4px; }
+.fb-num, .fb-pn { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #e3e9f3; color: var(--soft); font-size: 17px; font-weight: 700; line-height: 30px; text-align: center; }
+.fb-num { margin-top: .14em; }
+.fb-prob.on .fb-num { background: var(--accent); color: #fff; }
+.fb-pn { position: absolute; left: -12px; top: -12px; }
+.fb-addans { font: 700 20px/1 var(--font); border: 2px dashed var(--line-strong); background: transparent; color: var(--soft); border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+.fb-addans:hover { border-color: var(--accent); color: var(--accent); }
+.fb-ansin { font: 700 36px/1.2 var(--font); width: 170px; color: var(--accent); padding: 2px 10px; border: 3px solid var(--accent); border-radius: 10px; outline: none; }
+.fb-start { font: 700 30px/1 var(--font); border: 0; background: var(--accent); color: #fff; border-radius: 14px; padding: 20px; cursor: pointer; }
+.fb-col > svg { width: 100%; height: 100%; }
+@media print { .fb-addans, .fb-start { display: none; } }
+/* the list to pick a string from */
+#ps-q { width: 100%; box-sizing: border-box; font-size: 17px; }
+.ps-list { max-height: 60vh; overflow-y: auto; margin-top: 10px; }
+.ps-group { font-size: 13px; font-weight: 700; color: var(--soft); padding: 12px 10px 4px; }
+.ps-row { display: grid; gap: 3px; width: 100%; text-align: left; border: 0; background: transparent; padding: 9px 10px; border-radius: 9px; cursor: pointer; font: inherit; }
+.ps-row:hover, .ps-row:focus-visible { background: var(--accent-soft); }
+.ps-row b { font-size: 16px; }
+.ps-row span { font-size: 14px; color: var(--soft); }
+.ps-row > span > i { font-style: normal; padding-right: 6px; }
+.fb.has-str .edge-prev { top: auto; bottom: 12px; transform: none; height: 54px; }
