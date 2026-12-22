@@ -2772,11 +2772,7 @@
        "build": [
         [
          "solve",
-         "6n + 8 = 50"
-        ],
-        [
-         "numberline",
-         "7 +1 +1 +1 +1"
+         "6n + 8 >= 50"
         ]
        ],
        "plan": "4 min · Ask: “Why isn’t the answer just n = 7?”"
@@ -2793,15 +2789,15 @@
        "build": [
         [
          "solve",
-         "3x - 5 = 16"
+         "3x - 5 < 16"
         ],
         [
          "solve",
-         "4y + 2 = 2y + 12"
+         "4y + 2 >= 2y + 12"
         ],
         [
          "solve",
-         "2k + 9 = 1"
+         "2k + 9 > 1"
         ]
        ],
        "plan": "3 min · Ask: “How did you choose open or closed?”"
@@ -2819,6 +2815,10 @@
         [
          "calc",
          "-2 x (-5), -2 x (-3), -2 x 0, -2 x 4"
+        ],
+        [
+         "solve",
+         "-2x > 6"
         ]
        ],
        "plan": "3 min · Ask: “Which values worked in −2x > 6? What happened to the sign?”"
@@ -2917,7 +2917,7 @@
        "build": [
         [
          "solve",
-         "3x + 1 = 13"
+         "3x + 1 < 13"
         ]
        ],
        "plan": "2–3 min"
@@ -2941,7 +2941,7 @@
         ],
         [
          "solve",
-         "-3x = 12"
+         "-3x <= 12"
         ]
        ],
        "plan": "2 min"
@@ -3521,7 +3521,7 @@
         ],
         [
          "solve",
-         "-2x + 3 = 11"
+         "-2x + 3 > 11"
         ]
        ],
        "plan": "4 min · Ask: “In c), why did the sign flip?”"

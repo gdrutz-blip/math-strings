@@ -1473,7 +1473,9 @@
      Calculate:  100 x 0.75 x 1.13         one step per line, in BEDMAS order; the part done next is underlined
                  2 + 3 x 4 = 5 x 4 = 20     a student's own lines: a line that changes the value gets ≠
      Solve:      3x + 5 = 20                solved, with each move written under both sides
-                 3x + 5 = 20 ; -5 ; /3      the student's moves (or their own lines: 3x + 5 = 20 ; 3x = 15)  */
+                 3x + 5 = 20 ; -5 ; /3      the student's moves (or their own lines: 3x + 5 = 20 ; 3x = 15)
+                 -2x + 3 < 11               inequalities too (< > <= >= ≤ ≥): the sign turns round when both sides
+                                            are multiplied or divided by a negative, and the answer is drawn on a number line  */
   function exprTokens(s, allowVar) {
     s = norm(s).replace(/²/g, '^2').replace(/³/g, '^3').replace(/[\[{]/g, '(').replace(/[\]}]/g, ')').replace(/\*\*/g, '^');
     const out = []; let i = 0;
@@ -1739,22 +1741,40 @@
     if (!m.k) throw 'zero';
     return { a: snap(f.a / m.k), b: snap(f.b / m.k) };
   }
-  // x = ?  (null: no value works; 'all': every value works)
-  function solution(L, R) {
-    const a = round(L.a - R.a), c = round(R.b - L.b);
-    return a ? round(c / a) : c ? null : 'all';
+
+  // inequalities: < > ≤ ≥ (typed <= >= too) are solved like =, and the sign turns round
+  // when both sides are multiplied or divided by a negative number
+  const REL_RE = /<=|>=|=<|=>|≤|≥|<|>|=/;
+  const relSym = r => ({ '<=': '≤', '=<': '≤', '>=': '≥', '=>': '≥' }[r] || r);
+  const FLIP = { '<': '>', '>': '<', '≤': '≥', '≥': '≤', '=': '=' };
+  function splitRel(str) {
+    str = String(str);
+    const all = str.match(new RegExp(REL_RE.source, 'g'));
+    if (!all || all.length !== 1) return null;
+    const i = str.search(REL_RE);
+    return { l: str.slice(0, i), r: str.slice(i + all[0].length), rel: relSym(all[0]) };
   }
+  // what a line says about x, with x on the left: { v, rel }, or 'none' / 'all'
+  function solSet(L, R, rel) {
+    const a = round(L.a - R.a), c = round(R.b - L.b);
+    if (!a) {
+      const ok = rel === '=' ? !c : rel === '<' ? c > 0 : rel === '>' ? c < 0 : rel === '≤' ? c >= 0 : c <= 0;
+      return ok ? 'all' : 'none';
+    }
+    return { v: round(c / a), rel: a > 0 ? rel : FLIP[rel] };
+  }
+  const sameSet = (p, q) => (typeof p === 'string' || typeof q === 'string' ? p === q : p.v === q.v && p.rel === q.rel);
 
   function solveEq(input, labels, model) {
     const s = String(input || '').replace(/\$/g, '').trim(); // money signs don't change the solving
     if (!s) return { empty: true };
-    const HELP = 'Type an equation like 3x + 5 = 20 or 2(x + 3) = 14';
+    const HELP = 'Type an equation like 3x + 5 = 20, or an inequality like 2x - 3 < 7 (one sign only)';
     const items = s.split(';').map(t => t.trim()).filter(Boolean);
     const eqOf = str => {
-      const sides = str.split('=');
-      if (sides.length !== 2) return null;
-      const tr = sides.map(x => parseExpr(exprTokens(x, true)));
-      return tr.some(t => !t) ? null : tr.map(tidy);
+      const p = splitRel(str);
+      if (!p) return null;
+      const tr = [p.l, p.r].map(x => parseExpr(exprTokens(x, true)));
+      return tr.some(t => !t) ? null : Object.assign(tr.map(tidy), { rel: p.rel });
     };
     const first = eqOf(items[0]);
     if (!first) return { error: HELP };
@@ -1762,13 +1782,17 @@
     const st = {};
     const rows = [];
     try {
-      let L = lin(first[0], st), R = lin(first[1], st);
+      let L = lin(first[0], st), R = lin(first[1], st), rel = first.rel;
       if (!st.v) return { error: 'Put a letter in it, like 3x + 5 = 20 (for a calculation, use Calculate)' };
       const v = st.v, slash = /[a-z)]\s*\//i.test(items[0]);
       const sg = t => segs(t, null, true, false, true);
-      rows.push({ ls: sg(first[0]), rs: sg(first[1]), L, R });
-      const push = (nL, nR, extra) => { L = nL; R = nR; rows.push({ ls: [{ s: linStr(L, v, slash) }], rs: [{ s: linStr(R, v, slash) }], L, R, ...extra }); };
-      const move = m => push(applyMove(L, m), applyMove(R, m), { move: moveLabel(m, v) });
+      rows.push({ ls: sg(first[0]), rs: sg(first[1]), L, R, rel });
+      const push = (nL, nR, extra) => { L = nL; R = nR; rows.push({ ls: [{ s: linStr(L, v, slash) }], rs: [{ s: linStr(R, v, slash) }], L, R, rel, ...extra }); };
+      const move = m => {
+        const flip = rel !== '=' && (m.op === 'mul' || m.op === 'div') && m.k < 0; // × or ÷ by a negative turns the sign round
+        if (flip) rel = FLIP[rel];
+        push(applyMove(L, m), applyMove(R, m), { move: moveLabel(m, v), flip });
+      };
       if (items.length === 1) {
         // 2(x + 3) = 14: divide by the 2 first; anything else not yet in a·x + b form is simplified
         const [tl, tr] = first;
@@ -1788,13 +1812,13 @@
         }
       } else {
         items.slice(1).forEach(it => {
-          if (it.includes('=')) {
+          if (REL_RE.test(it)) {
             const e = eqOf(it);
             if (!e) throw 'help';
             const nL = lin(e[0], st), nR = lin(e[1], st);
-            const was = solution(L, R), now = solution(nL, nR);
-            L = nL; R = nR;
-            rows.push({ ls: sg(e[0]), rs: sg(e[1]), L, R, bad: was !== now });
+            const was = solSet(L, R, rel), now = solSet(nL, nR, e.rel);
+            L = nL; R = nR; rel = e.rel;
+            rows.push({ ls: sg(e[0]), rs: sg(e[1]), L, R, rel, bad: !sameSet(was, now) });
             return;
           }
           const t = norm(it).replace(/\*/g, 'x').trim();
@@ -1816,18 +1840,22 @@
       return { error: HELP };
     }
     if (rows.length > 10) return { error: 'Up to 9 steps at a time' };
-    const lastR = rows[rows.length - 1], sol = solution(lastR.L, lastR.R);
-    if (sol === null) lastR.note2 = 'no value works';
+    const lastR = rows[rows.length - 1], sol = solSet(lastR.L, lastR.R, lastR.rel);
+    if (sol === 'none') lastR.note2 = 'no value works';
     else if (sol === 'all') lastR.note2 = 'every value works';
     lastR.bad && (lastR.note2 = lastR.note2 || 'check this line');
-    rows.forEach(r => { if (r.bad && !r.note2) r.note2 = 'check this line'; });
+    rows.forEach(r => { if (r.bad && !r.note2) r.note2 = 'check this line'; else if (r.flip && !r.note2) r.note2 = 'the sign turns round'; });
     // hide the number once it's solved (x = 5 or 5 = x)
     const solved = r => (r.L.a && !r.L.b && !r.R.a ? 'rs' : r.R.a && !r.R.b && !r.L.a ? 'ls' : null);
     const hideSide = rows.length > 1 && solved(lastR);
-    if (hideSide && hidden.has('ans')) lastR[hideSide] = [{ s: '?' }];
+    const hiding = hideSide && hidden.has('ans');
+    if (hiding) lastR[hideSide] = [{ s: '?' }];
+    // a solved inequality is also drawn on a number line (hidden with the answer)
+    const ray = lastR.rel !== '=' && solved(lastR) && typeof sol === 'object' && !lastR.bad && !hiding ? sol : null;
+    if (ray && solved(lastR) === 'ls' && !lastR.note2) lastR.note2 = 'so ' + st.v + ' ' + ray.rel + ' ' + minus(fmt(ray.v));
     const wL = Math.max(...rows.map(r => segW(r.ls, 1))), wR = Math.max(...rows.map(r => segW(r.rs, 1)));
     const nMoves = rows.filter(r => r.move || r.note).length;
-    const size = Math.max(18, Math.min(38, (W - 260) / (wL + wR + 1.2), 640 / (rows.length * 1.5 + nMoves * 1.05)));
+    const size = Math.max(18, Math.min(38, (W - 260) / (wL + wR + 1.2), (ray ? 500 : 640) / (rows.length * 1.5 + nMoves * 1.05)));
     const gap = size * 0.6;
     let xEq = W / 2 + ((wL - wR) * size) / 2;
     xEq = Math.max(wL * size + gap + 20, Math.min(W - wR * size - gap - 20, xEq));
@@ -1844,13 +1872,34 @@
       const isAns = i === rows.length - 1 && hideSide;
       const fill = r.bad ? C.back : isAns ? C.gap : C.ink;
       body += richText(xEq - gap, y, r.ls, { size, fill, anchor: 'end' });
-      body += text(xEq, y, '=', { size, weight: 700, fill });
+      body += text(xEq, y, r.rel, { size, weight: 700, fill: r.flip ? C.back : fill });
       body += richText(xEq + gap, y, r.rs, { size, fill });
-      if (r.note2) body += text(Math.min(W - 10, xEq + gap + segW(r.rs, size) + 24), y, r.note2, { size: size * 0.55, weight: 600, fill: r.bad ? C.back : C.soft, anchor: 'start' });
+      if (r.note2) body += text(Math.min(W - 10, xEq + gap + segW(r.rs, size) + 24), y, r.note2, { size: size * 0.55, weight: 600, fill: r.bad || (r.flip && r.note2 === 'the sign turns round') ? C.back : C.soft, anchor: 'start' });
       if (isAns) body += `<rect class="cell-toggle" data-cell="ans" x="${xEq - gap - wL * size}" y="${y - size}" width="${(wL + wR) * size + 2 * gap}" height="${size * 1.35}" fill="transparent"/>`;
       y += size * 1.5;
     });
-    return { svg: svg(y - size * 1.5 + size * 0.9, body) };
+    let h = y - size * 1.5 + size * 0.9;
+    if (ray) {
+      // number line: 11 whole numbers around the boundary, an open dot for < and >, a filled dot for ≤ and ≥
+      const b = ray.v, lo = Math.floor(b) - 5, hi = lo + 10, x0 = 50, x1 = W - 50, yN = h + 70;
+      const px = t => x0 + ((t - lo + 0.6) / (hi - lo + 1.2)) * (x1 - x0);
+      const right = ray.rel === '>' || ray.rel === '≥';
+      let nl = `<line x1="${x0}" y1="${yN}" x2="${x1}" y2="${yN}" stroke="${C.line}" stroke-width="3"/>`;
+      nl += `<polygon points="${x0 - 4},${yN} ${x0 + 12},${yN - 8} ${x0 + 12},${yN + 8}" fill="${C.line}"/><polygon points="${x1 + 4},${yN} ${x1 - 12},${yN - 8} ${x1 - 12},${yN + 8}" fill="${C.line}"/>`;
+      for (let t = lo; t <= hi; t++) {
+        nl += `<line x1="${px(t)}" y1="${yN - 10}" x2="${px(t)}" y2="${yN + 10}" stroke="${C.line}" stroke-width="2"/>`;
+        nl += text(px(t), yN + 38, minus(fmt(t)), { size: 22, fill: C.soft });
+      }
+      const xb = px(b), xe = right ? x1 - 6 : x0 + 6;
+      nl += `<line x1="${xb}" y1="${yN}" x2="${xe + (right ? -14 : 14)}" y2="${yN}" stroke="${C.gap}" stroke-width="9" stroke-linecap="round"/>`;
+      nl += `<polygon points="${xe + (right ? 6 : -6)},${yN} ${xe + (right ? -18 : 18)},${yN - 14} ${xe + (right ? -18 : 18)},${yN + 14}" fill="${C.gap}"/>`;
+      const open = ray.rel === '<' || ray.rel === '>';
+      nl += `<circle cx="${xb}" cy="${yN}" r="13" fill="${open ? '#fff' : C.gap}" stroke="${C.gap}" stroke-width="5"/>`;
+      if (!Number.isInteger(b)) nl += text(xb, yN - 26, minus(fmt(b)), { size: 22, weight: 700, fill: C.gap });
+      body += nl;
+      h = yN + 56;
+    }
+    return { svg: svg(h, body) };
   }
 
   /* ---------- Strips: fraction tiles and number rods ----------
@@ -2259,7 +2308,7 @@
     { id: 'clock', name: 'Clock', key: '', icon: '◷', render: clock, help: '1/4 + 1/3  ·  3/4 - 1/6  ·  1 1/2 - 1/4  (minutes of an hour)' },
     { id: 'split', name: 'Split by place value', short: 'Split', key: '', icon: '⋔', render: split, help: '36 + 47  ·  368 + 457  ·  2.7 + 0.5  ·  82 - 37 (82 splits into 70 + 12, or click ↻ other way)  ·  25 + 36 + 14 + 48 (up to 8 numbers)  ·  click the total to hide it' },
     { id: 'calc', name: 'Calculate (order of operations)', short: 'Calculate', key: '', letter: 'c', icon: '+×', render: calc, help: '100 x 0.75 x 1.13  ·  2 + 3 x (4 - 1)^2  ·  several side by side: 3 x 4 + 2, 3 x (4 + 2)  ·  a student\'s lines: 2 + 3 x 4 = 5 x 4 = 20 (≠ marks a line that changes the value)  ·  click the answer to hide it' },
-    { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solveEq, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
+    { id: 'solve', name: 'Solve an equation', short: 'Solve', key: '', letter: '=', icon: 'x=', render: solveEq, help: '3x + 5 = 20  ·  2(x + 3) = 14  ·  5x - 4 = 2x + 8  ·  inequalities: 2x - 3 < 7  ·  -3x + 4 >= 10  ·  a student\'s moves: 3x + 5 = 20 ; -5 ; /3  ·  or their lines: 3x + 5 = 20 ; 3x = 15  ·  click the answer to hide it' },
     { id: 'strips', name: 'Strips (fraction tiles and rods)', short: 'Strips', key: '', icon: '▬', render: strips, help: 'fractions: 3/4  ·  1/2 + 1/4  ·  1/2 = 2/4 = 4/8  ·  3/4 - 1/3  ·  1 = 1/3 + ?  ·  rods: 10 = 7 + 3  ·  10 = 6 + ?  ·  3x4 (four rods of 3)  ·  = or ; starts a new row' },
     { id: 'blocks', name: 'Base ten blocks', short: 'Base ten', key: '', icon: '▥', render: blocks, help: '347  ·  38 + 24 (10 ones ringed to trade for a ten)  ·  82 - 37 (a ten traded for 10 ones)  ·  82 = 7 tens 12 ones  ·  click a label to reword it' },
     // free board only for now, so the strings' tool bar stays as it is; fkey is its key there
