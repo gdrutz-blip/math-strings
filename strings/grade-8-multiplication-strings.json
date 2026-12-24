@@ -1,0 +1,1887 @@
+{
+  "version": 1,
+  "strings": [
+    {
+      "id": "g8-mult-d01-double-double-again",
+      "title": "Double, Double Again",
+      "label": "Day 1",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "ratio",
+      "strategy": "Doubling one factor doubles the product, so x 4, x 8 and x 16 are just doubling again and again.",
+      "topic": "mult",
+      "keywords": "double, doubling, factor, product",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Our first multiplication string. Students already double easily from addition strings; now each double is one more group.",
+      "watchFor": [
+        "Adding 35 instead of doubling (16 x 35 = 280 + 35): ask \"Is 16 groups one more group than 8, or twice as many?\"",
+        "Losing track of how many groups: keep a ratio table so the groups column is always visible."
+      ],
+      "wrapUp": "Ask \"Which answers did you never calculate from scratch?\" Land: when one factor doubles, the product doubles, so you can climb x 2, x 4, x 8, x 16.",
+      "problems": [
+        {
+          "q": "2 x 35",
+          "a": "70",
+          "notes": "Look for: a quick double. Ask: \"Hold on to this answer.\" Model: ratio groups:total, 1:35, 2:70",
+          "responses": [
+            {
+              "say": "35 + 35 is 70.",
+              "tool": "ratio",
+              "type": "groups:total, 1:35, 2:70"
+            },
+            {
+              "say": "2 x 30 and 2 x 5.",
+              "tool": "area",
+              "type": "30+5 x 2"
+            }
+          ]
+        },
+        {
+          "q": "4 x 35",
+          "a": "140",
+          "notes": "Look for: double 70. Ask: \"How can the last one help?\" Word choice: \"double\". Model: ratio groups:total, 1:35, 2:70, 4:140",
+          "responses": [
+            {
+              "say": "Double 70.",
+              "tool": "ratio",
+              "type": "groups:total, 1:35, 2:70, 4:140"
+            },
+            {
+              "say": "4 x 30 is 120, plus 4 x 5 is 20.",
+              "tool": "area",
+              "type": "30+5 x 4"
+            }
+          ]
+        },
+        {
+          "q": "8 x 35",
+          "a": "280",
+          "notes": "Look for: double 140. Ask: \"What happened to the number of groups? To the total?\" Model: ratio groups:total, 2:70, 4:140, 8:280",
+          "responses": [
+            {
+              "say": "Double 140.",
+              "tool": "ratio",
+              "type": "groups:total, 2:70, 4:140, 8:280"
+            },
+            {
+              "say": "4 x 35 is 140 plus another 35 is 175.",
+              "tool": "ratio",
+              "type": "groups:total, 4:140, 8:280",
+              "tip": "Added one group. Ask: is 8 one more than 4?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "16 x 35",
+          "a": "560",
+          "notes": "Look for: double 280. Ask: \"Did anyone do this one from scratch?\" Model: ratio groups:total, 1:35, 2:70, 4:140, 8:280, 16:560",
+          "responses": [
+            {
+              "say": "Double 280.",
+              "tool": "ratio",
+              "type": "groups:total, 1:35, 2:70, 4:140, 8:280, 16:560"
+            },
+            {
+              "say": "10 x 35 is 350, 6 x 35 is 210.",
+              "tool": "area",
+              "type": "10+6 x 35"
+            },
+            {
+              "say": "280 + 35 = 315",
+              "tool": "ratio",
+              "type": "groups:total, 8:280, 16:560",
+              "tip": "Ask: is 16 groups one more group than 8, or twice as many?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "8 x 4.5",
+          "a": "36",
+          "notes": "Look for: 9, 18, 36. Ask: \"Does doubling still work with a decimal?\" Model: ratio groups:total, 1:4.5, 2:9, 4:18, 8:36",
+          "optional": true,
+          "responses": [
+            {
+              "say": "4.5, 9, 18, 36.",
+              "tool": "ratio",
+              "type": "groups:total, 1:4.5, 2:9, 4:18, 8:36"
+            },
+            {
+              "say": "8 x 4 is 32 and 8 halves is 4.",
+              "tool": "area",
+              "type": "4+0.5 x 8"
+            }
+          ]
+        },
+        {
+          "q": "32 x 15",
+          "a": "480",
+          "notes": "Look for: doubling 15 five times: 30, 60, 120, 240, 480. Ask: \"How many doubles did you need?\" Model: ratio groups:total, 1:15, 2:30, 4:60, 8:120, 16:240, 32:480",
+          "responses": [
+            {
+              "say": "Double five times.",
+              "tool": "ratio",
+              "type": "groups:total, 1:15, 2:30, 4:60, 8:120, 16:240, 32:480"
+            },
+            {
+              "say": "30 x 15 is 450, plus 2 x 15.",
+              "tool": "area",
+              "type": "30+2 x 15"
+            },
+            {
+              "say": "450",
+              "tool": "area",
+              "type": "30+2 x 15",
+              "tip": "That's 30 groups. Ask: how many groups of 15 do we need?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d02-times-10-and-half",
+      "title": "Times 10 and Half of It",
+      "label": "Day 2",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "ratio",
+      "strategy": "Times 5 is half of times 10, and times 15 is times 10 plus times 5.",
+      "topic": "mult",
+      "keywords": "times 10, half, times 5, times 15, add rows",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Day 1 doubled. Today we halve: x 5 is half of x 10.",
+      "watchFor": [
+        "Halving the wrong number (5 x 48 = 48 / 2 = 24): ask \"Is 5 groups of 48 more or less than 48?\"",
+        "Times 10 as \"add a zero\" with decimals later: say \"ten times as big\" instead."
+      ],
+      "wrapUp": "Ask \"Where did you use x 10 today?\" Land: x 5 is half of x 10, and x 15 and x 25 are built from those rows.",
+      "problems": [
+        {
+          "q": "10 x 48",
+          "a": "480",
+          "notes": "Look for: ten groups of 48. Ask: \"Hold on to this.\" Word choice: \"ten times as much\". Model: ratio groups:total, 1:48, 10:480",
+          "responses": [
+            {
+              "say": "Ten 48s is 480.",
+              "tool": "ratio",
+              "type": "groups:total, 1:48, 10:480"
+            },
+            {
+              "say": "10 x 40 and 10 x 8.",
+              "tool": "area",
+              "type": "40+8 x 10"
+            }
+          ]
+        },
+        {
+          "q": "5 x 48",
+          "a": "240",
+          "notes": "Look for: half of 480. Ask: \"How is 5 groups related to 10 groups?\" Model: ratio groups:total, 1:48, 10:480, 5:240",
+          "responses": [
+            {
+              "say": "Half of 480.",
+              "tool": "ratio",
+              "type": "groups:total, 1:48, 10:480, 5:240"
+            },
+            {
+              "say": "5 x 50 is 250, minus 5 x 2.",
+              "tool": "area",
+              "type": "50-2 x 5"
+            },
+            {
+              "say": "24",
+              "tool": "ratio",
+              "type": "groups:total, 10:480, 5:240",
+              "tip": "Halved 48 instead. Ask: is 5 groups of 48 more or less than 48?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "15 x 48",
+          "a": "720",
+          "notes": "Look for: 480 + 240. Ask: \"Which rows add to 15?\" Model: ratio groups:total, 1:48, 10:480, 5:240, 15:720",
+          "responses": [
+            {
+              "say": "10 groups plus 5 groups.",
+              "tool": "ratio",
+              "type": "groups:total, 1:48, 10:480, 5:240, 15:720"
+            },
+            {
+              "say": "Double and halve: 30 x 24.",
+              "tool": "halve",
+              "type": "15 x 48 = 30 x 24"
+            }
+          ]
+        },
+        {
+          "q": "5 x 86",
+          "a": "430",
+          "notes": "Look for: half of 860. Ask: \"Same move as before?\" Model: ratio groups:total, 1:86, 10:860, 5:430",
+          "responses": [
+            {
+              "say": "Half of 860.",
+              "tool": "ratio",
+              "type": "groups:total, 1:86, 10:860, 5:430"
+            },
+            {
+              "say": "5 x 80 and 5 x 6.",
+              "tool": "area",
+              "type": "80+6 x 5"
+            }
+          ]
+        },
+        {
+          "q": "15 x 86",
+          "a": "1 290",
+          "notes": "Look for: 860 + 430. Ask: \"What two rows do you need?\" Model: ratio groups:total, 1:86, 10:860, 5:430, 15:1290",
+          "optional": true,
+          "responses": [
+            {
+              "say": "860 + 430.",
+              "tool": "ratio",
+              "type": "groups:total, 1:86, 10:860, 5:430, 15:1290"
+            },
+            {
+              "say": "15 x 80 is 1 200 and 15 x 6 is 90.",
+              "tool": "area",
+              "type": "80+6 x 15"
+            }
+          ]
+        },
+        {
+          "q": "25 x 86",
+          "a": "2 150",
+          "notes": "Look for: 100 x 86, halve, halve again. Or 2 tens and a five. Ask: \"Is there a friendlier row than 10 to start from?\" Model: ratio groups:total, 1:86, 100:8600, 50:4300, 25:2150",
+          "responses": [
+            {
+              "say": "8 600, half is 4 300, half again is 2 150.",
+              "tool": "ratio",
+              "type": "groups:total, 1:86, 100:8600, 50:4300, 25:2150"
+            },
+            {
+              "say": "860 + 860 + 430.",
+              "tool": "ratio",
+              "type": "groups:total, 1:86, 10:860, 20:1720, 5:430, 25:2150"
+            },
+            {
+              "say": "1 290 + 860 = 2 050",
+              "tool": "ratio",
+              "type": "groups:total, 15:1290, 10:860, 25:2150",
+              "tip": "Adding slip. Ask: check the hundreds again.",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d03-double-one-halve-the-other",
+      "title": "Double One, Halve the Other",
+      "label": "Day 3",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "halve",
+      "strategy": "Doubling one factor and halving the other keeps the product the same.",
+      "topic": "mult",
+      "keywords": "double, halve, same product, rearrange",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Day 1 doubled one factor and the product doubled. Today, halving the other factor undoes it.",
+      "watchFor": [
+        "Doubling both factors: ask \"If both get bigger, can the product stay the same?\"",
+        "Halving an odd number and getting stuck: ask \"Which factor is easier to halve?\""
+      ],
+      "wrapUp": "Ask \"Why does the product stay the same?\" Land: cut the rectangle in half and stack the halves: same area, new shape.",
+      "problems": [
+        {
+          "q": "6 x 50",
+          "a": "300",
+          "notes": "Look for: 6 fifties. Ask: \"Hold on to this.\" Model: halve 6 x 50",
+          "responses": [
+            {
+              "say": "Six 50s is 300.",
+              "tool": "halve",
+              "type": "6 x 50"
+            },
+            {
+              "say": "Half of 6 x 100.",
+              "tool": "ratio",
+              "type": "groups:total, 1:6, 100:600, 50:300"
+            }
+          ]
+        },
+        {
+          "q": "12 x 25",
+          "a": "300",
+          "notes": "Look for: same as 6 x 50. Ask: \"Why is it the same answer?\" Word choice: \"double\", \"halve\". Model: halve 12 x 25 = 6 x 50",
+          "responses": [
+            {
+              "say": "Halve 12, double 25: 6 x 50.",
+              "tool": "halve",
+              "type": "12 x 25 = 6 x 50"
+            },
+            {
+              "say": "10 x 25 and 2 x 25.",
+              "tool": "area",
+              "type": "10+2 x 25"
+            }
+          ]
+        },
+        {
+          "q": "24 x 25",
+          "a": "600",
+          "notes": "Look for: 12 x 50, then 6 x 100. Ask: \"Can you do it twice?\" Model: halve 24 x 25 = 12 x 50 = 6 x 100",
+          "responses": [
+            {
+              "say": "12 x 50, then 6 x 100.",
+              "tool": "halve",
+              "type": "24 x 25 = 12 x 50 = 6 x 100"
+            },
+            {
+              "say": "Double 12 x 25.",
+              "tool": "ratio",
+              "type": "groups:total, 12:300, 24:600"
+            }
+          ]
+        },
+        {
+          "q": "14 x 35",
+          "a": "490",
+          "notes": "Look for: 7 x 70. Ask: \"Which factor do you halve? Why?\" Model: halve 14 x 35 = 7 x 70",
+          "responses": [
+            {
+              "say": "Halve 14, double 35: 7 x 70.",
+              "tool": "halve",
+              "type": "14 x 35 = 7 x 70"
+            },
+            {
+              "say": "10 x 35 is 350, 4 x 35 is 140.",
+              "tool": "area",
+              "type": "10+4 x 35"
+            },
+            {
+              "say": "28 x 70",
+              "tool": "halve",
+              "type": "14 x 35 = 7 x 70",
+              "tip": "Doubled both. Ask: if both get bigger, can the product stay the same?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "16 x 45",
+          "a": "720",
+          "notes": "Look for: 8 x 90. Ask: \"Is 8 x 90 easier?\" Model: halve 16 x 45 = 8 x 90",
+          "optional": true,
+          "responses": [
+            {
+              "say": "8 x 90.",
+              "tool": "halve",
+              "type": "16 x 45 = 8 x 90"
+            },
+            {
+              "say": "16 x 50 minus 16 x 5.",
+              "tool": "area",
+              "type": "50-5 x 16"
+            }
+          ]
+        },
+        {
+          "q": "18 x 35",
+          "a": "630",
+          "notes": "Look for: 9 x 70. Ask: \"Which way makes a friendly number?\" Model: halve 18 x 35 = 9 x 70",
+          "responses": [
+            {
+              "say": "9 x 70.",
+              "tool": "halve",
+              "type": "18 x 35 = 9 x 70"
+            },
+            {
+              "say": "20 x 35 is 700, minus 2 x 35.",
+              "tool": "area",
+              "type": "20-2 x 35"
+            },
+            {
+              "say": "36 x 17.5",
+              "tool": "halve",
+              "type": "18 x 35 = 36 x 17.5",
+              "tip": "Correct, but harder. Ask: which factor is better to halve?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d04-split-one-factor",
+      "title": "Split One Factor",
+      "label": "Day 4",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "Split one factor into tens and ones, multiply each part, then add the partial products.",
+      "topic": "mult",
+      "keywords": "partial products, split, place value, area model, distributive",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Days 1 to 3 changed the factors. Today we split one factor and multiply both parts.",
+      "watchFor": [
+        "Multiplying only the tens (7 x 34 = 210 + 4): ask \"Did all 34 get multiplied by 7?\"",
+        "Losing a partial product when adding: label each piece of the rectangle."
+      ],
+      "wrapUp": "Ask \"Where are the two pieces in the rectangle?\" Land: split one factor, multiply each part by the other factor, add.",
+      "problems": [
+        {
+          "q": "7 x 30",
+          "a": "210",
+          "notes": "Look for: 7 x 3 tens. Ask: \"Hold on to this.\" Model: area 30 x 7",
+          "responses": [
+            {
+              "say": "7 x 3 is 21, so 21 tens.",
+              "tool": "area",
+              "type": "30 x 7"
+            },
+            {
+              "say": "Seven 30s.",
+              "tool": "ratio",
+              "type": "groups:total, 1:30, 7:210"
+            }
+          ]
+        },
+        {
+          "q": "7 x 4",
+          "a": "28",
+          "notes": "Look for: a known fact. Ask: \"Hold this one too.\" Model: area 4 x 7",
+          "responses": [
+            {
+              "say": "A fact I know.",
+              "tool": "area",
+              "type": "4 x 7"
+            }
+          ]
+        },
+        {
+          "q": "7 x 34",
+          "a": "238",
+          "notes": "Look for: 210 + 28. Ask: \"Can the last two help?\" Word choice: \"partial products\". Model: area 30+4 x 7",
+          "responses": [
+            {
+              "say": "210 + 28.",
+              "tool": "area",
+              "type": "30+4 x 7"
+            },
+            {
+              "say": "7 x 35 is 245, take away 7.",
+              "tool": "area",
+              "type": "35-1 x 7"
+            },
+            {
+              "say": "214",
+              "tool": "area",
+              "type": "30+4 x 7",
+              "tip": "Only the 30 got multiplied. Ask: did all 34 get multiplied by 7?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "6 x 58",
+          "a": "348",
+          "notes": "Look for: 300 + 48, or 360 - 12. Ask: \"Split it, or go over?\" Model: area 50+8 x 6",
+          "responses": [
+            {
+              "say": "300 + 48.",
+              "tool": "area",
+              "type": "50+8 x 6"
+            },
+            {
+              "say": "6 x 60 is 360, take away 12.",
+              "tool": "area",
+              "type": "60-2 x 6"
+            }
+          ]
+        },
+        {
+          "q": "8 x 76",
+          "a": "608",
+          "notes": "Look for: 560 + 48. Ask: \"Could you double three times instead?\" Model: area 70+6 x 8",
+          "optional": true,
+          "responses": [
+            {
+              "say": "560 + 48.",
+              "tool": "area",
+              "type": "70+6 x 8"
+            },
+            {
+              "say": "Double 76 three times: 152, 304, 608.",
+              "tool": "ratio",
+              "type": "groups:total, 1:76, 2:152, 4:304, 8:608"
+            }
+          ]
+        },
+        {
+          "q": "9 x 87",
+          "a": "783",
+          "notes": "Look for: 720 + 63, or 870 - 87. Ask: \"Which split did you choose?\" Model: area 80+7 x 9",
+          "responses": [
+            {
+              "say": "720 + 63.",
+              "tool": "area",
+              "type": "80+7 x 9"
+            },
+            {
+              "say": "10 x 87 is 870, take away 87.",
+              "tool": "area",
+              "type": "87 x 10-1"
+            },
+            {
+              "say": "763",
+              "tool": "area",
+              "type": "80+7 x 9",
+              "tip": "Adding slip. Ask: 720 + 63, check the tens.",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d05-split-into-tens-and-ones",
+      "title": "12 x 15 Is 10 x 15 + 2 x 15",
+      "label": "Day 5",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "Split a two-digit factor into tens and ones: 12 x 15 = 10 x 15 + 2 x 15.",
+      "topic": "mult",
+      "keywords": "distributive property, partial products, area model, split",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Day 4 split one factor when the other was one digit. Now both factors have two digits, but we still only split one.",
+      "watchFor": [
+        "Multiplying tens by tens and ones by ones (12 x 15 = 10 x 10 + 2 x 5): ask \"Draw it. Is the whole rectangle covered?\"",
+        "Forgetting the 10 x part is ten times as much: ask \"What is 10 groups of 15?\""
+      ],
+      "wrapUp": "Ask \"Why don't we need to split both numbers?\" Land: 12 x 15 = 10 x 15 + 2 x 15. This is the distributive property, and we'll use it again in algebra.",
+      "problems": [
+        {
+          "q": "10 x 15",
+          "a": "150",
+          "notes": "Look for: ten groups. Ask: \"Hold on to this.\" Model: area 15 x 10",
+          "responses": [
+            {
+              "say": "Ten 15s.",
+              "tool": "area",
+              "type": "15 x 10"
+            }
+          ]
+        },
+        {
+          "q": "2 x 15",
+          "a": "30",
+          "notes": "Look for: a double. Ask: \"Hold this too.\" Model: area 15 x 2",
+          "responses": [
+            {
+              "say": "Double 15.",
+              "tool": "area",
+              "type": "15 x 2"
+            }
+          ]
+        },
+        {
+          "q": "12 x 15",
+          "a": "180",
+          "notes": "Look for: 150 + 30. Ask: \"How do the first two help?\" Word choice: \"distributive property\". Model: area 10+2 x 15",
+          "responses": [
+            {
+              "say": "10 x 15 + 2 x 15.",
+              "tool": "area",
+              "type": "10+2 x 15"
+            },
+            {
+              "say": "Halve and double: 6 x 30.",
+              "tool": "halve",
+              "type": "12 x 15 = 6 x 30"
+            },
+            {
+              "say": "110",
+              "tool": "text",
+              "type": "10 x 10 + 2 x 5 = 110 ?",
+              "tip": "Ask: draw it. Is the whole rectangle covered?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "12 x 35",
+          "a": "420",
+          "notes": "Look for: 350 + 70. Ask: \"Same split?\" Model: area 10+2 x 35",
+          "responses": [
+            {
+              "say": "350 + 70.",
+              "tool": "area",
+              "type": "10+2 x 35"
+            },
+            {
+              "say": "6 x 70.",
+              "tool": "halve",
+              "type": "12 x 35 = 6 x 70"
+            }
+          ]
+        },
+        {
+          "q": "14 x 26",
+          "a": "364",
+          "notes": "Look for: 260 + 104. Ask: \"What is 4 x 26?\" Model: area 10+4 x 26",
+          "optional": true,
+          "responses": [
+            {
+              "say": "260 + 104.",
+              "tool": "area",
+              "type": "10+4 x 26"
+            },
+            {
+              "say": "7 x 52.",
+              "tool": "halve",
+              "type": "14 x 26 = 7 x 52"
+            }
+          ]
+        },
+        {
+          "q": "13 x 47",
+          "a": "611",
+          "notes": "Look for: 470 + 141. Ask: \"Which factor did you split? Why?\" Model: area 10+3 x 47",
+          "responses": [
+            {
+              "say": "470 + 141.",
+              "tool": "area",
+              "type": "10+3 x 47"
+            },
+            {
+              "say": "13 x 50 is 650, minus 13 x 3.",
+              "tool": "area",
+              "type": "50-3 x 13"
+            },
+            {
+              "say": "601",
+              "tool": "area",
+              "type": "10+3 x 47",
+              "tip": "Ask: what is 3 x 47? Check that piece.",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d06-over-and-back",
+      "title": "Over and Back",
+      "label": "Day 6",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "Multiply by a friendly number just over, then take back the extra groups.",
+      "topic": "mult",
+      "keywords": "friendly number, over, take back, extra groups, compensate",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Like adding near a ten in our addition strings, but now the extra is a whole group, not 1.",
+      "watchFor": [
+        "Taking back 1 instead of one group (19 x 6 = 120 - 1): ask \"How much is the extra 20th group worth?\"",
+        "Taking back the wrong factor (8 x 49 = 400 - 1): ask \"What did we add one too many of?\""
+      ],
+      "wrapUp": "Ask \"How much did you take back each time?\" Land: go to the friendly number, then take back the extra groups, not 1.",
+      "problems": [
+        {
+          "q": "20 x 6",
+          "a": "120",
+          "notes": "Look for: a quick fact. Ask: \"Hold on to this.\" Model: area 20 x 6",
+          "responses": [
+            {
+              "say": "2 x 6 is 12, so 120.",
+              "tool": "area",
+              "type": "20 x 6"
+            }
+          ]
+        },
+        {
+          "q": "19 x 6",
+          "a": "114",
+          "notes": "Look for: 120 - 6. Ask: \"How is this different from 20 x 6?\" Word choice: \"one group too many\". Model: area 20-1 x 6",
+          "responses": [
+            {
+              "say": "120 take away one 6.",
+              "tool": "area",
+              "type": "20-1 x 6"
+            },
+            {
+              "say": "10 x 6 + 9 x 6.",
+              "tool": "area",
+              "type": "10+9 x 6"
+            },
+            {
+              "say": "119",
+              "tool": "area",
+              "type": "20-1 x 6",
+              "tip": "Took back 1. Ask: how much is the extra group worth?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "29 x 6",
+          "a": "174",
+          "notes": "Look for: 180 - 6. Ask: \"Where did you go first?\" Model: area 30-1 x 6",
+          "responses": [
+            {
+              "say": "180 - 6.",
+              "tool": "area",
+              "type": "30-1 x 6"
+            },
+            {
+              "say": "120 + 54.",
+              "tool": "area",
+              "type": "20+9 x 6"
+            }
+          ]
+        },
+        {
+          "q": "39 x 7",
+          "a": "273",
+          "notes": "Look for: 280 - 7. Ask: \"Same move?\" Model: area 40-1 x 7",
+          "responses": [
+            {
+              "say": "280 - 7.",
+              "tool": "area",
+              "type": "40-1 x 7"
+            },
+            {
+              "say": "210 + 63.",
+              "tool": "area",
+              "type": "30+9 x 7"
+            }
+          ]
+        },
+        {
+          "q": "8 x 49",
+          "a": "392",
+          "notes": "Look for: 400 - 8. Ask: \"What do we take back this time?\" Model: area 50-1 x 8",
+          "optional": true,
+          "responses": [
+            {
+              "say": "400 - 8.",
+              "tool": "area",
+              "type": "50-1 x 8"
+            },
+            {
+              "say": "399",
+              "tool": "area",
+              "type": "50-1 x 8",
+              "tip": "Ask: we added one too many of what?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "12 x 98",
+          "a": "1 176",
+          "notes": "Look for: 1 200 - 24. Ask: \"How many groups extra this time?\" Model: area 100-2 x 12",
+          "responses": [
+            {
+              "say": "1 200 take away 2 twelves.",
+              "tool": "area",
+              "type": "100-2 x 12"
+            },
+            {
+              "say": "Split 12: 980 + 196.",
+              "tool": "area",
+              "type": "10+2 x 98"
+            },
+            {
+              "say": "1 188",
+              "tool": "area",
+              "type": "100-2 x 12",
+              "tip": "Took back one 12. Ask: is 98 one less than 100, or two less?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d07-one-group-more-one-group-less",
+      "title": "One Group More, One Group Less",
+      "label": "Day 7",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "From a friendly product, add one group for one more, or take one away for one less.",
+      "topic": "mult",
+      "keywords": "friendly number, one more group, one less group, compensate",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Day 6 went over and took back. Today we also go one under and add a group.",
+      "watchFor": [
+        "Adding 1 instead of one group (51 x 12 = 601): ask \"What does one more group of 12 add?\"",
+        "Mixing up which way to adjust: ask \"Is 99 x 15 more or less than 100 x 15?\""
+      ],
+      "wrapUp": "Ask \"When did you add and when did you take away?\" Land: start at the friendly product, then add or take away a whole group.",
+      "problems": [
+        {
+          "q": "50 x 12",
+          "a": "600",
+          "notes": "Look for: half of 100 x 12. Ask: \"Hold on to this.\" Model: area 50 x 12",
+          "responses": [
+            {
+              "say": "Half of 1 200.",
+              "tool": "ratio",
+              "type": "groups:total, 1:12, 100:1200, 50:600"
+            },
+            {
+              "say": "5 x 12 is 60, times 10.",
+              "tool": "area",
+              "type": "50 x 12"
+            }
+          ]
+        },
+        {
+          "q": "49 x 12",
+          "a": "588",
+          "notes": "Look for: 600 - 12. Ask: \"One group less?\" Model: area 50-1 x 12",
+          "responses": [
+            {
+              "say": "600 - 12.",
+              "tool": "area",
+              "type": "50-1 x 12"
+            },
+            {
+              "say": "599",
+              "tool": "area",
+              "type": "50-1 x 12",
+              "tip": "Took away 1. Ask: how big is one group?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "51 x 12",
+          "a": "612",
+          "notes": "Look for: 600 + 12. Ask: \"What changes from the last one?\" Word choice: \"one more group\". Model: area 50+1 x 12",
+          "responses": [
+            {
+              "say": "600 + 12.",
+              "tool": "area",
+              "type": "50+1 x 12"
+            },
+            {
+              "say": "601",
+              "tool": "area",
+              "type": "50+1 x 12",
+              "tip": "Ask: what does one more group of 12 add?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "99 x 15",
+          "a": "1 485",
+          "notes": "Look for: 1 500 - 15. Ask: \"What's the friendly product?\" Model: area 100-1 x 15",
+          "responses": [
+            {
+              "say": "1 500 - 15.",
+              "tool": "area",
+              "type": "100-1 x 15"
+            },
+            {
+              "say": "1 515",
+              "tool": "area",
+              "type": "100-1 x 15",
+              "tip": "Went the wrong way. Ask: is 99 x 15 more or less than 100 x 15?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "101 x 23",
+          "a": "2 323",
+          "notes": "Look for: 2 300 + 23. Ask: \"Why does the answer look like that?\" Model: area 100+1 x 23",
+          "optional": true,
+          "responses": [
+            {
+              "say": "2 300 + 23.",
+              "tool": "area",
+              "type": "100+1 x 23"
+            },
+            {
+              "say": "Split 23: 2 020 + 303.",
+              "tool": "area",
+              "type": "20+3 x 101"
+            }
+          ]
+        },
+        {
+          "q": "18 x 199",
+          "a": "3 582",
+          "notes": "Look for: 3 600 - 18. Ask: \"How many groups of 18 do you take back?\" Model: area 200-1 x 18",
+          "responses": [
+            {
+              "say": "200 x 18 is 3 600, take back 18.",
+              "tool": "area",
+              "type": "200-1 x 18"
+            },
+            {
+              "say": "3 599",
+              "tool": "area",
+              "type": "200-1 x 18",
+              "tip": "Took back 1. Ask: 199 eighteens is how many fewer than 200 eighteens?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d08-break-a-factor-into-factors",
+      "title": "Break a Factor into Factors",
+      "label": "Day 8",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "text",
+      "strategy": "Break a factor into its own factors and regroup to make a friendly product: 25 x 28 = 25 x 4 x 7.",
+      "topic": "mult",
+      "keywords": "factors, regroup, associative, friendly product",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Day 3 doubled and halved. That was really breaking a factor into 2 x something. Today we break off any factor.",
+      "watchFor": [
+        "Adding the parts instead of multiplying (25 x 28 = 25 x 4 + 25 x 7): ask \"Do 4 and 7 add to 28, or multiply to 28?\"",
+        "Choosing factors that don't help: ask \"Which factor of 28 goes nicely with 25?\""
+      ],
+      "wrapUp": "Ask \"How is this different from splitting 28 into 20 + 8?\" Land: factors multiply, so we multiply the pieces. Parts add, so we add the pieces.",
+      "problems": [
+        {
+          "q": "4 x 25",
+          "a": "100",
+          "notes": "Look for: a friendly fact. Ask: \"Hold on to this.\" Model: text 4 x 25 = 100",
+          "responses": [
+            {
+              "say": "Four quarters make a dollar.",
+              "tool": "text",
+              "type": "4 x 25 = 100"
+            },
+            {
+              "say": "Double 25, double again.",
+              "tool": "ratio",
+              "type": "groups:total, 1:25, 2:50, 4:100"
+            }
+          ]
+        },
+        {
+          "q": "25 x 28",
+          "a": "700",
+          "notes": "Look for: 25 x 4 x 7. Ask: \"Where's a 4 hiding in 28?\" Word choice: \"factor\", \"regroup\". Model: text 25 x 28 = 25 x 4 x 7 ; = 100 x 7 ; = 700",
+          "responses": [
+            {
+              "say": "28 is 4 x 7, so 100 x 7.",
+              "tool": "text",
+              "type": "25 x 28 = 25 x 4 x 7 ; = 100 x 7 ; = 700"
+            },
+            {
+              "say": "Double and halve: 50 x 14, then 100 x 7.",
+              "tool": "halve",
+              "type": "25 x 28 = 50 x 14 = 100 x 7"
+            },
+            {
+              "say": "275",
+              "tool": "text",
+              "type": "25 x 4 + 25 x 7 = 275 ?",
+              "tip": "Ask: do 4 and 7 add to 28, or multiply to 28?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "25 x 44",
+          "a": "1 100",
+          "notes": "Look for: 25 x 4 x 11. Ask: \"Same move?\" Model: text 25 x 44 = 25 x 4 x 11 ; = 100 x 11 ; = 1 100",
+          "responses": [
+            {
+              "say": "100 x 11.",
+              "tool": "text",
+              "type": "25 x 44 = 25 x 4 x 11 ; = 100 x 11 ; = 1 100"
+            },
+            {
+              "say": "25 x 40 + 25 x 4.",
+              "tool": "area",
+              "type": "40+4 x 25"
+            }
+          ]
+        },
+        {
+          "q": "15 x 12",
+          "a": "180",
+          "notes": "Look for: 15 x 2 x 6 = 30 x 6. Ask: \"Which factor of 12 helps 15?\" Model: text 15 x 12 = 15 x 2 x 6 ; = 30 x 6 ; = 180",
+          "responses": [
+            {
+              "say": "30 x 6.",
+              "tool": "text",
+              "type": "15 x 12 = 15 x 2 x 6 ; = 30 x 6 ; = 180"
+            },
+            {
+              "say": "150 + 30.",
+              "tool": "area",
+              "type": "10+2 x 15"
+            }
+          ]
+        },
+        {
+          "q": "35 x 18",
+          "a": "630",
+          "notes": "Look for: 35 x 2 x 9 = 70 x 9. Ask: \"What's a good partner for 35?\" Model: text 35 x 18 = 35 x 2 x 9 ; = 70 x 9 ; = 630",
+          "optional": true,
+          "responses": [
+            {
+              "say": "70 x 9.",
+              "tool": "text",
+              "type": "35 x 18 = 35 x 2 x 9 ; = 70 x 9 ; = 630"
+            },
+            {
+              "say": "35 x 20 minus 35 x 2.",
+              "tool": "area",
+              "type": "20-2 x 35"
+            }
+          ]
+        },
+        {
+          "q": "125 x 24",
+          "a": "3 000",
+          "notes": "Look for: 125 x 8 x 3 = 1 000 x 3. Ask: \"What times 125 makes 1 000?\" Model: text 125 x 24 = 125 x 8 x 3 ; = 1 000 x 3 ; = 3 000",
+          "responses": [
+            {
+              "say": "125 x 8 is 1 000, so 1 000 x 3.",
+              "tool": "text",
+              "type": "125 x 24 = 125 x 8 x 3 ; = 1 000 x 3 ; = 3 000"
+            },
+            {
+              "say": "Halve and double three times.",
+              "tool": "halve",
+              "type": "125 x 24 = 250 x 12 = 500 x 6 = 1000 x 3"
+            },
+            {
+              "say": "1 375",
+              "tool": "text",
+              "type": "125 x 8 + 125 x 3 = 1 375 ?",
+              "tip": "Added the factors' products. Ask: do 8 and 3 add or multiply to 24?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d09-two-digit-by-two-digit",
+      "title": "Two-Digit by Two-Digit",
+      "label": "Day 9",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "When neither factor is friendly, split both and add the four partial products.",
+      "topic": "mult",
+      "keywords": "partial products, area model, four pieces, place value",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Day 5 split one factor. Today the numbers are less friendly, so splitting both can help.",
+      "watchFor": [
+        "Missing the two middle pieces (47 x 23 = 800 + 21): ask \"How many pieces does the rectangle have?\"",
+        "Place value slips (40 x 20 = 80): ask \"About how big should the answer be?\""
+      ],
+      "wrapUp": "Ask \"When was splitting one factor enough? When did you split both?\" Land: split both and find all four pieces, but use a friendlier strategy when you see one.",
+      "problems": [
+        {
+          "q": "20 x 30",
+          "a": "600",
+          "notes": "Look for: 2 x 3 = 6, then tens by tens. Ask: \"Hold on to this.\" Model: area 20 x 30",
+          "responses": [
+            {
+              "say": "2 x 3 is 6, tens times tens is hundreds.",
+              "tool": "area",
+              "type": "20 x 30"
+            }
+          ]
+        },
+        {
+          "q": "24 x 30",
+          "a": "720",
+          "notes": "Look for: 600 + 120. Ask: \"How does 20 x 30 help?\" Model: area 20+4 x 30",
+          "responses": [
+            {
+              "say": "600 + 120.",
+              "tool": "area",
+              "type": "20+4 x 30"
+            },
+            {
+              "say": "24 x 3 is 72, times 10.",
+              "tool": "area",
+              "type": "24 x 30"
+            }
+          ]
+        },
+        {
+          "q": "24 x 33",
+          "a": "792",
+          "notes": "Look for: 720 + 72. Ask: \"What did 3 more groups add?\" Model: area 24 x 30+3",
+          "responses": [
+            {
+              "say": "720 + 72.",
+              "tool": "area",
+              "type": "24 x 30+3"
+            },
+            {
+              "say": "Four pieces: 600 + 60 + 120 + 12.",
+              "tool": "area",
+              "type": "20+4 x 30+3"
+            }
+          ]
+        },
+        {
+          "q": "36 x 24",
+          "a": "864",
+          "notes": "Look for: 720 + 144, or four pieces. Ask: \"Which split did you choose?\" Word choice: \"partial products\". Model: area 30+6 x 20+4",
+          "optional": true,
+          "responses": [
+            {
+              "say": "600 + 120 + 120 + 24.",
+              "tool": "area",
+              "type": "30+6 x 20+4"
+            },
+            {
+              "say": "36 x 20 is 720, 36 x 4 is 144.",
+              "tool": "area",
+              "type": "36 x 20+4"
+            },
+            {
+              "say": "Halve and double: 72 x 12.",
+              "tool": "halve",
+              "type": "36 x 24 = 72 x 12"
+            }
+          ]
+        },
+        {
+          "q": "47 x 23",
+          "a": "1 081",
+          "notes": "Look for: 800 + 120 + 140 + 21. Ask: \"Four pieces?\" Model: area 40+7 x 20+3",
+          "responses": [
+            {
+              "say": "800 + 120 + 140 + 21.",
+              "tool": "area",
+              "type": "40+7 x 20+3"
+            },
+            {
+              "say": "47 x 20 is 940, 47 x 3 is 141.",
+              "tool": "area",
+              "type": "47 x 20+3"
+            },
+            {
+              "say": "821",
+              "tool": "text",
+              "type": "40 x 20 + 7 x 3 = 821 ?",
+              "tip": "Missing the middle pieces. Ask: draw it. How many pieces?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "58 x 67",
+          "a": "3 886",
+          "notes": "Look for: 3 000 + 350 + 480 + 56. Ask: \"How can you check it's close?\" (about 60 x 70 = 4 200). Model: area 50+8 x 60+7",
+          "responses": [
+            {
+              "say": "3 000 + 350 + 480 + 56.",
+              "tool": "area",
+              "type": "50+8 x 60+7"
+            },
+            {
+              "say": "58 x 70 is 4 060, take back 58 x 3.",
+              "tool": "area",
+              "type": "58 x 70-3"
+            },
+            {
+              "say": "3 386",
+              "tool": "area",
+              "type": "50+8 x 60+7",
+              "tip": "Adding slip. Ask: estimate first. About 60 x 70?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d10-choose-your-strategy",
+      "title": "Choose Your Strategy",
+      "label": "Day 10",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "Look at the numbers before you start: double and halve, break into factors, go over and back, or split.",
+      "topic": "mult",
+      "keywords": "strategy, friendly number, double and halve, over and back, partial products",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "A mix of Days 1 to 9. The point is choosing, not just answering.",
+      "watchFor": [
+        "Using the same strategy every time: ask \"What do you notice about these numbers before you start?\"",
+        "Losing track mid-way: ask students to write the first step they chose."
+      ],
+      "wrapUp": "Ask \"Which problem changed your mind about a strategy?\" Land: look at the numbers first. Friendly factors, nearby friendly numbers, or a split.",
+      "problems": [
+        {
+          "q": "25 x 48",
+          "a": "1 200",
+          "notes": "Look for: 100 x 12 by halving and doubling, or 25 x 4 x 12. Ask: \"What did you notice first?\" Model: halve 25 x 48 = 50 x 24 = 100 x 12",
+          "responses": [
+            {
+              "say": "Double and halve twice: 100 x 12.",
+              "tool": "halve",
+              "type": "25 x 48 = 50 x 24 = 100 x 12"
+            },
+            {
+              "say": "25 x 4 is 100, and 48 is 4 x 12.",
+              "tool": "text",
+              "type": "25 x 48 = 25 x 4 x 12 ; = 100 x 12 ; = 1 200"
+            }
+          ]
+        },
+        {
+          "q": "19 x 21",
+          "a": "399",
+          "notes": "Look for: 20 x 21 - 21, or 19 x 20 + 19. Ask: \"Which one did you round?\" Model: area 20-1 x 21",
+          "responses": [
+            {
+              "say": "20 x 21 is 420, take back 21.",
+              "tool": "area",
+              "type": "20-1 x 21"
+            },
+            {
+              "say": "19 x 20 is 380, plus 19.",
+              "tool": "area",
+              "type": "19 x 20+1"
+            },
+            {
+              "say": "400",
+              "tool": "area",
+              "type": "20-1 x 21",
+              "tip": "Rounded both. Ask: check it with the area model.",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "16 x 35",
+          "a": "560",
+          "notes": "Look for: 8 x 70. Ask: \"Did this one remind you of an earlier day?\" Model: halve 16 x 35 = 8 x 70",
+          "responses": [
+            {
+              "say": "8 x 70.",
+              "tool": "halve",
+              "type": "16 x 35 = 8 x 70"
+            },
+            {
+              "say": "350 + 210.",
+              "tool": "area",
+              "type": "10+6 x 35"
+            }
+          ]
+        },
+        {
+          "q": "34 x 15",
+          "a": "510",
+          "notes": "Look for: 340 + 170. Ask: \"Times 10 and half of it?\" Model: area 34 x 10+5",
+          "responses": [
+            {
+              "say": "340 + half of 340.",
+              "tool": "area",
+              "type": "34 x 10+5"
+            },
+            {
+              "say": "17 x 30.",
+              "tool": "halve",
+              "type": "34 x 15 = 17 x 30"
+            }
+          ]
+        },
+        {
+          "q": "99 x 99",
+          "a": "9 801",
+          "notes": "Look for: 9 900 - 99. Ask: \"How many 99s do you take back?\" Model: area 100-1 x 99",
+          "optional": true,
+          "responses": [
+            {
+              "say": "100 x 99 is 9 900, minus 99.",
+              "tool": "area",
+              "type": "100-1 x 99"
+            },
+            {
+              "say": "9 899",
+              "tool": "area",
+              "type": "100-1 x 99",
+              "tip": "Took back 1. Ask: one group of what?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "45 x 44",
+          "a": "1 980",
+          "notes": "Look for: 90 x 22 = 180 x 11, or 45 x 4 x 11. Ask: \"Is there more than one friendly path?\" Model: halve 45 x 44 = 90 x 22 = 180 x 11",
+          "responses": [
+            {
+              "say": "Double and halve: 180 x 11.",
+              "tool": "halve",
+              "type": "45 x 44 = 90 x 22 = 180 x 11"
+            },
+            {
+              "say": "45 x 40 + 45 x 4.",
+              "tool": "area",
+              "type": "45 x 40+4"
+            },
+            {
+              "say": "2 025 - 45 = 1 980",
+              "tool": "area",
+              "type": "45 x 45-1",
+              "tip": "45 x 45, take back a group. Nice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d11-decimals-same-strategies",
+      "title": "Decimals, Same Strategies",
+      "label": "Day 11",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "The same strategies work with decimals: double and halve, go over and back, and split into parts.",
+      "topic": "mult",
+      "keywords": "decimal, double and halve, over and back, partial products, estimate",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Days 3, 6 and 9, now with decimals.",
+      "watchFor": [
+        "Taking back the wrong amount (1.9 x 30 = 60 - 0.1): ask \"How much is the extra 0.1 group of 30?\"",
+        "Missing pieces with decimals (2.4 x 3.5 = 6 + 0.2): ask \"Draw it. How many pieces?\""
+      ],
+      "wrapUp": "Ask \"Which strategy from earlier helped most with decimals?\" Land: decimals don't change the strategy. Estimate first to check the size.",
+      "problems": [
+        {
+          "q": "4 x 2.5",
+          "a": "10",
+          "notes": "Look for: four 2.5s. Ask: \"Hold on to this.\" Model: halve 4 x 2.5 = 2 x 5",
+          "responses": [
+            {
+              "say": "2.5, 5, 7.5, 10.",
+              "tool": "ratio",
+              "type": "groups:total, 1:2.5, 2:5, 4:10"
+            },
+            {
+              "say": "Halve and double: 2 x 5.",
+              "tool": "halve",
+              "type": "4 x 2.5 = 2 x 5"
+            }
+          ]
+        },
+        {
+          "q": "12 x 2.5",
+          "a": "30",
+          "notes": "Look for: 3 x 10, or 6 x 5. Ask: \"How does 4 x 2.5 help?\" Model: area 12 x 2+0.5",
+          "responses": [
+            {
+              "say": "Three groups of 4 x 2.5.",
+              "tool": "ratio",
+              "type": "groups:total, 4:10, 12:30"
+            },
+            {
+              "say": "12 x 2 is 24, plus 12 halves is 6.",
+              "tool": "area",
+              "type": "12 x 2+0.5"
+            }
+          ]
+        },
+        {
+          "q": "3.5 x 14",
+          "a": "49",
+          "notes": "Look for: 7 x 7. Ask: \"Which factor should you double?\" Model: halve 3.5 x 14 = 7 x 7",
+          "responses": [
+            {
+              "say": "Double 3.5, halve 14: 7 x 7.",
+              "tool": "halve",
+              "type": "3.5 x 14 = 7 x 7"
+            },
+            {
+              "say": "3 x 14 is 42, plus half of 14.",
+              "tool": "area",
+              "type": "3+0.5 x 14"
+            }
+          ]
+        },
+        {
+          "q": "1.9 x 30",
+          "a": "57",
+          "notes": "Look for: 60 - 3. Ask: \"How much is the extra 0.1 group worth?\" Model: area 2-0.1 x 30",
+          "responses": [
+            {
+              "say": "2 x 30 is 60, take back 0.1 of 30.",
+              "tool": "area",
+              "type": "2-0.1 x 30"
+            },
+            {
+              "say": "59.9",
+              "tool": "area",
+              "type": "2-0.1 x 30",
+              "tip": "Ask: how much is 0.1 of 30?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "4.8 x 15",
+          "a": "72",
+          "notes": "Look for: 48 + 24, or 75 - 3. Ask: \"Over and back, or times 10 and half?\" Model: area 5-0.2 x 15",
+          "optional": true,
+          "responses": [
+            {
+              "say": "5 x 15 is 75, take back 0.2 x 15.",
+              "tool": "area",
+              "type": "5-0.2 x 15"
+            },
+            {
+              "say": "4.8 x 10 + half of that.",
+              "tool": "area",
+              "type": "4.8 x 10+5"
+            }
+          ]
+        },
+        {
+          "q": "2.4 x 3.5",
+          "a": "8.4",
+          "notes": "Look for: 7 + 1.4, or 1.2 x 7. Ask: \"About how big should it be?\" Model: area 2+0.4 x 3.5",
+          "responses": [
+            {
+              "say": "2 x 3.5 is 7, 0.4 x 3.5 is 1.4.",
+              "tool": "area",
+              "type": "2+0.4 x 3.5"
+            },
+            {
+              "say": "Halve and double: 1.2 x 7.",
+              "tool": "halve",
+              "type": "2.4 x 3.5 = 1.2 x 7"
+            },
+            {
+              "say": "6.2",
+              "tool": "text",
+              "type": "2 x 3 + 0.4 x 0.5 = 6.2 ?",
+              "tip": "Missing pieces. Ask: draw it. How many pieces?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d12-brackets-multiply-every-part",
+      "title": "Brackets: Multiply Every Part",
+      "label": "Day 12",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "area",
+      "strategy": "A number times a bracket multiplies every part inside: 3 x (20 + 4) = 3 x 20 + 3 x 4.",
+      "topic": "mult",
+      "keywords": "brackets, distributive property, multiply each part, partial products",
+      "curriculum": [
+        "B2.1"
+      ],
+      "connection": "Days 4 to 7 split a factor in our heads. Today the brackets show the split on paper.",
+      "watchFor": [
+        "Multiplying only the first part (3 x (20 + 4) = 60 + 4): ask \"Did the 4 get multiplied by 3?\"",
+        "With subtraction, adding the second part: ask \"Are we adding groups or taking them away?\""
+      ],
+      "wrapUp": "Ask \"What do the brackets tell us to do?\" Land: multiply every part inside the brackets. Next time we'll do the same with a letter inside.",
+      "problems": [
+        {
+          "q": "3 x 24",
+          "a": "72",
+          "notes": "Look for: 60 + 12. Ask: \"Hold on to this.\" Model: area 20+4 x 3",
+          "responses": [
+            {
+              "say": "60 + 12.",
+              "tool": "area",
+              "type": "20+4 x 3"
+            },
+            {
+              "say": "Double 24 is 48, plus 24.",
+              "tool": "ratio",
+              "type": "groups:total, 1:24, 2:48, 3:72"
+            }
+          ]
+        },
+        {
+          "q": "3 x (20 + 4)",
+          "a": "72",
+          "notes": "Look for: the same answer as 3 x 24. Ask: \"Why is it the same?\" Word choice: \"brackets\", \"multiply every part\". Model: area 20+4 x 3",
+          "responses": [
+            {
+              "say": "It's just 3 x 24 written as a split.",
+              "tool": "area",
+              "type": "20+4 x 3"
+            },
+            {
+              "say": "64",
+              "tool": "text",
+              "type": "3 x 20 + 4 = 64 ?",
+              "tip": "Ask: did the 4 get multiplied by 3?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5 x (40 + 7)",
+          "a": "235",
+          "notes": "Look for: 200 + 35. Ask: \"Which two products?\" Model: area 40+7 x 5",
+          "responses": [
+            {
+              "say": "200 + 35.",
+              "tool": "area",
+              "type": "40+7 x 5"
+            },
+            {
+              "say": "5 x 47 is half of 470.",
+              "tool": "ratio",
+              "type": "groups:total, 1:47, 10:470, 5:235"
+            }
+          ]
+        },
+        {
+          "q": "8 x (30 - 2)",
+          "a": "224",
+          "notes": "Look for: 240 - 16. Ask: \"What does the minus do?\" Model: area 30-2 x 8",
+          "responses": [
+            {
+              "say": "240 take away 16.",
+              "tool": "area",
+              "type": "30-2 x 8"
+            },
+            {
+              "say": "8 x 28 by doubling: 56, 112, 224.",
+              "tool": "ratio",
+              "type": "groups:total, 1:28, 2:56, 4:112, 8:224"
+            },
+            {
+              "say": "256",
+              "tool": "area",
+              "type": "30-2 x 8",
+              "tip": "Added the 16. Ask: are we adding groups or taking them away?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "7 x (100 + 3)",
+          "a": "721",
+          "notes": "Look for: 700 + 21. Ask: \"Why does it look like 7 and 21 side by side?\" Model: area 100+3 x 7",
+          "optional": true,
+          "responses": [
+            {
+              "say": "700 + 21.",
+              "tool": "area",
+              "type": "100+3 x 7"
+            }
+          ]
+        },
+        {
+          "q": "15 x (40 - 1)",
+          "a": "585",
+          "notes": "Look for: 600 - 15. Ask: \"Can you write this without brackets?\" Model: area 40-1 x 15",
+          "responses": [
+            {
+              "say": "600 - 15.",
+              "tool": "area",
+              "type": "40-1 x 15"
+            },
+            {
+              "say": "599",
+              "tool": "area",
+              "type": "40-1 x 15",
+              "tip": "Ask: what is 15 x 1? Did it get multiplied?",
+              "kind": "error"
+            },
+            {
+              "say": "15 x 39 by splitting: 450 + 135.",
+              "tool": "area",
+              "type": "30+9 x 15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d13-from-numbers-to-letters",
+      "title": "From Numbers to Letters",
+      "label": "Day 13",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "text",
+      "strategy": "Multiplying a bracket works the same with a letter inside: 5 x (n + 3) = 5n + 15.",
+      "topic": "mult",
+      "keywords": "brackets, distributive property, expression, multiply every part, evaluate",
+      "curriculum": [
+        "B2.1",
+        "C2.2"
+      ],
+      "connection": "Day 12 multiplied brackets of numbers. Now one part is a letter, so we can't add first. We multiply every part.",
+      "watchFor": [
+        "Multiplying only the letter (5 x (n + 3) = 5n + 3): ask \"Did the 3 get multiplied by 5? Check with n = 10.\"",
+        "Not sure how to read 3(2n + 4): say \"3 times everything in the brackets.\""
+      ],
+      "wrapUp": "Ask \"How did 5 x (10 + 3) help with 5 x (n + 3)?\" Land: multiply every part in the brackets. You can check by putting a number in for n.",
+      "problems": [
+        {
+          "q": "5 x (10 + 3)",
+          "a": "65",
+          "notes": "Look for: 50 + 15. Ask: \"Hold on to this.\" Model: area 10+3 x 5",
+          "responses": [
+            {
+              "say": "50 + 15.",
+              "tool": "area",
+              "type": "10+3 x 5"
+            },
+            {
+              "say": "5 x 13 is half of 130.",
+              "tool": "ratio",
+              "type": "groups:total, 1:13, 10:130, 5:65"
+            }
+          ]
+        },
+        {
+          "q": "5 x (20 + 3)",
+          "a": "115",
+          "notes": "Look for: 100 + 15. Ask: \"Which part changed? Which part stayed the same?\" Model: area 20+3 x 5",
+          "responses": [
+            {
+              "say": "100 + 15.",
+              "tool": "area",
+              "type": "20+3 x 5"
+            }
+          ]
+        },
+        {
+          "q": "5 x (100 + 3)",
+          "a": "515",
+          "notes": "Look for: 500 + 15. Ask: \"What's always there?\" (the 15) Model: area 100+3 x 5",
+          "optional": true,
+          "responses": [
+            {
+              "say": "500 + 15.",
+              "tool": "area",
+              "type": "100+3 x 5"
+            }
+          ]
+        },
+        {
+          "q": "5 x (n + 3)",
+          "a": "5n + 15",
+          "notes": "Look for: 5 x n and 5 x 3. Ask: \"What would the answer be for any number in the brackets?\" Word choice: \"expression\", \"5n means 5 x n\". Model: text 5 x (n + 3) = 5 x n + 5 x 3 ; = 5n + 15",
+          "responses": [
+            {
+              "say": "5 times the number, plus 15.",
+              "tool": "text",
+              "type": "5 x (n + 3) = 5 x n + 5 x 3 ; = 5n + 15"
+            },
+            {
+              "say": "5n + 3",
+              "tool": "text",
+              "type": "5 x (n + 3) = 5n + 3 ?",
+              "tip": "Ask: did the 3 get multiplied? Try n = 10: is it 65?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "5n + 15, n = 20",
+          "a": "115",
+          "notes": "Look for: 100 + 15, the same as 5 x (20 + 3). Ask: \"Why does it match the second problem?\" Model: text 5n + 15 ; = 5 x 20 + 15 ; = 115",
+          "responses": [
+            {
+              "say": "100 + 15, same as before.",
+              "tool": "text",
+              "type": "5n + 15 ; = 5 x 20 + 15 ; = 115"
+            },
+            {
+              "say": "535",
+              "tool": "text",
+              "type": "5n + 15 = 520 + 15 = 535 ?",
+              "tip": "Read 5n as 520. Ask: what does 5n mean?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "3(2n + 4)",
+          "a": "6n + 12",
+          "notes": "Look for: 3 x 2n and 3 x 4. Ask: \"What does 3 times 2n make?\" Word choice: \"3(2n + 4) means 3 x (2n + 4)\". Model: text 3(2n + 4) = 3 x 2n + 3 x 4 ; = 6n + 12",
+          "responses": [
+            {
+              "say": "Three 2n's is 6n, and 3 x 4 is 12.",
+              "tool": "text",
+              "type": "3(2n + 4) = 3 x 2n + 3 x 4 ; = 6n + 12"
+            },
+            {
+              "say": "Check with n = 10: 3 x 24 = 72, and 60 + 12 = 72.",
+              "tool": "area",
+              "type": "20+4 x 3"
+            },
+            {
+              "say": "6n + 4",
+              "tool": "text",
+              "type": "3(2n + 4) = 6n + 4 ?",
+              "tip": "Ask: did the 4 get multiplied by 3?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8-mult-d14-put-the-groups-back-together",
+      "title": "Put the Groups Back Together",
+      "label": "Day 14",
+      "group": "Grade 8 · Multiplication Strings",
+      "tool": "text",
+      "strategy": "When two products share a factor, add or subtract the other factors first: 6 x 7 + 6 x 3 = 6 x 10.",
+      "topic": "mult",
+      "keywords": "common factor, distributive property, combine, like terms",
+      "curriculum": [
+        "B2.1",
+        "C2.1"
+      ],
+      "connection": "Day 12 split brackets apart. Today we go backward and put the groups back together.",
+      "watchFor": [
+        "Calculating each product the long way: fine, then ask \"What do both parts have in common?\"",
+        "Multiplying the parts (7n + 3n = 21n): ask \"7 groups of n and 3 groups of n is how many groups?\""
+      ],
+      "wrapUp": "Ask \"How did the shared factor help?\" Land: 6 x 7 + 6 x 3 = 6 x (7 + 3). In algebra this is how 7n + 3n = 10n.",
+      "problems": [
+        {
+          "q": "6 x 7 + 6 x 3",
+          "a": "60",
+          "notes": "Look for: 6 groups of 10. Ask: \"Did anyone not work out 42 and 18?\" Word choice: \"common factor\". Model: text 6 x 7 + 6 x 3 = 6 x (7 + 3) ; = 6 x 10 ; = 60",
+          "responses": [
+            {
+              "say": "Seven 6s and three 6s is ten 6s.",
+              "tool": "text",
+              "type": "6 x 7 + 6 x 3 = 6 x (7 + 3) ; = 6 x 10 ; = 60"
+            },
+            {
+              "say": "42 + 18 = 60.",
+              "tool": "area",
+              "type": "7+3 x 6"
+            }
+          ]
+        },
+        {
+          "q": "9 x 37 + 9 x 63",
+          "a": "900",
+          "notes": "Look for: 9 x 100. Ask: \"What do 37 and 63 make?\" Model: text 9 x 37 + 9 x 63 = 9 x (37 + 63) ; = 9 x 100 ; = 900",
+          "responses": [
+            {
+              "say": "37 + 63 is 100, so 9 x 100.",
+              "tool": "text",
+              "type": "9 x 37 + 9 x 63 = 9 x (37 + 63) ; = 9 x 100 ; = 900"
+            },
+            {
+              "say": "333 + 567 = 900.",
+              "tool": "text",
+              "type": "333 + 567 = 900",
+              "tip": "Correct, the long way. Ask: what do both parts have in common?"
+            }
+          ]
+        },
+        {
+          "q": "14 x 25 + 6 x 25",
+          "a": "500",
+          "notes": "Look for: 20 x 25. Ask: \"Which factor is shared this time?\" Model: text 14 x 25 + 6 x 25 = (14 + 6) x 25 ; = 20 x 25 ; = 500",
+          "responses": [
+            {
+              "say": "20 groups of 25.",
+              "tool": "text",
+              "type": "14 x 25 + 6 x 25 = (14 + 6) x 25 ; = 20 x 25 ; = 500"
+            },
+            {
+              "say": "350 + 150.",
+              "tool": "area",
+              "type": "14+6 x 25"
+            }
+          ]
+        },
+        {
+          "q": "48 x 12 - 8 x 12",
+          "a": "480",
+          "notes": "Look for: 40 x 12. Ask: \"Does it work with take away too?\" Model: text 48 x 12 - 8 x 12 = (48 - 8) x 12 ; = 40 x 12 ; = 480",
+          "optional": true,
+          "responses": [
+            {
+              "say": "40 groups of 12.",
+              "tool": "text",
+              "type": "48 x 12 - 8 x 12 = (48 - 8) x 12 ; = 40 x 12 ; = 480"
+            },
+            {
+              "say": "576 - 96 = 480.",
+              "tool": "area",
+              "type": "48-8 x 12"
+            }
+          ]
+        },
+        {
+          "q": "15 x 99 + 15",
+          "a": "1 500",
+          "notes": "Look for: 15 x 100. Ask: \"How many 15s are there altogether?\" Model: text 15 x 99 + 15 = 15 x 99 + 15 x 1 ; = 15 x 100 ; = 1 500",
+          "responses": [
+            {
+              "say": "99 fifteens and one more is 100 fifteens.",
+              "tool": "text",
+              "type": "15 x 99 + 15 = 15 x 99 + 15 x 1 ; = 15 x 100 ; = 1 500"
+            },
+            {
+              "say": "1 515",
+              "tool": "text",
+              "type": "15 x 100 + 15 = 1 515 ?",
+              "tip": "Ask: 99 fifteens plus one fifteen is how many fifteens?",
+              "kind": "error"
+            }
+          ]
+        },
+        {
+          "q": "7n + 3n",
+          "a": "10n",
+          "notes": "Look for: 7 groups of n and 3 groups of n. Ask: \"How is this like 6 x 7 + 6 x 3?\" Word choice: \"like terms\". Model: text 7n + 3n = (7 + 3) x n ; = 10n",
+          "responses": [
+            {
+              "say": "7 n's and 3 n's is 10 n's.",
+              "tool": "text",
+              "type": "7n + 3n = (7 + 3) x n ; = 10n"
+            },
+            {
+              "say": "21n",
+              "tool": "text",
+              "type": "7n + 3n = 21n ?",
+              "tip": "Ask: 7 groups of n and 3 groups of n is how many groups?",
+              "kind": "error"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
