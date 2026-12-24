@@ -1197,7 +1197,7 @@
         {
           "q": "58 x 67",
           "a": "3 886",
-          "notes": "Look for: 3 000 + 350 + 480 + 56. Ask: \"How can you check it's close?\" (about 60 x 70 = 4 200). Model: area 50+8 x 60+7",
+          "notes": "Look for: 3 000 + 350 + 480 + 56, and an estimate near 60 x 70 = 4 200. Ask: \"How can you check it's close?\" Model: area 50+8 x 60+7",
           "responses": [
             {
               "say": "3 000 + 350 + 480 + 56.",
@@ -1679,7 +1679,7 @@
         {
           "q": "5 x (100 + 3)",
           "a": "515",
-          "notes": "Look for: 500 + 15. Ask: \"What's always there?\" (the 15) Model: area 100+3 x 5",
+          "notes": "Look for: 500 + 15, and the 15 that is always there. Ask: \"What stays the same every time?\" Model: area 100+3 x 5",
           "optional": true,
           "responses": [
             {
