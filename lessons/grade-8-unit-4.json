@@ -434,6 +434,104 @@
        "plan": "Students start Mild right after the notes on page 1."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. a) Is 3, 7, 11, 15, … repeating, growing or shrinking? Is it linear?",
+        "b) Is 1, 3, 6, 10, … linear? Explain.",
+        "2. A pattern is 40, 34, 28, 22 at steps 1, 2, 3, 4. Find the rate of change.",
+        "Then find the value at step 6.",
+        "3. Pattern A is 10, 12, 14, 16 and Pattern B is 3, 6, 9, 12 at steps 1, 2, 3, 4.",
+        "a) Find each initial value.",
+        "b) Which is bigger at step 10?",
+        "4. Someone says: “The initial value of 7, 10, 13, 16 is 7, because it is the first number.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "a) Is 3, 7, 11, 15, … repeating, growing or shrinking? Is it linear?",
+        "b) Is 1, 3, 6, 10, … linear? Explain."
+       ],
+       "hide": [
+        "a) Growing; linear (+4 every step).",
+        "b) Not linear: the changes are +2, +3, +4, not the same each step."
+       ],
+       "plan": "Answer: 1a. Growing; linear (+4 every step). 1b. Not linear: the changes are +2, +3, +4, not the same each step.",
+       "build": [
+        [
+         "numberline",
+         "3 +4 +4 +4"
+        ],
+        [
+         "numberline",
+         "1 +2 +3 +4"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "A pattern is 40, 34, 28, 22 at steps 1, 2, 3, 4. Find the rate of change.",
+        "Then find the value at step 6."
+       ],
+       "hide": [
+        "Rate of change −6 (it shrinks by 6 each step). Step 6: 22 − 6 − 6 = 10."
+       ],
+       "plan": "Answer: 2. Rate of change −6 (it shrinks by 6 each step). Step 6: 22 − 6 − 6 = 10.",
+       "build": [
+        [
+         "numberline",
+         "40 -6 -6 -6 -6 -6"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Pattern A is 10, 12, 14, 16 and Pattern B is 3, 6, 9, 12 at steps 1, 2, 3, 4.",
+        "a) Find each initial value.",
+        "b) Which is bigger at step 10?"
+       ],
+       "hide": [
+        "a) A: 10 − 2 = 8. B: 3 − 3 = 0.",
+        "b) B. Step 10: A = 8 + 10 × 2 = 28; B = 0 + 10 × 3 = 30."
+       ],
+       "plan": "Answer: 3a. A: 10 − 2 = 8. B: 3 − 3 = 0. 3b. B. Step 10: A = 8 + 10 × 2 = 28; B = 0 + 10 × 3 = 30.",
+       "build": [
+        [
+         "graph",
+         "A = 8 + 2n ; B = 3n ; n 0 to 10"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “The initial value of 7, 10, 13, 16 is 7, because it is the first number.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. 7 is the value at step 1. Work back one step: 7 − 3 = 4, so the initial value is 4."
+       ],
+       "plan": "Answer: 4. No. 7 is the value at step 1. Work back one step: 7 − 3 = 4, so the initial value is 4.",
+       "build": [
+        [
+         "numberline",
+         "4 +3 +3 +3 +3"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -714,6 +812,102 @@
         "Finished Spicy and the BOSS? Play Equation Quick Draw. The rules are on page 4."
        ],
        "plan": "Students start Mild right after the notes on page 1."
+      }
+     ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. A pattern starts at 3 (step 0) and grows by 4 each step.",
+        "a) Make a table for steps 0 to 4.",
+        "b) Will its graph be a straight line? How do you know?",
+        "2. Write an expression for the pattern in Question 1. Use n for the step number.",
+        "3. A timer starts at 50 seconds and drops 5 seconds each level. Write an equation for the time t after n levels.",
+        "Then find t at level 6.",
+        "4. Someone says: “The pattern 8, 11, 14, 17 at steps 1, 2, 3, 4 has the expression 3n + 8.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "A pattern starts at 3 (step 0) and grows by 4 each step.",
+        "a) Make a table for steps 0 to 4.",
+        "b) Will its graph be a straight line? How do you know?"
+       ],
+       "hide": [
+        "a) 3, 7, 11, 15, 19.",
+        "b) Yes: it grows by the same amount (+4) every step, so the points line up."
+       ],
+       "plan": "Answer: 1a. 3, 7, 11, 15, 19. 1b. Yes: it grows by the same amount (+4) every step, so the points line up.",
+       "build": [
+        [
+         "graph",
+         "p = 4n + 3 ; n 0 to 4"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "A pattern starts at 3 (step 0) and grows by 4 each step.",
+        "Write an expression for the pattern in Question 1. Use n for the step number."
+       ],
+       "hide": [
+        "4n + 3"
+       ],
+       "plan": "Answer: 2. 4n + 3",
+       "build": [
+        [
+         "calc",
+         "4 x 0 + 3, 4 x 4 + 3"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "A timer starts at 50 seconds and drops 5 seconds each level. Write an equation for the time t after n levels.",
+        "Then find t at level 6."
+       ],
+       "hide": [
+        "t = 50 − 5n. Level 6: 50 − 5 × 6 = 20 seconds."
+       ],
+       "plan": "Answer: 3. t = 50 − 5n. Level 6: 50 − 5 × 6 = 20 seconds.",
+       "build": [
+        [
+         "graph",
+         "t = 50 - 5n ; n 0 to 10"
+        ],
+        [
+         "calc",
+         "50 - 5 x 6"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “The pattern 8, 11, 14, 17 at steps 1, 2, 3, 4 has the expression 3n + 8.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. 8 is step 1, so the initial value is 8 − 3 = 5. Expression: 3n + 5 (check: n = 1 gives 8)."
+       ],
+       "plan": "Answer: 4. No. 8 is step 1, so the initial value is 8 − 3 = 5. Expression: 3n + 5 (check: n = 1 gives 8).",
+       "build": [
+        [
+         "calc",
+         "3 x 1 + 8, 3 x 1 + 5"
+        ]
+       ]
       }
      ]
     }
@@ -997,6 +1191,100 @@
         "Finished Spicy and the BOSS? Play Rule Breaker. The rules are on page 4."
        ],
        "plan": "Students start Mild right after the notes on page 1."
+      }
+     ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. A pattern has the rule p = 6n + 5. Find p at step 9.",
+        "2. For the same rule, p = 6n + 5, which step gives 77?",
+        "3. Is 100 in the pattern p = 6n + 5? Explain.",
+        "Then find the first step with more than 100.",
+        "4. Someone says: “The pattern 50, 46, 42, 38, … (step 0 is 50) reaches exactly 0 at step 12.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "A pattern has the rule p = 6n + 5. Find p at step 9."
+       ],
+       "hide": [
+        "6 × 9 + 5 = 54 + 5 = 59"
+       ],
+       "plan": "Answer: 1. 6 × 9 + 5 = 54 + 5 = 59",
+       "build": [
+        [
+         "calc",
+         "6 x 9 + 5"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "For the same rule, p = 6n + 5, which step gives 77?"
+       ],
+       "hide": [
+        "Undo: 77 − 5 = 72, 72 ÷ 6 = step 12. Check: 72 + 5 = 77."
+       ],
+       "plan": "Answer: 2. Undo: 77 − 5 = 72, 72 ÷ 6 = step 12. Check: 72 + 5 = 77.",
+       "build": [
+        [
+         "solve",
+         "6n + 5 = 77"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Is 100 in the pattern p = 6n + 5? Explain.",
+        "Then find the first step with more than 100."
+       ],
+       "hide": [
+        "No. 100 − 5 = 95 and 95 ÷ 6 is not a whole number (15.8…). Step 15 gives 95, step 16 gives 101. First step past 100: step 16 (101)."
+       ],
+       "plan": "Answer: 3. No. 100 − 5 = 95 and 95 ÷ 6 is not a whole number (15.8…). Step 15 gives 95, step 16 gives 101. First step past 100: step 16 (101).",
+       "build": [
+        [
+         "solve",
+         "6n + 5 = 100"
+        ],
+        [
+         "calc",
+         "6 x 15 + 5, 6 x 16 + 5"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “The pattern 50, 46, 42, 38, … (step 0 is 50) reaches exactly 0 at step 12.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. 50 − 4n = 0 needs n = 12.5. Step 12 gives 2 and step 13 gives −2, so the pattern skips 0."
+       ],
+       "plan": "Answer: 4. No. 50 − 4n = 0 needs n = 12.5. Step 12 gives 2 and step 13 gives −2, so the pattern skips 0.",
+       "build": [
+        [
+         "solve",
+         "50 - 4n = 0"
+        ],
+        [
+         "calc",
+         "50 - 4 x 12, 50 - 4 x 13"
+        ]
+       ]
       }
      ]
     }
@@ -1286,6 +1574,93 @@
        "plan": "Students start Mild right after the notes on page 1."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. A pattern starts at 1.2 (step 0) and grows by 0.4 each step. Write the next three terms.",
+        "2. Write a rule for the pattern in Question 1. Then find step 10.",
+        "3. A timer starts at 9 seconds and loses 3/4 second each level. Write a rule for the time t after n levels.",
+        "Then find t at level 8.",
+        "4. Someone says: “The pattern 0.5, 1.5, 2.5, 3.5, … (step 0 is 0.5) will hit exactly 20.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "A pattern starts at 1.2 (step 0) and grows by 0.4 each step. Write the next three terms."
+       ],
+       "hide": [
+        "+0.4 each step: 1.6, 2.0, 2.4"
+       ],
+       "plan": "Answer: 1. +0.4 each step: 1.6, 2.0, 2.4",
+       "build": [
+        [
+         "numberline",
+         "1.2 +0.4x3"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "A pattern starts at 1.2 (step 0) and grows by 0.4 each step.",
+        "Write a rule for the pattern in Question 1. Then find step 10."
+       ],
+       "hide": [
+        "0.4n + 1.2. Step 10: 4 + 1.2 = 5.2"
+       ],
+       "plan": "Answer: 2. 0.4n + 1.2. Step 10: 4 + 1.2 = 5.2",
+       "build": [
+        [
+         "calc",
+         "0.4 x 10 + 1.2"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "A timer starts at 9 seconds and loses 3/4 second each level. Write a rule for the time t after n levels.",
+        "Then find t at level 8."
+       ],
+       "hide": [
+        "t = 9 − 3/4 n. Level 8: 3/4 × 8 = 6, so 9 − 6 = 3 s"
+       ],
+       "plan": "Answer: 3. t = 9 − 3/4 n. Level 8: 3/4 × 8 = 6, so 9 − 6 = 3 s",
+       "build": [
+        [
+         "numberline",
+         "9 -3/4x8"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “The pattern 0.5, 1.5, 2.5, 3.5, … (step 0 is 0.5) will hit exactly 20.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. Each step adds 1, so every term ends in .5. Step 19 is 19.5 and step 20 is 20.5: 20 is skipped."
+       ],
+       "plan": "Answer: 4. No. Each step adds 1, so every term ends in .5. Step 19 is 19.5 and step 20 is 20.5: 20 is skipped.",
+       "build": [
+        [
+         "solve",
+         "n + 0.5 = 20"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1564,6 +1939,100 @@
        "plan": "Students start Mild right after the notes on page 1."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Evaluate 4x − 3y when x = 5 and y = 2.",
+        "2. Evaluate 2a + 0.5b when a = −3 and b = 8.",
+        "3. Make a table for T = 2n − 1.5 for n = 0, 1, 2, 3.",
+        "Then find T when n = −2.",
+        "4. Someone says: “When m = −4, the value of 10 − 2m is 2.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Evaluate 4x − 3y when x = 5 and y = 2."
+       ],
+       "hide": [
+        "4(5) − 3(2) = 20 − 6 = 14"
+       ],
+       "plan": "Answer: 1. 4(5) − 3(2) = 20 − 6 = 14",
+       "build": [
+        [
+         "calc",
+         "4 x 5 - 3 x 2"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "Evaluate 2a + 0.5b when a = −3 and b = 8."
+       ],
+       "hide": [
+        "2(−3) + 0.5(8) = −6 + 4 = −2"
+       ],
+       "plan": "Answer: 2. 2(−3) + 0.5(8) = −6 + 4 = −2",
+       "build": [
+        [
+         "calc",
+         "2 x (-3) + 0.5 x 8"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Make a table for T = 2n − 1.5 for n = 0, 1, 2, 3.",
+        "Then find T when n = −2."
+       ],
+       "hide": [
+        "n = 0, 1, 2, 3: −1.5, 0.5, 2.5, 4.5. n = −2: 2(−2) − 1.5 = −5.5"
+       ],
+       "plan": "Answer: 3. n = 0, 1, 2, 3: −1.5, 0.5, 2.5, 4.5. n = −2: 2(−2) − 1.5 = −5.5",
+       "build": [
+        [
+         "graph",
+         "T = 2n - 1.5 ; n 0 to 3"
+        ],
+        [
+         "calc",
+         "2 x (-2) - 1.5"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “When m = −4, the value of 10 − 2m is 2.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. 10 − 2(−4) = 10 + 8 = 18. They subtracted 8 instead of subtracting −8."
+       ],
+       "plan": "Answer: 4. No. 10 − 2(−4) = 10 + 8 = 18. They subtracted 8 instead of subtracting −8.",
+       "build": [
+        [
+         "calc",
+         "10 - 2 x (-4)"
+        ],
+        [
+         "tiles",
+         "10 - -8"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1632,6 +2101,100 @@
        ],
        "small": 1,
        "plan": "Ask: “Which lesson do you feel best about? Which one do you need to look at again?” · Answer: 1. p = 5n + 3. Step 20: 100 + 3 = 103 2. 26 − 1 = 25, 25 ÷ 2.5 = step 10 3. 4(−2) − 0.5(6) = −8 − 3 = −11 4. No. Step 11 gives 4(11) + 6 = 50, which is not MORE than 50."
+      }
+     ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. The pattern 3, 8, 13, 18, … starts at step 0. Write an equation for the value p at step n.",
+        "Then find step 20.",
+        "2. The rule is t = 2.5n + 1. Which step gives 26?",
+        "3. Evaluate 4x − 0.5y when x = −2 and y = 6.",
+        "4. Someone says: “In 4n + 6, the first step with more than 50 is step 11, because 44 ÷ 4 = 11.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "The pattern 3, 8, 13, 18, … starts at step 0. Write an equation for the value p at step n.",
+        "Then find step 20."
+       ],
+       "hide": [
+        "p = 5n + 3. Step 20: 100 + 3 = 103"
+       ],
+       "plan": "Answer: 1. p = 5n + 3. Step 20: 100 + 3 = 103",
+       "build": [
+        [
+         "graph",
+         "p = 5n + 3 ; n 0 to 20"
+        ],
+        [
+         "calc",
+         "5 x 20 + 3"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "The rule is t = 2.5n + 1. Which step gives 26?"
+       ],
+       "hide": [
+        "26 − 1 = 25, 25 ÷ 2.5 = step 10"
+       ],
+       "plan": "Answer: 2. 26 − 1 = 25, 25 ÷ 2.5 = step 10",
+       "build": [
+        [
+         "solve",
+         "2.5n + 1 = 26"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Evaluate 4x − 0.5y when x = −2 and y = 6."
+       ],
+       "hide": [
+        "4(−2) − 0.5(6) = −8 − 3 = −11"
+       ],
+       "plan": "Answer: 3. 4(−2) − 0.5(6) = −8 − 3 = −11",
+       "build": [
+        [
+         "calc",
+         "4 x (-2) - 0.5 x 6"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “In 4n + 6, the first step with more than 50 is step 11, because 44 ÷ 4 = 11.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. Step 11 gives 4(11) + 6 = 50, which is not MORE than 50. The first step past 50 is step 12 (54)."
+       ],
+       "plan": "Answer: 4. No. Step 11 gives 4(11) + 6 = 50, which is not MORE than 50. The first step past 50 is step 12 (54).",
+       "build": [
+        [
+         "solve",
+         "4n + 6 = 50"
+        ],
+        [
+         "calc",
+         "4 x 11 + 6, 4 x 12 + 6"
+        ]
+       ]
       }
      ]
     }
@@ -1872,6 +2435,86 @@
        "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Tile Match from the box on page 4."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Simplify 4x + 3y + 2x.",
+        "2. Simplify 5a − 8a + 2.",
+        "3. Simplify 3m − 2n − m + 6n.",
+        "Then check your answer with m = 1 and n = 2.",
+        "4. Someone says: “7p + 3q simplifies to 10pq.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Simplify 4x + 3y + 2x."
+       ],
+       "hide": [
+        "6x + 3y"
+       ],
+       "plan": "Answer: 1. 6x + 3y"
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "Simplify 5a − 8a + 2."
+       ],
+       "hide": [
+        "−3a + 2"
+       ],
+       "plan": "Answer: 2. −3a + 2",
+       "build": [
+        [
+         "tiles",
+         "5 + -8"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Simplify 3m − 2n − m + 6n.",
+        "Then check your answer with m = 1 and n = 2."
+       ],
+       "hide": [
+        "2m + 4n. Check m = 1, n = 2: 3 − 4 − 1 + 12 = 10 and 2 + 8 = 10."
+       ],
+       "plan": "Answer: 3. 2m + 4n. Check m = 1, n = 2: 3 − 4 − 1 + 12 = 10 and 2 + 8 = 10.",
+       "build": [
+        [
+         "calc",
+         "3 x 1 - 2 x 2 - 1 + 6 x 2, 2 x 1 + 4 x 2"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “7p + 3q simplifies to 10pq.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. 7p and 3q are unlike terms, so they stay separate: 7p + 3q. (p = 2, q = 1 gives 17, but 10pq gives 20.)"
+       ],
+       "plan": "Answer: 4. No. 7p and 3q are unlike terms, so they stay separate: 7p + 3q. (p = 2, q = 1 gives 17, but 10pq gives 20.)",
+       "build": [
+        [
+         "calc",
+         "7 x 2 + 3 x 1, 10 x 2 x 1"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -2104,6 +2747,86 @@
         "Finished Spicy and the BOSS? Play Binomial Builder. The rules are on page 4."
        ],
        "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Binomial Builder from the box on page 4."
+      }
+     ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Simplify (3x + 4) + (2x + 1).",
+        "2. Simplify (5a − 2) + (−a + 7).",
+        "3. A rectangle is x + 6 long and x − 2 wide. Write its perimeter in simplest form.",
+        "Then find the perimeter when x = 5.",
+        "4. Someone says: “(4m − 3) + (m − 2) = 5m − 1.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Simplify (3x + 4) + (2x + 1)."
+       ],
+       "hide": [
+        "5x + 5"
+       ],
+       "plan": "Answer: 1. 5x + 5"
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "Simplify (5a − 2) + (−a + 7)."
+       ],
+       "hide": [
+        "4a + 5"
+       ],
+       "plan": "Answer: 2. 4a + 5",
+       "build": [
+        [
+         "tiles",
+         "-2 + 7"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "A rectangle is x + 6 long and x − 2 wide. Write its perimeter in simplest form.",
+        "Then find the perimeter when x = 5."
+       ],
+       "hide": [
+        "2(x + 6) + 2(x − 2) = 4x + 8. x = 5: 20 + 8 = 28 (11 + 3 + 11 + 3)."
+       ],
+       "plan": "Answer: 3. 2(x + 6) + 2(x − 2) = 4x + 8. x = 5: 20 + 8 = 28 (11 + 3 + 11 + 3).",
+       "build": [
+        [
+         "calc",
+         "2 x (5 + 6) + 2 x (5 - 2), 4 x 5 + 8"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “(4m − 3) + (m − 2) = 5m − 1.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. −3 + (−2) = −5, so the sum is 5m − 5. They subtracted 2 from 3."
+       ],
+       "plan": "Answer: 4. No. −3 + (−2) = −5, so the sum is 5m − 5. They subtracted 2 from 3.",
+       "build": [
+        [
+         "tiles",
+         "-3 + -2"
+        ]
+       ]
       }
      ]
     }
@@ -2402,6 +3125,96 @@
        "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Balance It from the box on page 4."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Solve 4x + 7 = 39.",
+        "2. Solve 3y − 5 = −20.",
+        "3. A player has $60, buys 4 shields and has $12 left. Write an equation.",
+        "Then find the price of one shield.",
+        "4. Someone says: “x/2 + 3 = 10 has the solution x = 3.5.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Solve 4x + 7 = 39."
+       ],
+       "hide": [
+        "4x = 32, x = 8"
+       ],
+       "plan": "Answer: 1. 4x = 32, x = 8",
+       "build": [
+        [
+         "solve",
+         "4x + 7 = 39"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "Solve 3y − 5 = −20."
+       ],
+       "hide": [
+        "3y = −15, y = −5"
+       ],
+       "plan": "Answer: 2. 3y = −15, y = −5",
+       "build": [
+        [
+         "solve",
+         "3y - 5 = -20"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "A player has $60, buys 4 shields and has $12 left. Write an equation.",
+        "Then find the price of one shield."
+       ],
+       "hide": [
+        "60 − 4s = 12. 4s = 48, s = $12"
+       ],
+       "plan": "Answer: 3. 60 − 4s = 12. 4s = 48, s = $12",
+       "build": [
+        [
+         "solve",
+         "60 - 4s = 12 ; +4s ; -12 ; /4"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “x/2 + 3 = 10 has the solution x = 3.5.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. 3.5 ÷ 2 + 3 = 4.75, not 10. Undo: x/2 = 7, so x = 14."
+       ],
+       "plan": "Answer: 4. No. 3.5 ÷ 2 + 3 = 4.75, not 10. Undo: x/2 = 7, so x = 14.",
+       "build": [
+        [
+         "calc",
+         "3.5 / 2 + 3"
+        ],
+        [
+         "solve",
+         "x/2 + 3 = 10"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -2692,6 +3505,96 @@
        "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Equal Plans from the box on page 4."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Solve 4x + 3x − 5 = 30.",
+        "2. Solve 7y + 2 = 3y + 22.",
+        "3. Plan A costs $20 plus $2 per game. Plan B costs $8 plus $5 per game. Write an equation for when they cost the same.",
+        "Then solve it.",
+        "4. Someone says: “To solve 5x − 4 = 2x + 11, I take 2x from the left side and get 3x − 4 = 2x + 11.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Solve 4x + 3x − 5 = 30."
+       ],
+       "hide": [
+        "7x − 5 = 30, 7x = 35, x = 5"
+       ],
+       "plan": "Answer: 1. 7x − 5 = 30, 7x = 35, x = 5",
+       "build": [
+        [
+         "solve",
+         "4x + 3x - 5 = 30"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "Solve 7y + 2 = 3y + 22."
+       ],
+       "hide": [
+        "4y + 2 = 22, 4y = 20, y = 5"
+       ],
+       "plan": "Answer: 2. 4y + 2 = 22, 4y = 20, y = 5",
+       "build": [
+        [
+         "solve",
+         "7y + 2 = 3y + 22"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Plan A costs $20 plus $2 per game. Plan B costs $8 plus $5 per game. Write an equation for when they cost the same.",
+        "Then solve it."
+       ],
+       "hide": [
+        "20 + 2g = 8 + 5g. 12 = 3g, g = 4 ($28 each)"
+       ],
+       "plan": "Answer: 3. 20 + 2g = 8 + 5g. 12 = 3g, g = 4 ($28 each)",
+       "build": [
+        [
+         "solve",
+         "20 + 2g = 8 + 5g"
+        ],
+        [
+         "graph",
+         "A = 20 + 2n ; B = 8 + 5n ; n 0 to 8"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “To solve 5x − 4 = 2x + 11, I take 2x from the left side and get 3x − 4 = 2x + 11.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. They took 2x from one side only. From both sides: 3x − 4 = 11, 3x = 15, x = 5."
+       ],
+       "plan": "Answer: 4. No. They took 2x from one side only. From both sides: 3x − 4 = 11, 3x = 15, x = 5.",
+       "build": [
+        [
+         "solve",
+         "5x - 4 = 2x + 11"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -2972,6 +3875,86 @@
        "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Number Line Dash from the box on page 4."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Solve 5x + 3 > 28. Graph your answer on a number line.",
+        "2. A player needs at least 12 gems. Write an inequality for the gems g.",
+        "3. Solve 4y − 1 ≤ 2y + 9.",
+        "Then graph your answer on a number line.",
+        "4. Someone says: “−3x < 12 means x < −4.” Is that right? Explain."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Solve 5x + 3 > 28. Graph your answer on a number line."
+       ],
+       "hide": [
+        "5x > 25, x > 5. Open dot at 5, arrow right."
+       ],
+       "plan": "Answer: 1. 5x > 25, x > 5. Open dot at 5, arrow right.",
+       "build": [
+        [
+         "solve",
+         "5x + 3 > 28"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "A player needs at least 12 gems. Write an inequality for the gems g."
+       ],
+       "hide": [
+        "g ≥ 12"
+       ],
+       "plan": "Answer: 2. g ≥ 12"
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Solve 4y − 1 ≤ 2y + 9.",
+        "Then graph your answer on a number line."
+       ],
+       "hide": [
+        "2y ≤ 10, y ≤ 5. Closed dot at 5, arrow left."
+       ],
+       "plan": "Answer: 3. 2y ≤ 10, y ≤ 5. Closed dot at 5, arrow left.",
+       "build": [
+        [
+         "solve",
+         "4y - 1 <= 2y + 9"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "Someone says: “−3x < 12 means x < −4.” Is that right? Explain."
+       ],
+       "hide": [
+        "No. Dividing by −3 flips the sign: x > −4. Test x = 0: 0 < 12 is true, and 0 > −4."
+       ],
+       "plan": "Answer: 4. No. Dividing by −3 flips the sign: x > −4. Test x = 0: 0 < 12 is true, and 0 > −4.",
+       "build": [
+        [
+         "solve",
+         "-3x < 12"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -3199,6 +4182,109 @@
         "Finished Spicy and the BOSS? Play Predict Duel. The rules are on page 4."
        ],
        "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Predict Duel from the box on page 4."
+      }
+     ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. What does this print?",
+        "`data = [4, 9, 2, 5]",
+        "`print(sum(data))",
+        "`print(max(data) - min(data))",
+        "2. Write one line that prints the mean of data.",
+        "3. What does this print?",
+        "`count = 0",
+        "`for d in data:",
+        "`    if d > 4:",
+        "`        count = count + 1",
+        "`print(count)",
+        "4. Someone writes this line for the mean:",
+        "`print(sum(data) / 3)",
+        "What does it print? Fix it."
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "What does this print?",
+        "`data = [4, 9, 2, 5]",
+        "`print(sum(data))",
+        "`print(max(data) - min(data))"
+       ],
+       "hide": [
+        "20 and 7 (9 − 2)"
+       ],
+       "plan": "Answer: 1. 20 and 7 (9 − 2)",
+       "build": [
+        [
+         "calc",
+         "4 + 9 + 2 + 5, 9 - 2"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "`data = [4, 9, 2, 5]",
+        "Write one line that prints the mean of data."
+       ],
+       "hide": [
+        "`print(sum(data) / len(data))",
+        "It prints 5.0."
+       ],
+       "plan": "Answer: 2. print(sum(data) / len(data)) It prints 5.0.",
+       "build": [
+        [
+         "calc",
+         "20 / 4"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "What does this print?",
+        "`count = 0",
+        "`for d in data:",
+        "`    if d > 4:",
+        "`        count = count + 1",
+        "`print(count)"
+       ],
+       "hide": [
+        "9 and 5 are more than 4: 2"
+       ],
+       "plan": "Answer: 3. 9 and 5 are more than 4: 2"
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "`data = [4, 9, 2, 5]",
+        "Someone writes this line for the mean:",
+        "`print(sum(data) / 3)",
+        "What does it print? Fix it."
+       ],
+       "hide": [
+        "It prints 6.666…, because there are 4 values, not 3. Fix:",
+        "`print(sum(data) / len(data))",
+        "That prints 5.0."
+       ],
+       "plan": "Answer: 4. It prints 6.666…, because there are 4 values, not 3. Fix: print(sum(data) / len(data)) That prints 5.0.",
+       "build": [
+        [
+         "calc",
+         "20 / 3, 20 / 4"
+        ]
+       ]
       }
      ]
     }
@@ -3443,6 +4529,93 @@
        "plan": "The BOSS (Spicy 4) is meant to take a while; early finishers play Fix the Code from the box on page 4."
       }
      ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Write a loop that adds every value in d = [5, 7, 3] and prints the total. What does it print?",
+        "2. Write one line that does the same job as your loop.",
+        "3. A repeated program has one line for each value (total = total + 5, then 7, then 3). d becomes [5, 7, 3, 9]. Which still works with no other change: that program or your loop? What does the right one print?",
+        "4. Someone’s total is 3. What went wrong? Fix it.",
+        "`total = 0",
+        "`for x in d:",
+        "`    total = x",
+        "`print(total)"
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Write a loop that adds every value in d = [5, 7, 3] and prints the total. What does it print?"
+       ],
+       "hide": [
+        "Prints 15.",
+        "`total = 0",
+        "`for x in d:",
+        "`    total = total + x",
+        "`print(total)"
+       ],
+       "plan": "Answer: 1. Prints 15. total = 0 for x in d: total = total + x print(total)",
+       "build": [
+        [
+         "calc",
+         "5 + 7 + 3"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "`d = [5, 7, 3]",
+        "Write one line that does the same job as your loop."
+       ],
+       "hide": [
+        "print(sum(d))"
+       ],
+       "plan": "Answer: 2. print(sum(d))"
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "A repeated program has one line for each value (total = total + 5, then 7, then 3). d becomes [5, 7, 3, 9]. Which still works with no other change: that program or your loop? What does the right one print?"
+       ],
+       "hide": [
+        "The repeated program needs a new line. The loop visits every value: 24."
+       ],
+       "plan": "Answer: 3. The repeated program needs a new line. The loop visits every value: 24.",
+       "build": [
+        [
+         "calc",
+         "5 + 7 + 3 + 9"
+        ]
+       ],
+       "small": 1
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "`d = [5, 7, 3]",
+        "Someone’s total is 3. What went wrong? Fix it.",
+        "`total = 0",
+        "`for x in d:",
+        "`    total = x",
+        "`print(total)"
+       ],
+       "hide": [
+        "3 (total is replaced, not added to). Fix: total = total + x."
+       ],
+       "plan": "Answer: 4. 3 (total is replaced, not added to). Fix: total = total + x."
+      }
+     ]
     }
    ]
   },
@@ -3565,6 +4738,96 @@
        ],
        "small": 1,
        "plan": "Answer: 1. 4n + 9; 76 ÷ 4 = step 19 2. 3x = 15, x = 5 3. −3x ≤ 12, flip: x ≥ −4 4. 18 / 3 = 6.0"
+      }
+     ]
+    },
+    {
+     "name": "Exit ticket",
+     "pages": [
+      {
+       "title": "Exit ticket",
+       "lines": [
+        "1. Write the rule for 9, 13, 17, 21 (step 0 first).",
+        "Then find which step gives 85.",
+        "2. Solve 5x − 4 = 2x + 11.",
+        "3. Solve −3x + 2 ≤ 14.",
+        "4. What does this print?",
+        "`d = [6, 3, 9]",
+        "`print(sum(d) / len(d))"
+       ],
+       "small": 1,
+       "plan": "Pick the question to take up. Each one has its own page after this, with the answer under a cover."
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 1",
+       "lines": [
+        "Write the rule for 9, 13, 17, 21 (step 0 first).",
+        "Then find which step gives 85."
+       ],
+       "hide": [
+        "4n + 9; 76 ÷ 4 = step 19"
+       ],
+       "plan": "Answer: 1. 4n + 9; 76 ÷ 4 = step 19",
+       "build": [
+        [
+         "solve",
+         "4n + 9 = 85"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 2",
+       "lines": [
+        "Solve 5x − 4 = 2x + 11."
+       ],
+       "hide": [
+        "3x = 15, x = 5"
+       ],
+       "plan": "Answer: 2. 3x = 15, x = 5",
+       "build": [
+        [
+         "solve",
+         "5x - 4 = 2x + 11"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 3",
+       "lines": [
+        "Solve −3x + 2 ≤ 14."
+       ],
+       "hide": [
+        "−3x ≤ 12, flip: x ≥ −4"
+       ],
+       "plan": "Answer: 3. −3x ≤ 12, flip: x ≥ −4",
+       "build": [
+        [
+         "solve",
+         "-3x + 2 <= 14"
+        ]
+       ]
+      },
+      {
+       "ctx": "Exit ticket",
+       "title": "Question 4",
+       "lines": [
+        "What does this print?",
+        "`d = [6, 3, 9]",
+        "`print(sum(d) / len(d))"
+       ],
+       "hide": [
+        "18 / 3 = 6.0"
+       ],
+       "plan": "Answer: 4. 18 / 3 = 6.0",
+       "build": [
+        [
+         "calc",
+         "6 + 3 + 9, 18 / 3"
+        ]
+       ]
       }
      ]
     }

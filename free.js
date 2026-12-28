@@ -306,7 +306,7 @@
       <div class="run-list no-print">${l.days.map(dayRow).join('')}</div>
       ${l.strings.length ? `<h2 class="no-print">Strings for this lesson</h2><p class="hint no-print">Separate from the days: run one when you have the time.</p><div class="no-print">${strChips(l.strings)}</div>` : ''}
       <div class="ed-head"><h2>What to type, page by page</h2><span class="spacer"></span><button class="btn small no-print" data-l="print">🖨 Print</button></div>
-      <p class="hint">Each page of the board is one slide. Tap a striped cover to show what is under it. To build an idea live, press M on the board (or ＋ Model), pick the tool and type what is shown here.</p>
+      <p class="hint">Each page of the board is one slide. Tap a striped cover to show what is under it. Press Esc on the board to come back here. To build an idea live, press M on the board (or ＋ Model), pick the tool and type what is shown here.</p>
       ${l.days.map(plan).join('')}
     </div>`;
     window.scrollTo(0, 0);
@@ -1072,7 +1072,12 @@ ${B.lesson ? `<a href="#/free/lesson:${esc(B.lesson.u)}:${esc(B.lesson.l)}">📚
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel) { e.preventDefault(); const it = PG().items.find(x => x.id === S.sel); if (it) removeItem(it); return; }
-    if (e.key === 'Escape') { if (S.picker) togglePicker(); else if (S.sel) { S.sel = null; render(); } else if (S.mode !== 'move') setMode('move'); return; }
+    if (e.key === 'Escape') {
+      const menu = $('#fb-menu');
+      if (S.picker) togglePicker(); else if (menu && !menu.hidden) menu.hidden = true; else if (S.sel) { S.sel = null; render(); } else if (S.mode !== 'move') setMode('move');
+      else if (B.lesson) A().go('free/lesson:' + B.lesson.u + ':' + B.lesson.l); // nothing left to close: back to the lesson's menu
+      return;
+    }
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); stepNext(); return; }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goPage(B.page - 1); return; }
     if (e.key === 'Enter' && PG().str && !S.sel) { e.preventDefault(); askAnswer(); return; }
