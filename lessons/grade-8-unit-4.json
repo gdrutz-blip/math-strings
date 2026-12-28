@@ -171,8 +171,8 @@
       {
        "title": "Pixel Run: coins",
        "lines": [
-        "After level:  1  2  3  4",
-        "Coins:  9  14  19  ?",
+        "`After level   1    2    3    4",
+        "`Coins         9   14   19    ?",
         "How many coins after level 4? How do you know?"
        ],
        "build": [
@@ -1116,8 +1116,8 @@
          "2/3 +2/3x4"
         ],
         [
-         "calc",
-         "2/3 x 10 + 2/3"
+         "numberline",
+         "2/3 +2/3x10"
         ]
        ],
        "plan": "3 min · Ask: “The gap hides a step. How did you find the rate?”"
@@ -1857,7 +1857,7 @@
        "build": [
         [
          "tiles",
-         "6 - 2 + 1"
+         "6 + -2 + 1"
         ]
        ],
        "plan": "2 min"
@@ -2212,7 +2212,7 @@
        "build": [
         [
          "solve",
-         "50 - 6g = 8"
+         "50 - 6g = 8 ; +6g ; -8 ; /6"
         ]
        ],
        "plan": "3 min · Ask: “How did you turn the story into an equation?”"
@@ -2881,6 +2881,10 @@
         [
          "calc",
          "8 - 2 x (-4), 8 - 2 x (-2)"
+        ],
+        [
+         "solve",
+         "8 - 2x > 14"
         ]
        ],
        "plan": "~3 minutes · Answer: A (−2x > 6, divide by −2 and flip). Test x = −5: 18 > 14, true."
